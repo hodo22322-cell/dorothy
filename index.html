@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>도로시떡집 · 메고지고 크림찹쌀빙고</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="도로시떡집 · 크림찹쌀빙고 주문서">
+<meta property="og:description" content="4팩 이상 무료배송 · 5팩 피스타치오 1팩 증정! 평일 오후 3시 이전 주문 당일출고">
+<meta property="og:image" content="https://hodo22322-cell.github.io/dorothy/img/logo.jpg">
+<meta property="og:url" content="https://hodo22322-cell.github.io/dorothy/">
+<style>
+  :root {
+    --bg: #fffdf9;
+    --surface: #ffffff;
+    --surface-soft: #fff5f8;
+    --ink: #2a1e1b;
+    --ink-sub: #73605b;
+    --line: #f1e4e0;
+    --accent: #ff5c93;
+    --accent-dark: #e03e76;
+    --accent-soft: #ffe7f0;
+    --mint: #16a34a;
+    --mint-soft: #ecfdf3;
+    --gold: #d97706;
+    --shadow: 0 10px 28px rgba(42, 30, 27, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161213;
+      --surface: #211b1d;
+      --surface-soft: #2b2024;
+      --ink: #faf5f6;
+      --ink-sub: #b9a8ac;
+      --line: #362a2e;
+      --accent: #ff70a0;
+      --accent-dark: #ff4d88;
+      --accent-soft: #3d212c;
+      --mint: #4ade80;
+      --mint-soft: #152e20;
+      --gold: #fbbf24;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(155deg, var(--surface-soft) 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0 24px;
+    text-align: center;
+  }
+  .logo-box {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: clamp(28px, 5vw, 38px);
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    color: var(--ink-sub);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+  .hero-links {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .btn-link.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Perks strip */
+  .perks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 18px 0 24px;
+  }
+  .perk-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .perk-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .perk-desc { font-size: 12px; color: var(--ink-sub); }
+
+  /* Section header */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 26px 0 14px;
+  }
+  .sec-head h2 {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 22px;
+    margin: 0;
+  }
+  .sec-head span { font-size: 12px; color: var(--ink-sub); }
+
+  /* Category tabs */
+  .cat-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+    margin: 4px 0 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cat-tab {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-sub);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cat-tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .coming-box {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+    padding: 28px 18px;
+    text-align: center;
+    color: var(--ink-sub);
+  }
+  .coming-box strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+  .coming-box p { margin: 0 0 14px; font-size: 13px; }
+
+  /* Menu grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .menu-grid {
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+  }
+  .item-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    transition: transform .15s ease;
+  }
+  .item-img {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .item-badge {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    background: rgba(42, 30, 27, 0.78);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .item-badge.hot { background: var(--accent); }
+  .item-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .item-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin: 0 0 3px;
+    line-height: 1.3;
+  }
+  .item-desc {
+    font-size: 11px;
+    color: var(--ink-sub);
+    margin: 0 0 8px;
+    flex: 1;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .item-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .item-price {
+    font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .qty-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .qty-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .qty-btn.plus { background: var(--accent); color: #fff; }
+  .qty-val {
+    min-width: 16px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 12.5px;
+    font-family: 'JetBrains Mono', sans-serif;
+  }
+
+  /* Order box */
+  .order-panel {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .benefit-bar {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .benefit-text {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .benefit-text.done { color: var(--mint); }
+  .progress-track {
+    height: 8px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent) 0%, #ff8cb4 100%);
+    transition: width .25s ease;
+  }
+  .summary-rows {
+    border-top: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line);
+    padding: 12px 0;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .sum-row:last-child { margin-bottom: 0; }
+  .sum-row.total {
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .input-box {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .input-box.err {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.06);
+  }
+  .copy-toast.err { color: #ef4444; }
+  .btn-copy {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-copy:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .copy-toast {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mint);
+    min-height: 20px;
+  }
+
+  /* Guide grid */
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .guide-card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .guide-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-sub);
+    font-size: 13px;
+  }
+  .guide-card li { margin-bottom: 6px; }
+
+  footer {
+    margin-top: 32px;
+    padding: 20px 16px;
+    text-align: center;
+    color: var(--ink-sub);
+    font-size: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Floating bottom bar */
+  .float-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 50;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.06);
+  }
+  .float-info { font-size: 13px; }
+  .float-info strong { font-size: 16px; color: var(--accent); }
+  .float-btn {
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo-box"><img src="img/logo.jpg" alt="도로시떡집 로고"></div>
+    <div class="brand-pill">메고지고 크림찹쌀빙고 공식 판매</div>
+    <h1>도로시떡집</h1>
+    <p class="hero-sub">평일 아침 라방 · 오후 3시 이전 주문 당일출고 · 아이스박스 신선배송</p>
+    <div class="hero-links">
+      <a class="btn-link primary" href="https://smartstore.naver.com/dorothyt" target="_blank" rel="noopener">🛒 네이버 스마트스토어</a>
+      <a class="btn-link" style="background:#FEE500;color:#191919;border-color:#FEE500;" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 카카오톡 주문·문의</a>
+      <a class="btn-link" href="https://www.tiktok.com/@dorothy_ricecake" target="_blank" rel="noopener">🎵 틱톡 @dorothy_ricecake</a>
+      <a class="btn-link" href="tel:010-6461-3714">📞 문의 010-6461-3714</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="perks">
+    <div class="perk-card">
+      <div class="perk-title">🚚 4팩 이상 무료배송</div>
+      <div class="perk-desc">39,000원 이상 무배 (기본 4,500원)</div>
+    </div>
+    <div class="perk-card">
+      <div class="perk-title">🎁 5팩 이상 추가 증정</div>
+      <div class="perk-desc">피스타치오 크림떡 1팩 무료!</div>
+    </div>
+  </section>
+
+  <div class="sec-head" style="margin-bottom:8px;">
+    <h2>🍡 도로시떡집 메뉴</h2>
+    <span>1팩 8알입 · 냉동보관</span>
+  </div>
+
+  <div class="cat-tabs" id="catTabs">
+    <button type="button" class="cat-tab active" data-cat="cream">🍡 크림떡 (7)</button>
+    <button type="button" class="cat-tab" data-cat="nurungji">🍘 찹쌀누룽지</button>
+    <button type="button" class="cat-tab" data-cat="tteokbokki">🌶️ 떡볶이</button>
+    <button type="button" class="cat-tab" data-cat="trad">🌾 전통떡</button>
+  </div>
+
+  <section class="menu-grid" id="menuGrid"></section>
+
+  <section class="order-panel" id="orderSection">
+    <div class="sec-head" style="margin-top:0">
+      <h2>📦 내 주문서 만들기</h2>
+      <button type="button" id="resetBtn" style="border:none;background:none;color:var(--ink-sub);font-size:12px;cursor:pointer;">전체 비우기</button>
+    </div>
+
+    <div class="benefit-bar">
+      <div class="benefit-text" id="benefitText">원하는 크림떡을 담아보세요! (4팩부터 무료배송)</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="summary-rows">
+      <div class="sum-row"><span>선택한 떡</span><span id="sumPacks">0팩 (0원)</span></div>
+      <div class="sum-row"><span>배송비</span><span id="sumShip">0원</span></div>
+      <div class="sum-row" id="giftRow" style="display:none;color:var(--mint);font-weight:700;"><span>🎁 5팩 이상 증정</span><span>피스타치오 1팩 (무료)</span></div>
+      <div class="sum-row total"><span>예상 결제금액</span><span id="sumTotal">0원</span></div>
+    </div>
+
+    <div style="margin-top:10px;margin-bottom:14px;padding:12px 14px;border-radius:12px;background:rgba(255,157,197,.1);border:1px solid rgba(255,157,197,.28);font-size:13px;line-height:1.6;">
+      <strong>💳 입금 계좌 안내</strong><br>
+      SC제일은행 <strong>3772-0459-398</strong> (예금주: 박상민)<br>
+      <span style="color:var(--ink-sub);font-size:12px;">※ 입금 완료하시면 카카오톡 채널에 <strong>'입금완료'</strong>라고 적어주시면 감사하겠습니다!</span>
+    </div>
+
+    <div class="form-grid">
+      <input class="input-box" id="buyerName" placeholder="받는 분 성함 (필수)" required>
+      <input class="input-box" id="buyerTel" placeholder="연락처 (필수)" required>
+      <input class="input-box" id="buyerAddr" placeholder="배송지 주소 + 동호수 (필수)" required>
+      <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
+    </div>
+
+    <button class="btn-copy" id="copyBtn" disabled>📋 주문서 양식 만들기</button>
+    <pre id="orderPreview" style="display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-family:inherit;font-size:13px;white-space:pre-wrap;user-select:text;-webkit-user-select:text;"></pre>
+    <div class="copy-toast" id="copyToast"></div>
+    <a id="kakaoSendBtn" href="https://pf.kakao.com/_XSgxmX/chat" style="display:none;margin-top:10px;width:100%;padding:14px;border-radius:14px;background:#FEE500;color:#191919;font-size:15px;font-weight:800;text-align:center;text-decoration:none;">💬 복사한 주문서 카톡으로 바로 보내기</a>
+  </section>
+
+  <div class="sec-head">
+    <h2>❄️ 맛있게 먹는 법 & 배송 안내</h2>
+    <span>필독 사항</span>
+  </div>
+
+  <section class="guide-grid">
+    <div class="guide-card">
+      <h3>🍽️ 해동 & 보관 꿀팁</h3>
+      <ul>
+        <li><strong>보관방법:</strong> 수령 즉시 -18℃ 이하 냉동 보관</li>
+        <li><strong>자연해동:</strong> 실온 20~30분 해동 시 겉은 쫀득, 속은 부드러운 생크림 식감!</li>
+        <li><strong>아이스모찌:</strong> 실온 10분 살짝 덜 녹았을 때 찹쌀아이스 느낌으로 시원하게!</li>
+      </ul>
+    </div>
+    <div class="guide-card">
+      <h3>🚚 배송 및 포장 안내</h3>
+      <ul>
+        <li><strong>당일발송:</strong> 평일 오후 3시 이전 주문 건 당일 출고</li>
+        <li><strong>안전포장:</strong> 아이스박스 + 아이스팩 꼼꼼 포장 (한진택배)</li>
+        <li><strong>배송불가:</strong> 신선도 유지를 위해 제주 및 도서산간 지역 배송 불가</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  상호: 도로시 (도로시떡집) · 사업자등록번호: 716-18-02466 · 문의: 010-6461-3714<br>
+  경기도 의정부시 · © 2026 도로시떡집
+</footer>
+
+<div class="float-bar">
+  <div class="float-info">
+    담은 수량 <strong id="floatPacks">0팩</strong> · <span id="floatTotal">0원</span>
+  </div>
+  <a class="float-btn" href="#orderSection">주문서 보기 ↓</a>
+</div>
+
+<script>
+const ITEMS = [
+  { id: 'pistachio', name: '피스타치오 크림떡', price: 9900, img: 'img/pistachio.jpg', badge: 'BEST', hot: true, desc: '고소한 피스타치오 크림이 듬뿍! 5팩 구매 시 1팩 무료 증정' },
+  { id: 'dubai', name: '두바이 찹쌀떡', price: 11900, img: 'img/dubai.jpg', badge: '인기폭발', hot: true, desc: '바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합' },
+  { id: 'greekyogurt', name: '그릭요거떡', price: 10900, img: 'img/greekyogurt.jpg', badge: '상큼', hot: false, desc: '꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트' },
+  { id: 'melonbanana', name: '메론+바나나 크림떡', price: 9900, img: 'img/melonbanana.jpg', badge: '4알+4알', hot: false, desc: '달콤한 메론 4알 + 부드러운 바나나 4알 반반 구성' },
+  { id: 'chocostrawberry', name: '초코+딸기 크림떡', price: 9900, img: 'img/chocostrawberry.jpg', badge: '4알+4알', hot: false, desc: '진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합' },
+  { id: 'cheese', name: '치즈 크림떡', price: 9900, img: 'img/cheese.jpg', badge: '단짠고소', hot: false, desc: '진하고 부드러운 크림치즈 풍미가 입안 가득' },
+  { id: 'crunchpig', name: '크런치돼지 크림떡', price: 9900, img: 'img/crunchpig.jpg', badge: '바삭달콤', hot: false, desc: '초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛' }
+];
+
+const CATEGORIES = {
+  cream: { label: '크림떡' },
+  nurungji: { label: '찹쌀누룽지', emoji: '🍘', desc: '바삭고소한 찹쌀누룽지 메뉴가 곧 올라올 예정이에요!' },
+  tteokbokki: { label: '떡볶이', emoji: '🌶️', desc: '매콤달콤한 떡볶이 메뉴를 준비 중이에요. 조금만 기다려 주세요!' },
+  trad: { label: '전통떡', emoji: '🌾', desc: '쫄깃한 전통떡 라인업도 곧 공개할게요!' }
+};
+
+let currentCat = sessionStorage.getItem('dorothy_cat') || 'cream';
+const cart = {};
+ITEMS.forEach(it => {
+  const saved = localStorage.getItem('dorothy_cart_' + it.id);
+  cart[it.id] = saved ? parseInt(saved, 10) || 0 : 0;
+});
+
+function fmt(n) { return n.toLocaleString('ko-KR') + '원'; }
+
+function renderMenu() {
+  const grid = document.getElementById('menuGrid');
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === currentCat);
+  });
+  if (currentCat !== 'cream') {
+    const info = CATEGORIES[currentCat];
+    grid.innerHTML = `
+      <div class="coming-box">
+        <strong>${info.emoji} ${info.label} 준비 중이에요!</strong>
+        <p>${info.desc}</p>
+        <a class="btn-link" style="background:#FEE500;color:#191919;border-color:#FEE500;" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 카톡 채널에서 오픈 알림 받기</a>
+      </div>
+    `;
+    return;
+  }
+  grid.innerHTML = ITEMS.map(it => `
+    <article class="item-card">
+      <div class="item-img">
+        <img src="${it.img}" alt="${it.name}">
+        <span class="item-badge ${it.hot ? 'hot' : ''}">${it.badge}</span>
+      </div>
+      <div class="item-body">
+        <h3 class="item-name">${it.name}</h3>
+        <p class="item-desc">${it.desc}</p>
+        <div class="item-foot">
+          <span class="item-price">${fmt(it.price)}</span>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" onclick="chg('${it.id}', -1)">−</button>
+            <span class="qty-val" id="q-${it.id}">${cart[it.id]}</span>
+            <button type="button" class="qty-btn plus" onclick="chg('${it.id}', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+document.getElementById('catTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.cat-tab');
+  if (!btn) return;
+  currentCat = btn.dataset.cat;
+  sessionStorage.setItem('dorothy_cat', currentCat);
+  renderMenu();
+});
+
+window.chg = function(id, delta) {
+  cart[id] = Math.max(0, (cart[id] || 0) + delta);
+  localStorage.setItem('dorothy_cart_' + id, String(cart[id]));
+  document.getElementById('q-' + id).textContent = cart[id];
+  updateSummary();
+};
+
+function updateSummary() {
+  let packs = 0, subtotal = 0;
+  ITEMS.forEach(it => {
+    const q = cart[it.id] || 0;
+    packs += q;
+    subtotal += q * it.price;
+  });
+  const ship = packs === 0 ? 0 : (packs >= 4 || subtotal >= 39000 ? 0 : 4500);
+  const total = subtotal + ship;
+
+  document.getElementById('sumPacks').textContent = `${packs}팩 (${fmt(subtotal)})`;
+  document.getElementById('sumShip').textContent = packs === 0 ? '0원' : (ship === 0 ? '무료배송 🎉' : fmt(ship));
+  document.getElementById('giftRow').style.display = packs >= 5 ? 'flex' : 'none';
+  document.getElementById('sumTotal').textContent = fmt(total);
+  document.getElementById('floatPacks').textContent = `${packs}팩`;
+  document.getElementById('floatTotal').textContent = fmt(total);
+  document.getElementById('copyBtn').disabled = packs === 0;
+
+  const bt = document.getElementById('benefitText');
+  const pf = document.getElementById('progressFill');
+  if (packs === 0) {
+    bt.textContent = '원하는 크림떡을 담아보세요! (4팩부터 무료배송)';
+    bt.className = 'benefit-text';
+    pf.style.width = '0%';
+  } else if (packs < 4) {
+    bt.textContent = `${4 - packs}팩만 더 담으면 무료배송! (5팩이면 피스타치오 1팩 증정)`;
+    bt.className = 'benefit-text';
+    pf.style.width = `${(packs / 5) * 100}%`;
+  } else if (packs === 4) {
+    bt.textContent = '무료배송 달성! 1팩만 더 담으면 피스타치오 1팩 무료 증정 🎁';
+    bt.className = 'benefit-text done';
+    pf.style.width = '80%';
+  } else {
+    bt.textContent = '무료배송 + 피스타치오 1팩 무료 증정 모두 달성! 🎉';
+    bt.className = 'benefit-text done';
+    pf.style.width = '100%';
+  }
+}
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  ITEMS.forEach(it => {
+    cart[it.id] = 0;
+    localStorage.setItem('dorothy_cart_' + it.id, '0');
+    const el = document.getElementById('q-' + it.id);
+    if (el) el.textContent = '0';
+  });
+  updateSummary();
+});
+
+['buyerName', 'buyerTel', 'buyerAddr'].forEach(id => {
+  document.getElementById(id).addEventListener('input', (e) => {
+    if (e.target.value.trim()) e.target.classList.remove('err');
+  });
+});
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  let packs = 0, subtotal = 0;
+  const lines = [];
+  ITEMS.forEach(it => {
+    const q = cart[it.id] || 0;
+    if (q > 0) {
+      packs += q;
+      subtotal += q * it.price;
+      lines.push(`- ${it.name} ${q}팩 (${fmt(q * it.price)})`);
+    }
+  });
+  if (packs === 0) return;
+
+  const nameEl = document.getElementById('buyerName');
+  const telEl = document.getElementById('buyerTel');
+  const addrEl = document.getElementById('buyerAddr');
+  const name = nameEl.value.trim();
+  const tel = telEl.value.trim();
+  const addr = addrEl.value.trim();
+  const pre = document.getElementById('orderPreview');
+  const toast = document.getElementById('copyToast');
+  const kakaoBtn = document.getElementById('kakaoSendBtn');
+
+  [nameEl, telEl, addrEl].forEach(el => el.classList.toggle('err', !el.value.trim()));
+  if (!name || !tel || !addr) {
+    pre.style.display = 'none';
+    kakaoBtn.style.display = 'none';
+    toast.className = 'copy-toast err';
+    toast.textContent = '받는 분 성함, 연락처, 배송지 주소를 모두 입력해 주세요!';
+    const firstEmpty = [nameEl, telEl, addrEl].find(el => !el.value.trim());
+    if (firstEmpty) firstEmpty.focus();
+    return;
+  }
+
+  const ship = (packs >= 4 || subtotal >= 39000) ? 0 : 4500;
+  const memo = document.getElementById('buyerMemo').value.trim() || '없음';
+
+  const msg = `[도로시떡집 주문서]
+${lines.join('\n')}${packs >= 5 ? '\n🎁 증정: 피스타치오 크림떡 1팩 무료' : ''}
+총 ${packs}팩 / 배송비 ${ship === 0 ? '무료' : fmt(ship)}
+합계: ${fmt(subtotal + ship)}
+
+받는분: ${name}
+연락처: ${tel}
+주소: ${addr}
+요청사항: ${memo}
+
+입금계좌: SC제일은행 3772-0459-398 (박상민)
+※ 입금 완료하시면 채널에 '입금완료'라고 적어주시면 감사하겠습니다!`;
+
+  pre.textContent = msg;
+  pre.style.display = 'block';
+  try {
+    const r = document.createRange();
+    r.selectNodeContents(pre);
+    const s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    document.execCommand('copy');
+    s.removeAllRanges();
+  } catch {}
+  kakaoBtn.style.display = 'block';
+  toast.className = 'copy-toast';
+  toast.textContent = '주문서가 완성됐어요! (안 복사됐으면 위 글자를 길게 눌러 복사 후 아래 카톡 버튼을 누르세요 ✅)';
+});
+
+renderMenu();
+updateSummary();
+</script>
+</body>
+</html>
