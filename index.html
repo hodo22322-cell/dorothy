@@ -583,7 +583,7 @@
 
     <div style="margin-top:10px;margin-bottom:14px;padding:12px 14px;border-radius:12px;background:rgba(255,157,197,.1);border:1px solid rgba(255,157,197,.28);font-size:13px;line-height:1.6;">
       <strong>💳 입금 계좌 안내</strong><br>
-      SC제일은행 <strong>3772-0459-398</strong> (예금주: 박상민) <button type="button" class="acct-copy-btn" id="copyAcctBtn">계좌 복사</button><br>
+      SC제일은행 <strong id="acctNum" style="user-select:text;-webkit-user-select:text;">3772-0459-398</strong> (예금주: 박상민) <button type="button" class="acct-copy-btn" id="copyAcctBtn">계좌 복사</button><br>
       <span style="color:var(--ink-sub);font-size:12px;">※ 입금 완료하시면 카카오톡 채널에 <strong>'입금완료'</strong>라고 적어주시면 감사하겠습니다!</span>
     </div>
 
@@ -808,21 +808,30 @@ document.querySelectorAll('.gift-opt').forEach(btn => {
   });
 });
 
-document.getElementById('copyAcctBtn').addEventListener('click', async () => {
+document.getElementById('copyAcctBtn').addEventListener('click', () => {
   const btn = document.getElementById('copyAcctBtn');
   const acct = '3772-0459-398';
-  try {
-    await navigator.clipboard.writeText(acct);
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = acct;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch {}
-    ta.remove();
+  let copied = false;
+  const ta = document.createElement('textarea');
+  ta.value = acct;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { copied = document.execCommand('copy'); } catch {}
+  ta.remove();
+  if (!copied) {
+    try {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById('acctNum'));
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch {}
   }
-  btn.textContent = '복사됨 ✓';
-  setTimeout(() => { btn.textContent = '계좌 복사'; }, 1800);
+  btn.textContent = copied ? '복사됨 ✓' : '선택됨 (길게 눌러 복사)';
+  setTimeout(() => { btn.textContent = '계좌 복사'; }, 2000);
 });
 
 if ('IntersectionObserver' in window) {
