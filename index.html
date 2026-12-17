@@ -499,14 +499,16 @@
 
   <div class="sec-head" style="margin-bottom:8px;">
     <h2>🍡 도로시떡집 메뉴</h2>
-    <span>1팩 8알입 · 냉동보관</span>
+    <span>카테고리별 골라담기</span>
   </div>
 
   <div class="cat-tabs" id="catTabs">
     <button type="button" class="cat-tab active" data-cat="cream">🍡 크림떡 (7)</button>
-    <button type="button" class="cat-tab" data-cat="nurungji">🍘 찹쌀누룽지</button>
-    <button type="button" class="cat-tab" data-cat="tteokbokki">🌶️ 떡볶이</button>
-    <button type="button" class="cat-tab" data-cat="trad">🌾 전통떡</button>
+    <button type="button" class="cat-tab" data-cat="nurungji">🍘 찹쌀누룽지 (11)</button>
+    <button type="button" class="cat-tab" data-cat="tteokbokki">🌶️ 떡볶이 (1)</button>
+    <button type="button" class="cat-tab" data-cat="gift">🎁 답례떡 (3)</button>
+    <button type="button" class="cat-tab" data-cat="trad">🌾 전통떡 (20)</button>
+    <button type="button" class="cat-tab" data-cat="bag">🧊 보냉쇼핑백 (2)</button>
   </div>
 
   <section class="menu-grid" id="menuGrid"></section>
@@ -587,21 +589,62 @@
 
 <script>
 const ITEMS = [
-  { id: 'pistachio', name: '피스타치오 크림떡', price: 9900, img: 'img/pistachio.jpg', badge: 'BEST', hot: true, desc: '고소한 피스타치오 크림이 듬뿍! 5팩 구매 시 1팩 무료 증정' },
-  { id: 'dubai', name: '두바이 찹쌀떡', price: 11900, img: 'img/dubai.jpg', badge: '인기폭발', hot: true, desc: '바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합' },
-  { id: 'greekyogurt', name: '그릭요거떡', price: 10900, img: 'img/greekyogurt.jpg', badge: '상큼', hot: false, desc: '꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트' },
-  { id: 'melonbanana', name: '메론+바나나 크림떡', price: 9900, img: 'img/melonbanana.jpg', badge: '4알+4알', hot: false, desc: '달콤한 메론 4알 + 부드러운 바나나 4알 반반 구성' },
-  { id: 'chocostrawberry', name: '초코+딸기 크림떡', price: 9900, img: 'img/chocostrawberry.jpg', badge: '4알+4알', hot: false, desc: '진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합' },
-  { id: 'cheese', name: '치즈 크림떡', price: 9900, img: 'img/cheese.jpg', badge: '단짠고소', hot: false, desc: '진하고 부드러운 크림치즈 풍미가 입안 가득' },
-  { id: 'crunchpig', name: '크런치돼지 크림떡', price: 9900, img: 'img/crunchpig.jpg', badge: '바삭달콤', hot: false, desc: '초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛' }
-];
+  // 1. 크림떡 (7)
+  { id: 'pistachio', cat: 'cream', name: '피스타치오 크림떡 (8알)', price: 9900, img: 'img/pistachio.jpg', badge: 'BEST', hot: true, desc: '고소한 피스타치오 크림이 듬뿍! 5팩 이상 구매 시 1팩 무료 증정' },
+  { id: 'dubai', cat: 'cream', name: '두바이 찹쌀떡 (8알)', price: 11900, img: 'img/dubai.jpg', badge: '인기폭발', hot: true, desc: '바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합' },
+  { id: 'greekyogurt', cat: 'cream', name: '그릭요거떡 (8알)', price: 10900, img: 'img/greekyogurt.jpg', badge: '상큼', hot: false, desc: '꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트' },
+  { id: 'melonbanana', cat: 'cream', name: '메론+바나나 크림떡 (8알)', price: 9900, img: 'img/melonbanana.jpg', badge: '4알+4알', hot: false, desc: '달콤한 메론 4알 + 부드러운 바나나 4알 반반 구성' },
+  { id: 'chocostrawberry', cat: 'cream', name: '초코+딸기 크림떡 (8알)', price: 9900, img: 'img/chocostrawberry.jpg', badge: '4알+4알', hot: false, desc: '진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합' },
+  { id: 'cheese', cat: 'cream', name: '치즈 크림떡 (8알)', price: 9900, img: 'img/cheese.jpg', badge: '단짠고소', hot: false, desc: '진하고 부드러운 크림치즈 풍미가 입안 가득' },
+  { id: 'crunchpig', cat: 'cream', name: '크런치돼지 크림떡 (8알)', price: 9900, img: 'img/crunchpig.jpg', badge: '바삭달콤', hot: false, desc: '초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛' },
 
-const CATEGORIES = {
-  cream: { label: '크림떡' },
-  nurungji: { label: '찹쌀누룽지', emoji: '🍘', desc: '바삭고소한 찹쌀누룽지 메뉴가 곧 올라올 예정이에요!' },
-  tteokbokki: { label: '떡볶이', emoji: '🌶️', desc: '매콤달콤한 떡볶이 메뉴를 준비 중이에요. 조금만 기다려 주세요!' },
-  trad: { label: '전통떡', emoji: '🌾', desc: '쫄깃한 전통떡 라인업도 곧 공개할게요!' }
-};
+  // 2. 찹쌀누룽지 (11)
+  { id: 'nurungji_sweet', cat: 'nurungji', name: '스위트 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_sweet.jpg', badge: '인기', hot: true, desc: '달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러' },
+  { id: 'nurungji_nosugar', cat: 'nurungji', name: '무가당 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_nosugar.jpg', badge: '담백', hot: false, desc: '설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛' },
+  { id: 'nurungji_churros', cat: 'nurungji', name: '츄러스 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_churros.jpg', badge: '시나몬', hot: false, desc: '은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식' },
+  { id: 'nurungji_soy', cat: 'nurungji', name: '달콤간장 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_soy.jpg', badge: '단짠', hot: false, desc: '감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고' },
+  { id: 'nurungji_ginger', cat: 'nurungji', name: '생강조청 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_ginger.jpg', badge: '어르신취향', hot: false, desc: '알싸한 생강과 달콤한 조청이 어우러진 건강한 맛' },
+  { id: 'nurungji_corn', cat: 'nurungji', name: '콘스낵 찹쌀누룽지 (360g/12입)', price: 4900, img: 'img/nurungji_corn.jpg', badge: '바삭고소', hot: false, desc: '옥수수 풍미가 톡톡 터지는 고소한 콘스낵 누룽지' },
+  { id: 'nurungji_3mix', cat: 'nurungji', name: '3가지맛 찹쌀누룽지 (450g/18입)', price: 6500, img: 'img/nurungji_3mix.jpg', badge: '대용량', hot: false, desc: '인기 3가지 맛을 한 번에 즐기는 넉넉한 18입 팩' },
+  { id: 'nurungji_ugly_sw', cat: 'nurungji', name: '못난이 스위트 누룽지 (300g)', price: 2900, img: 'img/nurungji_ugly_sw.jpg', badge: '가성비', hot: false, desc: '모양만 살짝 아쉽고 맛은 똑같은 실속형 스위트 누룽지' },
+  { id: 'nurungji_ugly_ns', cat: 'nurungji', name: '못난이 무가당 누룽지 (300g)', price: 2900, img: 'img/nurungji_ugly_ns.jpg', badge: '가성비', hot: false, desc: '부담 없이 쟁여두고 먹기 좋은 실속형 무가당 누룽지' },
+  { id: 'nurungji_gift108', cat: 'nurungji', name: '찹쌀누룽지 선물세트 108입 (6종)', price: 26900, img: 'img/nurungji_gift108.jpg', badge: '선물추천', hot: true, desc: '6가지 맛을 모두 담은 고급 선물세트 108입 구성' },
+  { id: 'nurungji_gift180', cat: 'nurungji', name: '찹쌀누룽지 선물세트 180입 (6종)', price: 43900, img: 'img/nurungji_gift180.jpg', badge: '특대선물', hot: false, desc: '명절·감사 선물로 손색없는 180입 대용량 선물세트' },
+
+  // 3. 떡볶이 (1)
+  { id: 'tteokbokki', cat: 'tteokbokki', name: '떡담 1965 떡볶이 (600g)', price: 5500, img: 'img/tteokbokki.jpg', badge: '즉석조리', hot: true, desc: '쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이' },
+
+  // 4. 답례떡 (3)
+  { id: 'gift4', cat: 'gift', name: '고급 답례떡 4구 (40g×4알)', price: 5500, img: 'img/gift4.jpg', badge: '답례인기', hot: true, desc: '정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!' },
+  { id: 'gift12', cat: 'gift', name: '12구 찹쌀떡 선물세트', price: 14900, img: 'img/gift12.jpg', badge: '베스트선물', hot: true, desc: '다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스' },
+  { id: 'gift20', cat: 'gift', name: '고급 답례떡 20구 (40g×20알)', price: 26900, img: 'img/gift20.jpg', badge: '프리미엄', hot: false, desc: '격식 있는 자리에 어울리는 품격 있는 20구 선물세트' },
+
+  // 5. 전통떡 (20 - 설기류 제외)
+  { id: 'oldmochi', cat: 'trad', name: '옛날찹쌀떡 (40g×10알)', price: 4900, img: 'img/oldmochi.jpg', badge: '가성비', hot: true, desc: '달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡' },
+  { id: 'ssukbean', cat: 'trad', name: '쑥콩떡 (40g×10알)', price: 5500, img: 'img/ssukbean.jpg', badge: '향긋', hot: false, desc: '진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡' },
+  { id: 'injeolmi_kong', cat: 'trad', name: '콩고물 인절미 (200g)', price: 5500, img: 'img/injeolmi.jpg', badge: '고소', hot: false, desc: '볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미' },
+  { id: 'injeolmi_black', cat: 'trad', name: '흑임자 인절미 (200g)', price: 5500, img: 'img/injeolmi.jpg', badge: '진한고소함', hot: false, desc: '고소한 흑임자 가루가 듬뿍 입혀진 담백한 인절미' },
+  { id: 'pumpkin_inj', cat: 'trad', name: '얇은피 호박인절미 (150g)', price: 5900, img: 'img/pumpkin_inj.jpg', badge: '인기', hot: true, desc: '얇은 떡피 속에 달콤한 호박앙금과 고물이 가득!' },
+  { id: 'walnut', cat: 'trad', name: '호두듬뿍 찹쌀떡 (50g×8알)', price: 7500, img: 'img/walnut.jpg', badge: '견과듬뿍', hot: false, desc: '고소한 호두 분태가 아낌없이 들어간 프리미엄 찹쌀떡' },
+  { id: 'almond', cat: 'trad', name: '아몬드 찹쌀떡 (50g×8알)', price: 8900, img: 'img/almond.jpg', badge: '오독오독', hot: false, desc: '고소한 아몬드와 부드러운 앙금의 조화가 일품' },
+  { id: 'blacksesame', cat: 'trad', name: '흑임자 찹쌀떡 (50g×8알)', price: 8900, img: 'img/blacksesame.jpg', badge: '어르신최애', hot: false, desc: '깊고 진한 흑임자 풍미가 살아있는 8알입 찹쌀떡' },
+  { id: 'pumpkin_mochi', cat: 'trad', name: '호박 찹쌀떡 (50g×8알)', price: 8900, img: 'img/pumpkin_mochi.jpg', badge: '은은한달콤', hot: false, desc: '국내산 호박의 은은한 단맛과 쫄깃한 식감' },
+  { id: 'ssuk_mochi', cat: 'trad', name: '쑥 찹쌀떡 (400g/8알)', price: 8900, img: 'img/ssuk_mochi.jpg', badge: '진한쑥향', hot: false, desc: '향긋한 쑥 반죽과 달콤한 앙금이 꽉 찬 쑥찹쌀떡' },
+  { id: 'omegi', cat: 'trad', name: '오메기떡 (50g×8알)', price: 10900, img: 'img/omegi.jpg', badge: '제주전통', hot: true, desc: '차조와 쑥, 통팥이 어우러진 쫀득한 정통 오메기떡' },
+  { id: 'juak', cat: 'trad', name: '개성주악 (30g×6알)', price: 16900, img: 'img/juak.jpg', badge: '수제디저트', hot: true, desc: '겉은 바삭 속은 촉촉, 조청 코팅이 매력적인 궁중 디저트' },
+  { id: 'baram', cat: 'trad', name: '바람떡 (500g)', price: 4900, img: 'img/baram.jpg', badge: '간식추천', hot: false, desc: '반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡' },
+  { id: 'jeolpyeon', cat: 'trad', name: '절편 (500g)', price: 4900, img: 'img/jeolpyeon.jpg', badge: '구워먹어도', hot: false, desc: '참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편' },
+  { id: 'angum_garae', cat: 'trad', name: '앙금가래떡 (500g)', price: 4900, img: 'img/angum_garae.jpg', badge: '달콤쫄깃', hot: false, desc: '가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡' },
+  { id: 'bangul', cat: 'trad', name: '한입방울떡 (500g)', price: 4900, img: 'img/bangul.jpg', badge: '아이간식', hot: false, desc: '한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡' },
+  { id: 'gijeong', cat: 'trad', name: '앙금기정떡·잔기지떡 (840g)', price: 8500, img: 'img/gijeong.jpg', badge: '발효떡', hot: false, desc: '소화 잘 되는 전통 발효 떡 속에 달콤한 앙금이 쏙!' },
+  { id: 'ssukchal', cat: 'trad', name: '쑥찰떡 (40g×10알)', price: 9900, img: 'img/ssukchal.jpg', badge: '찰진식감', hot: false, desc: '치대어 만들어 더욱 찰지고 향긋한 쑥찰떡' },
+  { id: 'susu', cat: 'trad', name: '수수팥떡 (20g×24알)', price: 8900, img: 'img/susu.jpg', badge: '아이생일', hot: false, desc: '고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡' },
+  { id: 'ssukbeomuri', cat: 'trad', name: '쑥버무리 (400g/8개입)', price: 6900, img: 'img/ssukbeomuri.jpg', badge: '포슬포슬', hot: false, desc: '향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리' },
+
+  // 6. 보냉쇼핑백 (2)
+  { id: 'bag_m', cat: 'bag', name: '은박 보냉쇼핑백 (중)', price: 500, img: 'img/bag_m.jpg', badge: '26×13×28', hot: false, isAddon: true, desc: '선물·외출 시 신선도 유지에 좋은 중형 은박 보냉백' },
+  { id: 'bag_l', cat: 'bag', name: '은박 보냉쇼핑백 (대)', price: 700, img: 'img/bag_l.jpg', badge: '27×18×28', hot: false, isAddon: true, desc: '대량 주문·선물세트도 넉넉히 들어가는 대형 은박 보냉백' }
+];
 
 let currentCat = sessionStorage.getItem('dorothy_cat') || 'cream';
 const cart = {};
@@ -617,18 +660,8 @@ function renderMenu() {
   document.querySelectorAll('.cat-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.cat === currentCat);
   });
-  if (currentCat !== 'cream') {
-    const info = CATEGORIES[currentCat];
-    grid.innerHTML = `
-      <div class="coming-box">
-        <strong>${info.emoji} ${info.label} 준비 중이에요!</strong>
-        <p>${info.desc}</p>
-        <a class="btn-link" style="background:#FEE500;color:#191919;border-color:#FEE500;" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 카톡 채널에서 오픈 알림 받기</a>
-      </div>
-    `;
-    return;
-  }
-  grid.innerHTML = ITEMS.map(it => `
+  const list = ITEMS.filter(it => it.cat === currentCat);
+  grid.innerHTML = list.map(it => `
     <article class="item-card">
       <div class="item-img">
         <img src="${it.img}" alt="${it.name}">
@@ -661,40 +694,44 @@ document.getElementById('catTabs').addEventListener('click', (e) => {
 window.chg = function(id, delta) {
   cart[id] = Math.max(0, (cart[id] || 0) + delta);
   localStorage.setItem('dorothy_cart_' + id, String(cart[id]));
-  document.getElementById('q-' + id).textContent = cart[id];
+  const el = document.getElementById('q-' + id);
+  if (el) el.textContent = cart[id];
   updateSummary();
 };
 
 function updateSummary() {
-  let packs = 0, subtotal = 0;
+  let foodPacks = 0, totalQty = 0, subtotal = 0;
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    packs += q;
-    subtotal += q * it.price;
+    if (q > 0) {
+      totalQty += q;
+      if (!it.isAddon) foodPacks += q;
+      subtotal += q * it.price;
+    }
   });
-  const ship = packs === 0 ? 0 : (packs >= 4 || subtotal >= 39000 ? 0 : 4500);
+  const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4500);
   const total = subtotal + ship;
 
-  document.getElementById('sumPacks').textContent = `${packs}팩 (${fmt(subtotal)})`;
-  document.getElementById('sumShip').textContent = packs === 0 ? '0원' : (ship === 0 ? '무료배송 🎉' : fmt(ship));
-  document.getElementById('giftRow').style.display = packs >= 5 ? 'flex' : 'none';
+  document.getElementById('sumPacks').textContent = `${foodPacks}팩 (${fmt(subtotal)})`;
+  document.getElementById('sumShip').textContent = foodPacks === 0 ? '0원' : (ship === 0 ? '무료배송 🎉' : fmt(ship));
+  document.getElementById('giftRow').style.display = foodPacks >= 5 ? 'flex' : 'none';
   document.getElementById('sumTotal').textContent = fmt(total);
-  document.getElementById('floatPacks').textContent = `${packs}팩`;
+  document.getElementById('floatPacks').textContent = `${foodPacks}팩`;
   document.getElementById('floatTotal').textContent = fmt(total);
-  document.getElementById('copyBtn').disabled = packs === 0;
+  document.getElementById('copyBtn').disabled = totalQty === 0;
 
   const bt = document.getElementById('benefitText');
   const pf = document.getElementById('progressFill');
-  if (packs === 0) {
-    bt.textContent = '원하는 크림떡을 담아보세요! (4팩부터 무료배송)';
+  if (foodPacks === 0) {
+    bt.textContent = '원하는 메뉴를 담아보세요! (4팩 또는 39,000원 이상 무료배송)';
     bt.className = 'benefit-text';
     pf.style.width = '0%';
-  } else if (packs < 4) {
-    bt.textContent = `${4 - packs}팩만 더 담으면 무료배송! (5팩이면 피스타치오 1팩 증정)`;
+  } else if (foodPacks < 4 && subtotal < 39000) {
+    bt.textContent = `${4 - foodPacks}팩만 더 담으면 무료배송! (5팩이면 피스타치오 1팩 증정)`;
     bt.className = 'benefit-text';
-    pf.style.width = `${(packs / 5) * 100}%`;
-  } else if (packs === 4) {
-    bt.textContent = '무료배송 달성! 1팩만 더 담으면 피스타치오 1팩 무료 증정 🎁';
+    pf.style.width = `${(foodPacks / 5) * 100}%`;
+  } else if (foodPacks < 5) {
+    bt.textContent = `무료배송 달성! ${5 - foodPacks}팩만 더 담으면 피스타치오 1팩 무료 증정 🎁`;
     bt.className = 'benefit-text done';
     pf.style.width = '80%';
   } else {
@@ -721,17 +758,18 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 
 document.getElementById('copyBtn').addEventListener('click', () => {
-  let packs = 0, subtotal = 0;
+  let foodPacks = 0, totalQty = 0, subtotal = 0;
   const lines = [];
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
     if (q > 0) {
-      packs += q;
+      totalQty += q;
+      if (!it.isAddon) foodPacks += q;
       subtotal += q * it.price;
-      lines.push(`- ${it.name} ${q}팩 (${fmt(q * it.price)})`);
+      lines.push(`- ${it.name} ${q}${it.isAddon ? '개' : '팩'} (${fmt(q * it.price)})`);
     }
   });
-  if (packs === 0) return;
+  if (totalQty === 0) return;
 
   const nameEl = document.getElementById('buyerName');
   const telEl = document.getElementById('buyerTel');
@@ -754,12 +792,12 @@ document.getElementById('copyBtn').addEventListener('click', () => {
     return;
   }
 
-  const ship = (packs >= 4 || subtotal >= 39000) ? 0 : 4500;
+  const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4500);
   const memo = document.getElementById('buyerMemo').value.trim() || '없음';
 
   const msg = `[도로시떡집 주문서]
-${lines.join('\n')}${packs >= 5 ? '\n🎁 증정: 피스타치오 크림떡 1팩 무료' : ''}
-총 ${packs}팩 / 배송비 ${ship === 0 ? '무료' : fmt(ship)}
+${lines.join('\n')}${foodPacks >= 5 ? '\n🎁 증정: 피스타치오 크림떡 1팩 무료' : ''}
+총 ${foodPacks}팩 / 배송비 ${ship === 0 ? '무료' : fmt(ship)}
 합계: ${fmt(subtotal + ship)}
 
 받는분: ${name}
