@@ -6,7 +6,7 @@
 <title>도로시떡집 · 메고지고 크림찹쌀빙고</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="도로시떡집 · 크림찹쌀빙고 주문서">
-<meta property="og:description" content="4팩 이상 무료배송 · 5팩 피스타치오 1팩 증정! 평일 오후 3시 이전 주문 당일출고">
+<meta property="og:description" content="4팩 이상 무료배송 · 5팩 피스타치오 또는 1965 떡볶이 1팩 증정! 평일 오후 3시 이전 주문 당일출고">
 <meta property="og:image" content="https://hodo22322-cell.github.io/dorothy/img/logo.jpg">
 <meta property="og:url" content="https://hodo22322-cell.github.io/dorothy/">
 <style>
@@ -453,6 +453,47 @@
     gap: 12px;
     z-index: 50;
     box-shadow: 0 -6px 24px rgba(0,0,0,0.06);
+    transition: transform .22s ease, opacity .22s ease;
+  }
+  .float-bar.is-hidden {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gift-picker {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .gift-opt {
+    flex: 1 1 130px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .gift-opt.active {
+    border-color: var(--mint);
+    background: var(--mint-soft);
+    color: var(--mint);
+  }
+  .acct-copy-btn {
+    margin-left: 6px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 92, 147, 0.35);
+    background: var(--surface);
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    vertical-align: middle;
   }
   .float-info { font-size: 13px; }
   .float-info strong { font-size: 16px; color: var(--accent); }
@@ -477,7 +518,7 @@
     <h1>도로시떡집</h1>
     <p class="hero-sub">평일 아침 라방 · 오후 3시 이전 주문 당일출고 · 아이스박스 신선배송</p>
     <div class="hero-links">
-      <a class="btn-link primary" href="https://smartstore.naver.com/dorothyt" target="_blank" rel="noopener">🛒 네이버 스마트스토어</a>
+      <a class="btn-link primary" href="https://smartstore.naver.com/dorothyt" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>네이버 스마트스토어</a>
       <a class="btn-link" style="background:#FEE500;color:#191919;border-color:#FEE500;" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 카카오톡 주문·문의</a>
       <a class="btn-link" href="https://www.tiktok.com/@dorothy_ricecake" target="_blank" rel="noopener">🎵 틱톡 @dorothy_ricecake</a>
       <a class="btn-link" href="tel:010-6461-3714">📞 문의 010-6461-3714</a>
@@ -493,7 +534,7 @@
     </div>
     <div class="perk-card">
       <div class="perk-title">🎁 5팩 이상 추가 증정</div>
-      <div class="perk-desc">피스타치오 크림떡 1팩 무료!</div>
+      <div class="perk-desc">피스타치오 OR 1965 떡볶이(3인분) 택1!</div>
     </div>
   </section>
 
@@ -527,13 +568,22 @@
     <div class="summary-rows">
       <div class="sum-row"><span>선택한 떡</span><span id="sumPacks">0팩 (0원)</span></div>
       <div class="sum-row"><span>배송비</span><span id="sumShip">0원</span></div>
-      <div class="sum-row" id="giftRow" style="display:none;color:var(--mint);font-weight:700;"><span>🎁 5팩 이상 증정</span><span>피스타치오 1팩 (무료)</span></div>
+      <div class="sum-row" id="giftRow" style="display:none;flex-direction:column;align-items:stretch;color:var(--mint);font-weight:700;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span>🎁 5팩 이상 증정 (택1)</span>
+          <span id="giftPickedLabel">피스타치오 크림떡 1팩 (무료)</span>
+        </div>
+        <div class="gift-picker" id="giftPicker">
+          <button type="button" class="gift-opt active" data-gift="피스타치오 크림떡 1팩">피스타치오 크림떡 1팩</button>
+          <button type="button" class="gift-opt" data-gift="1965 떡볶이(3인분) 1팩">1965 떡볶이(3인분) 1팩</button>
+        </div>
+      </div>
       <div class="sum-row total"><span>예상 결제금액</span><span id="sumTotal">0원</span></div>
     </div>
 
     <div style="margin-top:10px;margin-bottom:14px;padding:12px 14px;border-radius:12px;background:rgba(255,157,197,.1);border:1px solid rgba(255,157,197,.28);font-size:13px;line-height:1.6;">
       <strong>💳 입금 계좌 안내</strong><br>
-      SC제일은행 <strong>3772-0459-398</strong> (예금주: 박상민)<br>
+      SC제일은행 <strong>3772-0459-398</strong> (예금주: 박상민) <button type="button" class="acct-copy-btn" id="copyAcctBtn">계좌 복사</button><br>
       <span style="color:var(--ink-sub);font-size:12px;">※ 입금 완료하시면 카카오톡 채널에 <strong>'입금완료'</strong>라고 적어주시면 감사하겠습니다!</span>
     </div>
 
@@ -541,6 +591,7 @@
       <input class="input-box" id="buyerName" placeholder="받는 분 성함 (필수)" required>
       <input class="input-box" id="buyerTel" placeholder="연락처 (필수)" required>
       <input class="input-box" id="buyerAddr" placeholder="배송지 주소 + 동호수 (필수)" required>
+      <input class="input-box" id="buyerDepositor" placeholder="입금자명 (받는 분과 다를 경우만 입력)">
       <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
     </div>
 
@@ -727,18 +778,62 @@ function updateSummary() {
     bt.className = 'benefit-text';
     pf.style.width = '0%';
   } else if (foodPacks < 4 && subtotal < 39000) {
-    bt.textContent = `${4 - foodPacks}팩만 더 담으면 무료배송! (5팩이면 피스타치오 1팩 증정)`;
+    bt.textContent = `${4 - foodPacks}팩만 더 담으면 무료배송! (5팩이면 피스타치오/떡볶이 택1 증정)`;
     bt.className = 'benefit-text';
     pf.style.width = `${(foodPacks / 5) * 100}%`;
   } else if (foodPacks < 5) {
-    bt.textContent = `무료배송 달성! ${5 - foodPacks}팩만 더 담으면 피스타치오 1팩 무료 증정 🎁`;
+    bt.textContent = `무료배송 달성! ${5 - foodPacks}팩만 더 담으면 피스타치오/떡볶이 택1 증정 🎁`;
     bt.className = 'benefit-text done';
     pf.style.width = '80%';
   } else {
-    bt.textContent = '무료배송 + 피스타치오 1팩 무료 증정 모두 달성! 🎉';
+    bt.textContent = '무료배송 + 5팩 이상 증정(택1) 모두 달성! 🎉 아래에서 증정품을 골라주세요';
     bt.className = 'benefit-text done';
     pf.style.width = '100%';
   }
+}
+
+let selectedGift = localStorage.getItem('dorothy_gift') || '피스타치오 크림떡 1팩';
+document.querySelectorAll('.gift-opt').forEach(btn => {
+  if (btn.dataset.gift === selectedGift) {
+    btn.classList.add('active');
+    document.getElementById('giftPickedLabel').textContent = `${selectedGift} (무료)`;
+  } else {
+    btn.classList.remove('active');
+  }
+  btn.addEventListener('click', () => {
+    selectedGift = btn.dataset.gift;
+    localStorage.setItem('dorothy_gift', selectedGift);
+    document.querySelectorAll('.gift-opt').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('giftPickedLabel').textContent = `${selectedGift} (무료)`;
+  });
+});
+
+document.getElementById('copyAcctBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('copyAcctBtn');
+  const acct = '3772-0459-398';
+  try {
+    await navigator.clipboard.writeText(acct);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = acct;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch {}
+    ta.remove();
+  }
+  btn.textContent = '복사됨 ✓';
+  setTimeout(() => { btn.textContent = '계좌 복사'; }, 1800);
+});
+
+if ('IntersectionObserver' in window) {
+  const floatBar = document.querySelector('.float-bar');
+  const orderSec = document.getElementById('orderSection');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      floatBar.classList.toggle('is-hidden', entry.isIntersecting);
+    });
+  }, { threshold: 0.08 });
+  io.observe(orderSec);
 }
 
 document.getElementById('resetBtn').addEventListener('click', () => {
@@ -793,16 +888,17 @@ document.getElementById('copyBtn').addEventListener('click', () => {
   }
 
   const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4500);
+  const depositor = document.getElementById('buyerDepositor').value.trim();
   const memo = document.getElementById('buyerMemo').value.trim() || '없음';
 
   const msg = `[도로시떡집 주문서]
-${lines.join('\n')}${foodPacks >= 5 ? '\n🎁 증정: 피스타치오 크림떡 1팩 무료' : ''}
+${lines.join('\n')}${foodPacks >= 5 ? `\n🎁 증정: ${selectedGift} (무료)` : ''}
 총 ${foodPacks}팩 / 배송비 ${ship === 0 ? '무료' : fmt(ship)}
 합계: ${fmt(subtotal + ship)}
 
 받는분: ${name}
 연락처: ${tel}
-주소: ${addr}
+주소: ${addr}${depositor ? `\n입금자명: ${depositor}` : ''}
 요청사항: ${memo}
 
 입금계좌: SC제일은행 3772-0459-398 (박상민)
