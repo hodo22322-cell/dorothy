@@ -23,6 +23,9 @@
     --mint: #16a34a;
     --mint-soft: #ecfdf3;
     --gold: #d97706;
+    --soldout: #b42318;
+    --soldout-soft: rgba(239, 68, 68, 0.1);
+    --soldout-line: rgba(239, 68, 68, 0.3);
     --shadow: 0 10px 28px rgba(42, 30, 27, 0.06);
   }
   @media (prefers-color-scheme: dark) {
@@ -39,6 +42,9 @@
       --mint: #4ade80;
       --mint-soft: #152e20;
       --gold: #fbbf24;
+      --soldout: #fca5a5;
+      --soldout-soft: rgba(239, 68, 68, 0.16);
+      --soldout-line: rgba(239, 68, 68, 0.38);
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
   }
@@ -237,6 +243,46 @@
     backdrop-filter: blur(4px);
   }
   .item-badge.hot { background: var(--accent); }
+  /* Sold out */
+  .item-card.soldout .item-img img {
+    filter: grayscale(1) brightness(0.72);
+  }
+  .soldout-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 14, 13, 0.22);
+    pointer-events: none;
+  }
+  .soldout-pill {
+    background: rgba(42, 30, 27, 0.92);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    white-space: nowrap;
+  }
+  .item-card.soldout .item-name { color: var(--ink-sub); }
+  .item-card.soldout .item-price { color: var(--ink-sub); text-decoration: line-through; }
+  .soldout-note {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--soldout);
+    background: var(--soldout-soft);
+    border: 1px solid var(--soldout-line);
+    border-radius: 8px;
+    padding: 4px 6px;
+  }
+  .qty-ctrl.is-disabled { opacity: 0.55; }
+  .qty-btn:disabled { cursor: not-allowed; background: var(--line); color: var(--ink-sub); }
   .item-body {
     padding: 10px;
     display: flex;
@@ -751,7 +797,7 @@ const ITEMS = [
   { id: 'pistachio', cat: 'cream', name: '피스타치오 크림떡 (8알)', price: 9900, img: 'img/pistachio.jpg', badge: 'BEST', hot: true, desc: '고소한 피스타치오 크림이 듬뿍! 49,000원 이상 구매 시 1팩 무료 증정' },
   { id: 'dubai', cat: 'cream', name: '두바이 찹쌀떡 (8알)', price: 11900, img: 'img/dubai.jpg', badge: '인기폭발', hot: true, desc: '바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합' },
   { id: 'greekyogurt', cat: 'cream', name: '그릭요거떡 (8알)', price: 10900, img: 'img/greekyogurt.jpg', badge: '상큼', hot: false, desc: '꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트' },
-  { id: 'chocostrawberry', cat: 'cream', name: '초코+딸기 크림떡 (8알)', price: 9900, img: 'img/chocostrawberry.jpg', badge: '4알+4알', hot: false, desc: '진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합' },
+  { id: 'chocostrawberry', cat: 'cream', name: '초코+딸기 크림떡 (8알)', price: 9900, img: 'img/chocostrawberry.jpg', badge: '4알+4알', hot: false, soldout: true, desc: '진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합' },
   { id: 'cheese', cat: 'cream', name: '치즈 크림떡 (8알)', price: 9900, img: 'img/cheese.jpg', badge: '단짠고소', hot: false, desc: '진하고 부드러운 크림치즈 풍미가 입안 가득' },
   { id: 'crunchpig', cat: 'cream', name: '크런치돼지 크림떡 (8알)', price: 9900, img: 'img/crunchpig.jpg', badge: '바삭달콤', hot: false, desc: '초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛' },
 
@@ -798,6 +844,13 @@ const ITEMS = [
 let currentCat = sessionStorage.getItem('dorothy_cat') || 'cream';
 const cart = {};
 ITEMS.forEach(it => {
+  if (it.soldout) {
+    // 품절 품목은 담겨 있던 수량도 0으로 초기화
+    cart[it.id] = 0;
+    const saved = localStorage.getItem('dorothy_cart_' + it.id);
+    if (saved && saved !== '0') localStorage.setItem('dorothy_cart_' + it.id, '0');
+    return;
+  }
   const saved = localStorage.getItem('dorothy_cart_' + it.id);
   cart[it.id] = saved ? parseInt(saved, 10) || 0 : 0;
 });
@@ -810,7 +863,27 @@ function renderMenu() {
     btn.classList.toggle('active', btn.dataset.cat === currentCat);
   });
   const list = ITEMS.filter(it => it.cat === currentCat);
-  grid.innerHTML = list.map(it => `
+  grid.innerHTML = list.map(it => it.soldout ? `
+    <article class="item-card soldout" aria-disabled="true">
+      <div class="item-img">
+        <img src="${it.img}" alt="${it.name} (품절)">
+        <div class="soldout-overlay"><span class="soldout-pill">품절 · SOLD OUT</span></div>
+      </div>
+      <div class="item-body">
+        <h3 class="item-name">${it.name}</h3>
+        <p class="item-desc">${it.desc}</p>
+        <div class="item-foot">
+          <span class="item-price">${fmt(it.price)}</span>
+          <div class="qty-ctrl is-disabled" aria-hidden="true">
+            <button type="button" class="qty-btn" disabled>−</button>
+            <span class="qty-val" id="q-${it.id}">0</span>
+            <button type="button" class="qty-btn plus" disabled>+</button>
+          </div>
+        </div>
+        <div class="soldout-note">일시 품절</div>
+      </div>
+    </article>
+  ` : `
     <article class="item-card">
       <div class="item-img">
         <img src="${it.img}" alt="${it.name}">
@@ -841,6 +914,8 @@ document.getElementById('catTabs').addEventListener('click', (e) => {
 });
 
 window.chg = function(id, delta) {
+  const item = ITEMS.find(it => it.id === id);
+  if (!item || item.soldout) return;
   cart[id] = Math.max(0, (cart[id] || 0) + delta);
   localStorage.setItem('dorothy_cart_' + id, String(cart[id]));
   const el = document.getElementById('q-' + id);
@@ -862,7 +937,7 @@ function renderCart(totalQty, foodPacks, subtotal) {
   const rows = [];
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0) {
+    if (q > 0 && !it.soldout) {
       rows.push(`
         <div class="cart-item">
           <div class="cart-info">
@@ -907,7 +982,7 @@ function updateSummary() {
   let foodPacks = 0, totalQty = 0, subtotal = 0;
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0) {
+    if (q > 0 && !it.soldout) {
       totalQty += q;
       if (!it.isAddon) foodPacks += q;
       subtotal += q * it.price;
@@ -1022,7 +1097,7 @@ document.getElementById('copyBtn').addEventListener('click', () => {
   const lines = [];
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0) {
+    if (q > 0 && !it.soldout) {
       totalQty += q;
       if (!it.isAddon) foodPacks += q;
       subtotal += q * it.price;
