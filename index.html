@@ -545,6 +545,7 @@
 
   <div class="cat-tabs" id="catTabs">
     <button type="button" class="cat-tab active" data-cat="cream">🍡 크림떡 (7)</button>
+    <button type="button" class="cat-tab" data-cat="tteokguk">🍲 떡국세트·단품 (4)</button>
     <button type="button" class="cat-tab" data-cat="nurungji">🍘 찹쌀누룽지 (11)</button>
     <button type="button" class="cat-tab" data-cat="tteokbokki">🌶️ 떡볶이 (1)</button>
     <button type="button" class="cat-tab" data-cat="gift">🎁 답례떡 (3)</button>
@@ -649,7 +650,13 @@ const ITEMS = [
   { id: 'cheese', cat: 'cream', name: '치즈 크림떡 (8알)', price: 9900, img: 'img/cheese.jpg', badge: '단짠고소', hot: false, desc: '진하고 부드러운 크림치즈 풍미가 입안 가득' },
   { id: 'crunchpig', cat: 'cream', name: '크런치돼지 크림떡 (8알)', price: 9900, img: 'img/crunchpig.jpg', badge: '바삭달콤', hot: false, desc: '초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛' },
 
-  // 2. 찹쌀누룽지 (11)
+  // 2. 떡국세트·단품 (4)
+  { id: 'tteokguk_set', cat: 'tteokguk', name: '도로시 한우곰탕 떡만둣국 세트', price: 19900, img: 'img/tteokguk_set.jpg', badge: '세트할인', hot: true, desc: '이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분' },
+  { id: 'mandu_ibuk', cat: 'tteokguk', name: '이북식만두 (650g)', price: 10900, img: 'img/mandu_ibuk.jpg', badge: '속이꽉찬', hot: true, desc: '큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)' },
+  { id: 'tteokguk_rice', cat: 'tteokguk', name: '일반미 쌀떡국떡 (700g)', price: 3900, img: 'img/tteokguk_rice.jpg', badge: '국내산쌀', hot: false, desc: '쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g' },
+  { id: 'gomtang_1965', cat: 'tteokguk', name: '1965 한우곰탕 (400g)', price: 3900, img: 'img/gomtang_1965.jpg', badge: '진한국물', hot: false, desc: '진하게 고아낸 뽀얀 한우 사골 곰탕 1팩 (400g)' },
+
+  // 3. 찹쌀누룽지 (11)
   { id: 'nurungji_sweet', cat: 'nurungji', name: '스위트 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_sweet.jpg', badge: '인기', hot: true, desc: '달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러' },
   { id: 'nurungji_nosugar', cat: 'nurungji', name: '무가당 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_nosugar.jpg', badge: '담백', hot: false, desc: '설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛' },
   { id: 'nurungji_churros', cat: 'nurungji', name: '츄러스 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_churros.jpg', badge: '시나몬', hot: false, desc: '은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식' },
