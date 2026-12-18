@@ -530,7 +530,7 @@
   <section class="perks">
     <div class="perk-card">
       <div class="perk-title">🚚 4팩 이상 무료배송</div>
-      <div class="perk-desc">39,000원 이상 무배 (기본 4,500원)</div>
+      <div class="perk-desc">39,000원 이상 무배 (기본 4,000원)</div>
     </div>
     <div class="perk-card">
       <div class="perk-title">🎁 5팩 이상 추가 증정</div>
@@ -767,7 +767,7 @@ function updateSummary() {
       subtotal += q * it.price;
     }
   });
-  const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4500);
+  const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4000);
   const total = subtotal + ship;
 
   document.getElementById('sumPacks').textContent = `${foodPacks}팩 (${fmt(subtotal)})`;
@@ -903,7 +903,7 @@ document.getElementById('copyBtn').addEventListener('click', () => {
     return;
   }
 
-  const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4500);
+  const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4000);
   const depositor = document.getElementById('buyerDepositor').value.trim();
   const memo = document.getElementById('buyerMemo').value.trim() || '없음';
 
