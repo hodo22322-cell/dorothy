@@ -6,7 +6,7 @@
 <title>도로시떡집 · 메고지고 크림찹쌀빙고</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="도로시떡집 · 크림찹쌀빙고 주문서">
-<meta property="og:description" content="4팩 이상 무료배송 · 5팩 피스타치오 또는 1965 떡볶이 1팩 증정! 평일 오후 3시 이전 주문 당일출고">
+<meta property="og:description" content="39,000원 이상 무료배송 · 49,000원 이상 피스타치오 또는 1965 떡볶이 1팩 증정! 평일 오후 3시 이전 주문 당일출고">
 <meta property="og:image" content="https://hodo22322-cell.github.io/dorothy/img/logo.jpg">
 <meta property="og:url" content="https://hodo22322-cell.github.io/dorothy/">
 <style>
@@ -529,12 +529,12 @@
 <main class="wrap">
   <section class="perks">
     <div class="perk-card">
-      <div class="perk-title">🚚 4팩 이상 무료배송</div>
-      <div class="perk-desc">39,000원 이상 무배 (기본 4,000원)</div>
+      <div class="perk-title">🚚 39,000원 이상 무료배송</div>
+      <div class="perk-desc">기본 배송비 4,000원 · 39,000원 이상 무료배송</div>
     </div>
     <div class="perk-card">
-      <div class="perk-title">🎁 5팩 이상 추가 증정</div>
-      <div class="perk-desc">피스타치오 OR 1965 떡볶이(3인분) 택1!</div>
+      <div class="perk-title">🎁 49,000원 이상 추가 증정</div>
+      <div class="perk-desc">피스타치오 또는 1965 떡볶이(3인분) 택1!</div>
     </div>
   </section>
 
@@ -562,7 +562,7 @@
     </div>
 
     <div class="benefit-bar">
-      <div class="benefit-text" id="benefitText">원하는 크림떡을 담아보세요! (4팩부터 무료배송)</div>
+      <div class="benefit-text" id="benefitText">원하는 메뉴를 담아보세요! (39,000원 이상 무료배송)</div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
@@ -571,7 +571,7 @@
       <div class="sum-row"><span>배송비</span><span id="sumShip">0원</span></div>
       <div class="sum-row" id="giftRow" style="display:none;flex-direction:column;align-items:stretch;color:var(--mint);font-weight:700;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span>🎁 5팩 이상 증정 (택1)</span>
+          <span>🎁 49,000원 이상 증정 (택1)</span>
           <span id="giftPickedLabel">피스타치오 크림떡 1팩 (무료)</span>
         </div>
         <div class="gift-picker" id="giftPicker">
@@ -642,7 +642,7 @@
 <script>
 const ITEMS = [
   // 1. 크림떡 (7)
-  { id: 'pistachio', cat: 'cream', name: '피스타치오 크림떡 (8알)', price: 9900, img: 'img/pistachio.jpg', badge: 'BEST', hot: true, desc: '고소한 피스타치오 크림이 듬뿍! 5팩 이상 구매 시 1팩 무료 증정' },
+  { id: 'pistachio', cat: 'cream', name: '피스타치오 크림떡 (8알)', price: 9900, img: 'img/pistachio.jpg', badge: 'BEST', hot: true, desc: '고소한 피스타치오 크림이 듬뿍! 49,000원 이상 구매 시 1팩 무료 증정' },
   { id: 'dubai', cat: 'cream', name: '두바이 찹쌀떡 (8알)', price: 11900, img: 'img/dubai.jpg', badge: '인기폭발', hot: true, desc: '바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합' },
   { id: 'greekyogurt', cat: 'cream', name: '그릭요거떡 (8알)', price: 10900, img: 'img/greekyogurt.jpg', badge: '상큼', hot: false, desc: '꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트' },
   { id: 'melonbanana', cat: 'cream', name: '메론+바나나 크림떡 (8알)', price: 9900, img: 'img/melonbanana.jpg', badge: '4알+4알', hot: false, desc: '달콤한 메론 4알 + 부드러운 바나나 4알 반반 구성' },
@@ -767,12 +767,12 @@ function updateSummary() {
       subtotal += q * it.price;
     }
   });
-  const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4000);
+  const ship = totalQty === 0 ? 0 : (subtotal >= 39000 ? 0 : 4000);
   const total = subtotal + ship;
 
   document.getElementById('sumPacks').textContent = `${foodPacks}팩 (${fmt(subtotal)})`;
-  document.getElementById('sumShip').textContent = foodPacks === 0 ? '0원' : (ship === 0 ? '무료배송 🎉' : fmt(ship));
-  document.getElementById('giftRow').style.display = foodPacks >= 5 ? 'flex' : 'none';
+  document.getElementById('sumShip').textContent = totalQty === 0 ? '0원' : (ship === 0 ? '무료배송 🎉' : fmt(ship));
+  document.getElementById('giftRow').style.display = subtotal >= 49000 ? 'flex' : 'none';
   document.getElementById('sumTotal').textContent = fmt(total);
   document.getElementById('floatPacks').textContent = `${foodPacks}팩`;
   document.getElementById('floatTotal').textContent = fmt(total);
@@ -780,20 +780,20 @@ function updateSummary() {
 
   const bt = document.getElementById('benefitText');
   const pf = document.getElementById('progressFill');
-  if (foodPacks === 0) {
-    bt.textContent = '원하는 메뉴를 담아보세요! (4팩 또는 39,000원 이상 무료배송)';
+  if (totalQty === 0) {
+    bt.textContent = '원하는 메뉴를 담아보세요! (39,000원 이상 무료배송 · 49,000원 이상 증정)';
     bt.className = 'benefit-text';
     pf.style.width = '0%';
-  } else if (foodPacks < 4 && subtotal < 39000) {
-    bt.textContent = `${4 - foodPacks}팩만 더 담으면 무료배송! (5팩이면 피스타치오/떡볶이 택1 증정)`;
+  } else if (subtotal < 39000) {
+    bt.textContent = `${fmt(39000 - subtotal)} 더 담으면 무료배송! (49,000원 이상이면 피스타치오/떡볶이 택1 증정)`;
     bt.className = 'benefit-text';
-    pf.style.width = `${(foodPacks / 5) * 100}%`;
-  } else if (foodPacks < 5) {
-    bt.textContent = `무료배송 달성! ${5 - foodPacks}팩만 더 담으면 피스타치오/떡볶이 택1 증정 🎁`;
+    pf.style.width = `${Math.min(100, (subtotal / 49000) * 100)}%`;
+  } else if (subtotal < 49000) {
+    bt.textContent = `무료배송 달성! ${fmt(49000 - subtotal)} 더 담으면 피스타치오/떡볶이 택1 증정 🎁`;
     bt.className = 'benefit-text done';
-    pf.style.width = '80%';
+    pf.style.width = `${Math.min(100, (subtotal / 49000) * 100)}%`;
   } else {
-    bt.textContent = '무료배송 + 5팩 이상 증정(택1) 모두 달성! 🎉 아래에서 증정품을 골라주세요';
+    bt.textContent = '무료배송 + 49,000원 이상 증정(택1) 모두 달성! 🎉 아래에서 증정품을 골라주세요';
     bt.className = 'benefit-text done';
     pf.style.width = '100%';
   }
@@ -903,12 +903,12 @@ document.getElementById('copyBtn').addEventListener('click', () => {
     return;
   }
 
-  const ship = foodPacks === 0 ? 0 : (foodPacks >= 4 || subtotal >= 39000 ? 0 : 4000);
+  const ship = totalQty === 0 ? 0 : (subtotal >= 39000 ? 0 : 4000);
   const depositor = document.getElementById('buyerDepositor').value.trim();
   const memo = document.getElementById('buyerMemo').value.trim() || '없음';
 
   const msg = `[도로시떡집 주문서]
-${lines.join('\n')}${foodPacks >= 5 ? `\n🎁 증정: ${selectedGift} (무료)` : ''}
+${lines.join('\n')}${subtotal >= 49000 ? `\n🎁 증정: ${selectedGift} (무료)` : ''}
 총 ${foodPacks}팩 / 배송비 ${ship === 0 ? '무료' : fmt(ship)}
 합계: ${fmt(subtotal + ship)}
 
