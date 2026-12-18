@@ -336,6 +336,104 @@
     background: linear-gradient(90deg, var(--accent) 0%, #ff8cb4 100%);
     transition: width .25s ease;
   }
+  /* Cart list (내 주문서 담은 품목) */
+  .cart-wrap { margin: 0 0 14px; }
+  .cart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0 0 8px;
+  }
+  .cart-head strong { font-size: 14px; font-weight: 800; }
+  .cart-head span { font-size: 12px; color: var(--ink-sub); }
+  .cart-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .cart-info { min-width: 0; flex: 1; }
+  .cart-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 2px;
+    word-break: keep-all;
+  }
+  .cart-calc {
+    font-size: 12px;
+    color: var(--ink-sub);
+    font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
+  }
+  .cart-calc b { color: var(--ink); font-weight: 800; }
+  .cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .cart-qty {
+    gap: 2px;
+    border-radius: 10px;
+    padding: 2px;
+  }
+  .cart-qty .qty-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 17px;
+    transition: transform .1s ease;
+  }
+  .cart-qty .qty-val { min-width: 22px; font-size: 14px; }
+  .cart-del {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink-sub);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-family: inherit;
+    transition: transform .1s ease;
+  }
+  .cart-qty .qty-btn:active, .cart-del:active {
+    transform: scale(.9);
+  }
+  .cart-del:active { background: var(--line); }
+  .cart-item.gift {
+    border-style: dashed;
+    border-color: rgba(22, 163, 74, .4);
+    background: var(--mint-soft);
+  }
+  .cart-item.gift .cart-name { color: var(--mint); }
+  .cart-item.gift .cart-calc {
+    color: var(--mint);
+    font-family: inherit;
+    font-weight: 700;
+  }
+  .cart-empty {
+    grid-column: 1 / -1;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-sub);
+    background: var(--bg);
+  }
   .summary-rows {
     border-top: 1px dashed var(--line);
     border-bottom: 1px dashed var(--line);
@@ -566,6 +664,14 @@
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
+    <div class="cart-wrap" id="cartWrap">
+      <div class="cart-head">
+        <strong>담은 품목</strong>
+        <span id="cartCount">0팩</span>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+    </div>
+
     <div class="summary-rows">
       <div class="sum-row"><span>선택한 떡</span><span id="sumPacks">0팩 (0원)</span></div>
       <div class="sum-row"><span>배송비</span><span id="sumShip">0원</span></div>
@@ -742,6 +848,61 @@ window.chg = function(id, delta) {
   updateSummary();
 };
 
+window.removeItem = function(id) {
+  cart[id] = 0;
+  localStorage.setItem('dorothy_cart_' + id, '0');
+  const el = document.getElementById('q-' + id);
+  if (el) el.textContent = '0';
+  updateSummary();
+};
+
+function renderCart(totalQty, foodPacks, subtotal) {
+  const listEl = document.getElementById('cartList');
+  const countEl = document.getElementById('cartCount');
+  const rows = [];
+  ITEMS.forEach(it => {
+    const q = cart[it.id] || 0;
+    if (q > 0) {
+      rows.push(`
+        <div class="cart-item">
+          <div class="cart-info">
+            <div class="cart-name">${it.name}</div>
+            <div class="cart-calc">${fmt(it.price)} × ${q} = <b>${fmt(q * it.price)}</b></div>
+          </div>
+          <div class="cart-actions">
+            <div class="qty-ctrl cart-qty">
+              <button type="button" class="qty-btn" aria-label="${it.name} 수량 빼기" onclick="chg('${it.id}', -1)">−</button>
+              <span class="qty-val">${q}</span>
+              <button type="button" class="qty-btn plus" aria-label="${it.name} 수량 더하기" onclick="chg('${it.id}', 1)">+</button>
+            </div>
+            <button type="button" class="cart-del" aria-label="${it.name} 삭제" onclick="removeItem('${it.id}')">✕</button>
+          </div>
+        </div>`);
+    }
+  });
+  if (subtotal >= 49000) {
+    rows.push(`
+      <div class="cart-item gift">
+        <div class="cart-info">
+          <div class="cart-name">🎁 ${selectedGift}</div>
+          <div class="cart-calc">49,000원 이상 증정 · 무료</div>
+        </div>
+      </div>`);
+  }
+  if (rows.length === 0) {
+    listEl.innerHTML = '<div class="cart-empty">아직 담은 떡이 없어요. 위에서 원하는 떡을 담아 주세요.</div>';
+  } else {
+    listEl.innerHTML = rows.join('');
+  }
+  if (totalQty === 0) {
+    countEl.textContent = '0팩';
+  } else if (foodPacks !== totalQty) {
+    countEl.textContent = `총 ${totalQty}개 (떡 ${foodPacks}팩)`;
+  } else {
+    countEl.textContent = `총 ${foodPacks}팩`;
+  }
+}
+
 function updateSummary() {
   let foodPacks = 0, totalQty = 0, subtotal = 0;
   ITEMS.forEach(it => {
@@ -782,6 +943,8 @@ function updateSummary() {
     bt.className = 'benefit-text done';
     pf.style.width = '100%';
   }
+
+  renderCart(totalQty, foodPacks, subtotal);
 }
 
 let selectedGift = localStorage.getItem('dorothy_gift') || '피스타치오 크림떡 1팩';
@@ -797,6 +960,7 @@ document.querySelectorAll('.gift-opt').forEach(btn => {
     localStorage.setItem('dorothy_gift', selectedGift);
     document.querySelectorAll('.gift-opt').forEach(b => b.classList.toggle('active', b === btn));
     document.getElementById('giftPickedLabel').textContent = `${selectedGift} (무료)`;
+    updateSummary();
   });
 });
 
