@@ -1,779 +1,586 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide class="mode-web">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>주문서</title>
+<title>도로시떡집 · 크림찹쌀빙고 공식몰</title>
+<meta name="description" content="도로시떡집 공식몰 — 두바이 찹쌀떡, 크림떡, 전통떡, 떡국세트, 찹쌀누룽지까지. 39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 평일 오후 3시 이전 주문 당일출고">
+<meta name="theme-color" content="#FDF9F2">
 <meta property="og:type" content="website">
-<meta property="og:title" content="도로시떡집 · 크림찹쌀빙고 주문서">
+<meta property="og:title" content="도로시떡집 · 크림찹쌀빙고 공식몰">
 <meta property="og:description" content="39,000원 이상 무료배송 · 49,000원 이상 피스타치오 또는 1965 떡볶이 1팩 증정! 평일 오후 3시 이전 주문 당일출고">
 <meta property="og:image" content="https://hodo22322-cell.github.io/dorothy/img/logo-retro.png">
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="640">
 <meta property="og:url" content="https://hodo22322-cell.github.io/dorothy/">
-<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="icon" type="image/png" href="img/logo-retro.png">
 <link rel="apple-touch-icon" href="img/logo-retro.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
   :root {
-    --bg: #fffdf9;
-    --surface: #ffffff;
-    --surface-soft: #fff5f8;
-    --ink: #2a1e1b;
-    --ink-sub: #73605b;
-    --line: #f1e4e0;
-    --accent: #ff5c93;
-    --accent-dark: #e03e76;
-    --accent-soft: #ffe7f0;
-    --mint: #16a34a;
-    --mint-soft: #ecfdf3;
-    --gold: #d97706;
-    --soldout: #b42318;
-    --soldout-soft: rgba(239, 68, 68, 0.1);
-    --soldout-line: rgba(239, 68, 68, 0.3);
-    --shadow: 0 10px 28px rgba(42, 30, 27, 0.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #161213;
-      --surface: #211b1d;
-      --surface-soft: #2b2024;
-      --ink: #faf5f6;
-      --ink-sub: #b9a8ac;
-      --line: #362a2e;
-      --accent: #ff70a0;
-      --accent-dark: #ff4d88;
-      --accent-soft: #3d212c;
-      --mint: #4ade80;
-      --mint-soft: #152e20;
-      --gold: #fbbf24;
-      --soldout: #fca5a5;
-      --soldout-soft: rgba(239, 68, 68, 0.16);
-      --soldout-line: rgba(239, 68, 68, 0.38);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
+    --ivory: #FDF9F2;
+    --card: #FFFFFF;
+    --soft: #F8F1E6;
+    --soft2: #F1E6D5;
+    --choco: #3E2D24;
+    --choco-2: #5B4639;
+    --muted: #836E60;
+    --line: #EBDFCD;
+    --gold: #D8C3A5;
+    --berry: #C8433E;
+    --berry-dark: #A93430;
+    --berry-soft: #FBEAE7;
+    --leaf: #4F7A44;
+    --leaf-soft: #EDF4E7;
+    --shadow: 0 10px 28px rgba(62,45,36,.09);
+    --shadow-sm: 0 3px 12px rgba(62,45,36,.06);
+    --font-jua: 'Jua', 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    --font-body: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    --safe-b: env(safe-area-inset-bottom, 0px);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--ivory);
+    color: var(--choco);
+    font-family: var(--font-body);
     line-height: 1.5;
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    word-break: keep-all;
+    padding-bottom: calc(88px + var(--safe-b));
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 16px;
-  }
+  body.locked { overflow: hidden; }
+  button { font-family: inherit; }
+  img { -webkit-user-drag: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+  .jua { font-family: var(--font-jua); font-weight: 400; }
 
-  /* Hero */
-  .hero {
-    background: linear-gradient(155deg, var(--surface-soft) 0%, var(--bg) 100%);
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(40px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes slideLeft { from { transform: translateX(40px); opacity: .6; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 80;
+    background: rgba(253,249,242,.94);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
-    padding: 28px 0 24px;
-    text-align: center;
   }
-  .logo-box {
-    width: 84px;
-    height: 84px;
-    margin: 0 auto 12px;
-    border-radius: 22px;
-    overflow: hidden;
-    border: 3px solid var(--surface);
-    box-shadow: var(--shadow);
+  .topbar-in {
+    max-width: 1180px; margin: 0 auto; height: 56px; padding: 0 12px 0 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .brand-pill {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 8px;
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--choco); min-width: 0; }
+  .brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; flex-shrink: 0; }
+  .brand-name { font-family: var(--font-jua); font-size: 21px; letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
+  .brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; letter-spacing: .02em; display: none; }
+  @media (min-width: 520px) { .brand-sub { display: block; } }
+  .top-actions { display: flex; align-items: center; gap: 2px; }
+  .icon-btn {
+    width: 44px; height: 44px; border: none; background: transparent; border-radius: 12px;
+    display: grid; place-items: center; cursor: pointer; color: var(--choco); position: relative;
   }
-  h1 {
-    font-family: 'Jua', 'Pretendard', sans-serif;
-    font-size: clamp(28px, 5vw, 38px);
-    margin: 0 0 6px;
-    letter-spacing: -0.02em;
+  .icon-btn:active { background: var(--soft); }
+  .icon-btn svg { width: 23px; height: 23px; }
+  .cart-badge {
+    position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px;
+    border-radius: 999px; background: var(--berry); color: #fff; font-size: 11px; font-weight: 800;
+    display: grid; place-items: center; border: 2px solid var(--ivory); line-height: 1;
   }
-  .hero-sub {
-    color: var(--ink-sub);
-    font-size: 14px;
-    margin: 0 0 18px;
+  .cart-badge.bump { animation: pop .3s ease; }
+  .searchbar {
+    display: none; max-width: 1180px; margin: 0 auto; padding: 0 14px 10px;
   }
-  .hero-links {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
+  .searchbar.open { display: block; }
+  .search-row {
+    display: flex; align-items: center; gap: 8px; background: var(--card);
+    border: 1.5px solid var(--gold); border-radius: 14px; padding: 4px 6px 4px 12px;
   }
-  .btn-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  .search-row svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
+  .search-row input {
+    flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+    font-size: 15px; font-family: inherit; color: var(--choco); padding: 9px 2px;
   }
-  .btn-link.primary {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
+  .search-row input::-webkit-search-cancel-button,
+  .search-row input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+  .search-clear {
+    border: none; background: var(--soft); color: var(--muted); width: 32px; height: 32px;
+    border-radius: 10px; font-size: 14px; cursor: pointer; flex-shrink: 0;
   }
 
-  /* Perks strip */
-  .perks {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 18px 0 24px;
+  /* ---------- Hero slider ---------- */
+  .hero { max-width: 1180px; margin: 0 auto; padding: 12px 14px 0; }
+  .slider { position: relative; border-radius: 20px; overflow: hidden; background: var(--soft); box-shadow: var(--shadow); }
+  .slides { display: flex; transition: transform .45s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+  .slide {
+    flex: 0 0 100%; position: relative; display: block; border: none; padding: 0; margin: 0;
+    background: none; cursor: pointer; line-height: 0; text-align: left;
   }
-  .perk-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 14px;
-    box-shadow: var(--shadow);
+  .slide img { width: 100%; height: auto; display: block; aspect-ratio: 750 / 600; object-fit: cover; }
+  .slide.standalone img { aspect-ratio: 750 / 600; }
+  @media (min-width: 760px) {
+    .mode-web .slide img { aspect-ratio: 1920 / 400; }
   }
-  .perk-title {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 2px;
+  .mode-mini .hero { max-width: 790px; }
+  .slider-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px;
+    border-radius: 50%; border: none; background: rgba(255,255,255,.88); color: var(--choco);
+    font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18); z-index: 3;
   }
-  .perk-desc { font-size: 12px; color: var(--ink-sub); }
+  .slider-arrow.prev { left: 10px; }
+  .slider-arrow.next { right: 10px; }
+  @media (max-width: 759px) { .slider-arrow { display: none; } }
+  .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; z-index: 3; }
+  .dot {
+    width: 7px; height: 7px; padding: 0; border-radius: 999px; border: none; cursor: pointer;
+    background: rgba(255,255,255,.6); box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: all .25s ease;
+  }
+  .dot.active { width: 20px; background: var(--berry); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 
-  /* Section header */
-  .sec-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin: 26px 0 14px;
+  /* ---------- Perks ---------- */
+  .perks { max-width: 1180px; margin: 14px auto 0; padding: 0 14px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  @media (min-width: 880px) { .perks { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; } }
+  .perk {
+    background: var(--card); border: 1px solid var(--gold); border-radius: 14px;
+    padding: 10px 12px; display: flex; align-items: center; gap: 9px; min-width: 0;
   }
-  .sec-head h2 {
-    font-family: 'Jua', 'Pretendard', sans-serif;
-    font-size: 22px;
-    margin: 0;
-  }
-  .sec-head span { font-size: 12px; color: var(--ink-sub); }
+  .perk .ico { font-size: 19px; line-height: 1; flex-shrink: 0; }
+  .perk .txt { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .perk b { font-size: 12.5px; font-weight: 800; color: var(--choco); letter-spacing: -.01em; }
+  .perk span { font-size: 11px; color: var(--muted); }
+  .perk.accent b { color: var(--berry); }
 
-  /* Category tabs */
-  .cat-tabs {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 4px 0 12px;
-    margin: 4px 0 6px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .cat-tab {
-    flex: 0 0 auto;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink-sub);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .cat-tab.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-  .coming-box {
-    grid-column: 1 / -1;
-    background: var(--surface);
-    border: 1px dashed var(--line);
-    border-radius: 16px;
-    padding: 28px 18px;
-    text-align: center;
-    color: var(--ink-sub);
-  }
-  .coming-box strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
-  .coming-box p { margin: 0 0 14px; font-size: 13px; }
+  /* ---------- Menu section ---------- */
+  .menu { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 24px 2px 6px; }
+  .sec-head h2 { font-family: var(--font-jua); font-weight: 400; font-size: 24px; margin: 0; letter-spacing: -.01em; line-height: 1.2; }
+  .sec-head > span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 480px) { .sec-head > span { display: none; } .sec-head h2 { font-size: 22px; } }
 
-  /* Menu grid */
-  .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+  .tabs-wrap {
+    position: sticky; top: var(--sticky-top, 56px); z-index: 60;
+    background: var(--ivory);
+    margin: 0 -14px; padding: 6px 14px 9px;
+    border-bottom: 1px solid rgba(235,223,205,.7);
   }
-  @media (min-width: 720px) {
-    .menu-grid {
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
-    }
+  .tabs { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 0; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--gold);
+    background: var(--card); color: var(--choco); font-weight: 700; font-size: 13px; cursor: pointer;
+    white-space: nowrap; transition: background .15s, color .15s, border-color .15s;
   }
-  .item-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow);
-    transition: transform .15s ease;
+  .tab:active { transform: scale(.97); }
+  .tab.active { background: var(--choco); border-color: var(--choco); color: #fff; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 2px 12px; }
+  .result-count { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .result-count b { color: var(--berry); }
+  .sort-select {
+    border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--choco);
+    font-family: inherit; font-size: 13px; font-weight: 700; padding: 7px 10px; cursor: pointer;
   }
-  .item-img {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    background: var(--surface-soft);
-    overflow: hidden;
+
+  /* ---------- Product grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; } }
+  @media (min-width: 1060px) { .grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column; cursor: pointer; box-shadow: var(--shadow-sm);
+    transition: transform .16s ease, box-shadow .16s ease;
   }
-  .item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .item-badge {
-    position: absolute;
-    top: 7px;
-    left: 7px;
-    background: rgba(42, 30, 27, 0.78);
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .card:hover .card-img img { transform: scale(1.045); }
+  }
+  .card:active { transform: scale(.985); }
+  .card-img { position: relative; aspect-ratio: 1 / 1; background: var(--soft); overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .chip-badge {
+    position: absolute; top: 8px; left: 8px; background: rgba(62,45,36,.86); color: #fff;
+    font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: .01em;
     backdrop-filter: blur(4px);
   }
-  .item-badge.hot { background: var(--accent); }
-  /* Sold out */
-  .item-card.soldout .item-img img {
-    filter: grayscale(1) brightness(0.72);
-  }
+  .chip-badge.hot { background: var(--berry); }
+  .card.soldout .card-img img { filter: grayscale(1) brightness(.6); }
   .soldout-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(20, 14, 13, 0.22);
-    pointer-events: none;
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 6px; background: rgba(24,16,13,.3); pointer-events: none;
   }
-  .soldout-pill {
-    background: rgba(42, 30, 27, 0.92);
-    color: #fff;
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-    padding: 6px 13px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-    white-space: nowrap;
+  .soldout-label {
+    display: block; text-align: center; background: rgba(62,45,36,.95); color: #fff;
+    font-weight: 900; font-size: clamp(15px, 4.4vw, 19px); line-height: 1.22; letter-spacing: -.02em;
+    padding: 8px 12px; border-radius: 14px; border: 2px solid #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,.4); white-space: normal; word-break: keep-all; max-width: 100%;
   }
-  .item-card.soldout .item-name { color: var(--ink-sub); }
-  .item-card.soldout .item-price { color: var(--ink-sub); text-decoration: line-through; }
-  .soldout-note {
-    margin-top: 6px;
-    text-align: center;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: var(--soldout);
-    background: var(--soldout-soft);
-    border: 1px solid var(--soldout-line);
-    border-radius: 8px;
-    padding: 4px 6px;
+  .soldout-label small { display: block; font-size: .62em; font-weight: 800; opacity: .92; margin-top: 2px; letter-spacing: 0; }
+  .card.soldout .card-name { color: #9C897B; }
+  .card.soldout .price { color: #9C897B; text-decoration: line-through; }
+  .card-body { padding: 11px 11px 12px; display: flex; flex-direction: column; flex: 1; gap: 3px; }
+  .card-name { font-size: 13.5px; font-weight: 800; line-height: 1.32; margin: 0; letter-spacing: -.015em; }
+  .card-desc {
+    font-size: 11.5px; color: var(--muted); margin: 0; line-height: 1.42; flex: 1;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .qty-ctrl.is-disabled { opacity: 0.55; }
-  .qty-btn:disabled { cursor: not-allowed; background: var(--line); color: var(--ink-sub); }
-  .item-body {
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-top: 7px; min-height: 38px; }
+  .price { font-weight: 900; font-size: 15px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .add-btn {
+    border: none; border-radius: 10px; background: var(--berry); color: #fff; font-weight: 800;
+    font-size: 12.5px; padding: 0 12px; min-height: 38px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    transition: transform .1s ease, background .15s ease; font-family: inherit;
   }
-  .item-name {
-    font-size: 13.5px;
-    font-weight: 800;
-    margin: 0 0 3px;
-    line-height: 1.3;
+  .add-btn:active { transform: scale(.94); background: var(--berry-dark); }
+  .add-btn.is-soldout {
+    background: #B5A79B; color: #fff; cursor: not-allowed; font-size: 10.5px; line-height: 1.2;
+    padding: 4px 8px; white-space: normal; max-width: 104px; text-align: center; letter-spacing: -.02em;
   }
-  .item-desc {
-    font-size: 11px;
-    color: var(--ink-sub);
-    margin: 0 0 8px;
-    flex: 1;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .stepper {
+    display: inline-flex; align-items: center; background: var(--soft); border: 1.5px solid var(--gold);
+    border-radius: 10px; padding: 2px; flex-shrink: 0;
   }
-  .item-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    flex-wrap: wrap;
+  .stepper button {
+    width: 32px; height: 32px; border: none; border-radius: 8px; background: var(--card); color: var(--choco);
+    font-size: 17px; font-weight: 800; cursor: pointer; display: grid; place-items: center; line-height: 1;
   }
-  .item-price {
-    font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
-    font-size: 13.5px;
-    font-weight: 800;
+  .stepper button[data-inc] { background: var(--berry); color: #fff; }
+  .stepper button:active { transform: scale(.92); }
+  .stepper .q { min-width: 22px; text-align: center; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .empty-state {
+    grid-column: 1 / -1; background: var(--card); border: 1.5px dashed var(--gold); border-radius: 18px;
+    padding: 34px 18px; text-align: center; color: var(--muted); font-size: 14px;
   }
-  .qty-ctrl {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: var(--surface-soft);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 2px;
-  }
-  .qty-btn {
-    width: 24px;
-    height: 24px;
-    border: none;
-    border-radius: 6px;
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
-  .qty-btn.plus { background: var(--accent); color: #fff; }
-  .qty-val {
-    min-width: 16px;
-    text-align: center;
-    font-weight: 800;
-    font-size: 12.5px;
-    font-family: 'JetBrains Mono', sans-serif;
+  .empty-state strong { display: block; font-size: 17px; color: var(--choco); margin-bottom: 6px; font-family: var(--font-jua); font-weight: 400; }
+  .empty-state button {
+    margin-top: 12px; border: none; background: var(--choco); color: #fff; border-radius: 12px;
+    padding: 10px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
   }
 
-  /* Order box */
-  .order-panel {
-    margin-top: 28px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 18px;
-    box-shadow: var(--shadow);
-  }
-  .benefit-bar {
-    background: var(--surface-soft);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-  }
-  .benefit-text {
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .benefit-text.done { color: var(--mint); }
-  .progress-track {
-    height: 8px;
-    background: var(--line);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent) 0%, #ff8cb4 100%);
-    transition: width .25s ease;
-  }
-  /* Cart list (내 주문서 담은 품목) */
-  .cart-wrap { margin: 0 0 14px; }
-  .cart-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin: 0 0 8px;
-  }
-  .cart-head strong { font-size: 14px; font-weight: 800; }
-  .cart-head span { font-size: 12px; color: var(--ink-sub); }
-  .cart-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 8px;
-  }
-  .cart-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: var(--surface-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
-  }
-  .cart-info { min-width: 0; flex: 1; }
-  .cart-name {
-    font-size: 13.5px;
-    font-weight: 800;
-    line-height: 1.3;
-    margin-bottom: 2px;
-    word-break: keep-all;
-  }
-  .cart-calc {
-    font-size: 12px;
-    color: var(--ink-sub);
-    font-family: 'JetBrains Mono', 'Pretendard', sans-serif;
-  }
-  .cart-calc b { color: var(--ink); font-weight: 800; }
-  .cart-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .cart-qty {
-    gap: 2px;
-    border-radius: 10px;
-    padding: 2px;
-  }
-  .cart-qty .qty-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    font-size: 17px;
-    transition: transform .1s ease;
-  }
-  .cart-qty .qty-val { min-width: 22px; font-size: 14px; }
-  .cart-del {
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--ink-sub);
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    font-family: inherit;
-    transition: transform .1s ease;
-  }
-  .cart-qty .qty-btn:active, .cart-del:active {
-    transform: scale(.9);
-  }
-  .cart-del:active { background: var(--line); }
-  .cart-item.gift {
-    border-style: dashed;
-    border-color: rgba(22, 163, 74, .4);
-    background: var(--mint-soft);
-  }
-  .cart-item.gift .cart-name { color: var(--mint); }
-  .cart-item.gift .cart-calc {
-    color: var(--mint);
-    font-family: inherit;
-    font-weight: 700;
-  }
-  .cart-empty {
-    grid-column: 1 / -1;
-    border: 1px dashed var(--line);
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--ink-sub);
-    background: var(--bg);
-  }
-  .summary-rows {
-    border-top: 1px dashed var(--line);
-    border-bottom: 1px dashed var(--line);
-    padding: 12px 0;
-    margin: 12px 0;
-    font-size: 14px;
-  }
-  .sum-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
-  .sum-row:last-child { margin-bottom: 0; }
-  .sum-row.total {
-    font-size: 17px;
-    font-weight: 800;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-  }
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .input-box {
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 14px;
-    font-family: inherit;
-  }
-  .input-box.err {
-    border-color: #ef4444;
-    background: rgba(239, 68, 68, 0.06);
-  }
-  .copy-toast.err { color: #ef4444; }
-  .btn-copy {
-    width: 100%;
-    margin-top: 14px;
-    padding: 14px;
-    border: none;
-    border-radius: 14px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .btn-copy:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-  .copy-toast {
-    margin-top: 8px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--mint);
-    min-height: 20px;
-  }
+  /* ---------- Guide ---------- */
+  .guide { max-width: 1180px; margin: 30px auto 0; padding: 0 14px; }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .g-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow-sm); }
+  .g-card h3 { font-family: var(--font-jua); font-weight: 400; font-size: 17.5px; margin: 0 0 8px; }
+  .g-card ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+  .g-card li { margin-bottom: 5px; }
+  .g-card li strong { color: var(--choco); }
 
-  /* Guide grid */
-  .guide-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin-top: 12px;
+  /* ---------- Footer ---------- */
+  footer { margin-top: 36px; border-top: 1px solid var(--line); background: var(--soft); padding: 24px 14px calc(26px + var(--safe-b)); }
+  .foot-in { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 13px; text-align: center; }
+  .foot-brand { display: flex; align-items: center; gap: 8px; }
+  .foot-brand img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; }
+  .foot-brand span { font-family: var(--font-jua); font-size: 19px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+  .foot-link {
+    display: inline-flex; align-items: center; gap: 5px; padding: 8px 13px; border-radius: 999px;
+    border: 1px solid var(--gold); background: var(--card); color: var(--choco); text-decoration: none;
+    font-size: 12.5px; font-weight: 700; min-height: 38px;
   }
-  .guide-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px;
-    box-shadow: var(--shadow);
-  }
-  .guide-card h3 {
-    margin: 0 0 10px;
-    font-size: 16px;
-    font-weight: 800;
-  }
-  .guide-card ul {
-    margin: 0;
-    padding-left: 18px;
-    color: var(--ink-sub);
-    font-size: 13px;
-  }
-  .guide-card li { margin-bottom: 6px; }
+  .foot-link.kakao { background: #FEE500; border-color: #FEE500; color: #191919; }
+  .foot-info { font-size: 11.5px; color: var(--muted); line-height: 1.75; }
+  .foot-info b { color: var(--choco-2); font-weight: 700; }
 
-  footer {
-    margin-top: 32px;
-    padding: 20px 16px;
-    text-align: center;
-    color: var(--ink-sub);
-    font-size: 12px;
-    border-top: 1px solid var(--line);
-  }
-
-  /* Floating bottom bar */
+  /* ---------- Float bar ---------- */
   .float-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    z-index: 50;
-    box-shadow: 0 -6px 24px rgba(0,0,0,0.06);
-    transition: transform .22s ease, opacity .22s ease;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    padding: 9px 14px calc(9px + var(--safe-b));
+    background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(62,45,36,.1);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    transition: transform .24s ease, opacity .24s ease;
   }
-  .float-bar.is-hidden {
-    transform: translateY(110%);
-    opacity: 0;
-    pointer-events: none;
+  .float-in { max-width: 1180px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  body.modal-open .float-bar, body.cart-open .float-bar { transform: translateY(115%); opacity: 0; pointer-events: none; }
+  .fb-info { display: flex; flex-direction: column; line-height: 1.32; min-width: 0; }
+  .fb-info .fb-line { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .fb-info .fb-line b { color: var(--berry); font-weight: 800; }
+  .fb-info strong { font-size: 16px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .fb-btn {
+    flex: 0 0 auto; min-height: 46px; padding: 0 18px; border: none; border-radius: 14px;
+    background: var(--berry); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   }
-  .gift-picker {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 6px;
+  .fb-btn:active { transform: scale(.97); background: var(--berry-dark); }
+  .fb-btn .cnt {
+    background: rgba(255,255,255,.24); border-radius: 999px; padding: 1px 7px; font-size: 12.5px; font-weight: 800;
   }
-  .gift-opt {
-    flex: 1 1 130px;
-    padding: 7px 10px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: center;
+
+  /* ---------- Modal (product detail) ---------- */
+  .modal { position: fixed; inset: 0; z-index: 100; display: none; }
+  .modal.open { display: block; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(30,20,15,.56); animation: fadeIn .2s ease; }
+  .modal-panel {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 94dvh; max-height: 94dvh;
+    background: var(--ivory); border-radius: 22px 22px 0 0; overflow: hidden;
+    display: flex; flex-direction: column; animation: slideUp .28s cubic-bezier(.22,.61,.36,1);
+    box-shadow: 0 -12px 40px rgba(0,0,0,.25);
   }
-  .gift-opt.active {
-    border-color: var(--mint);
-    background: var(--mint-soft);
-    color: var(--mint);
+  @media (min-width: 760px) {
+    .modal-panel {
+      left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%);
+      width: min(680px, 92vw); height: auto; max-height: 90vh; border-radius: 24px;
+      animation: fadeIn .2s ease;
+    }
   }
-  .acct-copy-btn {
-    margin-left: 6px;
-    padding: 3px 9px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 92, 147, 0.35);
-    background: var(--surface);
-    color: var(--accent-dark);
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    vertical-align: middle;
+  .modal-close {
+    position: absolute; top: 12px; right: 12px; z-index: 6; width: 38px; height: 38px; border-radius: 50%;
+    border: none; background: rgba(62,45,36,.74); color: #fff; font-size: 16px; cursor: pointer;
+    display: grid; place-items: center; backdrop-filter: blur(4px);
   }
-  .float-info { font-size: 13px; }
-  .float-info strong { font-size: 16px; color: var(--accent); }
-  .float-btn {
-    padding: 11px 18px;
-    border-radius: 12px;
-    background: var(--accent);
-    color: #fff;
-    font-weight: 800;
-    font-size: 14px;
-    text-decoration: none;
-    white-space: nowrap;
+  .detail-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .d-hero { position: relative; display: flex; justify-content: center; background: var(--soft); }
+  .d-hero img { width: min(100%, 420px); aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+  .d-hero .chip-badge { top: 12px; left: 12px; font-size: 11.5px; padding: 4px 10px; }
+  .d-hero .soldout-overlay { background: rgba(24,16,13,.25); }
+  .d-hero .soldout-label { font-size: clamp(20px, 6vw, 26px); padding: 12px 20px; border-radius: 16px; }
+  .d-info { padding: 16px 16px 8px; }
+  .d-name { font-family: var(--font-jua); font-weight: 400; font-size: 25px; line-height: 1.25; margin: 0 0 5px; letter-spacing: -.01em; }
+  .d-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.55; }
+  .d-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .d-price { font-size: 25px; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .d-unit { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .d-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .d-chip { font-size: 11.5px; font-weight: 700; background: var(--card); border: 1px solid var(--gold); border-radius: 999px; padding: 5px 10px; color: var(--choco); }
+  .d-chip.berry { color: var(--berry); border-color: rgba(200,67,62,.4); background: var(--berry-soft); }
+  .d-tip { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  .d-tip h4 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
+  .d-tip ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+  .d-soldout { margin: 0 0 10px; background: var(--berry-soft); border: 1px solid rgba(200,67,62,.35); border-radius: 14px; padding: 13px 14px; text-align: center; }
+  .d-soldout strong { display: block; color: var(--berry); font-size: 15.5px; font-weight: 900; margin-bottom: 9px; }
+  .d-soldout a { display: inline-flex; align-items: center; gap: 5px; background: #FEE500; color: #191919; font-weight: 800; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-size: 13.5px; min-height: 42px; }
+  .d-pages { background: var(--ivory); margin-top: 6px; }
+  .d-pages img { display: block; width: 100%; height: auto; }
+  .spec-card { background: var(--card); border: 1px solid var(--gold); border-radius: 18px; padding: 18px 16px; margin: 6px 0 4px; }
+  .spec-card h3 { font-family: var(--font-jua); font-weight: 400; font-size: 20px; margin: 0 0 4px; }
+  .spec-card .spec-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+  .spec-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; margin: 0; font-size: 13px; }
+  .spec-list dt { color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .spec-list dd { margin: 0; font-weight: 600; color: var(--choco); line-height: 1.5; }
+  .spec-price { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--berry-soft); border-radius: 12px; padding: 11px 13px; margin: 0 0 13px; }
+  .spec-price .was { color: var(--muted); text-decoration: line-through; font-size: 13px; font-weight: 700; }
+  .spec-price .arrow { color: var(--berry); font-weight: 800; }
+  .spec-price .now { color: var(--berry); font-size: 19px; font-weight: 900; }
+  .spec-price .note { font-size: 11.5px; color: var(--muted); font-weight: 600; width: 100%; }
+  .d-bar {
+    flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(10px + var(--safe-b));
+    background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(62,45,36,.08);
   }
+  .d-qty { display: inline-flex; align-items: center; border: 1.5px solid var(--gold); border-radius: 12px; background: var(--soft); padding: 3px; flex-shrink: 0; }
+  .d-qty button { width: 36px; height: 36px; border: none; border-radius: 9px; background: var(--card); font-size: 18px; font-weight: 800; cursor: pointer; color: var(--choco); display: grid; place-items: center; line-height: 1; }
+  .d-qty button:active { transform: scale(.92); }
+  .d-qty button:disabled { opacity: .4; cursor: not-allowed; }
+  .d-qty span { min-width: 28px; text-align: center; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .d-add {
+    flex: 1; min-height: 50px; border: none; border-radius: 14px; background: var(--berry); color: #fff;
+    font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; letter-spacing: -.01em; padding: 0 8px;
+  }
+  .d-add:active { transform: scale(.985); background: var(--berry-dark); }
+  .d-add:disabled { background: #B5A79B; cursor: not-allowed; font-size: 13px; }
+
+  /* ---------- Cart drawer ---------- */
+  .drawer { position: fixed; inset: 0; z-index: 110; display: none; }
+  .drawer.open { display: block; }
+  .drawer-backdrop { position: absolute; inset: 0; background: rgba(30,20,15,.56); animation: fadeIn .2s ease; }
+  .drawer-panel {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 92dvh; max-height: 92dvh;
+    background: var(--ivory); border-radius: 22px 22px 0 0; overflow: hidden;
+    display: flex; flex-direction: column; animation: slideUp .28s cubic-bezier(.22,.61,.36,1);
+  }
+  @media (min-width: 760px) {
+    .drawer-panel { left: auto; top: 0; right: 0; bottom: 0; height: 100%; max-height: none; width: 470px; border-radius: 22px 0 0 22px; animation: slideLeft .28s cubic-bezier(.22,.61,.36,1); }
+  }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--card); flex-shrink: 0; }
+  .drawer-head h2 { font-family: var(--font-jua); font-weight: 400; font-size: 21px; margin: 0; display: flex; align-items: center; gap: 6px; }
+  .drawer-head .drawer-count { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-left: 6px; }
+  .drawer-close { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--soft); color: var(--choco); font-size: 16px; cursor: pointer; }
+  .drawer-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 16px calc(26px + var(--safe-b)); }
+
+  .benefit-box { background: var(--card); border: 1px solid var(--gold); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
+  .benefit-text { font-size: 13px; font-weight: 700; margin-bottom: 8px; line-height: 1.45; }
+  .benefit-text.done { color: var(--leaf); }
+  .progress-track { height: 9px; background: var(--soft2); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--berry) 0%, #E8796F 100%); border-radius: 999px; transition: width .3s ease; }
+  .progress-fill.done { background: linear-gradient(90deg, var(--leaf) 0%, #7BA66B 100%); }
+
+  .cart-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 8px; }
+  .cart-head strong { font-size: 14.5px; font-weight: 800; }
+  .cart-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .cart-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .cart-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .cart-info { min-width: 0; flex: 1; }
+  .cart-name { font-size: 13.5px; font-weight: 800; line-height: 1.32; margin-bottom: 2px; }
+  .cart-calc { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cart-calc b { color: var(--choco); font-weight: 800; }
+  .cart-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .cart-qty { display: inline-flex; align-items: center; gap: 2px; background: var(--soft); border: 1.5px solid var(--gold); border-radius: 10px; padding: 2px; }
+  .cart-qty button { width: 34px; height: 34px; border: none; border-radius: 8px; background: var(--card); font-size: 17px; font-weight: 800; cursor: pointer; display: grid; place-items: center; color: var(--choco); line-height: 1; }
+  .cart-qty button[data-inc] { background: var(--berry); color: #fff; }
+  .cart-qty button:active { transform: scale(.9); }
+  .cart-qty .q { min-width: 22px; text-align: center; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .cart-del { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--muted); font-size: 14px; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
+  .cart-del:active { background: var(--soft2); }
+  .cart-item.gift { border-style: dashed; border-color: rgba(79,122,68,.5); background: var(--leaf-soft); }
+  .cart-item.gift .cart-name { color: var(--leaf); }
+  .cart-item.gift .cart-calc { color: var(--leaf); font-weight: 700; }
+  .cart-empty { border: 1.5px dashed var(--gold); border-radius: 14px; padding: 22px 14px; text-align: center; font-size: 13.5px; color: var(--muted); background: var(--card); line-height: 1.6; }
+  .cart-empty b { display: block; color: var(--choco); font-size: 15px; margin-bottom: 3px; }
+
+  .summary-rows { border-top: 1px dashed var(--gold); border-bottom: 1px dashed var(--gold); padding: 12px 2px; margin: 4px 0 12px; font-size: 14px; }
+  .sum-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 10px; }
+  .sum-row:last-child { margin-bottom: 0; }
+  .sum-row.total { font-size: 18px; font-weight: 900; margin-top: 9px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .sum-row.total span:last-child { color: var(--berry); }
+  .gift-row { display: none; flex-direction: column; align-items: stretch; color: var(--leaf); font-weight: 700; }
+  .gift-row.show { display: flex; }
+  .gift-row .gift-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .gift-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+  .gift-opt { flex: 1 1 130px; padding: 9px 8px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--choco); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; font-family: inherit; }
+  .gift-opt.active { border-color: var(--leaf); background: var(--leaf-soft); color: var(--leaf); }
+
+  .acct-box { margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--berry-soft); border: 1px solid rgba(200,67,62,.3); font-size: 13px; line-height: 1.65; }
+  .acct-box strong { font-weight: 800; }
+  .acct-num { user-select: text; -webkit-user-select: text; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .acct-copy-btn { margin-left: 4px; padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(200,67,62,.4); background: var(--card); color: var(--berry); font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle; font-family: inherit; }
+  .acct-note { color: var(--muted); font-size: 12px; display: block; margin-top: 3px; }
+
+  .form-title { font-size: 14.5px; font-weight: 800; margin: 0 2px 8px; display: flex; align-items: center; gap: 6px; }
+  .form-grid { display: flex; flex-direction: column; gap: 8px; }
+  .input-box {
+    width: 100%; padding: 12px 13px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--card); color: var(--choco); font-size: 14px; font-family: inherit; outline: none;
+    min-height: 46px;
+  }
+  .input-box:focus { border-color: var(--gold); }
+  .input-box.err { border-color: var(--berry); background: rgba(200,67,62,.05); }
+  .input-box::placeholder { color: #A79587; }
+  .btn-copy {
+    width: 100%; margin-top: 12px; min-height: 52px; padding: 14px; border: none; border-radius: 14px;
+    background: var(--berry); color: #fff; font-size: 15.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .btn-copy:active { background: var(--berry-dark); }
+  .btn-copy:disabled { opacity: .42; cursor: not-allowed; }
+  .copy-toast { margin-top: 8px; text-align: center; font-size: 13px; font-weight: 700; color: var(--leaf); min-height: 20px; line-height: 1.45; }
+  .copy-toast.err { color: var(--berry); }
+  .order-preview {
+    display: none; margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--card);
+    border: 1px solid var(--gold); font-family: inherit; font-size: 13px; white-space: pre-wrap;
+    line-height: 1.55; user-select: text; -webkit-user-select: text; overflow-x: auto;
+  }
+  .kakao-btn {
+    display: none; margin-top: 10px; width: 100%; min-height: 50px; padding: 14px; border-radius: 14px;
+    background: #FEE500; color: #191919; font-size: 15px; font-weight: 800; text-align: center; text-decoration: none;
+    box-sizing: border-box;
+  }
+  .reset-link { border: none; background: none; color: var(--muted); font-size: 12.5px; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(92px + var(--safe-b)); transform: translate(-50%, 20px);
+    background: rgba(62,45,36,.95); color: #fff; font-size: 13.5px; font-weight: 700;
+    padding: 11px 18px; border-radius: 999px; z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease; max-width: 88vw; text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22); white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="logo-box"><img src="img/logo-retro.png" alt="도로시떡집 로고"></div>
-    <div class="brand-pill">메고지고 크림찹쌀빙고 공식 판매</div>
-    <h1>도로시떡집</h1>
-    <p class="hero-sub">평일 아침 라방 · 오후 3시 이전 주문 당일출고 · 아이스박스 신선배송</p>
-    <div class="hero-links">
-      <a class="btn-link primary" href="https://smartstore.naver.com/dorothyt" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>네이버 스마트스토어</a>
-      <a class="btn-link" style="background:#FEE500;color:#191919;border-color:#FEE500;" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 카카오톡 주문·문의</a>
-      <a class="btn-link" href="https://www.tiktok.com/@dorothy_ricecake" target="_blank" rel="noopener">🎵 틱톡 @dorothy_ricecake</a>
-      <a class="btn-link" href="tel:010-6461-3714">📞 문의 010-6461-3714</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" id="brandHome" aria-label="도로시떡집 홈">
+      <img src="img/logo-retro.png" alt="도로시떡집 로고" width="38" height="38">
+      <span>
+        <span class="brand-name">도로시떡집</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="searchToggle" aria-label="상품 검색" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+      </button>
+      <button type="button" class="icon-btn" id="cartOpenTop" aria-label="장바구니 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.2 13.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7z"></path><path d="M9 10V6a3 3 0 0 1 6 0v4"></path></svg>
+        <span class="cart-badge" id="topBadge" hidden>0</span>
+      </button>
+    </div>
+  </div>
+  <div class="searchbar" id="searchBar">
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+      <input type="search" id="searchInput" placeholder="어떤 떡을 찾으세요? (예: 두바이, 떡국, 누룽지)" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기">✕</button>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="perks">
-    <div class="perk-card">
-      <div class="perk-title">🚚 39,000원 이상 무료배송</div>
-      <div class="perk-desc">기본 배송비 4,000원 · 39,000원 이상 무료배송</div>
+<section class="hero" aria-label="도로시떡집 추천 배너">
+  <div class="slider" id="slider">
+    <div class="slides" id="slides">
+      <button type="button" class="slide" data-link-type="item" data-link-id="dubai" aria-label="BEST 두바이 찹쌀떡 — 바삭한 카다이프 속 진한 피스타치오 크림"><picture><source media="(min-width:760px)" srcset="banners/pc_01.webp"><img src="banners/mobile_01.webp" alt="BEST 두바이 찹쌀떡 — 바삭한 카다이프 속 진한 피스타치오 크림" width="750" height="600"></picture></button>
+      <button type="button" class="slide" data-link-type="item" data-link-id="greekyogurt" aria-label="HOT 그릭요거떡 — 상큼한 그릭요거트와 쫀득한 크림의 만남"><picture><source media="(min-width:760px)" srcset="banners/pc_02.webp"><img src="banners/mobile_02.webp" alt="HOT 그릭요거떡 — 상큼한 그릭요거트와 쫀득한 크림의 만남" width="750" height="600"></picture></button>
+      <button type="button" class="slide" data-link-type="cat" data-link-id="cream" aria-label="SIGNATURE 초코·딸기부터 돼지바까지 골라 먹는 크림찹쌀빙고"><picture><source media="(min-width:760px)" srcset="banners/pc_03.webp"><img src="banners/mobile_03.webp" alt="SIGNATURE 초코·딸기부터 돼지바까지 골라 먹는 크림찹쌀빙고" width="750" height="600"></picture></button>
+      <button type="button" class="slide" data-link-type="item" data-link-id="cheese" aria-label="STEADY 치즈 크림떡 — 입안 가득 퍼지는 부드러운 치즈 크림"><picture><source media="(min-width:760px)" srcset="banners/pc_04.webp"><img src="banners/mobile_04.webp" alt="STEADY 치즈 크림떡 — 입안 가득 퍼지는 부드러운 치즈 크림" width="750" height="600"></picture></button>
+      <button type="button" class="slide" data-link-type="section" data-link-id="perks" aria-label="BENEFIT 39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 평일 오후 3시 이전 당일출고"><picture><source media="(min-width:760px)" srcset="banners/pc_05.webp"><img src="banners/mobile_05.webp" alt="BENEFIT 39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 평일 오후 3시 이전 당일출고" width="750" height="600"></picture></button>
+      <button type="button" class="slide" data-link-type="cat" data-link-id="cream" aria-label="LINEUP 취향대로 골라 담는 크림찹쌀빙고 6종"><picture><source media="(min-width:760px)" srcset="banners/pc_06.webp"><img src="banners/mobile_06.webp" alt="LINEUP 취향대로 골라 담는 크림찹쌀빙고 6종" width="750" height="600"></picture></button>
     </div>
-    <div class="perk-card">
-      <div class="perk-title">🎁 49,000원 이상 추가 증정</div>
-      <div class="perk-desc">피스타치오 또는 1965 떡볶이(3인분) 택1!</div>
-    </div>
-  </section>
-
-  <div class="sec-head" style="margin-bottom:8px;">
-    <h2>🍡 도로시떡집 메뉴</h2>
-    <span>카테고리별 골라담기</span>
+    <button type="button" class="slider-arrow prev" id="slidePrev" aria-label="이전 배너">‹</button>
+    <button type="button" class="slider-arrow next" id="slideNext" aria-label="다음 배너">›</button>
+    <div class="dots" id="dots"></div>
   </div>
+</section>
 
-  <div class="cat-tabs" id="catTabs">
-    <button type="button" class="cat-tab active" data-cat="cream">🍡 크림떡 (6)</button>
-    <button type="button" class="cat-tab" data-cat="honey">🍰 허니케이크 (2)</button>
-    <button type="button" class="cat-tab" data-cat="tteokguk">🍲 떡국세트·단품 (4)</button>
-    <button type="button" class="cat-tab" data-cat="nurungji">🍘 찹쌀누룽지 (4)</button>
-    <button type="button" class="cat-tab" data-cat="tteokbokki">🌶️ 떡볶이 (1)</button>
-    <button type="button" class="cat-tab" data-cat="gift">🎁 답례떡 (3)</button>
-    <button type="button" class="cat-tab" data-cat="trad">🌾 전통떡 (13)</button>
-    <button type="button" class="cat-tab" data-cat="bag">🧊 보냉쇼핑백 (2)</button>
-  </div>
+<section class="perks" id="perks" aria-label="핵심 혜택 안내">
+  <div class="perk"><span class="ico">🚚</span><span class="txt"><b>39,000원↑ 무료배송</b><span>기본 배송비 4,000원</span></span></div>
+  <div class="perk accent"><span class="ico">🎁</span><span class="txt"><b>49,000원↑ 1팩 증정</b><span>피스타치오 / 1965 떡볶이 택1</span></span></div>
+  <div class="perk"><span class="ico">⏰</span><span class="txt"><b>평일 오후 3시 이전</b><span>주문 시 당일출고</span></span></div>
+  <div class="perk"><span class="ico">🚫</span><span class="txt"><b>제주·도서산간 불가</b><span>신선도 유지 배송 안내</span></span></div>
+</section>
 
-  <section class="menu-grid" id="menuGrid"></section>
-
-  <section class="order-panel" id="orderSection">
-    <div class="sec-head" style="margin-top:0">
-      <h2>📦 내 주문서 만들기</h2>
-      <button type="button" id="resetBtn" style="border:none;background:none;color:var(--ink-sub);font-size:12px;cursor:pointer;">전체 비우기</button>
-    </div>
-
-    <div class="benefit-bar">
-      <div class="benefit-text" id="benefitText">원하는 메뉴를 담아보세요! (39,000원 이상 무료배송)</div>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    </div>
-
-    <div class="cart-wrap" id="cartWrap">
-      <div class="cart-head">
-        <strong>담은 품목</strong>
-        <span id="cartCount">0팩</span>
-      </div>
-      <div class="cart-list" id="cartList"></div>
-    </div>
-
-    <div class="summary-rows">
-      <div class="sum-row"><span>선택한 떡</span><span id="sumPacks">0팩 (0원)</span></div>
-      <div class="sum-row"><span>배송비</span><span id="sumShip">0원</span></div>
-      <div class="sum-row" id="giftRow" style="display:none;flex-direction:column;align-items:stretch;color:var(--mint);font-weight:700;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span>🎁 49,000원 이상 증정 (택1)</span>
-          <span id="giftPickedLabel">피스타치오 크림떡 1팩 (무료)</span>
-        </div>
-        <div class="gift-picker" id="giftPicker">
-          <button type="button" class="gift-opt active" data-gift="피스타치오 크림떡 1팩">피스타치오 크림떡 1팩</button>
-          <button type="button" class="gift-opt" data-gift="1965 떡볶이(3인분) 1팩">1965 떡볶이(3인분) 1팩</button>
-        </div>
-      </div>
-      <div class="sum-row total"><span>예상 결제금액</span><span id="sumTotal">0원</span></div>
-    </div>
-
-    <div style="margin-top:10px;margin-bottom:14px;padding:12px 14px;border-radius:12px;background:rgba(255,157,197,.1);border:1px solid rgba(255,157,197,.28);font-size:13px;line-height:1.6;">
-      <strong>💳 입금 계좌 안내</strong><br>
-      SC제일은행 <strong id="acctNum" style="user-select:text;-webkit-user-select:text;">3772-0459-398</strong> (예금주: 박상민) <button type="button" class="acct-copy-btn" id="copyAcctBtn">계좌 복사</button><br>
-      <span style="color:var(--ink-sub);font-size:12px;">※ 입금 완료하시면 카카오톡 채널에 <strong>'입금완료'</strong>라고 적어주시면 감사하겠습니다!</span>
-    </div>
-
-    <div class="form-grid">
-      <input class="input-box" id="buyerName" placeholder="받는 분 성함 (필수)" required>
-      <input class="input-box" id="buyerTel" placeholder="연락처 (필수)" required>
-      <input class="input-box" id="buyerAddr" placeholder="배송지 주소 + 동호수 (필수)" required>
-      <input class="input-box" id="buyerDepositor" placeholder="입금자명 (받는 분과 다를 경우만 입력)">
-      <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
-    </div>
-
-    <button class="btn-copy" id="copyBtn" disabled>📋 주문서 양식 만들기</button>
-    <pre id="orderPreview" style="display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-family:inherit;font-size:13px;white-space:pre-wrap;user-select:text;-webkit-user-select:text;"></pre>
-    <div class="copy-toast" id="copyToast"></div>
-    <a id="kakaoSendBtn" href="https://pf.kakao.com/_XSgxmX/chat" style="display:none;margin-top:10px;width:100%;padding:14px;border-radius:14px;background:#FEE500;color:#191919;font-size:15px;font-weight:800;text-align:center;text-decoration:none;">💬 복사한 주문서 카톡으로 바로 보내기</a>
-  </section>
-
+<main class="menu" id="menu">
   <div class="sec-head">
-    <h2>❄️ 맛있게 먹는 법 & 배송 안내</h2>
-    <span>필독 사항</span>
+    <h2>🍡 도로시떡집 메뉴</h2>
+    <span>마음에 드는 떡을 골라 담아보세요</span>
   </div>
 
-  <section class="guide-grid">
-    <div class="guide-card">
-      <h3>🍽️ 해동 & 보관 꿀팁</h3>
+  <div class="tabs-wrap">
+    <div class="tabs" id="catTabs" role="tablist" aria-label="카테고리"></div>
+  </div>
+
+  <div class="toolbar">
+    <span class="result-count" id="resultCount"></span>
+    <select class="sort-select" id="sortSelect" aria-label="정렬">
+      <option value="reco">추천순</option>
+      <option value="priceAsc">낮은 가격순</option>
+      <option value="priceDesc">높은 가격순</option>
+    </select>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<section class="guide" id="guide">
+  <div class="sec-head">
+    <h2>❄️ 맛있게 먹는 법 &amp; 배송 안내</h2>
+    <span>꼭 읽어주세요</span>
+  </div>
+  <div class="guide-grid">
+    <div class="g-card">
+      <h3>🍽️ 해동 &amp; 보관 꿀팁</h3>
       <ul>
         <li><strong>보관방법:</strong> 수령 즉시 -18℃ 이하 냉동 보관</li>
         <li><strong>자연해동:</strong> 실온 20~30분 해동 시 겉은 쫀득, 속은 부드러운 생크림 식감!</li>
         <li><strong>아이스모찌:</strong> 실온 10분 살짝 덜 녹았을 때 찹쌀아이스 느낌으로 시원하게!</li>
       </ul>
     </div>
-    <div class="guide-card">
+    <div class="g-card">
       <h3>🚚 배송 및 포장 안내</h3>
       <ul>
         <li><strong>당일발송:</strong> 평일 오후 3시 이전 주문 건 당일 출고</li>
@@ -781,7 +588,7 @@
         <li><strong>배송불가:</strong> 신선도 유지를 위해 제주 및 도서산간 지역 배송 불가</li>
       </ul>
     </div>
-    <div class="guide-card">
+    <div class="g-card">
       <h3>🍰 허니케이크 보관 꿀팁</h3>
       <ul>
         <li><strong>보관방법:</strong> 수령 후 냉장(0~10℃) 보관 · 최대 6개월 (개봉 후에는 빠르게 섭취)</li>
@@ -789,80 +596,168 @@
         <li><strong>알레르기:</strong> 호두클래식 — 밀·우유·계란·호두 함유 / 코코아 — 밀·우유·계란 함유</li>
       </ul>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
 <footer>
-  상호: 도로시 (도로시떡집) · 사업자등록번호: 716-18-02466 · 문의: 010-6461-3714<br>
-  경기도 의정부시 · © 2026 도로시떡집
+  <div class="foot-in">
+    <div class="foot-brand"><img src="img/logo-retro.png" alt="도로시떡집"><span>도로시떡집</span></div>
+    <div class="foot-links">
+      <a class="foot-link" href="https://smartstore.naver.com/dorothyt" target="_blank" rel="noopener">🛒 네이버 스마트스토어</a>
+      <a class="foot-link" href="https://www.youtube.com/@%EB%8F%84%EB%A1%9C%EC%8B%9C%EB%96%A1%EC%A7%91" target="_blank" rel="noopener">▶️ 유튜브 @도로시떡집</a>
+      <a class="foot-link" href="https://www.instagram.com/dorothy_ricecake/" target="_blank" rel="noopener">📸 인스타그램</a>
+      <a class="foot-link" href="https://www.tiktok.com/@dorothy_ricecake" target="_blank" rel="noopener">🎵 틱톡</a>
+      <a class="foot-link kakao" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 카카오톡 채널</a>
+    </div>
+    <div class="foot-info">
+      상호 <b>도로시</b> (도로시떡집) · 대표 <b>박상민</b> · 사업자등록번호 <b>716-18-02466</b><br>
+      경기도 의정부시 경의로145번길 4 지하 1층 · 고객센터 <a href="tel:010-6461-3714" style="color:inherit;font-weight:700;">010-6461-3714</a><br>
+      © 2026 도로시떡집
+    </div>
+  </div>
 </footer>
 
-<div class="float-bar">
-  <div class="float-info">
-    담은 수량 <strong id="floatPacks">0팩</strong> · <span id="floatTotal">0원</span>
+<div class="float-bar" id="floatBar">
+  <div class="float-in">
+    <div class="fb-info">
+      <span class="fb-line">장바구니 (<b id="fbCount">0</b>) · <span id="fbPacks">0팩</span></span>
+      <strong id="fbTotal">0원</strong>
+    </div>
+    <button type="button" class="fb-btn" id="fbOpen">장바구니 보기</button>
   </div>
-  <a class="float-btn" href="#orderSection">주문서 보기 ↓</a>
 </div>
 
+<!-- 상품 상세 모달 -->
+<div class="modal" id="itemModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="dName">
+    <button type="button" class="modal-close" data-close-modal aria-label="상세 닫기">✕</button>
+    <div class="detail-scroll" id="detailScroll">
+      <div class="d-hero" id="dHero"></div>
+      <div class="d-info">
+        <h2 class="d-name" id="dName"></h2>
+        <p class="d-desc" id="dDesc"></p>
+        <div class="d-price-row"><span class="d-price" id="dPrice"></span><span class="d-unit" id="dUnit"></span></div>
+        <div class="d-chips">
+          <span class="d-chip">🚚 39,000원↑ 무료배송</span>
+          <span class="d-chip berry">🎁 49,000원↑ 1팩 증정</span>
+          <span class="d-chip">⏰ 평일 3시 이전 당일출고</span>
+        </div>
+        <div class="d-tip" id="dTip"></div>
+        <div id="dSoldout"></div>
+      </div>
+      <div class="d-pages" id="dPages"></div>
+    </div>
+    <div class="d-bar">
+      <div class="d-qty">
+        <button type="button" id="dMinus" aria-label="수량 빼기">−</button>
+        <span id="dQty">1</span>
+        <button type="button" id="dPlus" aria-label="수량 더하기">+</button>
+      </div>
+      <button type="button" class="d-add" id="dAdd">장바구니 담기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 장바구니 / 주문서 드로어 -->
+<div class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-cart></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head">
+      <h2 id="cartTitle">🛒 장바구니<span class="drawer-count" id="cartHeadCount"></span></h2>
+      <button type="button" class="drawer-close" data-close-cart aria-label="장바구니 닫기">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody">
+      <div class="benefit-box">
+        <div class="benefit-text" id="benefitText">원하는 메뉴를 담아보세요! (39,000원 이상 무료배송)</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="cart-head">
+        <strong>담은 품목</strong>
+        <span id="cartCount">0팩</span>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="summary-rows">
+        <div class="sum-row"><span>선택한 떡</span><span id="sumPacks">0팩 (0원)</span></div>
+        <div class="sum-row"><span>배송비</span><span id="sumShip">0원</span></div>
+        <div class="sum-row gift-row" id="giftRow">
+          <div class="gift-top">
+            <span>🎁 49,000원 이상 증정 (택1)</span>
+            <span id="giftPickedLabel">피스타치오 크림떡 1팩 (무료)</span>
+          </div>
+          <div class="gift-picker" id="giftPicker">
+            <button type="button" class="gift-opt active" data-gift="피스타치오 크림떡 1팩">피스타치오 크림떡 1팩</button>
+            <button type="button" class="gift-opt" data-gift="1965 떡볶이(3인분) 1팩">1965 떡볶이(3인분) 1팩</button>
+          </div>
+        </div>
+        <div class="sum-row total"><span>예상 결제금액</span><span id="sumTotal">0원</span></div>
+      </div>
+
+      <div class="acct-box">
+        <strong>💳 입금 계좌 안내</strong><br>
+        SC제일은행 <span class="acct-num" id="acctNum">3772-0459-398</span> (예금주: 박상민)
+        <button type="button" class="acct-copy-btn" id="copyAcctBtn">계좌 복사</button>
+        <span class="acct-note">※ 입금 완료하시면 카카오톡 채널에 <strong>'입금완료'</strong>라고 적어주시면 감사하겠습니다!</span>
+      </div>
+
+      <div class="form-title">📝 주문자 정보 <button type="button" class="reset-link" id="resetBtn" style="margin-left:auto;">전체 비우기</button></div>
+      <div class="form-grid">
+        <input class="input-box" id="buyerName" placeholder="받는 분 성함 (필수)" autocomplete="name" required>
+        <input class="input-box" id="buyerTel" placeholder="연락처 (필수)" inputmode="tel" autocomplete="tel" required>
+        <input class="input-box" id="buyerAddr" placeholder="배송지 주소 + 동호수 (필수)" autocomplete="street-address" required>
+        <input class="input-box" id="buyerDepositor" placeholder="입금자명 (받는 분과 다를 경우만 입력)">
+        <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
+      </div>
+
+      <button type="button" class="btn-copy" id="copyBtn" disabled>📋 주문서 양식 만들기</button>
+      <pre class="order-preview" id="orderPreview"></pre>
+      <div class="copy-toast" id="copyToast"></div>
+      <a class="kakao-btn" id="kakaoSendBtn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 복사한 주문서 카톡으로 바로 보내기</a>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const ITEMS = [
-  // 1. 크림떡 (6)
-  { id: 'pistachio', cat: 'cream', name: '피스타치오 크림떡 (8알)', price: 9900, img: 'img/pistachio.jpg', badge: 'BEST', hot: true, desc: '고소한 피스타치오 크림이 듬뿍! 49,000원 이상 구매 시 1팩 무료 증정' },
-  { id: 'dubai', cat: 'cream', name: '두바이 찹쌀떡 (8알)', price: 11900, img: 'img/dubai.jpg', badge: '인기폭발', hot: true, desc: '바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합' },
-  { id: 'greekyogurt', cat: 'cream', name: '그릭요거떡 (8알)', price: 10900, img: 'img/greekyogurt.jpg', badge: '상큼', hot: false, desc: '꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트' },
-  { id: 'chocostrawberry', cat: 'cream', name: '초코+딸기 크림떡 (8알)', price: 9900, img: 'img/chocostrawberry.jpg', badge: '4알+4알', hot: false, soldout: true, desc: '진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합' },
-  { id: 'cheese', cat: 'cream', name: '치즈 크림떡 (8알)', price: 9900, img: 'img/cheese.jpg', badge: '단짠고소', hot: false, desc: '진하고 부드러운 크림치즈 풍미가 입안 가득' },
-  { id: 'crunchpig', cat: 'cream', name: '크런치돼지 크림떡 (8알)', price: 9900, img: 'img/crunchpig.jpg', badge: '바삭달콤', hot: false, desc: '초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛' },
+const MODE = "web";
+const ITEMS = [{"id": "pistachio", "cat": "cream", "name": "피스타치오 크림떡 (8알)", "price": 9900, "img": "img/pistachio.jpg", "badge": "BEST", "hot": true, "desc": "고소한 피스타치오 크림이 듬뿍! 49,000원 이상 구매 시 1팩 무료 증정"}, {"id": "dubai", "cat": "cream", "name": "두바이 찹쌀떡 (8알)", "price": 11900, "img": "img/dubai.jpg", "badge": "인기폭발", "hot": true, "desc": "바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합"}, {"id": "greekyogurt", "cat": "cream", "name": "그릭요거떡 (8알)", "price": 10900, "img": "img/greekyogurt.jpg", "badge": "상큼", "hot": false, "desc": "꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트"}, {"id": "chocostrawberry", "cat": "cream", "name": "초코+딸기 크림떡 (8알)", "price": 9900, "img": "img/chocostrawberry.jpg", "badge": "4알+4알", "hot": false, "soldout": true, "desc": "진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합"}, {"id": "cheese", "cat": "cream", "name": "치즈 크림떡 (8알)", "price": 9900, "img": "img/cheese.jpg", "badge": "단짠고소", "hot": false, "desc": "진하고 부드러운 크림치즈 풍미가 입안 가득"}, {"id": "crunchpig", "cat": "cream", "name": "크런치돼지 크림떡 (8알)", "price": 9900, "img": "img/crunchpig.jpg", "badge": "바삭달콤", "hot": false, "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛"}, {"id": "marlenka_walnut", "cat": "honey", "name": "말렌카 허니케이크 호두클래식 (100g)", "price": 4900, "img": "img/marlenka_walnut.jpg", "badge": "시그니처", "hot": true, "desc": "체코 정통 꿀케이크 · 달콤한 꿀 시트와 고소한 호두 토핑 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란, 호두 함유)"}, {"id": "marlenka_cocoa", "cat": "honey", "name": "말렌카 허니케이크 코코아 (100g)", "price": 4900, "img": "img/marlenka_cocoa.jpg", "badge": "코코아", "hot": false, "desc": "체코 정통 꿀케이크 · 진한 코코아 크림과 촉촉한 꿀 시트 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란 함유)"}, {"id": "tteokguk_set", "cat": "tteokguk", "name": "도로시 한우곰탕 떡만둣국 세트", "price": 19900, "img": "img/tteokguk_set.jpg", "badge": "세트할인", "hot": true, "desc": "이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분"}, {"id": "mandu_ibuk", "cat": "tteokguk", "name": "이북식만두 (650g)", "price": 10900, "img": "img/mandu_ibuk.jpg", "badge": "속이꽉찬", "hot": true, "desc": "큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)"}, {"id": "tteokguk_rice", "cat": "tteokguk", "name": "일반미 쌀떡국떡 (700g)", "price": 3900, "img": "img/tteokguk_rice.jpg", "badge": "국내산쌀", "hot": false, "desc": "쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g"}, {"id": "gomtang_1965", "cat": "tteokguk", "name": "1965 한우곰탕 (400g)", "price": 3900, "img": "img/gomtang_1965.jpg", "badge": "무첨가·진한국물", "hot": false, "desc": "기름제거 99% · 소금·첨가물 0% 깔끔하고 진한 한우 사골 곰탕 1팩 (400g)"}, {"id": "nurungji_sweet", "cat": "nurungji", "name": "스위트 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_sweet.jpg", "badge": "인기", "hot": true, "desc": "달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러"}, {"id": "nurungji_nosugar", "cat": "nurungji", "name": "무가당 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_nosugar.jpg", "badge": "담백", "hot": false, "desc": "설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛"}, {"id": "nurungji_churros", "cat": "nurungji", "name": "츄러스 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_churros.jpg", "badge": "시나몬", "hot": false, "desc": "은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식"}, {"id": "nurungji_soy", "cat": "nurungji", "name": "달콤간장 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_soy.jpg", "badge": "단짠", "hot": false, "desc": "감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고"}, {"id": "tteokbokki", "cat": "tteokbokki", "name": "떡담 1965 떡볶이 (600g)", "price": 4900, "img": "img/tteokbokki.jpg", "badge": "즉석조리", "hot": true, "desc": "쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이"}, {"id": "gift4", "cat": "gift", "name": "고급 답례떡 4구 (40g×4알)", "price": 5500, "img": "img/gift4.jpg", "badge": "답례인기", "hot": true, "soldout": true, "soldoutLabel": "5일전 예약시 가능!", "desc": "정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!"}, {"id": "gift12", "cat": "gift", "name": "12구 찹쌀떡 선물세트", "price": 14900, "img": "img/gift12.jpg", "badge": "베스트선물", "hot": true, "soldout": true, "soldoutLabel": "5일전 예약시 가능!", "desc": "다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스"}, {"id": "gift20", "cat": "gift", "name": "고급 답례떡 20구 (40g×20알)", "price": 26900, "img": "img/gift20.jpg", "badge": "프리미엄", "hot": false, "soldout": true, "soldoutLabel": "5일전 예약시 가능!", "desc": "격식 있는 자리에 어울리는 품격 있는 20구 선물세트"}, {"id": "oldmochi", "cat": "trad", "name": "옛날찹쌀떡 (40g×10알)", "price": 4900, "img": "img/oldmochi.jpg", "badge": "가성비", "hot": true, "desc": "달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡"}, {"id": "ssukbean", "cat": "trad", "name": "쑥콩떡 (40g×10알)", "price": 5500, "img": "img/ssukbean.jpg", "badge": "향긋", "hot": false, "desc": "진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡"}, {"id": "injeolmi_kong", "cat": "trad", "name": "콩고물 인절미 (200g)", "price": 5500, "img": "img/injeolmi.jpg", "badge": "고소", "hot": false, "desc": "볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미"}, {"id": "pumpkin_inj", "cat": "trad", "name": "얇은피 호박인절미 (150g)", "price": 5900, "img": "img/pumpkin_inj.jpg", "badge": "인기", "hot": true, "desc": "달콤한 카스테라 고물과 단호박 풍미가 어우러진 얇은피 인절미"}, {"id": "pumpkin_mochi", "cat": "trad", "name": "호박 찹쌀떡 (50g×8알)", "price": 8900, "img": "img/pumpkin_mochi.jpg", "badge": "은은한달콤", "hot": false, "desc": "달콤하고 은은한 호박 풍미의 쫀득한 찹쌀떡"}, {"id": "ssuk_mochi", "cat": "trad", "name": "쑥 찹쌀떡 (400g/8알)", "price": 8900, "img": "img/ssuk_mochi.jpg", "badge": "진한쑥향", "hot": false, "desc": "향긋한 쑥 반죽과 달콤한 앙금이 꽉 찬 쑥찹쌀떡"}, {"id": "baram", "cat": "trad", "name": "바람떡 (500g)", "price": 4900, "img": "img/baram.jpg", "badge": "간식추천", "hot": false, "desc": "반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡"}, {"id": "jeolpyeon", "cat": "trad", "name": "절편 (500g)", "price": 4900, "img": "img/jeolpyeon.jpg", "badge": "구워먹어도", "hot": false, "desc": "참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편"}, {"id": "angum_garae", "cat": "trad", "name": "앙금가래떡 (500g)", "price": 4900, "img": "img/angum_garae.jpg", "badge": "달콤쫄깃", "hot": false, "desc": "가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡"}, {"id": "bangul", "cat": "trad", "name": "한입방울떡 (500g)", "price": 4900, "img": "img/bangul.jpg", "badge": "아이간식", "hot": false, "desc": "한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡"}, {"id": "ssukchal", "cat": "trad", "name": "쑥찰떡 (40g×10알)", "price": 9900, "img": "img/ssukchal.jpg", "badge": "찰진식감", "hot": false, "desc": "치대어 만들어 더욱 찰지고 향긋한 쑥찰떡"}, {"id": "susu", "cat": "trad", "name": "수수팥떡 (20g×24알)", "price": 8900, "img": "img/susu.jpg", "badge": "아이생일", "hot": false, "desc": "고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡"}, {"id": "ssukbeomuri", "cat": "trad", "name": "쑥버무리 (400g/8개입)", "price": 6900, "img": "img/ssukbeomuri.jpg", "badge": "포슬포슬", "hot": false, "desc": "향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리"}, {"id": "bag_m", "cat": "bag", "name": "보냉쇼핑백 (중)", "price": 700, "img": "img/bag_m.jpg", "badge": "26×13×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 중형"}, {"id": "bag_l", "cat": "bag", "name": "보냉쇼핑백 (대)", "price": 1000, "img": "img/bag_l.jpg", "badge": "27×18×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 대형"}];
+const DETAIL = {"pistachio": ["detail/pistachio/01.webp", "detail/pistachio/02.webp", "detail/pistachio/03.webp", "detail/pistachio/04.webp", "detail/pistachio/05.webp", "detail/pistachio/06.webp", "detail/pistachio/07.webp", "detail/pistachio/08.webp", "detail/pistachio/09.webp", "detail/pistachio/10.webp", "detail/pistachio/11.webp"], "dubai": ["detail/dubai/01.webp", "detail/dubai/02.webp", "detail/dubai/03.webp", "detail/dubai/04.webp", "detail/dubai/05.webp", "detail/dubai/06.webp", "detail/dubai/07.webp", "detail/dubai/08.webp", "detail/dubai/09.webp", "detail/dubai/10.webp", "detail/dubai/11.webp"], "greekyogurt": ["detail/greekyogurt/01.webp", "detail/greekyogurt/02.webp", "detail/greekyogurt/03.webp", "detail/greekyogurt/04.webp", "detail/greekyogurt/05.webp", "detail/greekyogurt/06.webp", "detail/greekyogurt/07.webp", "detail/greekyogurt/08.webp", "detail/greekyogurt/09.webp", "detail/greekyogurt/10.webp", "detail/greekyogurt/11.webp"], "chocostrawberry": ["detail/chocostrawberry/01.webp", "detail/chocostrawberry/02.webp", "detail/chocostrawberry/03.webp", "detail/chocostrawberry/04.webp", "detail/chocostrawberry/05.webp", "detail/chocostrawberry/06.webp", "detail/chocostrawberry/07.webp", "detail/chocostrawberry/08.webp", "detail/chocostrawberry/09.webp", "detail/chocostrawberry/10.webp", "detail/chocostrawberry/11.webp"], "cheese": ["detail/cheese/01.webp", "detail/cheese/02.webp", "detail/cheese/03.webp", "detail/cheese/04.webp", "detail/cheese/05.webp", "detail/cheese/06.webp", "detail/cheese/07.webp", "detail/cheese/08.webp", "detail/cheese/09.webp", "detail/cheese/10.webp", "detail/cheese/11.webp"], "crunchpig": ["detail/crunchpig/01.webp", "detail/crunchpig/02.webp", "detail/crunchpig/03.webp", "detail/crunchpig/04.webp", "detail/crunchpig/05.webp", "detail/crunchpig/06.webp", "detail/crunchpig/07.webp", "detail/crunchpig/08.webp", "detail/crunchpig/09.webp", "detail/crunchpig/10.webp", "detail/crunchpig/11.webp"], "tteokguk_set": ["detail/tteokguk_set/01.webp", "detail/tteokguk_set/02.webp", "detail/tteokguk_set/03.webp", "detail/tteokguk_set/04.webp", "detail/tteokguk_set/05.webp", "detail/tteokguk_set/06.webp", "detail/tteokguk_set/07.webp", "detail/tteokguk_set/08.webp", "detail/tteokguk_set/09.webp", "detail/tteokguk_set/10.webp", "detail/tteokguk_set/11.webp"], "mandu_ibuk": ["detail/mandu_ibuk/01.webp", "detail/mandu_ibuk/02.webp", "detail/mandu_ibuk/03.webp", "detail/mandu_ibuk/04.webp", "detail/mandu_ibuk/05.webp", "detail/mandu_ibuk/06.webp", "detail/mandu_ibuk/07.webp", "detail/mandu_ibuk/08.webp", "detail/mandu_ibuk/09.webp", "detail/mandu_ibuk/10.webp", "detail/mandu_ibuk/11.webp"], "tteokguk_rice": ["detail/tteokguk_rice/01.webp", "detail/tteokguk_rice/02.webp", "detail/tteokguk_rice/03.webp", "detail/tteokguk_rice/04.webp", "detail/tteokguk_rice/05.webp", "detail/tteokguk_rice/06.webp", "detail/tteokguk_rice/07.webp", "detail/tteokguk_rice/08.webp", "detail/tteokguk_rice/09.webp", "detail/tteokguk_rice/10.webp", "detail/tteokguk_rice/11.webp"], "gomtang_1965": ["detail/gomtang_1965/01.webp", "detail/gomtang_1965/02.webp", "detail/gomtang_1965/03.webp", "detail/gomtang_1965/04.webp", "detail/gomtang_1965/05.webp", "detail/gomtang_1965/06.webp", "detail/gomtang_1965/07.webp", "detail/gomtang_1965/08.webp", "detail/gomtang_1965/09.webp", "detail/gomtang_1965/10.webp", "detail/gomtang_1965/11.webp"], "nurungji_sweet": ["detail/nurungji_sweet/01.webp", "detail/nurungji_sweet/02.webp", "detail/nurungji_sweet/03.webp", "detail/nurungji_sweet/04.webp", "detail/nurungji_sweet/05.webp", "detail/nurungji_sweet/06.webp", "detail/nurungji_sweet/07.webp", "detail/nurungji_sweet/08.webp", "detail/nurungji_sweet/09.webp", "detail/nurungji_sweet/10.webp", "detail/nurungji_sweet/11.webp"], "nurungji_nosugar": ["detail/nurungji_nosugar/01.webp", "detail/nurungji_nosugar/02.webp", "detail/nurungji_nosugar/03.webp", "detail/nurungji_nosugar/04.webp", "detail/nurungji_nosugar/05.webp", "detail/nurungji_nosugar/06.webp", "detail/nurungji_nosugar/07.webp", "detail/nurungji_nosugar/08.webp", "detail/nurungji_nosugar/09.webp", "detail/nurungji_nosugar/10.webp", "detail/nurungji_nosugar/11.webp"], "nurungji_churros": ["detail/nurungji_churros/01.webp", "detail/nurungji_churros/02.webp", "detail/nurungji_churros/03.webp", "detail/nurungji_churros/04.webp", "detail/nurungji_churros/05.webp", "detail/nurungji_churros/06.webp", "detail/nurungji_churros/07.webp", "detail/nurungji_churros/08.webp", "detail/nurungji_churros/09.webp", "detail/nurungji_churros/10.webp", "detail/nurungji_churros/11.webp"], "nurungji_soy": ["detail/nurungji_soy/01.webp", "detail/nurungji_soy/02.webp", "detail/nurungji_soy/03.webp", "detail/nurungji_soy/04.webp", "detail/nurungji_soy/05.webp", "detail/nurungji_soy/06.webp", "detail/nurungji_soy/07.webp", "detail/nurungji_soy/08.webp", "detail/nurungji_soy/09.webp", "detail/nurungji_soy/10.webp", "detail/nurungji_soy/11.webp"], "tteokbokki": ["detail/tteokbokki/01.webp", "detail/tteokbokki/02.webp", "detail/tteokbokki/03.webp", "detail/tteokbokki/04.webp", "detail/tteokbokki/05.webp", "detail/tteokbokki/06.webp", "detail/tteokbokki/07.webp", "detail/tteokbokki/08.webp", "detail/tteokbokki/09.webp", "detail/tteokbokki/10.webp", "detail/tteokbokki/11.webp"], "gift4": ["detail/gift4/01.webp", "detail/gift4/02.webp", "detail/gift4/03.webp", "detail/gift4/04.webp", "detail/gift4/05.webp", "detail/gift4/06.webp", "detail/gift4/07.webp", "detail/gift4/08.webp", "detail/gift4/09.webp", "detail/gift4/10.webp", "detail/gift4/11.webp"], "gift12": ["detail/gift12/01.webp", "detail/gift12/02.webp", "detail/gift12/03.webp", "detail/gift12/04.webp", "detail/gift12/05.webp", "detail/gift12/06.webp", "detail/gift12/07.webp", "detail/gift12/08.webp", "detail/gift12/09.webp", "detail/gift12/10.webp", "detail/gift12/11.webp"], "gift20": ["detail/gift20/01.webp", "detail/gift20/02.webp", "detail/gift20/03.webp", "detail/gift20/04.webp", "detail/gift20/05.webp", "detail/gift20/06.webp", "detail/gift20/07.webp", "detail/gift20/08.webp", "detail/gift20/09.webp", "detail/gift20/10.webp", "detail/gift20/11.webp"], "bag_m": ["detail/bag_m/01.webp", "detail/bag_m/02.webp", "detail/bag_m/03.webp", "detail/bag_m/04.webp", "detail/bag_m/05.webp", "detail/bag_m/06.webp"], "bag_l": ["detail/bag_l/01.webp", "detail/bag_l/02.webp", "detail/bag_l/03.webp", "detail/bag_l/04.webp", "detail/bag_l/05.webp", "detail/bag_l/06.webp"], "oldmochi": ["detail/oldmochi/01.webp", "detail/oldmochi/02.webp", "detail/oldmochi/03.webp", "detail/oldmochi/04.webp", "detail/oldmochi/05.webp", "detail/oldmochi/06.webp", "detail/oldmochi/07.webp", "detail/oldmochi/08.webp", "detail/oldmochi/09.webp", "detail/oldmochi/10.webp", "detail/oldmochi/11.webp"], "ssukbean": ["detail/ssukbean/01.webp", "detail/ssukbean/02.webp", "detail/ssukbean/03.webp", "detail/ssukbean/04.webp", "detail/ssukbean/05.webp", "detail/ssukbean/06.webp", "detail/ssukbean/07.webp", "detail/ssukbean/08.webp", "detail/ssukbean/09.webp", "detail/ssukbean/10.webp", "detail/ssukbean/11.webp"], "injeolmi_kong": ["detail/injeolmi_kong/01.webp", "detail/injeolmi_kong/02.webp", "detail/injeolmi_kong/03.webp", "detail/injeolmi_kong/04.webp", "detail/injeolmi_kong/05.webp", "detail/injeolmi_kong/06.webp", "detail/injeolmi_kong/07.webp", "detail/injeolmi_kong/08.webp", "detail/injeolmi_kong/09.webp", "detail/injeolmi_kong/10.webp", "detail/injeolmi_kong/11.webp"], "pumpkin_inj": ["detail/pumpkin_inj/01.webp", "detail/pumpkin_inj/02.webp", "detail/pumpkin_inj/03.webp", "detail/pumpkin_inj/04.webp", "detail/pumpkin_inj/05.webp", "detail/pumpkin_inj/06.webp", "detail/pumpkin_inj/07.webp", "detail/pumpkin_inj/08.webp", "detail/pumpkin_inj/09.webp", "detail/pumpkin_inj/10.webp", "detail/pumpkin_inj/11.webp"], "pumpkin_mochi": ["detail/pumpkin_mochi/01.webp", "detail/pumpkin_mochi/02.webp", "detail/pumpkin_mochi/03.webp", "detail/pumpkin_mochi/04.webp", "detail/pumpkin_mochi/05.webp", "detail/pumpkin_mochi/06.webp", "detail/pumpkin_mochi/07.webp", "detail/pumpkin_mochi/08.webp", "detail/pumpkin_mochi/09.webp", "detail/pumpkin_mochi/10.webp", "detail/pumpkin_mochi/11.webp"], "ssuk_mochi": ["detail/ssuk_mochi/01.webp", "detail/ssuk_mochi/02.webp", "detail/ssuk_mochi/03.webp", "detail/ssuk_mochi/04.webp", "detail/ssuk_mochi/05.webp", "detail/ssuk_mochi/06.webp", "detail/ssuk_mochi/07.webp", "detail/ssuk_mochi/08.webp", "detail/ssuk_mochi/09.webp", "detail/ssuk_mochi/10.webp", "detail/ssuk_mochi/11.webp"], "baram": ["detail/baram/01.webp", "detail/baram/02.webp", "detail/baram/03.webp", "detail/baram/04.webp", "detail/baram/05.webp", "detail/baram/06.webp", "detail/baram/07.webp", "detail/baram/08.webp", "detail/baram/09.webp", "detail/baram/10.webp", "detail/baram/11.webp"], "jeolpyeon": ["detail/jeolpyeon/01.webp", "detail/jeolpyeon/02.webp", "detail/jeolpyeon/03.webp", "detail/jeolpyeon/04.webp", "detail/jeolpyeon/05.webp", "detail/jeolpyeon/06.webp", "detail/jeolpyeon/07.webp", "detail/jeolpyeon/08.webp", "detail/jeolpyeon/09.webp", "detail/jeolpyeon/10.webp", "detail/jeolpyeon/11.webp"], "angum_garae": ["detail/angum_garae/01.webp", "detail/angum_garae/02.webp", "detail/angum_garae/03.webp", "detail/angum_garae/04.webp", "detail/angum_garae/05.webp", "detail/angum_garae/06.webp", "detail/angum_garae/07.webp", "detail/angum_garae/08.webp", "detail/angum_garae/09.webp", "detail/angum_garae/10.webp", "detail/angum_garae/11.webp"], "bangul": ["detail/bangul/01.webp", "detail/bangul/02.webp", "detail/bangul/03.webp", "detail/bangul/04.webp", "detail/bangul/05.webp", "detail/bangul/06.webp", "detail/bangul/07.webp", "detail/bangul/08.webp", "detail/bangul/09.webp", "detail/bangul/10.webp", "detail/bangul/11.webp"], "ssukchal": ["detail/ssukchal/01.webp", "detail/ssukchal/02.webp", "detail/ssukchal/03.webp", "detail/ssukchal/04.webp", "detail/ssukchal/05.webp", "detail/ssukchal/06.webp", "detail/ssukchal/07.webp", "detail/ssukchal/08.webp", "detail/ssukchal/09.webp", "detail/ssukchal/10.webp", "detail/ssukchal/11.webp"], "susu": ["detail/susu/01.webp", "detail/susu/02.webp", "detail/susu/03.webp", "detail/susu/04.webp", "detail/susu/05.webp", "detail/susu/06.webp", "detail/susu/07.webp", "detail/susu/08.webp", "detail/susu/09.webp", "detail/susu/10.webp", "detail/susu/11.webp"], "ssukbeomuri": ["detail/ssukbeomuri/01.webp", "detail/ssukbeomuri/02.webp", "detail/ssukbeomuri/03.webp", "detail/ssukbeomuri/04.webp", "detail/ssukbeomuri/05.webp", "detail/ssukbeomuri/06.webp", "detail/ssukbeomuri/07.webp", "detail/ssukbeomuri/08.webp", "detail/ssukbeomuri/09.webp", "detail/ssukbeomuri/10.webp", "detail/ssukbeomuri/11.webp"]};
 
-  // 2. 허니케이크 (2)
-  { id: 'marlenka_walnut', cat: 'honey', name: '말렌카 허니케이크 호두클래식 (100g)', price: 4900, img: 'img/marlenka_walnut.jpg', badge: '시그니처', hot: true, desc: '체코 정통 꿀케이크 · 달콤한 꿀 시트와 고소한 호두 토핑 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란, 호두 함유)' },
-  { id: 'marlenka_cocoa', cat: 'honey', name: '말렌카 허니케이크 코코아 (100g)', price: 4900, img: 'img/marlenka_cocoa.jpg', badge: '코코아', hot: false, desc: '체코 정통 꿀케이크 · 진한 코코아 크림과 촉촉한 꿀 시트 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란 함유)' },
-
-  // 3. 떡국세트·단품 (4)
-  { id: 'tteokguk_set', cat: 'tteokguk', name: '도로시 한우곰탕 떡만둣국 세트', price: 19900, img: 'img/tteokguk_set.jpg', badge: '세트할인', hot: true, desc: '이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분' },
-  { id: 'mandu_ibuk', cat: 'tteokguk', name: '이북식만두 (650g)', price: 10900, img: 'img/mandu_ibuk.jpg', badge: '속이꽉찬', hot: true, desc: '큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)' },
-  { id: 'tteokguk_rice', cat: 'tteokguk', name: '일반미 쌀떡국떡 (700g)', price: 3900, img: 'img/tteokguk_rice.jpg', badge: '국내산쌀', hot: false, desc: '쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g' },
-  { id: 'gomtang_1965', cat: 'tteokguk', name: '1965 한우곰탕 (400g)', price: 3900, img: 'img/gomtang_1965.jpg', badge: '무첨가·진한국물', hot: false, desc: '기름제거 99% · 소금·첨가물 0% 깔끔하고 진한 한우 사골 곰탕 1팩 (400g)' },
-
-  // 3. 찹쌀누룽지 (4)
-  { id: 'nurungji_sweet', cat: 'nurungji', name: '스위트 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_sweet.jpg', badge: '인기', hot: true, desc: '달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러' },
-  { id: 'nurungji_nosugar', cat: 'nurungji', name: '무가당 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_nosugar.jpg', badge: '담백', hot: false, desc: '설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛' },
-  { id: 'nurungji_churros', cat: 'nurungji', name: '츄러스 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_churros.jpg', badge: '시나몬', hot: false, desc: '은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식' },
-  { id: 'nurungji_soy', cat: 'nurungji', name: '달콤간장 찹쌀누룽지 (300g/12입)', price: 3900, img: 'img/nurungji_soy.jpg', badge: '단짠', hot: false, desc: '감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고' },
-
-  // 3. 떡볶이 (1)
-  { id: 'tteokbokki', cat: 'tteokbokki', name: '떡담 1965 떡볶이 (600g)', price: 4900, img: 'img/tteokbokki.jpg', badge: '즉석조리', hot: true, desc: '쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이' },
-
-  // 4. 답례떡 (3)
-  { id: 'gift4', cat: 'gift', name: '고급 답례떡 4구 (40g×4알)', price: 5500, img: 'img/gift4.jpg', badge: '답례인기', hot: true, desc: '정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!' },
-  { id: 'gift12', cat: 'gift', name: '12구 찹쌀떡 선물세트', price: 14900, img: 'img/gift12.jpg', badge: '베스트선물', hot: true, desc: '다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스' },
-  { id: 'gift20', cat: 'gift', name: '고급 답례떡 20구 (40g×20알)', price: 26900, img: 'img/gift20.jpg', badge: '프리미엄', hot: false, desc: '격식 있는 자리에 어울리는 품격 있는 20구 선물세트' },
-
-  // 5. 전통떡 (13 - 설기류 제외)
-  { id: 'oldmochi', cat: 'trad', name: '옛날찹쌀떡 (40g×10알)', price: 4900, img: 'img/oldmochi.jpg', badge: '가성비', hot: true, desc: '달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡' },
-  { id: 'ssukbean', cat: 'trad', name: '쑥콩떡 (40g×10알)', price: 5500, img: 'img/ssukbean.jpg', badge: '향긋', hot: false, desc: '진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡' },
-  { id: 'injeolmi_kong', cat: 'trad', name: '콩고물 인절미 (200g)', price: 5500, img: 'img/injeolmi.jpg', badge: '고소', hot: false, desc: '볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미' },
-  { id: 'pumpkin_inj', cat: 'trad', name: '얇은피 호박인절미 (150g)', price: 5900, img: 'img/pumpkin_inj.jpg', badge: '인기', hot: true, desc: '달콤한 카스테라 고물과 단호박 풍미가 어우러진 얇은피 인절미' },
-  { id: 'pumpkin_mochi', cat: 'trad', name: '호박 찹쌀떡 (50g×8알)', price: 8900, img: 'img/pumpkin_mochi.jpg', badge: '은은한달콤', hot: false, desc: '달콤하고 은은한 호박 풍미의 쫀득한 찹쌀떡' },
-  { id: 'ssuk_mochi', cat: 'trad', name: '쑥 찹쌀떡 (400g/8알)', price: 8900, img: 'img/ssuk_mochi.jpg', badge: '진한쑥향', hot: false, desc: '향긋한 쑥 반죽과 달콤한 앙금이 꽉 찬 쑥찹쌀떡' },
-  { id: 'baram', cat: 'trad', name: '바람떡 (500g)', price: 4900, img: 'img/baram.jpg', badge: '간식추천', hot: false, desc: '반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡' },
-  { id: 'jeolpyeon', cat: 'trad', name: '절편 (500g)', price: 4900, img: 'img/jeolpyeon.jpg', badge: '구워먹어도', hot: false, desc: '참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편' },
-  { id: 'angum_garae', cat: 'trad', name: '앙금가래떡 (500g)', price: 4900, img: 'img/angum_garae.jpg', badge: '달콤쫄깃', hot: false, desc: '가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡' },
-  { id: 'bangul', cat: 'trad', name: '한입방울떡 (500g)', price: 4900, img: 'img/bangul.jpg', badge: '아이간식', hot: false, desc: '한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡' },
-  { id: 'ssukchal', cat: 'trad', name: '쑥찰떡 (40g×10알)', price: 9900, img: 'img/ssukchal.jpg', badge: '찰진식감', hot: false, desc: '치대어 만들어 더욱 찰지고 향긋한 쑥찰떡' },
-  { id: 'susu', cat: 'trad', name: '수수팥떡 (20g×24알)', price: 8900, img: 'img/susu.jpg', badge: '아이생일', hot: false, desc: '고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡' },
-  { id: 'ssukbeomuri', cat: 'trad', name: '쑥버무리 (400g/8개입)', price: 6900, img: 'img/ssukbeomuri.jpg', badge: '포슬포슬', hot: false, desc: '향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리' },
-
-  // 6. 보냉쇼핑백 (2)
-  { id: 'bag_m', cat: 'bag', name: '보냉쇼핑백 (중)', price: 700, img: 'img/bag_m.jpg', badge: '26×13×28', hot: false, isAddon: true, desc: '부직포 보냉백(안감 보냉) · 중형' },
-  { id: 'bag_l', cat: 'bag', name: '보냉쇼핑백 (대)', price: 1000, img: 'img/bag_l.jpg', badge: '27×18×28', hot: false, isAddon: true, desc: '부직포 보냉백(안감 보냉) · 대형' }
+const CATS = [
+  { id: 'all',       emoji: '✨', label: '전체' },
+  { id: 'cream',     emoji: '🍡', label: '크림떡' },
+  { id: 'honey',     emoji: '🍰', label: '허니케이크' },
+  { id: 'trad',      emoji: '🌾', label: '전통떡' },
+  { id: 'tteokguk',  emoji: '🍲', label: '떡국세트·단품' },
+  { id: 'nurungji',  emoji: '🍘', label: '찹쌀누룽지' },
+  { id: 'gift',      emoji: '🎁', label: '답례떡' },
+  { id: 'tteokbokki',emoji: '🌶️', label: '떡볶이' },
+  { id: 'bag',       emoji: '🧊', label: '보냉쇼핑백' }
 ];
+const GIFT_OPTIONS = ['피스타치오 크림떡 1팩', '1965 떡볶이(3인분) 1팩'];
+const BASE_SHIP = 4000, FREE_SHIP = 39000, GIFT_MIN = 49000;
+const KAKAO_URL = 'https://pf.kakao.com/_XSgxmX/chat';
+const DEFAULT_SOLDOUT_LABEL = '품절 · SOLD OUT';
 
-let currentCat = sessionStorage.getItem('dorothy_cat') || 'cream';
+const ITEM_MAP = {};
+ITEMS.forEach(it => { ITEM_MAP[it.id] = it; });
+
+/* ---------- 상태 ---------- */
+let currentCat = sessionStorage.getItem('dorothy_cat') || 'all';
+if (!CATS.some(c => c.id === currentCat)) currentCat = 'all';
+let query = '';
+let sortMode = 'reco';
+let modalId = null;
+let modalQty = 1;
+let selectedGift = localStorage.getItem('dorothy_gift') || GIFT_OPTIONS[0];
+if (!GIFT_OPTIONS.includes(selectedGift)) selectedGift = GIFT_OPTIONS[0];
+
 const cart = {};
 ITEMS.forEach(it => {
   if (it.soldout) {
-    // 품절 품목은 담겨 있던 수량도 0으로 초기화
     cart[it.id] = 0;
     const saved = localStorage.getItem('dorothy_cart_' + it.id);
     if (saved && saved !== '0') localStorage.setItem('dorothy_cart_' + it.id, '0');
@@ -872,130 +767,22 @@ ITEMS.forEach(it => {
   cart[it.id] = saved ? parseInt(saved, 10) || 0 : 0;
 });
 
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fmt(n) { return n.toLocaleString('ko-KR') + '원'; }
 
-function renderMenu() {
-  const grid = document.getElementById('menuGrid');
-  document.querySelectorAll('.cat-tab').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.cat === currentCat);
-  });
-  const list = ITEMS.filter(it => it.cat === currentCat);
-  grid.innerHTML = list.map(it => it.soldout ? `
-    <article class="item-card soldout" aria-disabled="true">
-      <div class="item-img">
-        <img src="${it.img}" alt="${it.name} (품절)">
-        <div class="soldout-overlay"><span class="soldout-pill">품절 · SOLD OUT</span></div>
-      </div>
-      <div class="item-body">
-        <h3 class="item-name">${it.name}</h3>
-        <p class="item-desc">${it.desc}</p>
-        <div class="item-foot">
-          <span class="item-price">${fmt(it.price)}</span>
-          <div class="qty-ctrl is-disabled" aria-hidden="true">
-            <button type="button" class="qty-btn" disabled>−</button>
-            <span class="qty-val" id="q-${it.id}">0</span>
-            <button type="button" class="qty-btn plus" disabled>+</button>
-          </div>
-        </div>
-        <div class="soldout-note">일시 품절</div>
-      </div>
-    </article>
-  ` : `
-    <article class="item-card">
-      <div class="item-img">
-        <img src="${it.img}" alt="${it.name}">
-        <span class="item-badge ${it.hot ? 'hot' : ''}">${it.badge}</span>
-      </div>
-      <div class="item-body">
-        <h3 class="item-name">${it.name}</h3>
-        <p class="item-desc">${it.desc}</p>
-        <div class="item-foot">
-          <span class="item-price">${fmt(it.price)}</span>
-          <div class="qty-ctrl">
-            <button type="button" class="qty-btn" onclick="chg('${it.id}', -1)">−</button>
-            <span class="qty-val" id="q-${it.id}">${cart[it.id]}</span>
-            <button type="button" class="qty-btn plus" onclick="chg('${it.id}', 1)">+</button>
-          </div>
-        </div>
-      </div>
-    </article>
-  `).join('');
+/* ---------- 토스트 ---------- */
+let toastTimer = null;
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
 }
 
-document.getElementById('catTabs').addEventListener('click', (e) => {
-  const btn = e.target.closest('.cat-tab');
-  if (!btn) return;
-  currentCat = btn.dataset.cat;
-  sessionStorage.setItem('dorothy_cat', currentCat);
-  renderMenu();
-});
-
-window.chg = function(id, delta) {
-  const item = ITEMS.find(it => it.id === id);
-  if (!item || item.soldout) return;
-  cart[id] = Math.max(0, (cart[id] || 0) + delta);
-  localStorage.setItem('dorothy_cart_' + id, String(cart[id]));
-  const el = document.getElementById('q-' + id);
-  if (el) el.textContent = cart[id];
-  updateSummary();
-};
-
-window.removeItem = function(id) {
-  cart[id] = 0;
-  localStorage.setItem('dorothy_cart_' + id, '0');
-  const el = document.getElementById('q-' + id);
-  if (el) el.textContent = '0';
-  updateSummary();
-};
-
-function renderCart(totalQty, foodPacks, subtotal) {
-  const listEl = document.getElementById('cartList');
-  const countEl = document.getElementById('cartCount');
-  const rows = [];
-  ITEMS.forEach(it => {
-    const q = cart[it.id] || 0;
-    if (q > 0 && !it.soldout) {
-      rows.push(`
-        <div class="cart-item">
-          <div class="cart-info">
-            <div class="cart-name">${it.name}</div>
-            <div class="cart-calc">${fmt(it.price)} × ${q} = <b>${fmt(q * it.price)}</b></div>
-          </div>
-          <div class="cart-actions">
-            <div class="qty-ctrl cart-qty">
-              <button type="button" class="qty-btn" aria-label="${it.name} 수량 빼기" onclick="chg('${it.id}', -1)">−</button>
-              <span class="qty-val">${q}</span>
-              <button type="button" class="qty-btn plus" aria-label="${it.name} 수량 더하기" onclick="chg('${it.id}', 1)">+</button>
-            </div>
-            <button type="button" class="cart-del" aria-label="${it.name} 삭제" onclick="removeItem('${it.id}')">✕</button>
-          </div>
-        </div>`);
-    }
-  });
-  if (subtotal >= 49000) {
-    rows.push(`
-      <div class="cart-item gift">
-        <div class="cart-info">
-          <div class="cart-name">🎁 ${selectedGift}</div>
-          <div class="cart-calc">49,000원 이상 증정 · 무료</div>
-        </div>
-      </div>`);
-  }
-  if (rows.length === 0) {
-    listEl.innerHTML = '<div class="cart-empty">아직 담은 떡이 없어요. 위에서 원하는 떡을 담아 주세요.</div>';
-  } else {
-    listEl.innerHTML = rows.join('');
-  }
-  if (totalQty === 0) {
-    countEl.textContent = '0팩';
-  } else if (foodPacks !== totalQty) {
-    countEl.textContent = `총 ${totalQty}개 (떡 ${foodPacks}팩)`;
-  } else {
-    countEl.textContent = `총 ${foodPacks}팩`;
-  }
-}
-
-function updateSummary() {
+/* ---------- 혜택/합계 계산 ---------- */
+function totals() {
   let foodPacks = 0, totalQty = 0, subtotal = 0;
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
@@ -1005,111 +792,540 @@ function updateSummary() {
       subtotal += q * it.price;
     }
   });
-  const ship = totalQty === 0 ? 0 : (subtotal >= 39000 ? 0 : 4000);
-  const total = subtotal + ship;
-
-  document.getElementById('sumPacks').textContent = `${foodPacks}팩 (${fmt(subtotal)})`;
-  document.getElementById('sumShip').textContent = totalQty === 0 ? '0원' : (ship === 0 ? '무료배송 🎉' : fmt(ship));
-  document.getElementById('giftRow').style.display = subtotal >= 49000 ? 'flex' : 'none';
-  document.getElementById('sumTotal').textContent = fmt(total);
-  document.getElementById('floatPacks').textContent = `${foodPacks}팩`;
-  document.getElementById('floatTotal').textContent = fmt(total);
-  document.getElementById('copyBtn').disabled = totalQty === 0;
-
-  const bt = document.getElementById('benefitText');
-  const pf = document.getElementById('progressFill');
-  if (totalQty === 0) {
-    bt.textContent = '원하는 메뉴를 담아보세요! (39,000원 이상 무료배송 · 49,000원 이상 증정)';
-    bt.className = 'benefit-text';
-    pf.style.width = '0%';
-  } else if (subtotal < 39000) {
-    bt.textContent = `${fmt(39000 - subtotal)} 더 담으면 무료배송! (49,000원 이상이면 피스타치오/떡볶이 택1 증정)`;
-    bt.className = 'benefit-text';
-    pf.style.width = `${Math.min(100, (subtotal / 49000) * 100)}%`;
-  } else if (subtotal < 49000) {
-    bt.textContent = `무료배송 달성! ${fmt(49000 - subtotal)} 더 담으면 피스타치오/떡볶이 택1 증정 🎁`;
-    bt.className = 'benefit-text done';
-    pf.style.width = `${Math.min(100, (subtotal / 49000) * 100)}%`;
-  } else {
-    bt.textContent = '무료배송 + 49,000원 이상 증정(택1) 모두 달성! 🎉 아래에서 증정품을 골라주세요';
-    bt.className = 'benefit-text done';
-    pf.style.width = '100%';
-  }
-
-  renderCart(totalQty, foodPacks, subtotal);
+  const ship = totalQty === 0 ? 0 : (subtotal >= FREE_SHIP ? 0 : BASE_SHIP);
+  return { foodPacks, totalQty, subtotal, ship, total: subtotal + ship };
 }
 
-let selectedGift = localStorage.getItem('dorothy_gift') || '피스타치오 크림떡 1팩';
-document.querySelectorAll('.gift-opt').forEach(btn => {
-  if (btn.dataset.gift === selectedGift) {
-    btn.classList.add('active');
-    document.getElementById('giftPickedLabel').textContent = `${selectedGift} (무료)`;
-  } else {
-    btn.classList.remove('active');
+/* ---------- 탭 ---------- */
+function renderTabs() {
+  const el = $('catTabs');
+  el.innerHTML = CATS.map(c => {
+    const n = c.id === 'all' ? ITEMS.length : ITEMS.filter(it => it.cat === c.id).length;
+    return `<button type="button" class="tab${c.id === currentCat && !query ? ' active' : ''}" role="tab" aria-selected="${c.id === currentCat && !query}" data-cat="${c.id}">${c.emoji} ${esc(c.label)} (${n})</button>`;
+  }).join('');
+}
+
+/* ---------- 그리드 ---------- */
+function filteredItems() {
+  let list = ITEMS.slice();
+  const q = query.trim().toLowerCase();
+  if (q) {
+    const words = q.split(/\s+/).filter(Boolean);
+    list = list.filter(it => {
+      const cat = CATS.find(c => c.id === it.cat);
+      const hay = (it.name + ' ' + it.desc + ' ' + (cat ? cat.label : '') + ' ' + (it.badge || '')).toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
+  } else if (currentCat !== 'all') {
+    list = list.filter(it => it.cat === currentCat);
   }
-  btn.addEventListener('click', () => {
-    selectedGift = btn.dataset.gift;
-    localStorage.setItem('dorothy_gift', selectedGift);
-    document.querySelectorAll('.gift-opt').forEach(b => b.classList.toggle('active', b === btn));
-    document.getElementById('giftPickedLabel').textContent = `${selectedGift} (무료)`;
-    updateSummary();
+  if (sortMode === 'priceAsc') list.sort((a, b) => a.price - b.price);
+  else if (sortMode === 'priceDesc') list.sort((a, b) => b.price - a.price);
+  return list;
+}
+
+function cardCtrlHTML(it) {
+  if (it.soldout) {
+    const label = it.soldoutLabel || DEFAULT_SOLDOUT_LABEL;
+    const short = it.soldoutLabel ? label : '품절';
+    return `<button type="button" class="add-btn is-soldout" disabled title="${esc(label)} · 카톡 문의">${esc(short)}</button>`;
+  }
+  const q = cart[it.id] || 0;
+  if (q > 0) {
+    return `<div class="stepper">
+      <button type="button" data-dec="${it.id}" aria-label="${esc(it.name)} 수량 빼기">−</button>
+      <span class="q">${q}</span>
+      <button type="button" data-inc="${it.id}" aria-label="${esc(it.name)} 수량 더하기">+</button>
+    </div>`;
+  }
+  return `<button type="button" class="add-btn" data-add="${it.id}">+ 담기</button>`;
+}
+
+function cardHTML(it) {
+  const label = it.soldoutLabel || DEFAULT_SOLDOUT_LABEL;
+  const soldCls = it.soldout ? ' soldout' : '';
+  return `<article class="card${soldCls}" data-id="${it.id}" tabindex="0" role="button" aria-label="${esc(it.name)} 상세 보기">
+    <div class="card-img">
+      <img src="${it.img}" alt="${esc(it.name)}" loading="lazy" decoding="async">
+      <span class="chip-badge${it.hot ? ' hot' : ''}">${esc(it.badge)}</span>
+      ${it.soldout ? `<div class="soldout-overlay"><span class="soldout-label">${it.soldoutLabel ? esc(label) : '품절 · SOLD OUT'}</span></div>` : ''}
+    </div>
+    <div class="card-body">
+      <h3 class="card-name">${esc(it.name)}</h3>
+      <p class="card-desc">${esc(it.desc)}</p>
+      <div class="card-foot">
+        <span class="price">${fmt(it.price)}</span>
+        <span data-ctrl="${it.id}">${cardCtrlHTML(it)}</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderGrid() {
+  const list = filteredItems();
+  const grid = $('grid');
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty-state">
+      <strong>찾으시는 떡이 없어요</strong>
+      다른 검색어로 찾아보시거나 카카오톡 채널로 문의해 주세요.<br>
+      <button type="button" id="emptyReset">전체 메뉴 보기</button>
+    </div>`;
+    $('emptyReset').addEventListener('click', () => { query = ''; $('searchInput').value = ''; currentCat = 'all'; sessionStorage.setItem('dorothy_cat', 'all'); renderTabs(); renderGrid(); });
+  } else {
+    grid.innerHTML = list.map(cardHTML).join('');
+  }
+  const q = query.trim();
+  $('resultCount').innerHTML = q
+    ? `‘<b>${esc(q)}</b>’ 검색 결과 <b>${list.length}</b>개`
+    : `총 <b>${list.length}</b>개 상품`;
+}
+
+/* ---------- 카트 조작 ---------- */
+function chg(id, delta) {
+  const it = ITEM_MAP[id];
+  if (!it || it.soldout) return false;
+  cart[id] = Math.max(0, (cart[id] || 0) + delta);
+  localStorage.setItem('dorothy_cart_' + id, String(cart[id]));
+  syncAll();
+  return true;
+}
+function removeItem(id) {
+  cart[id] = 0;
+  localStorage.setItem('dorothy_cart_' + id, '0');
+  syncAll();
+}
+
+/* ---------- 렌더: 장바구니 내용 ---------- */
+function renderCart() {
+  const listEl = $('cartList');
+  const rows = [];
+  const t = totals();
+  ITEMS.forEach(it => {
+    const q = cart[it.id] || 0;
+    if (q > 0 && !it.soldout) {
+      rows.push(`<div class="cart-item">
+        <div class="cart-info">
+          <div class="cart-name">${esc(it.name)}</div>
+          <div class="cart-calc">${fmt(it.price)} × ${q} = <b>${fmt(q * it.price)}</b></div>
+        </div>
+        <div class="cart-actions">
+          <div class="cart-qty">
+            <button type="button" data-dec="${it.id}" aria-label="${esc(it.name)} 수량 빼기">−</button>
+            <span class="q">${q}</span>
+            <button type="button" data-inc="${it.id}" aria-label="${esc(it.name)} 수량 더하기">+</button>
+          </div>
+          <button type="button" class="cart-del" data-del="${it.id}" aria-label="${esc(it.name)} 삭제">✕</button>
+        </div>
+      </div>`);
+    }
   });
+  if (t.subtotal >= GIFT_MIN) {
+    rows.push(`<div class="cart-item gift">
+      <div class="cart-info">
+        <div class="cart-name">🎁 ${esc(selectedGift)}</div>
+        <div class="cart-calc">49,000원 이상 증정 · 무료</div>
+      </div>
+    </div>`);
+  }
+  if (rows.length === 0) {
+    listEl.innerHTML = '<div class="cart-empty"><b>아직 담은 떡이 없어요</b>위 메뉴에서 원하는 떡을 담아 주세요.</div>';
+  } else {
+    listEl.innerHTML = rows.join('');
+  }
+  if (t.totalQty === 0) $('cartCount').textContent = '0팩';
+  else if (t.foodPacks !== t.totalQty) $('cartCount').textContent = `총 ${t.totalQty}개 (떡 ${t.foodPacks}팩)`;
+  else $('cartCount').textContent = `총 ${t.foodPacks}팩`;
+  $('cartHeadCount').textContent = t.totalQty ? `${t.totalQty}개 담김` : '';
+}
+
+/* ---------- 전체 동기화 ---------- */
+function syncAll() {
+  const t = totals();
+
+  // 카드 컨트롤
+  document.querySelectorAll('[data-ctrl]').forEach(el => {
+    const it = ITEM_MAP[el.dataset.ctrl];
+    if (it) el.innerHTML = cardCtrlHTML(it);
+  });
+
+  // 상단 배지
+  const badge = $('topBadge');
+  if (t.totalQty > 0) { badge.hidden = false; badge.textContent = t.totalQty > 99 ? '99+' : t.totalQty; }
+  else badge.hidden = true;
+
+  // 플로팅 바
+  $('fbCount').textContent = t.totalQty;
+  $('fbPacks').textContent = `${t.foodPacks}팩`;
+  $('fbTotal').textContent = fmt(t.total);
+
+  // 요약
+  $('sumPacks').textContent = `${t.foodPacks}팩 (${fmt(t.subtotal)})`;
+  $('sumShip').textContent = t.totalQty === 0 ? '0원' : (t.ship === 0 ? '무료배송 🎉' : fmt(t.ship));
+  $('giftRow').classList.toggle('show', t.subtotal >= GIFT_MIN);
+  $('giftPickedLabel').textContent = `${selectedGift} (무료)`;
+  $('sumTotal').textContent = fmt(t.total);
+  $('copyBtn').disabled = t.totalQty === 0;
+
+  // 혜택 프로그레스
+  const bt = $('benefitText'), pf = $('progressFill');
+  if (t.totalQty === 0) {
+    bt.textContent = '원하는 메뉴를 담아보세요! (39,000원 이상 무료배송 · 49,000원 이상 증정)';
+    bt.className = 'benefit-text'; pf.style.width = '0%'; pf.classList.remove('done');
+  } else if (t.subtotal < FREE_SHIP) {
+    bt.textContent = `${fmt(FREE_SHIP - t.subtotal)} 더 담으면 무료배송! (49,000원 이상이면 피스타치오/떡볶이 택1 증정)`;
+    bt.className = 'benefit-text'; pf.style.width = `${Math.min(100, (t.subtotal / GIFT_MIN) * 100)}%`; pf.classList.remove('done');
+  } else if (t.subtotal < GIFT_MIN) {
+    bt.textContent = `무료배송 달성! ${fmt(GIFT_MIN - t.subtotal)} 더 담으면 피스타치오/떡볶이 택1 증정 🎁`;
+    bt.className = 'benefit-text done'; pf.style.width = `${Math.min(100, (t.subtotal / GIFT_MIN) * 100)}%`; pf.classList.add('done');
+  } else {
+    bt.textContent = '무료배송 + 49,000원 이상 증정(택1) 모두 달성! 🎉 아래에서 증정품을 골라주세요';
+    bt.className = 'benefit-text done'; pf.style.width = '100%'; pf.classList.add('done');
+  }
+
+  renderCart();
+  syncModalBar();
+}
+
+/* ---------- 상품 상세 모달 ---------- */
+function tipsFor(it) {
+  const map = {
+    tteokguk_set: ['수령 즉시 -18℃ 이하 냉동 보관', '이북식만두 · 쌀떡국떡 · 한우곰탕을 냄비에 함께 끓여 2~3인분 떡만둣국 완성!'],
+    mandu_ibuk: ['수령 즉시 -18℃ 이하 냉동 보관', '만둣국 9~11분, 찐만두 13~14분 조리해 주세요'],
+    tteokguk_rice: ['수령 즉시 -18℃ 이하 냉동 보관', '떡국 끓일 때 찬물에 헹궈 넣으면 더 쫄깃해요'],
+    gomtang_1965: ['수령 즉시 -18℃ 이하 냉동 보관', '냄비에 끓이거나 전자레인지 700W 3~5분이면 간편하게'],
+    tteokbokki: ['수령 즉시 -18℃ 이하 냉동 보관', '물 500g(약 500ml)에 10분간 끓여 주세요'],
+    bag_m: ['부직포 보냉백(안감 보냉) · 중형 26×13×28cm', '식품과 함께 주문하시면 한 박스에 담아 보내드립니다'],
+    bag_l: ['부직포 보냉백(안감 보냉) · 대형 27×18×28cm', '식품과 함께 주문하시면 한 박스에 담아 보내드립니다']
+  };
+  if (map[it.id]) return ['조리 & 사용 팁', map[it.id]];
+  const byCat = {
+    cream: ['보관 & 해동 팁', ['수령 즉시 -18℃ 이하 냉동 보관해 주세요', '실온에서 20~30분 해동하면 겉은 쫀득, 속은 부드러운 생크림 식감!', '실온 10분 살짝 덜 녹았을 때 먹으면 찹쌀아이스처럼 시원해요']],
+    honey: ['보관 & 섭취 팁', ['냉장(0~10℃) 보관 · 최대 6개월 (개봉 후에는 빠르게 섭취)', '별도 해동 없이 냉장 상태로 바로 드셔도 좋아요']],
+    nurungji: ['보관 팁', ['직사광선을 피해 서늘한 곳에 실온 보관', '개봉 후에는 밀봉해 두고 빠르게 드세요']],
+    gift: ['보관 & 해동 팁', ['수령 즉시 -18℃ 이하 냉동 보관', '해동 후 재냉동 금지 · 실온에서 20~30분 해동 후 드세요']],
+    trad: ['보관 & 해동 팁', ['수령 즉시 -18℃ 이하 냉동 보관', '실온에서 20~30분 해동하면 쫄깃한 식감 그대로!', '절편·가래떡은 참기름을 발라 구워 먹거나 조청에 찍어도 좋아요']],
+    tteokguk: ['보관 팁', ['수령 즉시 -18℃ 이하 냉동 보관']],
+    tteokbokki: ['보관 & 조리 팁', ['수령 즉시 -18℃ 이하 냉동 보관']],
+    bag: ['사용 팁', ['식품과 함께 주문하시면 한 박스에 담아 보내드립니다']]
+  };
+  return byCat[it.cat] || ['보관 팁', ['수령 즉시 -18℃ 이하 냉동 보관']];
+}
+
+function specCardHTML(it) {
+  const isWalnut = it.id === 'marlenka_walnut';
+  return `<div class="spec-card">
+    <h3>${isWalnut ? '🌰 말렌카 허니케이크 호두클래식' : '🍫 말렌카 허니케이크 코코아'}</h3>
+    <p class="spec-sub">체코 정통 천연꿀 허니케이크 · 100g</p>
+    <div class="spec-price">
+      <span class="was">백화점 팝업 정가 6,500원</span><span class="arrow">→</span><span class="now">4,900원</span>
+      <span class="note">도로시떡집 공식몰 한정 판매가</span>
+    </div>
+    <dl class="spec-list">
+      <dt>원산지</dt><dd>체코 · 천연꿀을 겹겹이 쌓아 구워낸 정통 말렌카 허니케이크</dd>
+      <dt>내용량</dt><dd>100g (1개)</dd>
+      <dt>맛</dt><dd>${isWalnut ? '달콤한 꿀 시트 + 고소한 호두 토핑' : '진한 코코아 크림 + 촉촉한 꿀 시트'}</dd>
+      <dt>보관방법</dt><dd>냉장(0~10℃) 보관 · 최대 6개월 (개봉 후에는 빠르게 섭취)</dd>
+      <dt>섭취방법</dt><dd>별도 해동 없이 냉장 상태로 바로</dd>
+      <dt>알레르기</dt><dd>${isWalnut ? '밀 · 우유 · 계란 · 호두 함유' : '밀 · 우유 · 계란 함유'}</dd>
+    </dl>
+  </div>`;
+}
+
+function openModal(id) {
+  const it = ITEM_MAP[id];
+  if (!it) return;
+  modalId = id; modalQty = 1;
+  const soldLabel = it.soldoutLabel || DEFAULT_SOLDOUT_LABEL;
+
+  $('dHero').innerHTML = `<img src="${it.img}" alt="${esc(it.name)}">
+    <span class="chip-badge${it.hot ? ' hot' : ''}">${esc(it.badge)}</span>
+    ${it.soldout ? `<div class="soldout-overlay"><span class="soldout-label">${it.soldoutLabel ? esc(soldLabel) : '품절 · SOLD OUT'}</span></div>` : ''}`;
+  $('dName').textContent = it.name;
+  $('dDesc').textContent = it.desc;
+  $('dPrice').textContent = fmt(it.price);
+  $('dUnit').textContent = it.isAddon ? '부자재 · 1개' : '1팩 기준';
+
+  const [tipTitle, lines] = tipsFor(it);
+  $('dTip').innerHTML = `<h4>🧊 ${esc(tipTitle)}</h4><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
+
+  if (it.soldout) {
+    const msg = it.soldoutLabel || '품절 · SOLD OUT';
+    $('dSoldout').innerHTML = `<div class="d-soldout">
+      <strong>${esc(msg)}</strong>
+      <a href="${KAKAO_URL}" target="_blank" rel="noopener">💬 카톡으로 예약 문의하기</a>
+    </div>`;
+  } else {
+    $('dSoldout').innerHTML = '';
+  }
+
+  // 상세 이미지
+  const pages = DETAIL[it.id] || [];
+  const pagesEl = $('dPages');
+  if (pages.length) {
+    pagesEl.innerHTML = pages.map((src, i) => `<img src="${src}" alt="${esc(it.name)} 상세페이지 ${i + 1}" loading="lazy" decoding="async">`).join('');
+  } else if (it.cat === 'honey') {
+    pagesEl.innerHTML = specCardHTML(it);
+  } else {
+    pagesEl.innerHTML = '';
+  }
+
+  $('detailScroll').scrollTop = 0;
+  const modal = $('itemModal');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked', 'modal-open');
+  syncModalBar();
+}
+
+function closeModal() {
+  const modal = $('itemModal');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('locked', 'modal-open');
+  modalId = null;
+}
+
+function syncModalBar() {
+  if (!modalId) return;
+  const it = ITEM_MAP[modalId];
+  $('dQty').textContent = modalQty;
+  const sold = !!it.soldout;
+  $('dMinus').disabled = sold || modalQty <= 1;
+  $('dPlus').disabled = sold || modalQty >= 99;
+  const btn = $('dAdd');
+  if (sold) {
+    btn.disabled = true;
+    btn.textContent = it.soldoutLabel ? `${it.soldoutLabel} · 카톡 문의` : '품절 · SOLD OUT';
+  } else {
+    btn.disabled = false;
+    btn.textContent = `장바구니 담기 · ${fmt(it.price * modalQty)}`;
+  }
+}
+
+/* ---------- 장바구니 드로어 ---------- */
+function openCart() {
+  const d = $('cartDrawer');
+  d.classList.add('open');
+  d.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked', 'cart-open');
+}
+function closeCart() {
+  const d = $('cartDrawer');
+  d.classList.remove('open');
+  d.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('locked', 'cart-open');
+}
+
+/* ---------- 슬라이더 ---------- */
+(function initSlider() {
+  const slidesEl = $('slides');
+  const slides = Array.from(slidesEl.children);
+  const dotsEl = $('dots');
+  let idx = 0, timer = null;
+
+  dotsEl.innerHTML = slides.map((_, i) => `<button type="button" class="dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="배너 ${i + 1}"></button>`).join('');
+  const dots = Array.from(dotsEl.children);
+
+  function go(i) {
+    idx = (i + slides.length) % slides.length;
+    slidesEl.style.transform = `translateX(${-idx * 100}%)`;
+    dots.forEach((d, k) => d.classList.toggle('active', k === idx));
+  }
+  function next() { go(idx + 1); }
+  function start() { stop(); timer = setInterval(next, 4500); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+
+  $('slideNext').addEventListener('click', (e) => { e.stopPropagation(); next(); start(); });
+  $('slidePrev').addEventListener('click', (e) => { e.stopPropagation(); go(idx - 1); start(); });
+  dotsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.dot'); if (!b) return;
+    go(parseInt(b.dataset.i, 10)); start();
+  });
+
+  // 스와이프 (터치/포인터)
+  let sx = 0, sy = 0, dragging = false, moved = false;
+  const slider = $('slider');
+  slider.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; dragging = true; moved = false; stop();
+  }, { passive: true });
+  slider.addEventListener('touchmove', (e) => {
+    if (!dragging) return;
+    const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) moved = true;
+  }, { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    if (!dragging) return;
+    dragging = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) go(dx < 0 ? idx + 1 : idx - 1);
+    else if (moved) { /* 스와이프 중 클릭 방지 */ setTimeout(() => { moved = false; }, 60); }
+    start();
+  });
+
+  // 배너 클릭
+  slidesEl.addEventListener('click', (e) => {
+    if (moved) { e.preventDefault(); return; }
+    const s = e.target.closest('.slide'); if (!s) return;
+    const type = s.dataset.linkType, id = s.dataset.linkId;
+    if (type === 'item') {
+      if (ITEM_MAP[id]) openModal(id);
+    } else if (type === 'cat') {
+      query = ''; $('searchInput').value = '';
+      currentCat = id; sessionStorage.setItem('dorothy_cat', id);
+      renderTabs(); renderGrid();
+      $('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (type === 'section') {
+      const el = $(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  slider.addEventListener('mouseenter', stop);
+  slider.addEventListener('mouseleave', start);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+  go(0); start();
+})();
+
+/* ---------- 이벤트 바인딩 ---------- */
+$('brandHome').addEventListener('click', (e) => {
+  e.preventDefault();
+  query = ''; $('searchInput').value = ''; currentCat = 'all'; sortMode = 'reco'; $('sortSelect').value = 'reco';
+  sessionStorage.setItem('dorothy_cat', 'all'); renderTabs(); renderGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-document.getElementById('copyAcctBtn').addEventListener('click', () => {
-  const btn = document.getElementById('copyAcctBtn');
+$('searchToggle').addEventListener('click', () => {
+  const bar = $('searchBar');
+  const open = !bar.classList.contains('open');
+  bar.classList.toggle('open', open);
+  $('searchToggle').setAttribute('aria-expanded', String(open));
+  document.documentElement.style.setProperty('--sticky-top', open ? '114px' : '56px');
+  if (open) { $('searchInput').focus(); $('searchBar').scrollIntoView({ block: 'nearest' }); }
+  else if (query) { query = ''; $('searchInput').value = ''; renderTabs(); renderGrid(); }
+});
+$('searchClear').addEventListener('click', () => {
+  $('searchInput').value = ''; query = ''; renderTabs(); renderGrid(); $('searchInput').focus();
+});
+$('searchInput').addEventListener('input', (e) => {
+  query = e.target.value;
+  renderTabs(); renderGrid();
+});
+
+$('catTabs').addEventListener('click', (e) => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  if (query) { query = ''; $('searchInput').value = ''; }
+  currentCat = b.dataset.cat;
+  sessionStorage.setItem('dorothy_cat', currentCat);
+  renderTabs(); renderGrid();
+  const wrap = document.querySelector('.tabs-wrap');
+  if (wrap && window.scrollY > $('menu').offsetTop + 80) {
+    window.scrollTo({ top: $('menu').offsetTop - 60, behavior: 'smooth' });
+  }
+});
+
+$('sortSelect').addEventListener('change', (e) => { sortMode = e.target.value; renderGrid(); });
+
+// 그리드 클릭 위임
+$('grid').addEventListener('click', (e) => {
+  const inc = e.target.closest('[data-inc]');
+  if (inc) { e.stopPropagation(); chg(inc.dataset.inc, 1); return; }
+  const dec = e.target.closest('[data-dec]');
+  if (dec) { e.stopPropagation(); chg(dec.dataset.dec, -1); return; }
+  const add = e.target.closest('[data-add]');
+  if (add) { e.stopPropagation(); if (chg(add.dataset.add, 1)) showToast('장바구니에 담았어요 🛒'); return; }
+  const card = e.target.closest('.card');
+  if (card) openModal(card.dataset.id);
+});
+$('grid').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.card');
+  if (card && e.target === card) { e.preventDefault(); openModal(card.dataset.id); }
+});
+
+// 상세 모달
+$('itemModal').addEventListener('click', (e) => {
+  if (e.target.closest('[data-close-modal]')) closeModal();
+});
+$('dMinus').addEventListener('click', () => { if (modalId && modalQty > 1) { modalQty--; syncModalBar(); } });
+$('dPlus').addEventListener('click', () => { if (modalId && modalQty < 99) { modalQty++; syncModalBar(); } });
+$('dAdd').addEventListener('click', () => {
+  if (!modalId) return;
+  const it = ITEM_MAP[modalId];
+  if (!it || it.soldout) return;
+  cart[modalId] = Math.min(99, (cart[modalId] || 0) + modalQty);
+  localStorage.setItem('dorothy_cart_' + modalId, String(cart[modalId]));
+  syncAll();
+  const badge = $('topBadge');
+  badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+  showToast(`${it.name} ${modalQty}${it.isAddon ? '개' : '팩'} 담았어요 🛒`);
+  modalQty = 1; syncModalBar();
+});
+
+// 장바구니 드로어
+$('cartOpenTop').addEventListener('click', openCart);
+$('fbOpen').addEventListener('click', openCart);
+$('cartDrawer').addEventListener('click', (e) => { if (e.target.closest('[data-close-cart]')) closeCart(); });
+
+$('cartDrawer').addEventListener('click', (e) => {
+  const inc = e.target.closest('[data-inc]');
+  if (inc) { chg(inc.dataset.inc, 1); return; }
+  const dec = e.target.closest('[data-dec]');
+  if (dec) { chg(dec.dataset.dec, -1); return; }
+  const del = e.target.closest('[data-del]');
+  if (del) { removeItem(del.dataset.del); return; }
+  const g = e.target.closest('.gift-opt');
+  if (g) {
+    selectedGift = g.dataset.gift;
+    localStorage.setItem('dorothy_gift', selectedGift);
+    document.querySelectorAll('.gift-opt').forEach(b => b.classList.toggle('active', b.dataset.gift === selectedGift));
+    syncAll();
+  }
+});
+
+document.querySelectorAll('.gift-opt').forEach(btn => {
+  btn.classList.toggle('active', btn.dataset.gift === selectedGift);
+});
+
+$('resetBtn').addEventListener('click', () => {
+  ITEMS.forEach(it => { cart[it.id] = 0; localStorage.setItem('dorothy_cart_' + it.id, '0'); });
+  syncAll();
+  showToast('장바구니를 비웠어요');
+});
+
+// ESC 로 닫기
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if ($('itemModal').classList.contains('open')) closeModal();
+  else if ($('cartDrawer').classList.contains('open')) closeCart();
+});
+
+// 계좌 복사
+$('copyAcctBtn').addEventListener('click', () => {
+  const btn = $('copyAcctBtn');
   const acct = '3772-0459-398';
   let copied = false;
   const ta = document.createElement('textarea');
-  ta.value = acct;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
+  ta.value = acct; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
   try { copied = document.execCommand('copy'); } catch {}
   ta.remove();
   if (!copied) {
     try {
-      const r = document.createRange();
-      r.selectNodeContents(document.getElementById('acctNum'));
-      const s = window.getSelection();
-      s.removeAllRanges();
-      s.addRange(r);
+      const r = document.createRange(); r.selectNodeContents($('acctNum'));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
     } catch {}
   }
   btn.textContent = copied ? '복사됨 ✓' : '선택됨 (길게 눌러 복사)';
   setTimeout(() => { btn.textContent = '계좌 복사'; }, 2000);
 });
 
-if ('IntersectionObserver' in window) {
-  const floatBar = document.querySelector('.float-bar');
-  const orderSec = document.getElementById('orderSection');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      floatBar.classList.toggle('is-hidden', entry.isIntersecting);
-    });
-  }, { threshold: 0.08 });
-  io.observe(orderSec);
-}
-
-document.getElementById('resetBtn').addEventListener('click', () => {
-  ITEMS.forEach(it => {
-    cart[it.id] = 0;
-    localStorage.setItem('dorothy_cart_' + it.id, '0');
-    const el = document.getElementById('q-' + it.id);
-    if (el) el.textContent = '0';
-  });
-  updateSummary();
-});
-
+// 필수 입력 오류 해제
 ['buyerName', 'buyerTel', 'buyerAddr'].forEach(id => {
-  document.getElementById(id).addEventListener('input', (e) => {
-    if (e.target.value.trim()) e.target.classList.remove('err');
-  });
+  $(id).addEventListener('input', (e) => { if (e.target.value.trim()) e.target.classList.remove('err'); });
 });
 
-document.getElementById('copyBtn').addEventListener('click', () => {
+// 주문서 만들기 (기존 포맷 그대로)
+$('copyBtn').addEventListener('click', () => {
   let foodPacks = 0, totalQty = 0, subtotal = 0;
   const lines = [];
   ITEMS.forEach(it => {
@@ -1123,15 +1339,9 @@ document.getElementById('copyBtn').addEventListener('click', () => {
   });
   if (totalQty === 0) return;
 
-  const nameEl = document.getElementById('buyerName');
-  const telEl = document.getElementById('buyerTel');
-  const addrEl = document.getElementById('buyerAddr');
-  const name = nameEl.value.trim();
-  const tel = telEl.value.trim();
-  const addr = addrEl.value.trim();
-  const pre = document.getElementById('orderPreview');
-  const toast = document.getElementById('copyToast');
-  const kakaoBtn = document.getElementById('kakaoSendBtn');
+  const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
+  const name = nameEl.value.trim(), tel = telEl.value.trim(), addr = addrEl.value.trim();
+  const pre = $('orderPreview'), toast = $('copyToast'), kakaoBtn = $('kakaoSendBtn');
 
   [nameEl, telEl, addrEl].forEach(el => el.classList.toggle('err', !el.value.trim()));
   if (!name || !tel || !addr) {
@@ -1144,12 +1354,12 @@ document.getElementById('copyBtn').addEventListener('click', () => {
     return;
   }
 
-  const ship = totalQty === 0 ? 0 : (subtotal >= 39000 ? 0 : 4000);
-  const depositor = document.getElementById('buyerDepositor').value.trim();
-  const memo = document.getElementById('buyerMemo').value.trim() || '없음';
+  const ship = subtotal >= FREE_SHIP ? 0 : BASE_SHIP;
+  const depositor = $('buyerDepositor').value.trim();
+  const memo = $('buyerMemo').value.trim() || '없음';
 
   const msg = `[도로시떡집 주문서]
-${lines.join('\n')}${subtotal >= 49000 ? `\n🎁 증정: ${selectedGift} (무료)` : ''}
+${lines.join('\n')}${subtotal >= GIFT_MIN ? `\n🎁 증정: ${selectedGift} (무료)` : ''}
 총 ${foodPacks}팩 / 배송비 ${ship === 0 ? '무료' : fmt(ship)}
 합계: ${fmt(subtotal + ship)}
 
@@ -1174,11 +1384,14 @@ ${lines.join('\n')}${subtotal >= 49000 ? `\n🎁 증정: ${selectedGift} (무료
   } catch {}
   kakaoBtn.style.display = 'block';
   toast.className = 'copy-toast';
-  toast.textContent = '주문서가 완성됐어요! (안 복사됐으면 위 글자를 길게 눌러 복사 후 아래 카톡 버튼을 누르세요 ✅)';
+  toast.textContent = '주문서가 완성됐어요! (복사가 안 됐으면 위 글자를 길게 눌러 복사 후 카톡 버튼을 누르세요 ✅)';
+  pre.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 
-renderMenu();
-updateSummary();
+/* ---------- 초기 렌더 ---------- */
+renderTabs();
+renderGrid();
+syncAll();
 </script>
 </body>
 </html>
