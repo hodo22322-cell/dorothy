@@ -693,6 +693,7 @@
 
   <div class="cat-tabs" id="catTabs">
     <button type="button" class="cat-tab active" data-cat="cream">🍡 크림떡 (6)</button>
+    <button type="button" class="cat-tab" data-cat="honey">🍰 허니케이크 (2)</button>
     <button type="button" class="cat-tab" data-cat="tteokguk">🍲 떡국세트·단품 (4)</button>
     <button type="button" class="cat-tab" data-cat="nurungji">🍘 찹쌀누룽지 (4)</button>
     <button type="button" class="cat-tab" data-cat="tteokbokki">🌶️ 떡볶이 (1)</button>
@@ -780,6 +781,14 @@
         <li><strong>배송불가:</strong> 신선도 유지를 위해 제주 및 도서산간 지역 배송 불가</li>
       </ul>
     </div>
+    <div class="guide-card">
+      <h3>🍰 허니케이크 보관 꿀팁</h3>
+      <ul>
+        <li><strong>보관방법:</strong> 수령 후 냉장(0~10℃) 보관 · 최대 6개월 (개봉 후에는 빠르게 섭취)</li>
+        <li><strong>해동:</strong> 별도 해동 없이 냉장 상태로 바로 드셔도 좋아요!</li>
+        <li><strong>알레르기:</strong> 호두클래식 — 밀·우유·계란·호두 함유 / 코코아 — 밀·우유·계란 함유</li>
+      </ul>
+    </div>
   </section>
 </main>
 
@@ -805,7 +814,11 @@ const ITEMS = [
   { id: 'cheese', cat: 'cream', name: '치즈 크림떡 (8알)', price: 9900, img: 'img/cheese.jpg', badge: '단짠고소', hot: false, desc: '진하고 부드러운 크림치즈 풍미가 입안 가득' },
   { id: 'crunchpig', cat: 'cream', name: '크런치돼지 크림떡 (8알)', price: 9900, img: 'img/crunchpig.jpg', badge: '바삭달콤', hot: false, desc: '초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛' },
 
-  // 2. 떡국세트·단품 (4)
+  // 2. 허니케이크 (2)
+  { id: 'marlenka_walnut', cat: 'honey', name: '말렌카 허니케이크 호두클래식 (100g)', price: 5400, img: 'img/marlenka_walnut.jpg', badge: '시그니처', hot: true, desc: '체코 정통 꿀케이크 · 달콤한 꿀 시트와 고소한 호두 토핑 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란, 호두 함유)' },
+  { id: 'marlenka_cocoa', cat: 'honey', name: '말렌카 허니케이크 코코아 (100g)', price: 5400, img: 'img/marlenka_cocoa.jpg', badge: '코코아', hot: false, desc: '체코 정통 꿀케이크 · 진한 코코아 크림과 촉촉한 꿀 시트 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란 함유)' },
+
+  // 3. 떡국세트·단품 (4)
   { id: 'tteokguk_set', cat: 'tteokguk', name: '도로시 한우곰탕 떡만둣국 세트', price: 19900, img: 'img/tteokguk_set.jpg', badge: '세트할인', hot: true, desc: '이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분' },
   { id: 'mandu_ibuk', cat: 'tteokguk', name: '이북식만두 (650g)', price: 10900, img: 'img/mandu_ibuk.jpg', badge: '속이꽉찬', hot: true, desc: '큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)' },
   { id: 'tteokguk_rice', cat: 'tteokguk', name: '일반미 쌀떡국떡 (700g)', price: 3900, img: 'img/tteokguk_rice.jpg', badge: '국내산쌀', hot: false, desc: '쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g' },
