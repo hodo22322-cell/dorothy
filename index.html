@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>도로시떡집 · 크림찹쌀빙고 공식몰</title>
 <meta name="description" content="도로시떡집 공식몰 — 두바이 찹쌀떡, 크림떡, 전통떡, 떡국세트, 찹쌀누룽지까지. 39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 평일 오후 3시 이전 주문 당일출고">
-<meta name="theme-color" content="#FDF9F2">
+<meta name="theme-color" content="#FFF9F2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="도로시떡집">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="도로시떡집 · 크림찹쌀빙고 공식몰">
 <meta property="og:description" content="39,000원 이상 무료배송 · 49,000원 이상 피스타치오 또는 1965 떡볶이 1팩 증정! 평일 오후 3시 이전 주문 당일출고">
@@ -13,8 +18,9 @@
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="640">
 <meta property="og:url" content="https://hodo22322-cell.github.io/dorothy/">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" href="img/logo-retro.png">
-<link rel="apple-touch-icon" href="img/logo-retro.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -544,6 +550,85 @@
     box-shadow: 0 8px 24px rgba(0,0,0,.22); white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- PWA 설치 배너 ---------- */
+  .install-banner { max-width: 1180px; margin: 14px auto 0; padding: 0 14px; }
+  .install-banner[hidden] { display: none; }
+  .install-card {
+    display: flex; align-items: center; gap: 11px;
+    background: linear-gradient(135deg, #FFFDF9 0%, var(--soft) 100%);
+    border: 1.5px solid var(--gold); border-radius: 16px;
+    padding: 10px 12px; box-shadow: var(--shadow-sm);
+  }
+  .install-card .install-ico {
+    width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+    border: 1px solid var(--line); background: #fff; object-fit: cover;
+  }
+  .install-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.32; }
+  .install-txt strong { font-family: var(--font-jua); font-weight: 400; font-size: 16px; color: var(--choco); letter-spacing: -.01em; }
+  .install-txt span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .install-btn {
+    flex: 0 0 auto; min-height: 42px; padding: 0 13px; border: none; border-radius: 12px;
+    background: var(--berry); color: #fff; font-weight: 800; font-size: 12.5px; letter-spacing: -.02em;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+    box-shadow: 0 4px 12px rgba(200,67,62,.28);
+  }
+  .install-btn:active { transform: scale(.97); background: var(--berry-dark); }
+  @media (max-width: 390px) {
+    .install-card { gap: 9px; padding: 9px 10px; }
+    .install-card .install-ico { width: 38px; height: 38px; }
+    .install-txt strong { font-size: 15px; }
+    .install-btn { padding: 0 10px; font-size: 12px; }
+  }
+  @media (max-width: 340px) { .install-txt span { display: none; } }
+  body.install-open .float-bar { transform: translateY(115%); opacity: 0; pointer-events: none; }
+
+  /* ---------- PWA 설치 안내 시트 ---------- */
+  .modal.install-modal { z-index: 240; }
+  .install-sheet {
+    position: absolute; left: 50%; bottom: calc(14px + var(--safe-b)); transform: translateX(-50%);
+    width: min(420px, calc(100vw - 24px)); max-height: calc(100dvh - 44px); overflow-y: auto;
+    background: var(--card); border-radius: 22px; padding: 20px 18px 16px;
+    box-shadow: 0 -14px 44px rgba(0,0,0,.28);
+    animation: slideUp .24s cubic-bezier(.22,.61,.36,1);
+  }
+  .install-x {
+    position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+    border: none; background: var(--soft); color: var(--choco-2); font-size: 14px; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .install-x:active { background: var(--soft2); }
+  .install-head { display: flex; align-items: center; gap: 12px; padding-right: 34px; margin-bottom: 12px; }
+  .install-head img {
+    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+    border: 1.5px solid var(--gold); background: #fff; box-shadow: var(--shadow-sm);
+  }
+  .install-head h3 { font-family: var(--font-jua); font-weight: 400; font-size: 21px; margin: 0 0 2px; color: var(--choco); letter-spacing: -.01em; }
+  .install-head p { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.45; }
+  .install-env {
+    display: inline-flex; align-items: center; gap: 5px; margin-bottom: 12px;
+    background: var(--berry-soft); color: var(--berry); border: 1px solid rgba(200,67,62,.3);
+    border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 800;
+  }
+  .install-steps { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .install-step {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--ivory); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px;
+  }
+  .install-step .num {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--berry); color: #fff; font-size: 12.5px; font-weight: 800;
+    display: grid; place-items: center; margin-top: 1px;
+  }
+  .install-step .st-body { min-width: 0; display: flex; flex-direction: column; line-height: 1.4; }
+  .install-step strong { font-size: 13.5px; font-weight: 800; color: var(--choco); letter-spacing: -.01em; }
+  .install-step span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .install-foot { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: center; line-height: 1.5; margin: 0 0 12px; }
+  .install-ok {
+    width: 100%; min-height: 48px; border: none; border-radius: 14px;
+    background: var(--choco); color: #fff; font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .install-ok:active { transform: scale(.98); background: var(--choco-2); }
 </style>
 </head>
 <body>
@@ -588,6 +673,18 @@
     <button type="button" class="slider-arrow prev" id="slidePrev" aria-label="이전 배너">‹</button>
     <button type="button" class="slider-arrow next" id="slideNext" aria-label="다음 배너">›</button>
     <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- 앱 설치 배너 (standalone 모드에서는 자동 숨김) -->
+<section class="install-banner" id="installBanner" aria-label="도로시떡집 앱 설치" hidden>
+  <div class="install-card">
+    <img class="install-ico" src="icons/icon-192.png" alt="도로시떡집 앱 아이콘" width="42" height="42">
+    <div class="install-txt">
+      <strong>앱처럼 빠르게 주문!</strong>
+      <span>홈 화면에 추가하면 한 번에 열려요</span>
+    </div>
+    <button type="button" class="install-btn" id="installBtn">📲 앱으로 설치하기</button>
   </div>
 </section>
 
@@ -804,6 +901,25 @@
       <button type="button" class="clear-cancel" id="clearCancel">취소</button>
       <button type="button" class="clear-ok" id="clearOk">전부 비우기</button>
     </div>
+  </div>
+</div>
+
+<!-- 앱 설치 안내 시트 (iOS Safari / 카톡 인앱 등 프롬프트 미지원 환경) -->
+<div class="modal install-modal" id="installGuide" aria-hidden="true">
+  <div class="modal-backdrop" data-install-close></div>
+  <div class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button type="button" class="install-x" data-install-close aria-label="설치 안내 닫기">✕</button>
+    <div class="install-head">
+      <img src="icons/apple-touch-icon.png" alt="도로시떡집 앱 아이콘" width="56" height="56">
+      <div>
+        <h3 id="installTitle">📲 앱으로 설치하기</h3>
+        <p>홈 화면에 추가하면 주소창 없이 앱처럼 열려요</p>
+      </div>
+    </div>
+    <div class="install-env" id="installEnv"></div>
+    <ol class="install-steps" id="installSteps"></ol>
+    <p class="install-foot" id="installFoot"></p>
+    <button type="button" class="install-ok" data-install-close>확인했어요</button>
   </div>
 </div>
 
@@ -1436,7 +1552,8 @@ $('clearOk').addEventListener('click', () => { closeClearConfirm(); clearCart();
 // ESC 로 닫기
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if ($('clearConfirm').classList.contains('open')) closeClearConfirm();
+  if ($('installGuide').classList.contains('open')) closeInstallGuide();
+  else if ($('clearConfirm').classList.contains('open')) closeClearConfirm();
   else if ($('itemModal').classList.contains('open')) closeModal();
   else if ($('cartDrawer').classList.contains('open')) closeCart();
 });
@@ -1614,6 +1731,152 @@ ${lines.join('\n')}${subtotal >= GIFT_MIN ? `
   toast.textContent = '주문서가 완성됐어요! (복사가 안 됐으면 위 글자를 길게 눌러 복사 후 카톡 버튼을 누르세요 ✅)';
   pre.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
+
+/* ---------- PWA: 앱 설치 UX ---------- */
+let deferredInstallPrompt = null;
+
+function isStandaloneMode() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function installEnvInfo() {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\/|DaumApps|everytime|TikTok|Snapchat/i.test(ua);
+  return { isIOS, isAndroid, inApp };
+}
+
+function refreshInstallBanner() {
+  const banner = $('installBanner');
+  if (!banner) return;
+  banner.hidden = isStandaloneMode();
+}
+
+function renderInstallGuide() {
+  const { isIOS, isAndroid, inApp } = installEnvInfo();
+  let env = '', steps = [];
+  if (inApp) {
+    env = '카카오톡 등 앱 안에서 열린 경우';
+    steps = [
+      ['오른쪽 위 메뉴(⋮ 또는 …)를 눌러요', '카톡은 오른쪽 위 ⋮, 인스타그램은 … 버튼이에요'],
+      [isIOS ? "'Safari로 열기'를 선택해요" : "'다른 브라우저로 열기'를 선택해요", '앱 안이 아니라 브라우저로 열어야 설치할 수 있어요'],
+      [isIOS ? "Safari 하단 공유(↑) → '홈 화면에 추가'" : "브라우저 메뉴(⋮) → '앱 설치' 또는 '홈 화면에 추가'", '마지막으로 추가/설치를 누르면 끝!']
+    ];
+  } else if (isIOS) {
+    env = '아이폰 · iPad (Safari)';
+    steps = [
+      ['하단 가운데 공유 버튼(⬆️)을 눌러요', 'Safari 하단 툴바의 네모+화살표 버튼이에요'],
+      ["메뉴에서 '홈 화면에 추가'를 선택해요", '목록을 조금 내리면 보여요'],
+      ["오른쪽 위 '추가'를 누르면 완성!", "홈 화면에 '도로시떡집' 아이콘이 생겨요"]
+    ];
+  } else if (isAndroid) {
+    env = '안드로이드 Chrome';
+    steps = [
+      ['오른쪽 위 메뉴(⋮)를 눌러요', '주소창 옆 점 세 개 버튼이에요'],
+      ["'앱 설치' 또는 '홈 화면에 추가'를 선택해요", '기기에 따라 메뉴 이름이 조금 달라요'],
+      ["'설치'를 누르면 홈 화면에 아이콘이 생겨요", '다음부터 앱처럼 한 번에 열려요']
+    ];
+  } else {
+    env = 'PC 브라우저';
+    steps = [
+      ['주소창 오른쪽 설치 아이콘 또는 메뉴(⋮)를 눌러요', '메뉴에서는 "앱 설치"를 선택해요'],
+      ["'설치'를 누르면 앱처럼 열려요", '바탕화면·작업 표시줄에 바로가기를 만들 수 있어요']
+    ];
+  }
+  $('installEnv').textContent = '📱 ' + env;
+  const ol = $('installSteps');
+  ol.innerHTML = '';
+  steps.forEach(([title, sub], i) => {
+    const li = document.createElement('li');
+    li.className = 'install-step';
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(i + 1);
+    const body = document.createElement('span');
+    body.className = 'st-body';
+    const st = document.createElement('strong');
+    st.textContent = title;
+    const ss = document.createElement('span');
+    ss.textContent = sub;
+    body.appendChild(st); body.appendChild(ss);
+    li.appendChild(num); li.appendChild(body);
+    ol.appendChild(li);
+  });
+  $('installFoot').textContent = inApp
+    ? '앱 안에서 안내가 안 보이면, 주소를 복사해 Safari·Chrome에 붙여 넣어 열어도 돼요.'
+    : '이미 설치했다면 홈 화면의 도로시떡집 아이콘으로 열면 돼요.';
+}
+
+function openInstallGuide() {
+  renderInstallGuide();
+  const m = $('installGuide');
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked', 'install-open');
+  const okBtn = m.querySelector('.install-ok');
+  if (okBtn) okBtn.focus();
+}
+
+function closeInstallGuide() {
+  const m = $('installGuide');
+  if (!m.classList.contains('open')) return;
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('locked', 'install-open');
+}
+
+async function onInstallBtnClick() {
+  if (isStandaloneMode()) { refreshInstallBanner(); return; }
+  if (deferredInstallPrompt) {
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        showToast('도로시떡집 앱이 설치되고 있어요 📲');
+        setTimeout(refreshInstallBanner, 400);
+      }
+      return;
+    } catch (err) {
+      // 네이티브 프롬프트를 못 띄우면 안내 시트로 대체
+    }
+  }
+  openInstallGuide();
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  refreshInstallBanner();
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  refreshInstallBanner();
+  showToast('도로시떡집 앱 설치 완료! 📲');
+});
+$('installBtn').addEventListener('click', onInstallBtnClick);
+$('installGuide').addEventListener('click', (e) => {
+  if (e.target.closest('[data-install-close]')) closeInstallGuide();
+});
+if (window.matchMedia) {
+  const standaloneMq = window.matchMedia('(display-mode: standalone)');
+  const onMqChange = () => refreshInstallBanner();
+  if (standaloneMq.addEventListener) standaloneMq.addEventListener('change', onMqChange);
+  else if (standaloneMq.addListener) standaloneMq.addListener(onMqChange);
+}
+refreshInstallBanner();
+
+/* ---------- PWA: 서비스 워커 등록 ---------- */
+function registerDorothySW() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('sw.js', { scope: './' }).catch((err) => {
+    console.warn('서비스 워커 등록 실패:', err);
+  });
+}
+if (document.readyState === 'complete') registerDorothySW();
+else window.addEventListener('load', registerDorothySW);
 
 /* ---------- 초기 렌더 ---------- */
 renderTabs();
