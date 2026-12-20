@@ -487,6 +487,16 @@
   .acct-copy-btn { margin-left: 4px; padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(200,67,62,.4); background: var(--card); color: var(--berry); font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle; font-family: inherit; }
   .acct-note { color: var(--muted); font-size: 12px; display: block; margin-top: 3px; }
 
+  .pay-box { margin: 0 0 10px; }
+  .pay-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pay-opt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; padding: 9px 8px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--choco); font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.3; cursor: pointer; }
+  .pay-opt .pay-sub { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .pay-opt.active { border-color: var(--berry); background: var(--berry-soft); color: var(--berry); }
+  .pay-opt.active .pay-sub { color: var(--berry); }
+  .pay-opt:active { transform: scale(.97); }
+  .pay-info-box { margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--berry-soft); border: 1px solid rgba(200,67,62,.3); font-size: 13px; line-height: 1.65; }
+  .acct-box[hidden], .pay-info-box[hidden] { display: none; }
+
   .form-title { font-size: 14.5px; font-weight: 800; margin: 0 2px 8px; display: flex; align-items: center; gap: 6px; }
   .form-grid { display: flex; flex-direction: column; gap: 8px; }
   .input-box {
@@ -734,11 +744,23 @@
         <div class="sum-row total"><span>예상 결제금액</span><span id="sumTotal">0원</span></div>
       </div>
 
-      <div class="acct-box">
+      <div class="pay-box">
+        <div class="form-title" id="payTitle">💳 결제 방법</div>
+        <div class="pay-opts" role="radiogroup" aria-labelledby="payTitle">
+          <button type="button" class="pay-opt active" data-pay="transfer" role="radio" aria-checked="true">🏦 계좌이체</button>
+          <button type="button" class="pay-opt" data-pay="link" role="radio" aria-checked="false"><span>💳 카드·간편결제</span><span class="pay-sub">결제링크 발송</span></button>
+        </div>
+      </div>
+
+      <div class="acct-box" id="acctBox">
         <strong>💳 입금 계좌 안내</strong><br>
         SC제일은행 <span class="acct-num" id="acctNum">3772-0459-398</span> (예금주: 박상민)
         <button type="button" class="acct-copy-btn" id="copyAcctBtn">계좌 복사</button>
         <span class="acct-note">※ 입금 완료하시면 카카오톡 채널에 <strong>'입금완료'</strong>라고 적어주시면 감사하겠습니다!</span>
+      </div>
+      <div class="pay-info-box" id="payLinkBox" hidden>
+        <strong>💳 카드·간편결제 안내</strong><br>
+        주문 접수 후 입력하신 연락처로 카드·간편결제(네이버페이·카카오페이·애플페이) 링크를 보내드려요.
       </div>
 
       <div class="form-title">📝 주문자 정보 <button type="button" class="reset-link" id="resetBtn" style="margin-left:auto;">전체 비우기</button></div>
@@ -806,6 +828,8 @@ let modalId = null;
 let modalQty = 1;
 let selectedGift = localStorage.getItem('dorothy_gift') || GIFT_OPTIONS[0];
 if (!GIFT_OPTIONS.includes(selectedGift)) selectedGift = GIFT_OPTIONS[0];
+let payMethod = localStorage.getItem('dorothy_pay_method') || 'transfer';
+if (payMethod !== 'transfer' && payMethod !== 'link') payMethod = 'transfer';
 
 const cart = {};
 ITEMS.forEach(it => {
@@ -1360,11 +1384,28 @@ $('cartDrawer').addEventListener('click', (e) => {
     document.querySelectorAll('.gift-opt').forEach(b => b.classList.toggle('active', b.dataset.gift === selectedGift));
     syncAll();
   }
+  const po = e.target.closest('.pay-opt');
+  if (po) {
+    payMethod = po.dataset.pay === 'link' ? 'link' : 'transfer';
+    localStorage.setItem('dorothy_pay_method', payMethod);
+    applyPayMethod();
+    return;
+  }
 });
 
 document.querySelectorAll('.gift-opt').forEach(btn => {
   btn.classList.toggle('active', btn.dataset.gift === selectedGift);
 });
+
+function applyPayMethod() {
+  document.querySelectorAll('.pay-opt').forEach(btn => {
+    const on = btn.dataset.pay === payMethod;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  $('acctBox').hidden = payMethod === 'link';
+  $('payLinkBox').hidden = payMethod !== 'link';
+}
 
 $('resetBtn').addEventListener('click', openClearConfirm);
 $('clearCancel').addEventListener('click', closeClearConfirm);
@@ -1438,18 +1479,23 @@ $('copyBtn').addEventListener('click', () => {
   const depositor = $('buyerDepositor').value.trim();
   const memo = $('buyerMemo').value.trim() || '없음';
 
+  const isLink = payMethod === 'link';
   const msg = `[도로시떡집 주문서]
-${lines.join('\n')}${subtotal >= GIFT_MIN ? `\n🎁 증정: ${selectedGift} (무료)` : ''}
+${lines.join('\n')}${subtotal >= GIFT_MIN ? `
+🎁 증정: ${selectedGift} (무료)` : ''}
 총 ${foodPacks}팩 / 배송비 ${ship === 0 ? '무료' : fmt(ship)}
 합계: ${fmt(subtotal + ship)}
 
 받는분: ${name}
 연락처: ${tel}
-주소: ${addr}${depositor ? `\n입금자명: ${depositor}` : ''}
+주소: ${addr}${!isLink && depositor ? `
+입금자명: ${depositor}` : ''}
 요청사항: ${memo}
 
+결제방법: ${isLink ? '카드·간편결제 (결제링크 요청)' : '계좌이체'}${isLink ? `
+※ 결제링크 확인 후 결제해 주세요. (주문 접수 후 입력하신 연락처로 결제링크를 보내드려요)` : `
 입금계좌: SC제일은행 3772-0459-398 (박상민)
-※ 입금 완료하시면 채널에 '입금완료'라고 적어주시면 감사하겠습니다!`;
+※ 입금 완료하시면 채널에 '입금완료'라고 적어주시면 감사하겠습니다!`}`;
 
   pre.textContent = msg;
   pre.style.display = 'block';
@@ -1471,6 +1517,7 @@ ${lines.join('\n')}${subtotal >= GIFT_MIN ? `\n🎁 증정: ${selectedGift} (무
 /* ---------- 초기 렌더 ---------- */
 renderTabs();
 renderGrid();
+applyPayMethod();
 syncAll();
 </script>
 </body>
