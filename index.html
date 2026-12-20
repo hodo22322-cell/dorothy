@@ -312,6 +312,41 @@
   .fb-btn .cnt {
     background: rgba(255,255,255,.24); border-radius: 999px; padding: 1px 7px; font-size: 12.5px; font-weight: 800;
   }
+  .fb-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .fb-clear {
+    flex: 0 0 auto; min-height: 46px; padding: 0 12px; border-radius: 14px;
+    border: 1.5px solid var(--gold); background: var(--soft); color: var(--choco-2);
+    font-weight: 700; font-size: 12.5px; letter-spacing: -.02em; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  }
+  .fb-clear:active { transform: scale(.97); background: var(--soft2); }
+  .float-bar.is-empty { transform: translateY(115%); opacity: 0; pointer-events: none; }
+  @media (max-width: 380px) {
+    .float-bar { padding-left: 10px; padding-right: 10px; }
+    .float-in { gap: 8px; }
+    .fb-actions { gap: 6px; }
+    .fb-btn { padding: 0 11px; font-size: 13px; }
+    .fb-clear { padding: 0 9px; font-size: 12px; }
+    .fb-info .fb-line { font-size: 11.5px; }
+    .fb-info strong { font-size: 15px; }
+  }
+
+  /* ---------- Clear confirm ---------- */
+  .modal.clear-modal { z-index: 250; }
+  .clear-panel {
+    position: absolute; left: 50%; bottom: calc(18px + var(--safe-b)); transform: translateX(-50%);
+    width: min(360px, calc(100vw - 28px)); background: var(--card); border-radius: 20px;
+    padding: 20px 18px 16px; box-shadow: 0 -12px 40px rgba(0,0,0,.25);
+    animation: slideUp .22s cubic-bezier(.22,.61,.36,1); text-align: center;
+  }
+  .clear-panel h3 { font-family: var(--font-jua); font-weight: 400; font-size: 19px; margin: 0 0 6px; color: var(--choco); }
+  .clear-panel p { margin: 0 0 16px; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+  .clear-actions { display: flex; gap: 8px; }
+  .clear-actions button { flex: 1; min-height: 48px; border-radius: 14px; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+  .clear-cancel { border: 1.5px solid var(--gold); background: var(--soft); color: var(--choco-2); }
+  .clear-cancel:active { background: var(--soft2); transform: scale(.98); }
+  .clear-ok { border: none; background: var(--berry); color: #fff; }
+  .clear-ok:active { background: var(--berry-dark); transform: scale(.98); }
 
   /* ---------- Modal (product detail) ---------- */
   .modal { position: fixed; inset: 0; z-index: 100; display: none; }
@@ -623,7 +658,10 @@
       <span class="fb-line">장바구니 (<b id="fbCount">0</b>) · <span id="fbPacks">0팩</span></span>
       <strong id="fbTotal">0원</strong>
     </div>
-    <button type="button" class="fb-btn" id="fbOpen">장바구니 보기</button>
+    <div class="fb-actions">
+      <button type="button" class="fb-clear" id="fbClear" aria-label="장바구니 전부 비우기">전부 비우기</button>
+      <button type="button" class="fb-btn" id="fbOpen">장바구니 보기</button>
+    </div>
   </div>
 </div>
 
@@ -717,6 +755,19 @@
       <a class="kakao-btn" id="kakaoSendBtn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 복사한 주문서 카톡으로 바로 보내기</a>
     </div>
   </aside>
+</div>
+
+<!-- 장바구니 전부 비우기 확인 -->
+<div class="modal clear-modal" id="clearConfirm" aria-hidden="true">
+  <div class="modal-backdrop" data-clear-cancel></div>
+  <div class="clear-panel" role="alertdialog" aria-modal="true" aria-labelledby="clearTitle" aria-describedby="clearDesc">
+    <h3 id="clearTitle">장바구니를 전부 비울까요?</h3>
+    <p id="clearDesc">담아둔 상품이 모두 비워져요.</p>
+    <div class="clear-actions">
+      <button type="button" class="clear-cancel" id="clearCancel">취소</button>
+      <button type="button" class="clear-ok" id="clearOk">전부 비우기</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -894,6 +945,32 @@ function removeItem(id) {
   localStorage.setItem('dorothy_cart_' + id, '0');
   syncAll();
 }
+function clearCart() {
+  ITEMS.forEach(it => { cart[it.id] = 0; localStorage.setItem('dorothy_cart_' + it.id, '0'); });
+  syncAll();
+  showToast('장바구니를 전부 비웠어요');
+}
+function openClearConfirm() {
+  const t = totals();
+  if (t.totalQty === 0) return;
+  if (MODE === 'web') {
+    if (confirm('장바구니를 전부 비울까요?')) clearCart();
+    return;
+  }
+  const m = $('clearConfirm');
+  $('clearDesc').textContent = `담아둔 ${t.totalQty}개 상품이 모두 비워져요.`;
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  $('clearCancel').focus();
+}
+function closeClearConfirm() {
+  const m = $('clearConfirm');
+  if (!m.classList.contains('open')) return;
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden', 'true');
+  if (!$('cartDrawer').classList.contains('open') && !$('itemModal').classList.contains('open')) document.body.classList.remove('locked');
+}
 
 /* ---------- 렌더: 장바구니 내용 ---------- */
 function renderCart() {
@@ -954,6 +1031,7 @@ function syncAll() {
   else badge.hidden = true;
 
   // 플로팅 바
+  $('floatBar').classList.toggle('is-empty', t.totalQty === 0);
   $('fbCount').textContent = t.totalQty;
   $('fbPacks').textContent = `${t.foodPacks}팩`;
   $('fbTotal').textContent = fmt(t.total);
@@ -1264,6 +1342,7 @@ $('dAdd').addEventListener('click', () => {
 // 장바구니 드로어
 $('cartOpenTop').addEventListener('click', openCart);
 $('fbOpen').addEventListener('click', openCart);
+$('fbClear').addEventListener('click', openClearConfirm);
 $('cartDrawer').addEventListener('click', (e) => { if (e.target.closest('[data-close-cart]')) closeCart(); });
 
 $('cartDrawer').addEventListener('click', (e) => {
@@ -1286,16 +1365,16 @@ document.querySelectorAll('.gift-opt').forEach(btn => {
   btn.classList.toggle('active', btn.dataset.gift === selectedGift);
 });
 
-$('resetBtn').addEventListener('click', () => {
-  ITEMS.forEach(it => { cart[it.id] = 0; localStorage.setItem('dorothy_cart_' + it.id, '0'); });
-  syncAll();
-  showToast('장바구니를 비웠어요');
-});
+$('resetBtn').addEventListener('click', openClearConfirm);
+$('clearCancel').addEventListener('click', closeClearConfirm);
+$('clearConfirm').addEventListener('click', (e) => { if (e.target.closest('[data-clear-cancel]')) closeClearConfirm(); });
+$('clearOk').addEventListener('click', () => { closeClearConfirm(); clearCart(); });
 
 // ESC 로 닫기
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if ($('itemModal').classList.contains('open')) closeModal();
+  if ($('clearConfirm').classList.contains('open')) closeClearConfirm();
+  else if ($('itemModal').classList.contains('open')) closeModal();
   else if ($('cartDrawer').classList.contains('open')) closeCart();
 });
 
