@@ -681,7 +681,7 @@
   <div class="install-card">
     <img class="install-ico" src="icons/icon-192.png" alt="도로시떡집 앱 아이콘" width="42" height="42">
     <div class="install-txt">
-      <strong>앱처럼 빠르게 주문!</strong>
+      <strong>앱으로 빠르게 주문!</strong>
       <span>홈 화면에 추가하면 한 번에 열려요</span>
     </div>
     <button type="button" class="install-btn" id="installBtn">📲 앱으로 설치하기</button>
@@ -913,7 +913,7 @@
       <img src="icons/apple-touch-icon.png" alt="도로시떡집 앱 아이콘" width="56" height="56">
       <div>
         <h3 id="installTitle">📲 앱으로 설치하기</h3>
-        <p>홈 화면에 추가하면 주소창 없이 앱처럼 열려요</p>
+        <p>홈 화면에 추가하면 주소창 없이 앱으로 열려요</p>
       </div>
     </div>
     <div class="install-env" id="installEnv"></div>
@@ -1775,13 +1775,13 @@ function renderInstallGuide() {
     steps = [
       ['오른쪽 위 메뉴(⋮)를 눌러요', '주소창 옆 점 세 개 버튼이에요'],
       ["'앱 설치' 또는 '홈 화면에 추가'를 선택해요", '기기에 따라 메뉴 이름이 조금 달라요'],
-      ["'설치'를 누르면 홈 화면에 아이콘이 생겨요", '다음부터 앱처럼 한 번에 열려요']
+      ["'설치'를 누르면 홈 화면에 아이콘이 생겨요", '다음부터 앱으로 한 번에 열려요']
     ];
   } else {
     env = 'PC 브라우저';
     steps = [
       ['주소창 오른쪽 설치 아이콘 또는 메뉴(⋮)를 눌러요', '메뉴에서는 "앱 설치"를 선택해요'],
-      ["'설치'를 누르면 앱처럼 열려요", '바탕화면·작업 표시줄에 바로가기를 만들 수 있어요']
+      ["'설치'를 누르면 앱으로 열려요", '바탕화면·작업 표시줄에 바로가기를 만들 수 있어요']
     ];
   }
   $('installEnv').textContent = '📱 ' + env;
