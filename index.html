@@ -546,8 +546,8 @@
     position: fixed; left: 50%; bottom: calc(92px + var(--safe-b)); transform: translate(-50%, 20px);
     background: rgba(62,45,36,.95); color: #fff; font-size: 13.5px; font-weight: 700;
     padding: 11px 18px; border-radius: 999px; z-index: 200; opacity: 0; pointer-events: none;
-    transition: opacity .22s ease, transform .22s ease; max-width: 88vw; text-align: center;
-    box-shadow: 0 8px 24px rgba(0,0,0,.22); white-space: nowrap;
+    transition: opacity .22s ease, transform .22s ease; max-width: min(88vw, 420px); text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22); white-space: normal; line-height: 1.4;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -629,6 +629,59 @@
     background: var(--choco); color: #fff; font-size: 14.5px; font-weight: 800; cursor: pointer;
   }
   .install-ok:active { transform: scale(.98); background: var(--choco-2); }
+
+  /* ---------- 도서산간 주소 경고 ---------- */
+  .input-box.addr-blocked { border-color: var(--berry); background: rgba(200,67,62,.04); }
+  .addr-warn {
+    margin: -2px 2px 0; padding: 10px 12px; border-radius: 12px;
+    background: var(--berry-soft); border: 1px solid rgba(200,67,62,.4);
+    color: var(--berry-dark); font-size: 12.5px; font-weight: 700; line-height: 1.45;
+  }
+  .addr-warn[hidden] { display: none; }
+
+  /* ---------- 푸터 법적 안내 / 모달 ---------- */
+  .foot-legal { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .foot-legal-btn {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 38px; padding: 8px 13px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    color: var(--choco-2); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .foot-legal-btn:active { background: var(--soft2); }
+  .modal.policy-modal { z-index: 230; }
+  @keyframes sheetUp { from { transform: translate(-50%, 34px); opacity: .5; } to { transform: translate(-50%, 0); opacity: 1; } }
+  .policy-sheet {
+    position: absolute; left: 50%; bottom: calc(14px + var(--safe-b)); transform: translateX(-50%);
+    width: min(520px, calc(100vw - 24px)); max-height: min(84dvh, 760px); overflow-y: auto;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    background: var(--card); border-radius: 22px; padding: 20px 18px 16px;
+    box-shadow: 0 -14px 44px rgba(0,0,0,.28);
+    animation: sheetUp .24s cubic-bezier(.22,.61,.36,1);
+  }
+  @media (min-width: 760px) {
+    .policy-sheet { top: 50%; bottom: auto; transform: translate(-50%, -50%); max-height: 84vh; animation: fadeIn .2s ease; padding-bottom: 18px; }
+  }
+  .policy-x {
+    position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
+    border: none; background: var(--soft); color: var(--choco-2); font-size: 14px; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .policy-x:active { background: var(--soft2); }
+  .policy-head { padding-right: 40px; margin-bottom: 12px; }
+  .policy-head h3 { font-family: var(--font-jua); font-weight: 400; font-size: 21px; margin: 0 0 3px; color: var(--choco); letter-spacing: -.01em; }
+  .policy-head p { margin: 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .policy-list { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .policy-list li {
+    background: var(--ivory); border: 1px solid var(--line); border-radius: 14px;
+    padding: 11px 12px; font-size: 12.5px; line-height: 1.58; color: var(--choco-2);
+  }
+  .policy-list li strong { display: block; color: var(--choco); font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+  .policy-list li b { color: var(--berry); font-weight: 800; }
+  .policy-list li a { color: inherit; font-weight: 800; }
+  .policy-ok {
+    width: 100%; min-height: 48px; border: none; border-radius: 14px;
+    background: var(--choco); color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .policy-ok:active { transform: scale(.98); background: var(--choco-2); }
 </style>
 </head>
 <body>
@@ -673,18 +726,6 @@
     <button type="button" class="slider-arrow prev" id="slidePrev" aria-label="이전 배너">‹</button>
     <button type="button" class="slider-arrow next" id="slideNext" aria-label="다음 배너">›</button>
     <div class="dots" id="dots"></div>
-  </div>
-</section>
-
-<!-- 앱 설치 배너 (standalone 모드에서는 자동 숨김) -->
-<section class="install-banner" id="installBanner" aria-label="도로시떡집 앱 설치" hidden>
-  <div class="install-card">
-    <img class="install-ico" src="icons/icon-192.png" alt="도로시떡집 앱 아이콘" width="42" height="42">
-    <div class="install-txt">
-      <strong>앱으로 빠르게 주문!</strong>
-      <span>홈 화면에 추가하면 한 번에 열려요</span>
-    </div>
-    <button type="button" class="install-btn" id="installBtn">📲 앱으로 설치하기</button>
   </div>
 </section>
 
@@ -750,6 +791,18 @@
   </div>
 </section>
 
+<!-- 앱 설치 배너 (상품 목록·안내 아래, 푸터 바로 위 / standalone 모드에서는 자동 숨김) -->
+<section class="install-banner" id="installBanner" aria-label="도로시떡집 앱 설치" hidden>
+  <div class="install-card">
+    <img class="install-ico" src="icons/icon-192.png" alt="도로시떡집 앱 아이콘" width="42" height="42">
+    <div class="install-txt">
+      <strong>앱으로 빠르게 주문!</strong>
+      <span>홈 화면에 추가하면 한 번에 열려요</span>
+    </div>
+    <button type="button" class="install-btn" id="installBtn">📲 앱으로 설치하기</button>
+  </div>
+</section>
+
 <footer>
   <div class="foot-in">
     <div class="foot-brand"><img src="img/logo-retro.png" alt="도로시떡집"><span>도로시떡집</span></div>
@@ -764,6 +817,10 @@
       상호 <b>도로시</b> (도로시떡집) · 대표 <b>박상민</b> · 사업자등록번호 <b>716-18-02466</b><br>
       경기도 의정부시 경의로145번길 4 지하 1층 · 고객센터 <a href="tel:010-6461-3714" style="color:inherit;font-weight:700;">010-6461-3714</a><br>
       © 2026 도로시떡집
+    </div>
+    <div class="foot-legal">
+      <button type="button" class="foot-legal-btn" id="refundOpenBtn" aria-haspopup="dialog">교환·환불 안내</button>
+      <button type="button" class="foot-legal-btn" id="privacyOpenBtn" aria-haspopup="dialog">개인정보처리방침</button>
     </div>
   </div>
 </footer>
@@ -874,6 +931,7 @@
         <input class="input-box" id="buyerName" placeholder="받는 분 성함 (필수)" autocomplete="name" required>
         <input class="input-box" id="buyerTel" placeholder="연락처 (필수)" inputmode="tel" autocomplete="tel" required>
         <input class="input-box" id="buyerAddr" placeholder="배송지 주소 + 동호수 (필수)" autocomplete="street-address" required>
+        <div class="addr-warn" id="addrWarn" role="alert" hidden>⚠️ 제주·도서산간 지역은 신선도 유지를 위해 배송이 어려워요. 다른 주소를 입력해 주세요.</div>
         <input class="input-box" id="buyerDepositor" placeholder="입금자명 (받는 분과 다를 경우만 입력)">
         <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
       </div>
@@ -920,6 +978,45 @@
     <ol class="install-steps" id="installSteps"></ol>
     <p class="install-foot" id="installFoot"></p>
     <button type="button" class="install-ok" data-install-close>확인했어요</button>
+  </div>
+</div>
+
+<!-- 교환·환불 안내 모달 -->
+<div class="modal policy-modal" id="refundModal" aria-hidden="true">
+  <div class="modal-backdrop" data-policy-close></div>
+  <div class="policy-sheet" role="dialog" aria-modal="true" aria-labelledby="refundTitle">
+    <button type="button" class="policy-x" data-policy-close aria-label="교환·환불 안내 닫기">✕</button>
+    <div class="policy-head">
+      <h3 id="refundTitle">🔄 교환·환불 안내</h3>
+      <p>냉동식품 배송 특성에 맞춰 안내드려요</p>
+    </div>
+    <ul class="policy-list">
+      <li><strong>단순 변심·보관 부주의</strong>신선·냉동식품 특성상 출고 이후 <b>단순 변심·보관 부주의로 인한 교환·환불은 불가</b>합니다.</li>
+      <li><strong>오배송·파손·변질</strong><b>오배송·상품 파손·변질</b>의 경우 수령 당일(또는 24시간 이내) <b>사진과 함께</b> 카카오톡 채널 또는 연락처(<a href="tel:010-6461-3714">010-6461-3714</a>)로 연락 주시면 확인 후 재발송 또는 환불 도와드립니다.</li>
+      <li><strong>주문 취소·변경</strong>배송 출발(평일 오후 3시 이전 마감) 전까지는 주문 취소·변경 가능합니다.</li>
+      <li><strong>배송 제한 지역</strong>제주·도서산간 지역은 신선도 유지를 위해 배송이 제한됩니다.</li>
+    </ul>
+    <button type="button" class="policy-ok" data-policy-close>확인했어요</button>
+  </div>
+</div>
+
+<!-- 개인정보처리방침 모달 -->
+<div class="modal policy-modal" id="privacyModal" aria-hidden="true">
+  <div class="modal-backdrop" data-policy-close></div>
+  <div class="policy-sheet" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <button type="button" class="policy-x" data-policy-close aria-label="개인정보처리방침 닫기">✕</button>
+    <div class="policy-head">
+      <h3 id="privacyTitle">🔒 개인정보처리방침</h3>
+      <p>주문·배송에 필요한 최소한의 정보만 받아요</p>
+    </div>
+    <ul class="policy-list">
+      <li><strong>수집 항목</strong>받는 분 성함, 연락처, 배송지 주소, 입금자명(계좌이체 시), 요청사항</li>
+      <li><strong>이용 목적</strong>주문 확인, 상품 배송, 결제링크 발송(카드·간편결제 선택 시) 및 고객 문의 응대</li>
+      <li><strong>제3자 제공</strong>택배사(배송), 페이앱/(주)유디아이디(카드·간편결제 선택 시 결제 처리)</li>
+      <li><strong>보유 기간</strong>전자상거래법 등 관계 법령에 따른 기간 보관 후 파기</li>
+      <li><strong>문의처</strong>도로시떡집 (<a href="tel:010-6461-3714">010-6461-3714</a>, <a href="mailto:hodo22322@gmail.com">hodo22322@gmail.com</a>)</li>
+    </ul>
+    <button type="button" class="policy-ok" data-policy-close>확인했어요</button>
   </div>
 </div>
 
@@ -1554,7 +1651,8 @@ $('clearOk').addEventListener('click', () => { closeClearConfirm(); clearCart();
 // ESC 로 닫기
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if ($('installGuide').classList.contains('open')) closeInstallGuide();
+  if (document.querySelector('.policy-modal.open')) closePolicy();
+  else if ($('installGuide').classList.contains('open')) closeInstallGuide();
   else if ($('clearConfirm').classList.contains('open')) closeClearConfirm();
   else if ($('itemModal').classList.contains('open')) closeModal();
   else if ($('cartDrawer').classList.contains('open')) closeCart();
@@ -1585,6 +1683,62 @@ $('copyAcctBtn').addEventListener('click', () => {
   $(id).addEventListener('input', (e) => { if (e.target.value.trim()) e.target.classList.remove('err'); });
 });
 
+// 제주·도서산간 주소 경고 및 발송·생성 차단
+const BLOCK_ADDR_KEYWORDS = ['제주', '서귀포', '울릉', '독도', '백령', '대청', '연평', '흑산', '홍도', '마라', '우도', '추자', '거문', '덕적', '진도조도', '도서산간'];
+const ADDR_WARN_MSG = '⚠️ 제주·도서산간 지역은 신선도 유지를 위해 배송이 어려워요. 다른 주소를 입력해 주세요.';
+function isBlockedAddress(v) {
+  const s = String(v || '').replace(/\s+/g, '');
+  if (!s) return false;
+  return BLOCK_ADDR_KEYWORDS.some(k => s.includes(k));
+}
+function updateAddrWarning() {
+  const el = $('buyerAddr'), warn = $('addrWarn');
+  if (!el || !warn) return false;
+  const blocked = isBlockedAddress(el.value);
+  warn.hidden = !blocked;
+  el.classList.toggle('addr-blocked', blocked);
+  el.setAttribute('aria-invalid', blocked ? 'true' : 'false');
+  if (blocked) el.classList.remove('err');
+  return blocked;
+}
+function blockAddrIfNeeded() {
+  const el = $('buyerAddr');
+  if (!el || !isBlockedAddress(el.value)) return false;
+  el.classList.add('err');
+  el.focus();
+  updateAddrWarning();
+  showToast(ADDR_WARN_MSG);
+  return true;
+}
+$('buyerAddr').addEventListener('input', updateAddrWarning);
+
+// 교환·환불 안내 / 개인정보처리방침 모달
+let lastPolicyFocus = null;
+function openPolicy(id) {
+  const m = $(id);
+  if (!m) return;
+  lastPolicyFocus = document.activeElement;
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  const ok = m.querySelector('.policy-ok');
+  if (ok) ok.focus();
+}
+function closePolicy() {
+  document.querySelectorAll('.policy-modal.open').forEach(m => {
+    m.classList.remove('open');
+    m.setAttribute('aria-hidden', 'true');
+  });
+  document.body.classList.remove('locked');
+  if (lastPolicyFocus && typeof lastPolicyFocus.focus === 'function') lastPolicyFocus.focus();
+  lastPolicyFocus = null;
+}
+$('refundOpenBtn').addEventListener('click', () => openPolicy('refundModal'));
+$('privacyOpenBtn').addEventListener('click', () => openPolicy('privacyModal'));
+document.querySelectorAll('.policy-modal').forEach(m => {
+  m.addEventListener('click', (e) => { if (e.target.closest('[data-policy-close]')) closePolicy(); });
+});
+
 // 페이앱 즉시 결제링크 발송 (카톡 알림톡 / 문자)
 let payappCooldown = null;
 $('payappBtn').addEventListener('click', () => {
@@ -1610,6 +1764,7 @@ $('payappBtn').addEventListener('click', () => {
     showToast('받는 분 성함, 연락처, 배송지 주소를 모두 입력해 주세요!');
     return;
   }
+  if (blockAddrIfNeeded()) return;
   const phone = telRaw.replace(/\D/g, '');
   if (!/^010\d{7,8}$/.test(phone)) {
     telEl.classList.add('err');
@@ -1692,6 +1847,17 @@ $('copyBtn').addEventListener('click', () => {
     toast.textContent = '받는 분 성함, 연락처, 배송지 주소를 모두 입력해 주세요!';
     const firstEmpty = [nameEl, telEl, addrEl].find(el => !el.value.trim());
     if (firstEmpty) firstEmpty.focus();
+    return;
+  }
+  if (isBlockedAddress(addr)) {
+    pre.style.display = 'none';
+    kakaoBtn.style.display = 'none';
+    addrEl.classList.add('err');
+    addrEl.focus();
+    updateAddrWarning();
+    toast.className = 'copy-toast err';
+    toast.textContent = ADDR_WARN_MSG;
+    showToast(ADDR_WARN_MSG);
     return;
   }
 
