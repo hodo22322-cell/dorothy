@@ -360,6 +360,33 @@
   .clear-ok { border: none; background: var(--berry); color: #fff; }
   .clear-ok:active { background: var(--berry-dark); transform: scale(.98); }
 
+  /* ---------- 장바구니 업셀 팝업 (무료배송 · 1팩 증정) ---------- */
+  .modal.upsell-modal { z-index: 230; }
+  .upsell-panel {
+    position: absolute; left: 50%; bottom: calc(18px + var(--safe-b)); transform: translateX(-50%);
+    width: min(400px, calc(100vw - 24px)); box-sizing: border-box;
+    background: linear-gradient(160deg, #FFFDF9 0%, var(--berry-soft) 100%);
+    border: 1.5px solid rgba(200,67,62,.28);
+    border-radius: 22px; padding: 20px 18px 16px;
+    box-shadow: 0 -12px 40px rgba(0,0,0,.25);
+    animation: slideUp .22s cubic-bezier(.22,.61,.36,1); text-align: center;
+  }
+  .upsell-title { font-family: var(--font-jua); font-weight: 400; font-size: 21px; line-height: 1.3; margin: 0 0 6px; color: var(--berry); letter-spacing: -.01em; word-break: keep-all; }
+  .upsell-desc { margin: 0 0 14px; font-size: 13.5px; font-weight: 700; color: var(--choco-2); line-height: 1.5; word-break: keep-all; }
+  .upsell-progress { margin: 0 0 10px; }
+  .upsell-nums { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 2px 6px; }
+  .upsell-nums b { color: var(--choco); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .upsell-bar { height: 11px; background: rgba(200,67,62,.13); border-radius: 999px; overflow: hidden; }
+  .upsell-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--berry) 0%, #E8796F 100%); border-radius: 999px; transition: width .35s ease; }
+  .upsell-sub { margin: 0 0 14px; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .upsell-sub[hidden] { display: none; }
+  .upsell-actions { display: flex; gap: 8px; }
+  .upsell-actions button { flex: 1; min-height: 48px; border-radius: 14px; padding: 0 6px; font-size: 14px; font-weight: 800; font-family: inherit; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
+  .upsell-skip { border: 1.5px solid var(--gold); background: var(--card); color: var(--choco-2); }
+  .upsell-skip:active { background: var(--soft); transform: scale(.98); }
+  .upsell-go { border: none; background: var(--berry); color: #fff; box-shadow: 0 4px 12px rgba(200,67,62,.28); }
+  .upsell-go:active { background: var(--berry-dark); transform: scale(.98); }
+
   /* ---------- Modal (product detail) ---------- */
   .modal { position: fixed; inset: 0; z-index: 100; display: none; }
   .modal.open { display: block; }
@@ -989,6 +1016,24 @@
   </aside>
 </div>
 
+<!-- 장바구니 업셀 팝업 (무료배송 · 1팩 증정 안내) -->
+<div class="modal upsell-modal" id="upsellModal" aria-hidden="true">
+  <div class="modal-backdrop" data-upsell-dismiss></div>
+  <div class="upsell-panel" role="dialog" aria-modal="true" aria-labelledby="upsellTitle" aria-describedby="upsellDesc">
+    <h3 class="upsell-title" id="upsellTitle"></h3>
+    <p class="upsell-desc" id="upsellDesc"></p>
+    <div class="upsell-progress">
+      <div class="upsell-nums"><span>현재 <b id="upsellNow">0원</b></span><span id="upsellGoal">목표 39,000원</span></div>
+      <div class="upsell-bar" id="upsellBar" role="progressbar" aria-label="혜택 달성 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="upsell-fill" id="upsellFill"></div></div>
+    </div>
+    <p class="upsell-sub" id="upsellSub"></p>
+    <div class="upsell-actions">
+      <button type="button" class="upsell-skip" id="upsellJustCart">그냥 장바구니 보기</button>
+      <button type="button" class="upsell-go" id="upsellAddMore">더 담으러 가기</button>
+    </div>
+  </div>
+</div>
+
 <!-- 장바구니 전부 비우기 확인 -->
 <div class="modal clear-modal" id="clearConfirm" aria-hidden="true">
   <div class="modal-backdrop" data-clear-cancel></div>
@@ -1112,6 +1157,14 @@ let modalQty = 1;
 let selectedGift = localStorage.getItem('dorothy_gift') || GIFT_OPTIONS[0];
 if (!GIFT_OPTIONS.includes(selectedGift)) selectedGift = GIFT_OPTIONS[0];
 let payMethod = 'transfer';
+let lastDismissedUpsellSubtotal = null;
+try {
+  const savedUpsell = sessionStorage.getItem('dorothy_upsell_dismissed');
+  if (savedUpsell !== null && savedUpsell !== '') {
+    const n = parseInt(savedUpsell, 10);
+    if (!isNaN(n)) lastDismissedUpsellSubtotal = n;
+  }
+} catch (e) {}
 
 const cart = {};
 ITEMS.forEach(it => {
@@ -1161,6 +1214,7 @@ function closeTopOverlayById(id) {
   else if (id === 'installGuide') closeInstallGuide();
   else if (id === 'refundModal' || id === 'privacyModal') closePolicy();
   else if (id === 'clearConfirm') closeClearConfirm();
+  else if (id === 'upsellModal') closeUpsell();
   else if (id === 'cartDrawer') closeCart();
   else if (id === 'itemModal') closeModal();
 }
@@ -1540,6 +1594,73 @@ function syncModalBar() {
   }
 }
 
+/* ---------- 장바구니 업셀 팝업 (무료배송 · 1팩 증정 안내) ---------- */
+function requestOpenCart() {
+  const t = totals();
+  if (t.subtotal > 0 && t.subtotal < GIFT_MIN && lastDismissedUpsellSubtotal !== t.subtotal) {
+    openUpsell();
+    return;
+  }
+  openCart();
+}
+
+function openUpsell() {
+  const sub = totals().subtotal;
+  const m = $('upsellModal');
+  const belowShip = sub < FREE_SHIP;
+  const goal = belowShip ? FREE_SHIP : GIFT_MIN;
+  if (belowShip) {
+    $('upsellTitle').textContent = `🚚 ${fmt(FREE_SHIP - sub)}만 더 담으면 무료배송!`;
+    $('upsellDesc').textContent = `배송비 ${fmt(BASE_SHIP)}을 아낄 수 있어요.`;
+    $('upsellGoal').textContent = `목표 ${fmt(FREE_SHIP)} · 무료배송`;
+    $('upsellSub').textContent = `${fmt(GIFT_MIN)} 이상이면 1팩 무료 증정 + 무료배송!`;
+    $('upsellSub').hidden = false;
+  } else {
+    $('upsellTitle').textContent = `🎁 ${fmt(GIFT_MIN - sub)}만 더 담으면 1팩 무료 증정!`;
+    $('upsellDesc').textContent = '무료배송은 이미 달성! 피스타치오 크림떡 / 1965 떡볶이 중 택1 무료!';
+    $('upsellGoal').textContent = `목표 ${fmt(GIFT_MIN)} · 1팩 증정`;
+    $('upsellSub').textContent = '';
+    $('upsellSub').hidden = true;
+  }
+  $('upsellNow').textContent = fmt(sub);
+  const pct = Math.max(0, Math.min(100, (sub / goal) * 100));
+  $('upsellFill').style.width = `${pct}%`;
+  $('upsellBar').setAttribute('aria-valuenow', String(Math.round(pct)));
+
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  pushOverlay('upsellModal');
+  $('upsellJustCart').focus();
+}
+
+function hideUpsell() {
+  const m = $('upsellModal');
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden', 'true');
+}
+
+function closeUpsell() {
+  const m = $('upsellModal');
+  if (!m.classList.contains('open')) return;
+  hideUpsell();
+  popOverlay('upsellModal');
+  syncBodyLock();
+}
+
+function dismissUpsellForSubtotal(sub) {
+  lastDismissedUpsellSubtotal = sub;
+  try { sessionStorage.setItem('dorothy_upsell_dismissed', String(sub)); } catch (e) {}
+}
+
+function swapOverlay(fromId, toId) {
+  const idx = overlayStack.lastIndexOf(fromId);
+  if (idx === -1) return false;
+  overlayStack[idx] = toId;
+  try { history.replaceState({ dorothyOverlay: toId }, ''); } catch (e) {}
+  return true;
+}
+
 /* ---------- 장바구니 드로어 ---------- */
 function openCart() {
   const d = $('cartDrawer');
@@ -1705,8 +1826,18 @@ $('dAdd').addEventListener('click', () => {
 });
 
 // 장바구니 드로어
-$('cartOpenTop').addEventListener('click', openCart);
-$('fbOpen').addEventListener('click', openCart);
+$('cartOpenTop').addEventListener('click', requestOpenCart);
+$('fbOpen').addEventListener('click', requestOpenCart);
+
+// 업셀 팝업 버튼
+$('upsellJustCart').addEventListener('click', () => {
+  dismissUpsellForSubtotal(totals().subtotal);
+  hideUpsell();
+  swapOverlay('upsellModal', 'cartDrawer');
+  openCart();
+});
+$('upsellAddMore').addEventListener('click', closeUpsell);
+$('upsellModal').addEventListener('click', (e) => { if (e.target.closest('[data-upsell-dismiss]')) closeUpsell(); });
 $('fbClear').addEventListener('click', openClearConfirm);
 $('cartDrawer').addEventListener('click', (e) => { if (e.target.closest('[data-close-cart]')) closeCart(); });
 
@@ -1763,6 +1894,7 @@ document.addEventListener('keydown', (e) => {
   else if (document.querySelector('.policy-modal.open')) closePolicy();
   else if ($('installGuide').classList.contains('open')) closeInstallGuide();
   else if ($('clearConfirm').classList.contains('open')) closeClearConfirm();
+  else if ($('upsellModal').classList.contains('open')) closeUpsell();
   else if ($('itemModal').classList.contains('open')) closeModal();
   else if ($('cartDrawer').classList.contains('open')) closeCart();
 });
