@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <script src="https://lite.payapp.kr/public/api/v2/payapp-lite.js" defer></script>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <style>
   :root {
     --ivory: #FDF9F2;
@@ -635,6 +636,43 @@
   }
   .addr-warn[hidden] { display: none; }
 
+  /* ---------- 우편번호 검색 ---------- */
+  .addr-row { display: flex; gap: 8px; align-items: stretch; }
+  .addr-row .input-box { min-width: 0; }
+  .input-box.addr-zip { flex: 1 1 auto; background: var(--soft); color: var(--choco-2); font-weight: 800; letter-spacing: .03em; }
+  .input-box.addr-zip::placeholder { font-weight: 600; letter-spacing: 0; }
+  .btn-postcode {
+    flex: 0 0 auto; min-height: 46px; padding: 0 14px; border: 1.5px solid var(--choco);
+    border-radius: 12px; background: var(--choco); color: var(--ivory);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .btn-postcode:active { background: var(--choco-2); transform: scale(.98); }
+  .modal.postcode-modal { z-index: 260; }
+  .postcode-sheet {
+    position: absolute; left: 50%; bottom: calc(14px + var(--safe-b)); transform: translateX(-50%);
+    width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 40px);
+    background: var(--card); border-radius: 22px; padding: 16px 16px 14px;
+    box-shadow: 0 -14px 44px rgba(0,0,0,.28);
+    animation: sheetUp .24s cubic-bezier(.22,.61,.36,1);
+    display: flex; flex-direction: column;
+  }
+  @media (min-width: 760px) {
+    .postcode-sheet { top: 50%; bottom: auto; transform: translate(-50%, -50%); max-height: 86vh; animation: fadeIn .2s ease; }
+  }
+  .postcode-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .postcode-head h3 { font-family: var(--font-jua); font-weight: 400; font-size: 21px; margin: 0; color: var(--choco); letter-spacing: -.01em; }
+  .postcode-x {
+    width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--soft);
+    color: var(--choco-2); font-size: 14px; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .postcode-x:active { background: var(--soft2); }
+  .postcode-layer {
+    position: relative; width: 100%; height: min(62dvh, 470px); min-height: 320px;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--ivory);
+  }
+  @media (max-width: 340px) { .postcode-sheet { padding: 12px 8px 10px; } }
+
   /* ---------- 푸터 법적 안내 / 모달 ---------- */
   .foot-legal { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
   .foot-legal-btn {
@@ -927,7 +965,12 @@
       <div class="form-grid">
         <input class="input-box" id="buyerName" placeholder="받는 분 성함 (필수)" autocomplete="name" required>
         <input class="input-box" id="buyerTel" placeholder="연락처 (필수)" inputmode="tel" autocomplete="tel" required>
-        <input class="input-box" id="buyerAddr" placeholder="배송지 주소 + 동호수 (필수)" autocomplete="street-address" required>
+        <div class="addr-row">
+          <input class="input-box addr-zip" id="buyerPostcode" placeholder="우편번호" aria-label="우편번호" autocomplete="postal-code" readonly>
+          <button type="button" class="btn-postcode" id="postcodeBtn">📮 우편번호 검색</button>
+        </div>
+        <input class="input-box" id="buyerAddr" placeholder="도로명 주소 (필수 · 검색 또는 직접 입력)" autocomplete="street-address" required>
+        <input class="input-box" id="buyerAddrDetail" placeholder="상세주소 (동·호수 등, 선택)" autocomplete="address-line2">
         <div class="addr-warn" id="addrWarn" role="alert" hidden>⚠️ 제주·도서산간 지역은 신선도 유지를 위해 배송이 어려워요. 다른 주소를 입력해 주세요.</div>
         <input class="input-box" id="buyerDepositor" placeholder="입금자명 (받는 분과 다를 경우만 입력)">
         <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
@@ -1017,12 +1060,24 @@
   </div>
 </div>
 
+<!-- 우편번호 검색 모달 -->
+<div class="modal postcode-modal" id="postcodeModal" aria-hidden="true">
+  <div class="modal-backdrop" data-postcode-close></div>
+  <div class="postcode-sheet" role="dialog" aria-modal="true" aria-labelledby="postcodeTitle">
+    <div class="postcode-head">
+      <h3 id="postcodeTitle">📮 우편번호 검색</h3>
+      <button type="button" class="postcode-x" data-postcode-close aria-label="우편번호 검색 닫기">✕</button>
+    </div>
+    <div class="postcode-layer" id="postcodeLayer"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
 const MODE = "web";
-const ITEMS = [{"id": "pistachio", "cat": "cream", "name": "피스타치오 크림떡 (8알)", "price": 9900, "img": "img/pistachio.jpg", "badge": "BEST", "hot": true, "desc": "고소한 피스타치오 크림이 듬뿍! 49,000원 이상 구매 시 1팩 무료 증정"}, {"id": "dubai", "cat": "cream", "name": "두바이 찹쌀떡 (8알)", "price": 11900, "img": "img/dubai.jpg", "badge": "인기폭발", "hot": true, "desc": "바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합"}, {"id": "greekyogurt", "cat": "cream", "name": "그릭요거떡 (8알)", "price": 10900, "img": "img/greekyogurt.jpg", "badge": "상큼", "hot": false, "desc": "꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트"}, {"id": "chocostrawberry", "cat": "cream", "name": "초코+딸기 크림떡 (8알)", "price": 9900, "img": "img/chocostrawberry.jpg", "badge": "4알+4알", "hot": false, "soldout": true, "desc": "진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합"}, {"id": "cheese", "cat": "cream", "name": "치즈 크림떡 (8알)", "price": 9900, "img": "img/cheese.jpg", "badge": "단짠고소", "hot": false, "desc": "진하고 부드러운 크림치즈 풍미가 입안 가득"}, {"id": "crunchpig", "cat": "cream", "name": "크런치돼지 크림떡 (8알)", "price": 9900, "img": "img/crunchpig.jpg", "badge": "바삭달콤", "hot": false, "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛"}, {"id": "marlenka_walnut", "cat": "honey", "name": "말렌카 허니케이크 호두클래식 (100g)", "price": 4900, "img": "img/marlenka_walnut.jpg", "badge": "시그니처", "hot": true, "desc": "체코 정통 꿀케이크 · 달콤한 꿀 시트와 고소한 호두 토핑 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란, 호두 함유)"}, {"id": "marlenka_cocoa", "cat": "honey", "name": "말렌카 허니케이크 코코아 (100g)", "price": 4900, "img": "img/marlenka_cocoa.jpg", "badge": "코코아", "hot": false, "desc": "체코 정통 꿀케이크 · 진한 코코아 크림과 촉촉한 꿀 시트 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란 함유)"}, {"id": "tteokguk_set", "cat": "tteokguk", "name": "도로시 한우곰탕 떡만둣국 세트", "price": 19900, "img": "img/tteokguk_set.jpg", "badge": "세트할인", "hot": true, "desc": "이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분"}, {"id": "mandu_ibuk", "cat": "tteokguk", "name": "이북식만두 (650g)", "price": 10900, "img": "img/mandu_ibuk.jpg", "badge": "속이꽉찬", "hot": true, "desc": "큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)"}, {"id": "tteokguk_rice", "cat": "tteokguk", "name": "일반미 쌀떡국떡 (700g)", "price": 3900, "img": "img/tteokguk_rice.jpg", "badge": "국내산쌀", "hot": false, "desc": "쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g"}, {"id": "gomtang_1965", "cat": "tteokguk", "name": "1965 한우곰탕 (400g)", "price": 3900, "img": "img/gomtang_1965.jpg", "badge": "무첨가·진한국물", "hot": false, "desc": "기름제거 99% · 소금·첨가물 0% 깔끔하고 진한 한우 사골 곰탕 1팩 (400g)"}, {"id": "nurungji_sweet", "cat": "nurungji", "name": "스위트 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_sweet.jpg", "badge": "인기", "hot": true, "desc": "달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러"}, {"id": "nurungji_nosugar", "cat": "nurungji", "name": "무가당 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_nosugar.jpg", "badge": "담백", "hot": false, "desc": "설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛"}, {"id": "nurungji_churros", "cat": "nurungji", "name": "츄러스 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_churros.jpg", "badge": "시나몬", "hot": false, "desc": "은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식"}, {"id": "nurungji_soy", "cat": "nurungji", "name": "달콤간장 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_soy.jpg", "badge": "단짠", "hot": false, "desc": "감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고"}, {"id": "tteokbokki", "cat": "tteokbokki", "name": "떡담 1965 떡볶이 (600g)", "price": 4900, "img": "img/tteokbokki.jpg", "badge": "즉석조리", "hot": true, "desc": "쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이"}, {"id": "gift4", "cat": "gift", "name": "고급 답례떡 4구 (40g×4알)", "price": 5500, "img": "img/gift4.jpg", "badge": "답례인기", "hot": true, "soldout": true, "soldoutLabel": "5일전 예약시 가능!", "desc": "정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!"}, {"id": "gift12", "cat": "gift", "name": "12구 찹쌀떡 선물세트", "price": 14900, "img": "img/gift12.jpg", "badge": "베스트선물", "hot": true, "soldout": true, "soldoutLabel": "5일전 예약시 가능!", "desc": "다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스"}, {"id": "gift20", "cat": "gift", "name": "고급 답례떡 20구 (40g×20알)", "price": 26900, "img": "img/gift20.jpg", "badge": "프리미엄", "hot": false, "soldout": true, "soldoutLabel": "5일전 예약시 가능!", "desc": "격식 있는 자리에 어울리는 품격 있는 20구 선물세트"}, {"id": "oldmochi", "cat": "trad", "name": "옛날찹쌀떡 (40g×10알)", "price": 4900, "img": "img/oldmochi.jpg", "badge": "가성비", "hot": true, "desc": "달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡"}, {"id": "ssukbean", "cat": "trad", "name": "쑥콩떡 (40g×10알)", "price": 5500, "img": "img/ssukbean.jpg", "badge": "향긋", "hot": false, "desc": "진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡"}, {"id": "injeolmi_kong", "cat": "trad", "name": "콩고물 인절미 (200g)", "price": 5500, "img": "img/injeolmi.jpg", "badge": "고소", "hot": false, "desc": "볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미"}, {"id": "pumpkin_inj", "cat": "trad", "name": "얇은피 호박인절미 (150g)", "price": 5900, "img": "img/pumpkin_inj.jpg", "badge": "인기", "hot": true, "desc": "달콤한 카스테라 고물과 단호박 풍미가 어우러진 얇은피 인절미"}, {"id": "pumpkin_mochi", "cat": "trad", "name": "호박 찹쌀떡 (50g×8알)", "price": 8900, "img": "img/pumpkin_mochi.jpg", "badge": "은은한달콤", "hot": false, "desc": "달콤하고 은은한 호박 풍미의 쫀득한 찹쌀떡"}, {"id": "ssuk_mochi", "cat": "trad", "name": "쑥 찹쌀떡 (400g/8알)", "price": 8900, "img": "img/ssuk_mochi.jpg", "badge": "진한쑥향", "hot": false, "desc": "향긋한 쑥 반죽과 달콤한 앙금이 꽉 찬 쑥찹쌀떡"}, {"id": "baram", "cat": "trad", "name": "바람떡 (500g)", "price": 4900, "img": "img/baram.jpg", "badge": "간식추천", "hot": false, "desc": "반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡"}, {"id": "jeolpyeon", "cat": "trad", "name": "절편 (500g)", "price": 4900, "img": "img/jeolpyeon.jpg", "badge": "구워먹어도", "hot": false, "desc": "참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편"}, {"id": "angum_garae", "cat": "trad", "name": "앙금가래떡 (500g)", "price": 4900, "img": "img/angum_garae.jpg", "badge": "달콤쫄깃", "hot": false, "desc": "가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡"}, {"id": "bangul", "cat": "trad", "name": "한입방울떡 (500g)", "price": 4900, "img": "img/bangul.jpg", "badge": "아이간식", "hot": false, "desc": "한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡"}, {"id": "ssukchal", "cat": "trad", "name": "쑥찰떡 (40g×10알)", "price": 9900, "img": "img/ssukchal.jpg", "badge": "찰진식감", "hot": false, "desc": "치대어 만들어 더욱 찰지고 향긋한 쑥찰떡"}, {"id": "susu", "cat": "trad", "name": "수수팥떡 (20g×24알)", "price": 8900, "img": "img/susu.jpg", "badge": "아이생일", "hot": false, "desc": "고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡"}, {"id": "ssukbeomuri", "cat": "trad", "name": "쑥버무리 (400g/8개입)", "price": 6900, "img": "img/ssukbeomuri.jpg", "badge": "포슬포슬", "hot": false, "desc": "향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리"}, {"id": "sikhye_pumpkin", "cat": "drink", "name": "단호박식혜 (500ml)", "price": 3900, "img": "img/sikhye_pumpkin.jpg", "badge": "찰떡궁합", "hot": true, "desc": "달콤하고 시원하게 즐기는 진한 단호박식혜! 떡과 찰떡궁합 500ml (냉동 배송)"}, {"id": "bag_m", "cat": "bag", "name": "보냉쇼핑백 (중)", "price": 700, "img": "img/bag_m.jpg", "badge": "26×13×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 중형"}, {"id": "bag_l", "cat": "bag", "name": "보냉쇼핑백 (대)", "price": 1000, "img": "img/bag_l.jpg", "badge": "27×18×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 대형"}];
+const ITEMS = [{"id": "pistachio", "cat": "cream", "name": "피스타치오 크림떡 (8알)", "price": 9900, "img": "img/pistachio.jpg", "badge": "BEST", "hot": true, "desc": "고소한 피스타치오 크림이 듬뿍! 49,000원 이상 구매 시 1팩 무료 증정"}, {"id": "dubai", "cat": "cream", "name": "두바이 찹쌀떡 (8알)", "price": 11900, "img": "img/dubai.jpg", "badge": "인기폭발", "hot": true, "desc": "바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합"}, {"id": "greekyogurt", "cat": "cream", "name": "그릭요거떡 (8알)", "price": 10900, "img": "img/greekyogurt.jpg", "badge": "상큼", "hot": false, "desc": "꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트"}, {"id": "chocostrawberry", "cat": "cream", "name": "초코+딸기 크림떡 (8알)", "price": 9900, "img": "img/chocostrawberry.jpg", "badge": "4알+4알", "hot": false, "soldout": true, "desc": "진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합"}, {"id": "cheese", "cat": "cream", "name": "치즈 크림떡 (8알)", "price": 9900, "img": "img/cheese.jpg", "badge": "단짠고소", "hot": false, "desc": "진하고 부드러운 크림치즈 풍미가 입안 가득"}, {"id": "crunchpig", "cat": "cream", "name": "크런치돼지 크림떡 (8알)", "price": 9900, "img": "img/crunchpig.jpg", "badge": "바삭달콤", "hot": false, "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛"}, {"id": "marlenka_walnut", "cat": "honey", "name": "말렌카 허니케이크 호두클래식 (100g)", "price": 4900, "img": "img/marlenka_walnut.jpg", "badge": "시그니처", "hot": true, "desc": "체코 정통 꿀케이크 · 달콤한 꿀 시트와 고소한 호두 토핑 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란, 호두 함유)"}, {"id": "marlenka_cocoa", "cat": "honey", "name": "말렌카 허니케이크 코코아 (100g)", "price": 4900, "img": "img/marlenka_cocoa.jpg", "badge": "코코아", "hot": false, "desc": "체코 정통 꿀케이크 · 진한 코코아 크림과 촉촉한 꿀 시트 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란 함유)"}, {"id": "tteokguk_set", "cat": "tteokguk", "name": "도로시 한우곰탕 떡만둣국 세트", "price": 19900, "img": "img/tteokguk_set.jpg", "badge": "세트할인", "hot": true, "desc": "이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분"}, {"id": "mandu_ibuk", "cat": "tteokguk", "name": "이북식만두 (650g)", "price": 10900, "img": "img/mandu_ibuk.jpg", "badge": "속이꽉찬", "hot": true, "desc": "큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)"}, {"id": "tteokguk_rice", "cat": "tteokguk", "name": "일반미 쌀떡국떡 (700g)", "price": 3900, "img": "img/tteokguk_rice.jpg", "badge": "국내산쌀", "hot": false, "desc": "쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g"}, {"id": "gomtang_1965", "cat": "tteokguk", "name": "1965 한우곰탕 (400g)", "price": 3900, "img": "img/gomtang_1965.jpg", "badge": "무첨가·진한국물", "hot": false, "desc": "기름제거 99% · 소금·첨가물 0% 깔끔하고 진한 한우 사골 곰탕 1팩 (400g)"}, {"id": "nurungji_sweet", "cat": "nurungji", "name": "스위트 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_sweet.jpg", "badge": "인기", "hot": true, "desc": "달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러"}, {"id": "nurungji_nosugar", "cat": "nurungji", "name": "무가당 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_nosugar.jpg", "badge": "담백", "hot": false, "desc": "설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛"}, {"id": "nurungji_churros", "cat": "nurungji", "name": "츄러스 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_churros.jpg", "badge": "시나몬", "hot": false, "desc": "은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식"}, {"id": "nurungji_soy", "cat": "nurungji", "name": "달콤간장 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_soy.jpg", "badge": "단짠", "hot": false, "desc": "감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고"}, {"id": "tteokbokki", "cat": "tteokbokki", "name": "떡담 1965 떡볶이 (600g)", "price": 4900, "img": "img/tteokbokki.jpg", "badge": "즉석조리", "hot": true, "desc": "쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이"}, {"id": "gift4", "cat": "gift", "name": "고급 답례떡 4구 (40g×4알)", "price": 5500, "img": "img/gift4.jpg", "badge": "답례인기", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!"}, {"id": "gift12", "cat": "gift", "name": "12구 찹쌀떡 선물세트", "price": 14900, "img": "img/gift12.jpg", "badge": "베스트선물", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스"}, {"id": "gift20", "cat": "gift", "name": "고급 답례떡 20구 (40g×20알)", "price": 26900, "img": "img/gift20.jpg", "badge": "프리미엄", "hot": false, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "격식 있는 자리에 어울리는 품격 있는 20구 선물세트"}, {"id": "oldmochi", "cat": "trad", "name": "옛날찹쌀떡 (40g×10알)", "price": 4900, "img": "img/oldmochi.jpg", "badge": "가성비", "hot": true, "desc": "달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡"}, {"id": "ssukbean", "cat": "trad", "name": "쑥콩떡 (40g×10알)", "price": 5500, "img": "img/ssukbean.jpg", "badge": "향긋", "hot": false, "desc": "진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡"}, {"id": "injeolmi_kong", "cat": "trad", "name": "콩고물 인절미 (200g)", "price": 5500, "img": "img/injeolmi.jpg", "badge": "고소", "hot": false, "desc": "볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미"}, {"id": "pumpkin_inj", "cat": "trad", "name": "얇은피 호박인절미 (150g)", "price": 5900, "img": "img/pumpkin_inj.jpg", "badge": "인기", "hot": true, "desc": "달콤한 카스테라 고물과 단호박 풍미가 어우러진 얇은피 인절미"}, {"id": "pumpkin_mochi", "cat": "trad", "name": "호박 찹쌀떡 (50g×8알)", "price": 8900, "img": "img/pumpkin_mochi.jpg", "badge": "은은한달콤", "hot": false, "desc": "달콤하고 은은한 호박 풍미의 쫀득한 찹쌀떡"}, {"id": "ssuk_mochi", "cat": "trad", "name": "쑥 찹쌀떡 (400g/8알)", "price": 8900, "img": "img/ssuk_mochi.jpg", "badge": "진한쑥향", "hot": false, "desc": "향긋한 쑥 반죽과 달콤한 앙금이 꽉 찬 쑥찹쌀떡"}, {"id": "baram", "cat": "trad", "name": "바람떡 (500g)", "price": 4900, "img": "img/baram.jpg", "badge": "간식추천", "hot": false, "desc": "반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡"}, {"id": "jeolpyeon", "cat": "trad", "name": "절편 (500g)", "price": 4900, "img": "img/jeolpyeon.jpg", "badge": "구워먹어도", "hot": false, "desc": "참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편"}, {"id": "angum_garae", "cat": "trad", "name": "앙금가래떡 (500g)", "price": 4900, "img": "img/angum_garae.jpg", "badge": "달콤쫄깃", "hot": false, "desc": "가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡"}, {"id": "bangul", "cat": "trad", "name": "한입방울떡 (500g)", "price": 4900, "img": "img/bangul.jpg", "badge": "아이간식", "hot": false, "desc": "한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡"}, {"id": "ssukchal", "cat": "trad", "name": "쑥찰떡 (40g×10알)", "price": 9900, "img": "img/ssukchal.jpg", "badge": "찰진식감", "hot": false, "desc": "치대어 만들어 더욱 찰지고 향긋한 쑥찰떡"}, {"id": "susu", "cat": "trad", "name": "수수팥떡 (20g×24알)", "price": 8900, "img": "img/susu.jpg", "badge": "아이생일", "hot": false, "desc": "고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡"}, {"id": "ssukbeomuri", "cat": "trad", "name": "쑥버무리 (400g/8개입)", "price": 6900, "img": "img/ssukbeomuri.jpg", "badge": "포슬포슬", "hot": false, "desc": "향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리"}, {"id": "sikhye_pumpkin", "cat": "drink", "name": "단호박식혜 (500ml)", "price": 3900, "img": "img/sikhye_pumpkin.jpg", "badge": "찰떡궁합", "hot": true, "desc": "달콤하고 시원하게 즐기는 진한 단호박식혜! 떡과 찰떡궁합 500ml (냉동 배송)"}, {"id": "bag_m", "cat": "bag", "name": "보냉쇼핑백 (중)", "price": 700, "img": "img/bag_m.jpg", "badge": "26×13×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 중형"}, {"id": "bag_l", "cat": "bag", "name": "보냉쇼핑백 (대)", "price": 1000, "img": "img/bag_l.jpg", "badge": "27×18×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 대형"}];
 const DETAIL = {"pistachio": ["detail/pistachio/01.webp", "detail/pistachio/02.webp", "detail/pistachio/03.webp", "detail/pistachio/04.webp", "detail/pistachio/05.webp", "detail/pistachio/06.webp", "detail/pistachio/07.webp", "detail/pistachio/08.webp", "detail/pistachio/09.webp", "detail/pistachio/10.webp", "detail/pistachio/11.webp"], "dubai": ["detail/dubai/01.webp", "detail/dubai/02.webp", "detail/dubai/03.webp", "detail/dubai/04.webp", "detail/dubai/05.webp", "detail/dubai/06.webp", "detail/dubai/07.webp", "detail/dubai/08.webp", "detail/dubai/09.webp", "detail/dubai/10.webp", "detail/dubai/11.webp"], "greekyogurt": ["detail/greekyogurt/01.webp", "detail/greekyogurt/02.webp", "detail/greekyogurt/03.webp", "detail/greekyogurt/04.webp", "detail/greekyogurt/05.webp", "detail/greekyogurt/06.webp", "detail/greekyogurt/07.webp", "detail/greekyogurt/08.webp", "detail/greekyogurt/09.webp", "detail/greekyogurt/10.webp", "detail/greekyogurt/11.webp"], "chocostrawberry": ["detail/chocostrawberry/01.webp", "detail/chocostrawberry/02.webp", "detail/chocostrawberry/03.webp", "detail/chocostrawberry/04.webp", "detail/chocostrawberry/05.webp", "detail/chocostrawberry/06.webp", "detail/chocostrawberry/07.webp", "detail/chocostrawberry/08.webp", "detail/chocostrawberry/09.webp", "detail/chocostrawberry/10.webp", "detail/chocostrawberry/11.webp"], "cheese": ["detail/cheese/01.webp", "detail/cheese/02.webp", "detail/cheese/03.webp", "detail/cheese/04.webp", "detail/cheese/05.webp", "detail/cheese/06.webp", "detail/cheese/07.webp", "detail/cheese/08.webp", "detail/cheese/09.webp", "detail/cheese/10.webp", "detail/cheese/11.webp"], "crunchpig": ["detail/crunchpig/01.webp", "detail/crunchpig/02.webp", "detail/crunchpig/03.webp", "detail/crunchpig/04.webp", "detail/crunchpig/05.webp", "detail/crunchpig/06.webp", "detail/crunchpig/07.webp", "detail/crunchpig/08.webp", "detail/crunchpig/09.webp", "detail/crunchpig/10.webp", "detail/crunchpig/11.webp"], "tteokguk_set": ["detail/tteokguk_set/01.webp", "detail/tteokguk_set/02.webp", "detail/tteokguk_set/03.webp", "detail/tteokguk_set/04.webp", "detail/tteokguk_set/05.webp", "detail/tteokguk_set/06.webp", "detail/tteokguk_set/07.webp", "detail/tteokguk_set/08.webp", "detail/tteokguk_set/09.webp", "detail/tteokguk_set/10.webp", "detail/tteokguk_set/11.webp"], "mandu_ibuk": ["detail/mandu_ibuk/01.webp", "detail/mandu_ibuk/02.webp", "detail/mandu_ibuk/03.webp", "detail/mandu_ibuk/04.webp", "detail/mandu_ibuk/05.webp", "detail/mandu_ibuk/06.webp", "detail/mandu_ibuk/07.webp", "detail/mandu_ibuk/08.webp", "detail/mandu_ibuk/09.webp", "detail/mandu_ibuk/10.webp", "detail/mandu_ibuk/11.webp"], "tteokguk_rice": ["detail/tteokguk_rice/01.webp", "detail/tteokguk_rice/02.webp", "detail/tteokguk_rice/03.webp", "detail/tteokguk_rice/04.webp", "detail/tteokguk_rice/05.webp", "detail/tteokguk_rice/06.webp", "detail/tteokguk_rice/07.webp", "detail/tteokguk_rice/08.webp", "detail/tteokguk_rice/09.webp", "detail/tteokguk_rice/10.webp", "detail/tteokguk_rice/11.webp"], "gomtang_1965": ["detail/gomtang_1965/01.webp", "detail/gomtang_1965/02.webp", "detail/gomtang_1965/03.webp", "detail/gomtang_1965/04.webp", "detail/gomtang_1965/05.webp", "detail/gomtang_1965/06.webp", "detail/gomtang_1965/07.webp", "detail/gomtang_1965/08.webp", "detail/gomtang_1965/09.webp", "detail/gomtang_1965/10.webp", "detail/gomtang_1965/11.webp"], "nurungji_sweet": ["detail/nurungji_sweet/01.webp", "detail/nurungji_sweet/02.webp", "detail/nurungji_sweet/03.webp", "detail/nurungji_sweet/04.webp", "detail/nurungji_sweet/05.webp", "detail/nurungji_sweet/06.webp", "detail/nurungji_sweet/07.webp", "detail/nurungji_sweet/08.webp", "detail/nurungji_sweet/09.webp", "detail/nurungji_sweet/10.webp", "detail/nurungji_sweet/11.webp"], "nurungji_nosugar": ["detail/nurungji_nosugar/01.webp", "detail/nurungji_nosugar/02.webp", "detail/nurungji_nosugar/03.webp", "detail/nurungji_nosugar/04.webp", "detail/nurungji_nosugar/05.webp", "detail/nurungji_nosugar/06.webp", "detail/nurungji_nosugar/07.webp", "detail/nurungji_nosugar/08.webp", "detail/nurungji_nosugar/09.webp", "detail/nurungji_nosugar/10.webp", "detail/nurungji_nosugar/11.webp"], "nurungji_churros": ["detail/nurungji_churros/01.webp", "detail/nurungji_churros/02.webp", "detail/nurungji_churros/03.webp", "detail/nurungji_churros/04.webp", "detail/nurungji_churros/05.webp", "detail/nurungji_churros/06.webp", "detail/nurungji_churros/07.webp", "detail/nurungji_churros/08.webp", "detail/nurungji_churros/09.webp", "detail/nurungji_churros/10.webp", "detail/nurungji_churros/11.webp"], "nurungji_soy": ["detail/nurungji_soy/01.webp", "detail/nurungji_soy/02.webp", "detail/nurungji_soy/03.webp", "detail/nurungji_soy/04.webp", "detail/nurungji_soy/05.webp", "detail/nurungji_soy/06.webp", "detail/nurungji_soy/07.webp", "detail/nurungji_soy/08.webp", "detail/nurungji_soy/09.webp", "detail/nurungji_soy/10.webp", "detail/nurungji_soy/11.webp"], "tteokbokki": ["detail/tteokbokki/01.webp", "detail/tteokbokki/02.webp", "detail/tteokbokki/03.webp", "detail/tteokbokki/04.webp", "detail/tteokbokki/05.webp", "detail/tteokbokki/06.webp", "detail/tteokbokki/07.webp", "detail/tteokbokki/08.webp", "detail/tteokbokki/09.webp", "detail/tteokbokki/10.webp", "detail/tteokbokki/11.webp"], "gift4": ["detail/gift4/01.webp", "detail/gift4/02.webp", "detail/gift4/03.webp", "detail/gift4/04.webp", "detail/gift4/05.webp", "detail/gift4/06.webp", "detail/gift4/07.webp", "detail/gift4/08.webp", "detail/gift4/09.webp", "detail/gift4/10.webp", "detail/gift4/11.webp"], "gift12": ["detail/gift12/01.webp", "detail/gift12/02.webp", "detail/gift12/03.webp", "detail/gift12/04.webp", "detail/gift12/05.webp", "detail/gift12/06.webp", "detail/gift12/07.webp", "detail/gift12/08.webp", "detail/gift12/09.webp", "detail/gift12/10.webp", "detail/gift12/11.webp"], "gift20": ["detail/gift20/01.webp", "detail/gift20/02.webp", "detail/gift20/03.webp", "detail/gift20/04.webp", "detail/gift20/05.webp", "detail/gift20/06.webp", "detail/gift20/07.webp", "detail/gift20/08.webp", "detail/gift20/09.webp", "detail/gift20/10.webp", "detail/gift20/11.webp"], "bag_m": ["detail/bag_m/01.webp", "detail/bag_m/02.webp", "detail/bag_m/03.webp", "detail/bag_m/04.webp", "detail/bag_m/05.webp", "detail/bag_m/06.webp"], "bag_l": ["detail/bag_l/01.webp", "detail/bag_l/02.webp", "detail/bag_l/03.webp", "detail/bag_l/04.webp", "detail/bag_l/05.webp", "detail/bag_l/06.webp"], "oldmochi": ["detail/oldmochi/01.webp", "detail/oldmochi/02.webp", "detail/oldmochi/03.webp", "detail/oldmochi/04.webp", "detail/oldmochi/05.webp", "detail/oldmochi/06.webp", "detail/oldmochi/07.webp", "detail/oldmochi/08.webp", "detail/oldmochi/09.webp", "detail/oldmochi/10.webp", "detail/oldmochi/11.webp"], "ssukbean": ["detail/ssukbean/01.webp", "detail/ssukbean/02.webp", "detail/ssukbean/03.webp", "detail/ssukbean/04.webp", "detail/ssukbean/05.webp", "detail/ssukbean/06.webp", "detail/ssukbean/07.webp", "detail/ssukbean/08.webp", "detail/ssukbean/09.webp", "detail/ssukbean/10.webp", "detail/ssukbean/11.webp"], "injeolmi_kong": ["detail/injeolmi_kong/01.webp", "detail/injeolmi_kong/02.webp", "detail/injeolmi_kong/03.webp", "detail/injeolmi_kong/04.webp", "detail/injeolmi_kong/05.webp", "detail/injeolmi_kong/06.webp", "detail/injeolmi_kong/07.webp", "detail/injeolmi_kong/08.webp", "detail/injeolmi_kong/09.webp", "detail/injeolmi_kong/10.webp", "detail/injeolmi_kong/11.webp"], "pumpkin_inj": ["detail/pumpkin_inj/01.webp", "detail/pumpkin_inj/02.webp", "detail/pumpkin_inj/03.webp", "detail/pumpkin_inj/04.webp", "detail/pumpkin_inj/05.webp", "detail/pumpkin_inj/06.webp", "detail/pumpkin_inj/07.webp", "detail/pumpkin_inj/08.webp", "detail/pumpkin_inj/09.webp", "detail/pumpkin_inj/10.webp", "detail/pumpkin_inj/11.webp"], "pumpkin_mochi": ["detail/pumpkin_mochi/01.webp", "detail/pumpkin_mochi/02.webp", "detail/pumpkin_mochi/03.webp", "detail/pumpkin_mochi/04.webp", "detail/pumpkin_mochi/05.webp", "detail/pumpkin_mochi/06.webp", "detail/pumpkin_mochi/07.webp", "detail/pumpkin_mochi/08.webp", "detail/pumpkin_mochi/09.webp", "detail/pumpkin_mochi/10.webp", "detail/pumpkin_mochi/11.webp"], "ssuk_mochi": ["detail/ssuk_mochi/01.webp", "detail/ssuk_mochi/02.webp", "detail/ssuk_mochi/03.webp", "detail/ssuk_mochi/04.webp", "detail/ssuk_mochi/05.webp", "detail/ssuk_mochi/06.webp", "detail/ssuk_mochi/07.webp", "detail/ssuk_mochi/08.webp", "detail/ssuk_mochi/09.webp", "detail/ssuk_mochi/10.webp", "detail/ssuk_mochi/11.webp"], "baram": ["detail/baram/01.webp", "detail/baram/02.webp", "detail/baram/03.webp", "detail/baram/04.webp", "detail/baram/05.webp", "detail/baram/06.webp", "detail/baram/07.webp", "detail/baram/08.webp", "detail/baram/09.webp", "detail/baram/10.webp", "detail/baram/11.webp"], "jeolpyeon": ["detail/jeolpyeon/01.webp", "detail/jeolpyeon/02.webp", "detail/jeolpyeon/03.webp", "detail/jeolpyeon/04.webp", "detail/jeolpyeon/05.webp", "detail/jeolpyeon/06.webp", "detail/jeolpyeon/07.webp", "detail/jeolpyeon/08.webp", "detail/jeolpyeon/09.webp", "detail/jeolpyeon/10.webp", "detail/jeolpyeon/11.webp"], "angum_garae": ["detail/angum_garae/01.webp", "detail/angum_garae/02.webp", "detail/angum_garae/03.webp", "detail/angum_garae/04.webp", "detail/angum_garae/05.webp", "detail/angum_garae/06.webp", "detail/angum_garae/07.webp", "detail/angum_garae/08.webp", "detail/angum_garae/09.webp", "detail/angum_garae/10.webp", "detail/angum_garae/11.webp"], "bangul": ["detail/bangul/01.webp", "detail/bangul/02.webp", "detail/bangul/03.webp", "detail/bangul/04.webp", "detail/bangul/05.webp", "detail/bangul/06.webp", "detail/bangul/07.webp", "detail/bangul/08.webp", "detail/bangul/09.webp", "detail/bangul/10.webp", "detail/bangul/11.webp"], "ssukchal": ["detail/ssukchal/01.webp", "detail/ssukchal/02.webp", "detail/ssukchal/03.webp", "detail/ssukchal/04.webp", "detail/ssukchal/05.webp", "detail/ssukchal/06.webp", "detail/ssukchal/07.webp", "detail/ssukchal/08.webp", "detail/ssukchal/09.webp", "detail/ssukchal/10.webp", "detail/ssukchal/11.webp"], "susu": ["detail/susu/01.webp", "detail/susu/02.webp", "detail/susu/03.webp", "detail/susu/04.webp", "detail/susu/05.webp", "detail/susu/06.webp", "detail/susu/07.webp", "detail/susu/08.webp", "detail/susu/09.webp", "detail/susu/10.webp", "detail/susu/11.webp"], "ssukbeomuri": ["detail/ssukbeomuri/01.webp", "detail/ssukbeomuri/02.webp", "detail/ssukbeomuri/03.webp", "detail/ssukbeomuri/04.webp", "detail/ssukbeomuri/05.webp", "detail/ssukbeomuri/06.webp", "detail/ssukbeomuri/07.webp", "detail/ssukbeomuri/08.webp", "detail/ssukbeomuri/09.webp", "detail/ssukbeomuri/10.webp", "detail/ssukbeomuri/11.webp"], "sikhye_pumpkin": ["detail/sikhye_pumpkin/01.webp", "detail/sikhye_pumpkin/02.webp", "detail/sikhye_pumpkin/03.webp", "detail/sikhye_pumpkin/04.webp", "detail/sikhye_pumpkin/05.webp", "detail/sikhye_pumpkin/06.webp", "detail/sikhye_pumpkin/07.webp", "detail/sikhye_pumpkin/08.webp", "detail/sikhye_pumpkin/09.webp", "detail/sikhye_pumpkin/10.webp", "detail/sikhye_pumpkin/11.webp"], "marlenka_walnut": ["detail/marlenka_walnut/01.webp", "detail/marlenka_walnut/02.webp", "detail/marlenka_walnut/03.webp", "detail/marlenka_walnut/04.webp", "detail/marlenka_walnut/05.webp", "detail/marlenka_walnut/06.webp", "detail/marlenka_walnut/07.webp", "detail/marlenka_walnut/08.webp", "detail/marlenka_walnut/09.webp", "detail/marlenka_walnut/10.webp", "detail/marlenka_walnut/11.webp"], "marlenka_cocoa": ["detail/marlenka_cocoa/01.webp", "detail/marlenka_cocoa/02.webp", "detail/marlenka_cocoa/03.webp", "detail/marlenka_cocoa/04.webp", "detail/marlenka_cocoa/05.webp", "detail/marlenka_cocoa/06.webp", "detail/marlenka_cocoa/07.webp", "detail/marlenka_cocoa/08.webp", "detail/marlenka_cocoa/09.webp", "detail/marlenka_cocoa/10.webp", "detail/marlenka_cocoa/11.webp"]};
 const CATS = [
   { id: 'all',       emoji: '✨', label: '전체' },
@@ -1124,7 +1179,14 @@ function filteredItems() {
   }
   if (sortMode === 'priceAsc') list.sort((a, b) => a.price - b.price);
   else if (sortMode === 'priceDesc') list.sort((a, b) => b.price - a.price);
-  return list;
+  // 판매 가능 상품 먼저, 품절 상품은 항상 맨 뒤로 (각 그룹의 기존 순서 안정 유지)
+  let avail = list.filter(it => !it.soldout);
+  const sold = list.filter(it => it.soldout);
+  // '전체' 탭 추천순에서는 판매 중 9,900원 상품을 맨 상단으로
+  if (!q && currentCat === 'all' && sortMode === 'reco') {
+    avail = avail.filter(it => it.price === 9900).concat(avail.filter(it => it.price !== 9900));
+  }
+  return avail.concat(sold);
 }
 
 function cardCtrlHTML(it) {
@@ -1308,7 +1370,7 @@ function syncAll() {
     bx.hidden = false;
     if (t.subtotal < FREE_SHIP) {
       bt.textContent = `🚚 ${fmt(FREE_SHIP - t.subtotal)}만 더 담으면 무료배송!`;
-      bs.textContent = `배송비 ${fmt(BASE_SHIP)}을 아낼 수 있어요`;
+      bs.textContent = `배송비 ${fmt(BASE_SHIP)}을 아낄 수 있어요`;
       bs.hidden = false;
       bt.className = 'benefit-text';
       pct = Math.min(100, (t.subtotal / FREE_SHIP) * 100);
@@ -1643,7 +1705,8 @@ $('clearOk').addEventListener('click', () => { closeClearConfirm(); clearCart();
 // ESC 로 닫기
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (document.querySelector('.policy-modal.open')) closePolicy();
+  if (document.querySelector('.postcode-modal.open')) closePostcodeModal();
+  else if (document.querySelector('.policy-modal.open')) closePolicy();
   else if ($('installGuide').classList.contains('open')) closeInstallGuide();
   else if ($('clearConfirm').classList.contains('open')) closeClearConfirm();
   else if ($('itemModal').classList.contains('open')) closeModal();
@@ -1683,10 +1746,18 @@ function isBlockedAddress(v) {
   if (!s) return false;
   return BLOCK_ADDR_KEYWORDS.some(k => s.includes(k));
 }
+function fullAddress() {
+  const base = ($('buyerAddr') ? $('buyerAddr').value : '').trim();
+  if (!base) return '';
+  const zip = ($('buyerPostcode') ? $('buyerPostcode').value : '').trim();
+  const detail = ($('buyerAddrDetail') ? $('buyerAddrDetail').value : '').trim();
+  const withDetail = detail ? `${base} ${detail}` : base;
+  return zip ? `[${zip}] ${withDetail}` : withDetail;
+}
 function updateAddrWarning() {
   const el = $('buyerAddr'), warn = $('addrWarn');
   if (!el || !warn) return false;
-  const blocked = isBlockedAddress(el.value);
+  const blocked = isBlockedAddress(fullAddress());
   warn.hidden = !blocked;
   el.classList.toggle('addr-blocked', blocked);
   el.setAttribute('aria-invalid', blocked ? 'true' : 'false');
@@ -1695,7 +1766,7 @@ function updateAddrWarning() {
 }
 function blockAddrIfNeeded() {
   const el = $('buyerAddr');
-  if (!el || !isBlockedAddress(el.value)) return false;
+  if (!el || !isBlockedAddress(fullAddress())) return false;
   el.classList.add('err');
   el.focus();
   updateAddrWarning();
@@ -1703,6 +1774,69 @@ function blockAddrIfNeeded() {
   return true;
 }
 $('buyerAddr').addEventListener('input', updateAddrWarning);
+$('buyerAddrDetail').addEventListener('input', updateAddrWarning);
+
+// 다음(카카오) 우편번호 검색 — 인라인 레이어 모달 (팝업 차단 없음, 카톡 인앱 대응)
+let lastPostcodeFocus = null;
+function composePostcodeAddress(data) {
+  const base = (data.roadAddress || data.jibunAddress || data.address || '').trim();
+  if (!data.roadAddress) return base; // 지번주소에는 동·건물명이 이미 포함됨
+  const extras = [];
+  const bname = (data.bname || '').trim();
+  if (bname && /(동|가|리|읍|면)$/.test(bname) && !base.includes(bname)) extras.push(bname);
+  const building = (data.buildingName || '').trim();
+  if (building && !base.includes(building) && !extras.includes(building)) extras.push(building);
+  return extras.length ? `${base} (${extras.join(', ')})` : base;
+}
+function closePostcodeModal(skipFocus) {
+  const modal = $('postcodeModal');
+  if (!modal || !modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  if (!skipFocus && lastPostcodeFocus && typeof lastPostcodeFocus.focus === 'function') {
+    try { lastPostcodeFocus.focus(); } catch {}
+  }
+  lastPostcodeFocus = null;
+}
+function openPostcodeSearch() {
+  const modal = $('postcodeModal'), layer = $('postcodeLayer');
+  if (!modal || !layer) return;
+  if (typeof daum === 'undefined' || !daum.Postcode) {
+    showToast('우편번호 검색을 불러오지 못했어요. 주소를 직접 입력해 주세요.');
+    const el = $('buyerAddr');
+    if (el) el.focus();
+    return;
+  }
+  lastPostcodeFocus = document.activeElement;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  try {
+    new daum.Postcode({
+      oncomplete: function (data) {
+        const zipEl = $('buyerPostcode'), addrEl = $('buyerAddr'), detailEl = $('buyerAddrDetail');
+        if (zipEl) zipEl.value = data.zonecode || '';
+        if (addrEl) {
+          addrEl.value = composePostcodeAddress(data);
+          addrEl.classList.remove('err');
+          addrEl.dispatchEvent(new Event('input', { bubbles: true }));
+          updateAddrWarning();
+        }
+        closePostcodeModal(true);
+        if (detailEl) setTimeout(() => { try { detailEl.focus(); } catch {} }, 80);
+      },
+      width: '100%',
+      height: '100%',
+      maxSuggestItems: 5
+    }).embed(layer);
+  } catch (err) {
+    closePostcodeModal();
+    showToast('우편번호 검색을 열지 못했어요. 주소를 직접 입력해 주세요.');
+    const el = $('buyerAddr');
+    if (el) el.focus();
+  }
+}
+$('postcodeBtn').addEventListener('click', openPostcodeSearch);
+$('postcodeModal').addEventListener('click', (e) => { if (e.target.closest('[data-postcode-close]')) closePostcodeModal(); });
 
 // 교환·환불 안내 / 개인정보처리방침 모달
 let lastPolicyFocus = null;
@@ -1783,7 +1917,7 @@ $('payappBtn').addEventListener('click', () => {
 
   const memoRaw = $('buyerMemo').value.trim().replace(/\s+/g, ' ');
   const giftLine = t.subtotal >= GIFT_MIN ? ` / 🎁 ${selectedGift}` : '';
-  let memo = `받는분:${name} / 주소:${addr}${memoRaw ? ' / 요청:' + memoRaw : ''}${giftLine}`;
+  let memo = `받는분:${name} / 주소:${fullAddress() || addr}${memoRaw ? ' / 요청:' + memoRaw : ''}${giftLine}`;
   memo = memo.replace(/https?:\/\//gi, '').slice(0, 200);
 
   try {
@@ -1829,6 +1963,7 @@ $('copyBtn').addEventListener('click', () => {
 
   const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
   const name = nameEl.value.trim(), tel = telEl.value.trim(), addr = addrEl.value.trim();
+  const addrFull = fullAddress() || addr;
   const pre = $('orderPreview'), toast = $('copyToast'), kakaoBtn = $('kakaoSendBtn');
 
   [nameEl, telEl, addrEl].forEach(el => el.classList.toggle('err', !el.value.trim()));
@@ -1841,7 +1976,7 @@ $('copyBtn').addEventListener('click', () => {
     if (firstEmpty) firstEmpty.focus();
     return;
   }
-  if (isBlockedAddress(addr)) {
+  if (isBlockedAddress(addrFull)) {
     pre.style.display = 'none';
     kakaoBtn.style.display = 'none';
     addrEl.classList.add('err');
@@ -1866,7 +2001,7 @@ ${lines.join('\n')}${subtotal >= GIFT_MIN ? `
 
 받는분: ${name}
 연락처: ${tel}
-주소: ${addr}${!isLink && depositor ? `
+주소: ${addrFull}${!isLink && depositor ? `
 입금자명: ${depositor}` : ''}
 요청사항: ${memo}
 
