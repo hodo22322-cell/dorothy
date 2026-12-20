@@ -94,6 +94,7 @@
     display: grid; place-items: center; border: 2px solid var(--ivory); line-height: 1;
   }
   .cart-badge.bump { animation: pop .3s ease; }
+  .cart-badge[hidden] { display: none; }
   .searchbar {
     display: none; max-width: 1180px; margin: 0 auto; padding: 0 14px 10px;
   }
@@ -1028,7 +1029,7 @@ function syncAll() {
   // 상단 배지
   const badge = $('topBadge');
   if (t.totalQty > 0) { badge.hidden = false; badge.textContent = t.totalQty > 99 ? '99+' : t.totalQty; }
-  else badge.hidden = true;
+  else { badge.hidden = true; badge.textContent = '0'; }
 
   // 플로팅 바
   $('floatBar').classList.toggle('is-empty', t.totalQty === 0);
