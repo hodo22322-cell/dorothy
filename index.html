@@ -14,13 +14,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="도로시떡집 · 크림찹쌀빙고 공식몰">
 <meta property="og:description" content="39,000원 이상 무료배송 · 49,000원 이상 피스타치오 또는 1965 떡볶이 1팩 증정! 평일 오후 3시 이전 주문 당일출고">
-<meta property="og:image" content="https://hodo22322-cell.github.io/dorothy/img/logo-retro.png">
-<meta property="og:image:width" content="640">
-<meta property="og:image:height" content="640">
+<meta property="og:image" content="https://hodo22322-cell.github.io/dorothy/img/og-card.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
 <meta property="og:url" content="https://hodo22322-cell.github.io/dorothy/">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="icon" type="image/png" href="img/logo-retro.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="도로시떡집 · 크림찹쌀빙고 공식몰">
+<meta name="twitter:description" content="39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 평일 오후 3시 이전 주문 당일출고">
+<meta name="twitter:image" content="https://hodo22322-cell.github.io/dorothy/img/og-card.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
+<link rel="icon" type="image/png" href="img/logo-retro.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,6 +350,7 @@
 
   /* ---------- Clear confirm ---------- */
   .modal.clear-modal { z-index: 250; }
+  .modal.phone-confirm-modal { z-index: 270; }
   .clear-panel {
     position: absolute; left: 50%; bottom: calc(18px + var(--safe-b)); transform: translateX(-50%);
     width: min(360px, calc(100vw - 28px)); background: var(--card); border-radius: 20px;
@@ -662,6 +668,12 @@
     color: var(--berry-dark); font-size: 12.5px; font-weight: 700; line-height: 1.45;
   }
   .addr-warn[hidden] { display: none; }
+  .tel-warn {
+    margin: -2px 2px 0; padding: 8px 11px; border-radius: 12px;
+    background: var(--berry-soft); border: 1px solid rgba(200,67,62,.4);
+    color: var(--berry-dark); font-size: 12.5px; font-weight: 700; line-height: 1.45;
+  }
+  .tel-warn[hidden] { display: none; }
 
   /* ---------- 우편번호 검색 ---------- */
   .addr-row { display: flex; gap: 8px; align-items: stretch; }
@@ -991,7 +1003,8 @@
       <div class="form-title">📝 주문자 정보 <button type="button" class="reset-link" id="resetBtn" style="margin-left:auto;">전체 비우기</button></div>
       <div class="form-grid">
         <input class="input-box" id="buyerName" placeholder="받는 분 성함 (필수)" autocomplete="name" required>
-        <input class="input-box" id="buyerTel" placeholder="연락처 (필수)" inputmode="tel" autocomplete="tel" required>
+        <input class="input-box" id="buyerTel" placeholder="연락처 (필수 · 예: 010-1234-5678)" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required>
+        <div class="tel-warn" id="telWarn" role="alert" hidden>휴대폰 번호 11자리(010-XXXX-XXXX)를 확인해 주세요!</div>
         <div class="addr-row">
           <input class="input-box addr-zip" id="buyerPostcode" placeholder="우편번호" aria-label="우편번호" autocomplete="postal-code" readonly>
           <button type="button" class="btn-postcode" id="postcodeBtn">📮 우편번호 검색</button>
@@ -1043,6 +1056,19 @@
     <div class="clear-actions">
       <button type="button" class="clear-cancel" id="clearCancel">취소</button>
       <button type="button" class="clear-ok" id="clearOk">전부 비우기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 받는 분 연락처 최종 확인 -->
+<div class="modal phone-confirm-modal" id="phoneConfirm" aria-hidden="true">
+  <div class="modal-backdrop" data-phone-cancel></div>
+  <div class="clear-panel" role="dialog" aria-modal="true" aria-labelledby="phoneConfirmTitle" aria-describedby="phoneConfirmDesc">
+    <h3 id="phoneConfirmTitle">받는 분 연락처가 <span id="phoneConfirmNum">010-0000-0000</span> 맞나요?</h3>
+    <p id="phoneConfirmDesc">결제링크·주문 확인 연락이 이 번호로 가요. 틀리면 번호를 고쳐 주세요.</p>
+    <div class="clear-actions">
+      <button type="button" class="clear-cancel" id="phoneConfirmEdit">수정하기</button>
+      <button type="button" class="clear-ok" id="phoneConfirmOk">네, 맞아요</button>
     </div>
   </div>
 </div>
@@ -1213,6 +1239,7 @@ function closeTopOverlayById(id) {
   if (id === 'postcodeModal') closePostcodeModal();
   else if (id === 'installGuide') closeInstallGuide();
   else if (id === 'refundModal' || id === 'privacyModal') closePolicy();
+  else if (id === 'phoneConfirm') closePhoneConfirm(false);
   else if (id === 'clearConfirm') closeClearConfirm();
   else if (id === 'upsellModal') closeUpsell();
   else if (id === 'cartDrawer') closeCart();
@@ -1226,6 +1253,88 @@ window.addEventListener('popstate', () => {
   closingFromPopstate = true;
   try { closeTopOverlayById(topId); } finally { closingFromPopstate = false; }
 });
+
+/* ---------- 휴대폰 번호 자동 하이픈 · 검사 · 확인 시트 ---------- */
+const TEL_WARN_MSG = '휴대폰 번호 11자리(010-XXXX-XXXX)를 확인해 주세요!';
+function formatPhone(raw) {
+  let d = String(raw || '').replace(/\D/g, '');
+  if (!d) return '';
+  d = d.slice(0, 11);
+  if (d.startsWith('010')) {
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  if (d.startsWith('01')) {
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  return d;
+}
+function isValidPhone(v) {
+  const s = String(v || '').trim();
+  return /^010-\d{4}-\d{4}$/.test(s) || /^01[16789]-\d{3,4}-\d{4}$/.test(s);
+}
+function showTelWarn(msg) {
+  const el = $('buyerTel'), w = $('telWarn');
+  if (el) { el.classList.add('err'); el.setAttribute('aria-invalid', 'true'); }
+  if (w) { w.textContent = msg || TEL_WARN_MSG; w.hidden = false; }
+}
+function hideTelWarn() {
+  const el = $('buyerTel'), w = $('telWarn');
+  if (el) el.removeAttribute('aria-invalid');
+  if (w) w.hidden = true;
+}
+(function initTelInput() {
+  const el = $('buyerTel');
+  if (!el) return;
+  el.addEventListener('input', () => {
+    const formatted = formatPhone(el.value);
+    if (el.value !== formatted) el.value = formatted;
+    if (isValidPhone(formatted)) { el.classList.remove('err'); hideTelWarn(); }
+    else if ($('telWarn') && !$('telWarn').hidden) { el.classList.add('err'); }
+  });
+  el.addEventListener('blur', () => {
+    if (!el.value.trim()) { hideTelWarn(); el.classList.remove('err'); return; }
+    el.value = formatPhone(el.value);
+    if (isValidPhone(el.value)) { el.classList.remove('err'); hideTelWarn(); }
+    else showTelWarn(TEL_WARN_MSG);
+  });
+})();
+
+let phoneConfirmAction = null;
+let phoneConfirmFocus = null;
+function openPhoneConfirm(action) {
+  const el = $('buyerTel'), m = $('phoneConfirm');
+  if (!el || !m) { if (action) action(); return; }
+  const formatted = formatPhone(el.value);
+  el.value = formatted;
+  $('phoneConfirmNum').textContent = formatted;
+  phoneConfirmAction = action || null;
+  phoneConfirmFocus = document.activeElement;
+  m.classList.add('open');
+  m.setAttribute('aria-hidden', 'false');
+  pushOverlay('phoneConfirm');
+  const ok = $('phoneConfirmOk');
+  if (ok) ok.focus();
+}
+function closePhoneConfirm(confirmed) {
+  const m = $('phoneConfirm');
+  if (!m || !m.classList.contains('open')) return;
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden', 'true');
+  popOverlay('phoneConfirm');
+  syncBodyLock();
+  const act = phoneConfirmAction; phoneConfirmAction = null;
+  if (confirmed && act) { act(); return; }
+  if (phoneConfirmFocus && typeof phoneConfirmFocus.focus === 'function') { try { phoneConfirmFocus.focus(); } catch (e) {} }
+  phoneConfirmFocus = null;
+}
+$('phoneConfirmEdit').addEventListener('click', () => closePhoneConfirm(false));
+$('phoneConfirmOk').addEventListener('click', () => closePhoneConfirm(true));
+$('phoneConfirm').addEventListener('click', (e) => { if (e.target.closest('[data-phone-cancel]')) closePhoneConfirm(false); });
 
 /* ---------- 토스트 ---------- */
 let toastTimer = null;
@@ -2059,41 +2168,12 @@ document.querySelectorAll('.policy-modal').forEach(m => {
 
 // 페이앱 즉시 결제링크 발송 (카톡 알림톡 / 문자)
 let payappCooldown = null;
-$('payappBtn').addEventListener('click', () => {
+function runPayappRequest() {
   const btn = $('payappBtn');
-  if (btn.disabled) return;
-
   const t = totals();
-  if (t.totalQty === 0) {
-    showToast('장바구니에 담긴 상품이 없어요. 먼저 메뉴를 담아 주세요!');
-    return;
-  }
-  if (t.total < PAYAPP_MIN_PRICE) {
-    showToast('결제요청은 1,000원 이상부터 가능해요.');
-    return;
-  }
-
   const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
-  const name = nameEl.value.trim(), telRaw = telEl.value.trim(), addr = addrEl.value.trim();
-  [nameEl, telEl, addrEl].forEach(el => el.classList.toggle('err', !el.value.trim()));
-  if (!name || !telRaw || !addr) {
-    const firstEmpty = [nameEl, telEl, addrEl].find(el => !el.value.trim());
-    if (firstEmpty) firstEmpty.focus();
-    showToast('받는 분 성함, 연락처, 배송지 주소를 모두 입력해 주세요!');
-    return;
-  }
-  if (blockAddrIfNeeded()) return;
-  const phone = telRaw.replace(/\D/g, '');
-  if (!/^010\d{7,8}$/.test(phone)) {
-    telEl.classList.add('err');
-    telEl.focus();
-    showToast('연락처를 010으로 시작하는 휴대폰 번호로 정확히 입력해 주세요. (예: 010-1234-5678)');
-    return;
-  }
-  if (typeof window.PayApp === 'undefined' || typeof window.PayApp.payrequest !== 'function') {
-    showToast('결제 모듈을 불러오지 못했어요. 잠시 후 다시 시도하거나 주문서를 카톡으로 보내 주세요.');
-    return;
-  }
+  const name = nameEl.value.trim(), addr = addrEl.value.trim();
+  const phone = formatPhone(telEl.value).replace(/\D/g, '');
 
   const bought = [];
   ITEMS.forEach(it => {
@@ -2136,10 +2216,49 @@ $('payappBtn').addEventListener('click', () => {
   showToast('입력하신 연락처로 결제링크 발송을 요청했어요! 카톡·문자를 확인해 주세요 💳');
   clearTimeout(payappCooldown);
   payappCooldown = setTimeout(() => { btn.disabled = false; btn.innerHTML = origHTML; }, 8000);
+}
+$('payappBtn').addEventListener('click', () => {
+  const btn = $('payappBtn');
+  if (btn.disabled) return;
+
+  const t = totals();
+  if (t.totalQty === 0) {
+    showToast('장바구니에 담긴 상품이 없어요. 먼저 메뉴를 담아 주세요!');
+    return;
+  }
+  if (t.total < PAYAPP_MIN_PRICE) {
+    showToast('결제요청은 1,000원 이상부터 가능해요.');
+    return;
+  }
+
+  const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
+  const name = nameEl.value.trim(), addr = addrEl.value.trim();
+  const telFormatted = formatPhone(telEl.value);
+  telEl.value = telFormatted;
+  [nameEl, telEl, addrEl].forEach(el => el.classList.toggle('err', !el.value.trim()));
+  if (!name || !telFormatted || !addr) {
+    const firstEmpty = [nameEl, telEl, addrEl].find(el => !el.value.trim());
+    if (firstEmpty) firstEmpty.focus();
+    showToast('받는 분 성함, 연락처, 배송지 주소를 모두 입력해 주세요!');
+    return;
+  }
+  if (!isValidPhone(telFormatted)) {
+    showTelWarn(TEL_WARN_MSG);
+    telEl.focus();
+    showToast(TEL_WARN_MSG);
+    return;
+  }
+  hideTelWarn();
+  if (blockAddrIfNeeded()) return;
+  if (typeof window.PayApp === 'undefined' || typeof window.PayApp.payrequest !== 'function') {
+    showToast('결제 모듈을 불러오지 못했어요. 잠시 후 다시 시도하거나 주문서를 카톡으로 보내 주세요.');
+    return;
+  }
+  openPhoneConfirm(() => runPayappRequest());
 });
 
 // 주문서 만들기 (기존 포맷 그대로)
-$('copyBtn').addEventListener('click', () => {
+function runCopyOrder() {
   let foodPacks = 0, totalQty = 0, subtotal = 0;
   const lines = [];
   ITEMS.forEach(it => {
@@ -2154,31 +2273,9 @@ $('copyBtn').addEventListener('click', () => {
   if (totalQty === 0) return;
 
   const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
-  const name = nameEl.value.trim(), tel = telEl.value.trim(), addr = addrEl.value.trim();
+  const name = nameEl.value.trim(), tel = formatPhone(telEl.value), addr = addrEl.value.trim();
   const addrFull = fullAddress() || addr;
   const pre = $('orderPreview'), toast = $('copyToast'), kakaoBtn = $('kakaoSendBtn');
-
-  [nameEl, telEl, addrEl].forEach(el => el.classList.toggle('err', !el.value.trim()));
-  if (!name || !tel || !addr) {
-    pre.style.display = 'none';
-    kakaoBtn.style.display = 'none';
-    toast.className = 'copy-toast err';
-    toast.textContent = '받는 분 성함, 연락처, 배송지 주소를 모두 입력해 주세요!';
-    const firstEmpty = [nameEl, telEl, addrEl].find(el => !el.value.trim());
-    if (firstEmpty) firstEmpty.focus();
-    return;
-  }
-  if (isBlockedAddress(addrFull)) {
-    pre.style.display = 'none';
-    kakaoBtn.style.display = 'none';
-    addrEl.classList.add('err');
-    addrEl.focus();
-    updateAddrWarning();
-    toast.className = 'copy-toast err';
-    toast.textContent = ADDR_WARN_MSG;
-    showToast(ADDR_WARN_MSG);
-    return;
-  }
 
   const ship = subtotal >= FREE_SHIP ? 0 : BASE_SHIP;
   const depositor = $('buyerDepositor').value.trim();
@@ -2217,6 +2314,52 @@ ${lines.join('\n')}${subtotal >= GIFT_MIN ? `
   toast.className = 'copy-toast';
   toast.textContent = '주문서가 완성됐어요! (복사가 안 됐으면 위 글자를 길게 눌러 복사 후 카톡 버튼을 누르세요 ✅)';
   pre.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+$('copyBtn').addEventListener('click', () => {
+  let totalQty = 0;
+  ITEMS.forEach(it => { const q = cart[it.id] || 0; if (q > 0 && !it.soldout) totalQty += q; });
+  if (totalQty === 0) return;
+
+  const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
+  const name = nameEl.value.trim(), addr = addrEl.value.trim();
+  const telFormatted = formatPhone(telEl.value);
+  telEl.value = telFormatted;
+  const addrFull = fullAddress() || addr;
+  const pre = $('orderPreview'), toast = $('copyToast'), kakaoBtn = $('kakaoSendBtn');
+
+  [nameEl, telEl, addrEl].forEach(el => el.classList.toggle('err', !el.value.trim()));
+  if (!name || !telFormatted || !addr) {
+    pre.style.display = 'none';
+    kakaoBtn.style.display = 'none';
+    toast.className = 'copy-toast err';
+    toast.textContent = '받는 분 성함, 연락처, 배송지 주소를 모두 입력해 주세요!';
+    const firstEmpty = [nameEl, telEl, addrEl].find(el => !el.value.trim());
+    if (firstEmpty) firstEmpty.focus();
+    return;
+  }
+  if (!isValidPhone(telFormatted)) {
+    showTelWarn(TEL_WARN_MSG);
+    telEl.focus();
+    pre.style.display = 'none';
+    kakaoBtn.style.display = 'none';
+    toast.className = 'copy-toast err';
+    toast.textContent = TEL_WARN_MSG;
+    showToast(TEL_WARN_MSG);
+    return;
+  }
+  hideTelWarn();
+  if (isBlockedAddress(addrFull)) {
+    pre.style.display = 'none';
+    kakaoBtn.style.display = 'none';
+    addrEl.classList.add('err');
+    addrEl.focus();
+    updateAddrWarning();
+    toast.className = 'copy-toast err';
+    toast.textContent = ADDR_WARN_MSG;
+    showToast(ADDR_WARN_MSG);
+    return;
+  }
+  openPhoneConfirm(() => runCopyOrder());
 });
 
 /* ---------- PWA: 앱 설치 UX ---------- */
