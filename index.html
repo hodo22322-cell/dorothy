@@ -1060,8 +1060,7 @@ let modalId = null;
 let modalQty = 1;
 let selectedGift = localStorage.getItem('dorothy_gift') || GIFT_OPTIONS[0];
 if (!GIFT_OPTIONS.includes(selectedGift)) selectedGift = GIFT_OPTIONS[0];
-let payMethod = localStorage.getItem('dorothy_pay_method') || 'transfer';
-if (payMethod !== 'transfer' && payMethod !== 'link') payMethod = 'transfer';
+let payMethod = 'transfer';
 
 const cart = {};
 ITEMS.forEach(it => {
@@ -1441,6 +1440,8 @@ function syncModalBar() {
 /* ---------- 장바구니 드로어 ---------- */
 function openCart() {
   const d = $('cartDrawer');
+  payMethod = 'transfer';
+  applyPayMethod();
   d.classList.add('open');
   d.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked', 'cart-open');
@@ -1620,7 +1621,6 @@ $('cartDrawer').addEventListener('click', (e) => {
   const po = e.target.closest('.pay-opt');
   if (po) {
     payMethod = po.dataset.pay === 'link' ? 'link' : 'transfer';
-    localStorage.setItem('dorothy_pay_method', payMethod);
     applyPayMethod();
     return;
   }
