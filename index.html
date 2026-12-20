@@ -1129,6 +1129,50 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fmt(n) { return n.toLocaleString('ko-KR') + '원'; }
 
+/* ---------- 오버레이 히스토리 스택 (모바일 뒤로가기로 창 전체가 닫히지 않게) ---------- */
+const overlayStack = [];
+let popstateIgnore = 0;
+let closingFromPopstate = false;
+
+function pushOverlay(id) {
+  if (overlayStack.includes(id)) return; // 이미 열린 같은 오버레이 중복 push 금지
+  overlayStack.push(id);
+  try { history.pushState({ dorothyOverlay: id }, ''); } catch (e) {}
+}
+
+function popOverlay(id) {
+  const idx = overlayStack.lastIndexOf(id);
+  if (idx === -1) return;
+  const wasTop = idx === overlayStack.length - 1;
+  overlayStack.splice(idx, 1);
+  if (closingFromPopstate) return; // popstate가 이미 히스토리를 되돌린 경우
+  if (wasTop && history.state && history.state.dorothyOverlay) {
+    popstateIgnore++;
+    try { history.back(); } catch (e) { popstateIgnore--; }
+  }
+}
+
+function syncBodyLock() {
+  document.body.classList.toggle('locked', !!document.querySelector('.modal.open, .drawer.open'));
+}
+
+function closeTopOverlayById(id) {
+  if (id === 'postcodeModal') closePostcodeModal();
+  else if (id === 'installGuide') closeInstallGuide();
+  else if (id === 'refundModal' || id === 'privacyModal') closePolicy();
+  else if (id === 'clearConfirm') closeClearConfirm();
+  else if (id === 'cartDrawer') closeCart();
+  else if (id === 'itemModal') closeModal();
+}
+
+window.addEventListener('popstate', () => {
+  if (popstateIgnore > 0) { popstateIgnore--; return; }
+  if (!overlayStack.length) return;
+  const topId = overlayStack[overlayStack.length - 1];
+  closingFromPopstate = true;
+  try { closeTopOverlayById(topId); } finally { closingFromPopstate = false; }
+});
+
 /* ---------- 토스트 ---------- */
 let toastTimer = null;
 function showToast(msg) {
@@ -1276,6 +1320,7 @@ function openClearConfirm() {
   m.classList.add('open');
   m.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked');
+  pushOverlay('clearConfirm');
   $('clearCancel').focus();
 }
 function closeClearConfirm() {
@@ -1283,7 +1328,8 @@ function closeClearConfirm() {
   if (!m.classList.contains('open')) return;
   m.classList.remove('open');
   m.setAttribute('aria-hidden', 'true');
-  if (!$('cartDrawer').classList.contains('open') && !$('itemModal').classList.contains('open')) document.body.classList.remove('locked');
+  popOverlay('clearConfirm');
+  syncBodyLock();
 }
 
 /* ---------- 렌더: 장바구니 내용 ---------- */
@@ -1463,6 +1509,7 @@ function openModal(id) {
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked', 'modal-open');
+  pushOverlay('itemModal');
   syncModalBar();
 }
 
@@ -1470,7 +1517,9 @@ function closeModal() {
   const modal = $('itemModal');
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('locked', 'modal-open');
+  document.body.classList.remove('modal-open');
+  popOverlay('itemModal');
+  syncBodyLock();
   modalId = null;
 }
 
@@ -1499,12 +1548,15 @@ function openCart() {
   d.classList.add('open');
   d.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked', 'cart-open');
+  pushOverlay('cartDrawer');
 }
 function closeCart() {
   const d = $('cartDrawer');
   d.classList.remove('open');
   d.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('locked', 'cart-open');
+  document.body.classList.remove('cart-open');
+  popOverlay('cartDrawer');
+  syncBodyLock();
 }
 
 /* ---------- 슬라이더 ---------- */
@@ -1702,9 +1754,11 @@ $('clearCancel').addEventListener('click', closeClearConfirm);
 $('clearConfirm').addEventListener('click', (e) => { if (e.target.closest('[data-clear-cancel]')) closeClearConfirm(); });
 $('clearOk').addEventListener('click', () => { closeClearConfirm(); clearCart(); });
 
-// ESC 로 닫기
+// ESC 로 닫기 (가장 마지막에 연 오버레이부터)
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  const topId = overlayStack[overlayStack.length - 1];
+  if (topId) { closeTopOverlayById(topId); return; }
   if (document.querySelector('.postcode-modal.open')) closePostcodeModal();
   else if (document.querySelector('.policy-modal.open')) closePolicy();
   else if ($('installGuide').classList.contains('open')) closeInstallGuide();
@@ -1793,6 +1847,7 @@ function closePostcodeModal(skipFocus) {
   if (!modal || !modal.classList.contains('open')) return;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
+  popOverlay('postcodeModal');
   if (!skipFocus && lastPostcodeFocus && typeof lastPostcodeFocus.focus === 'function') {
     try { lastPostcodeFocus.focus(); } catch {}
   }
@@ -1810,6 +1865,7 @@ function openPostcodeSearch() {
   lastPostcodeFocus = document.activeElement;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
+  pushOverlay('postcodeModal');
   try {
     new daum.Postcode({
       oncomplete: function (data) {
@@ -1847,15 +1903,19 @@ function openPolicy(id) {
   m.classList.add('open');
   m.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked');
+  pushOverlay(id);
   const ok = m.querySelector('.policy-ok');
   if (ok) ok.focus();
 }
 function closePolicy() {
+  if (!document.querySelector('.policy-modal.open')) return;
   document.querySelectorAll('.policy-modal.open').forEach(m => {
     m.classList.remove('open');
     m.setAttribute('aria-hidden', 'true');
   });
-  document.body.classList.remove('locked');
+  popOverlay('refundModal');
+  popOverlay('privacyModal');
+  syncBodyLock();
   if (lastPolicyFocus && typeof lastPolicyFocus.focus === 'function') lastPolicyFocus.focus();
   lastPolicyFocus = null;
 }
@@ -2109,6 +2169,7 @@ function openInstallGuide() {
   m.classList.add('open');
   m.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked', 'install-open');
+  pushOverlay('installGuide');
   const okBtn = m.querySelector('.install-ok');
   if (okBtn) okBtn.focus();
 }
@@ -2118,7 +2179,9 @@ function closeInstallGuide() {
   if (!m.classList.contains('open')) return;
   m.classList.remove('open');
   m.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('locked', 'install-open');
+  document.body.classList.remove('install-open');
+  popOverlay('installGuide');
+  syncBodyLock();
 }
 
 async function onInstallBtnClick() {
