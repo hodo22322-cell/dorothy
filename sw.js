@@ -4,7 +4,7 @@
  * - 아이콘·매니페스트는 stale-while-revalidate (cache-first + 백그라운드 갱신)
  * - 상품 이미지·배너·상세페이지도 stale-while-revalidate로 오프라인 대비
  */
-const VERSION = 'v8';
+const VERSION = 'v9';
 const CACHE = 'dorothy-pwa-' + VERSION;
 const BASE = new URL('./', self.location).pathname; // '/dorothy/'
 
