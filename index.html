@@ -991,7 +991,7 @@
 
       <div class="acct-box" id="acctBox">
         <strong>💳 입금 계좌 안내</strong><br>
-        SC제일은행 <span class="acct-num" id="acctNum">3772-0459-398</span> (예금주: 박상민)
+        하나은행 <span class="acct-num" id="acctNum">439-911376-85107</span> (예금주: 박상민)
         <button type="button" class="acct-copy-btn" id="copyAcctBtn">계좌 복사</button>
         <span class="acct-note">※ 입금 완료하시면 카카오톡 채널에 <strong>'입금완료'</strong>라고 적어주시면 감사하겠습니다!</span>
       </div>
@@ -2023,7 +2023,7 @@ document.addEventListener('keydown', (e) => {
 // 계좌 복사
 $('copyAcctBtn').addEventListener('click', () => {
   const btn = $('copyAcctBtn');
-  const acct = '3772-0459-398';
+  const acct = '439-911376-85107';
   let copied = false;
   const ta = document.createElement('textarea');
   ta.value = acct; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -2308,7 +2308,7 @@ ${lines.join('\n')}${subtotal >= GIFT_MIN ? `
 
 결제방법: ${isLink ? '카드·간편결제 (결제링크 요청)' : '계좌이체'}${isLink ? `
 ※ 결제링크 확인 후 결제해 주세요. (주문 접수 후 입력하신 연락처로 결제링크를 보내드려요)` : `
-입금계좌: SC제일은행 3772-0459-398 (박상민)
+입금계좌: 하나은행 439-911376-85107 (박상민)
 ※ 입금 완료하시면 채널에 '입금완료'라고 적어주시면 감사하겠습니다!`}`;
 
   pre.textContent = msg;
