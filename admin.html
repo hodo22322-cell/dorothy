@@ -143,10 +143,31 @@
   .st-btn:disabled { opacity: .55; cursor: default; }
   .st-btn.cancel-btn.active { border-color: var(--muted); background: var(--muted); }
   .o-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+  .o-foot-left { display: flex; align-items: center; gap: 10px; }
+  .del-btn { border: 1px solid #f0b8b8; background: #fff5f5; color: #b42318; border-radius: 9px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .del-btn:hover { background: #ffe4e4; }
   .raw-toggle { border: none; background: none; padding: 6px 0; color: var(--muted); font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   .raw-text { display: none; margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--ivory); border: 1px solid var(--line); font-family: inherit; font-size: 12px; white-space: pre-wrap; line-height: 1.55; color: var(--choco-2); user-select: text; -webkit-user-select: text; }
   .raw-text.open { display: block; }
   .status-msg { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
+  /* 삭제 확인 팝업 */
+  .modal-back {
+    position: fixed; inset: 0; background: rgba(45, 31, 24, .52); display: flex;
+    align-items: center; justify-content: center; padding: 20px; z-index: 60;
+  }
+  .modal-back[hidden] { display: none; }
+  .modal-box {
+    width: 100%; max-width: 340px; background: #fffdf9; border-radius: 22px;
+    padding: 22px 20px 18px; box-shadow: 0 20px 50px rgba(45,31,24,.28); text-align: center;
+  }
+  .modal-title { font-size: 17px; font-weight: 900; color: #b42318; margin: 0 0 8px; }
+  .modal-order { display: inline-block; background: var(--ivory); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 800; color: var(--choco); margin: 4px 0 10px; }
+  .modal-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0 0 18px; }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal-cancel { border: 1px solid var(--line); background: #fff; color: var(--choco); border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .modal-confirm { border: none; background: #d92d20; color: #fff; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 900; cursor: pointer; }
+  .modal-confirm:disabled { opacity: .6; cursor: wait; }
 
   .toast {
     position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 18px);
@@ -199,6 +220,19 @@
 </section>
 
 <div class="toast" id="toast" role="status"></div>
+
+<!-- 삭제 확인 팝업 -->
+<div class="modal-back" id="delModal" hidden role="dialog" aria-modal="true" aria-labelledby="delTitle">
+  <div class="modal-box">
+    <h2 class="modal-title" id="delTitle">⚠️ 정말 삭제하시겠습니까?</h2>
+    <div class="modal-order" id="delOrderLabel">-</div>
+    <p class="modal-desc">삭제하면 주문 내역이 완전히 사라지며<br>다시 복구할 수 없어요.</p>
+    <div class="modal-actions">
+      <button type="button" class="modal-cancel" id="delCancelBtn">취소</button>
+      <button type="button" class="modal-confirm" id="delConfirmBtn">삭제하기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ---------- Supabase 공개 연결 정보 (관리자 PIN·비밀키는 코드에 절대 넣지 않음) ---------- */
@@ -447,7 +481,10 @@ function orderCardHtml(o) {
     </div>
     <div class="o-status-row" role="group" aria-label="주문 상태 변경">${stBtns}</div>
     <div class="o-foot">
-      <button type="button" class="raw-toggle" data-raw-toggle>주문서 원문 보기</button>
+      <div class="o-foot-left">
+        <button type="button" class="raw-toggle" data-raw-toggle>주문서 원문 보기</button>
+        <button type="button" class="del-btn" data-delete-order="${esc(o.order_no)}">🗑 삭제</button>
+      </div>
       <span class="status-msg" data-status-msg></span>
     </div>
     <pre class="raw-text">${esc(o.raw_text || '')}</pre>
@@ -508,6 +545,12 @@ $('orderList').addEventListener('click', async (e) => {
     return;
   }
 
+  const delBtn = e.target.closest('[data-delete-order]');
+  if (delBtn) {
+    openDeleteModal(delBtn.dataset.deleteOrder);
+    return;
+  }
+
   const rawToggle = e.target.closest('[data-raw-toggle]');
   if (rawToggle) {
     const card = rawToggle.closest('.order');
@@ -544,6 +587,48 @@ $('orderList').addEventListener('click', async (e) => {
       showToast('상태 변경 실패: ' + pinErrorMessage(err));
       renderAll();
     }
+  }
+});
+
+/* ---------- 삭제 확인 팝업 ---------- */
+let pendingDeleteOrderNo = '';
+function openDeleteModal(orderNo) {
+  const o = orders.find(x => String(x.order_no) === String(orderNo));
+  if (!o) return;
+  pendingDeleteOrderNo = o.order_no;
+  $('delOrderLabel').textContent = `${o.order_no} · ${o.customer_name || ''} (${won(o.total)})`;
+  $('delConfirmBtn').disabled = false;
+  $('delConfirmBtn').textContent = '삭제하기';
+  $('delModal').hidden = false;
+}
+function closeDeleteModal() {
+  pendingDeleteOrderNo = '';
+  $('delModal').hidden = true;
+}
+$('delCancelBtn').addEventListener('click', closeDeleteModal);
+$('delModal').addEventListener('click', (e) => { if (e.target === $('delModal')) closeDeleteModal(); });
+$('delConfirmBtn').addEventListener('click', async () => {
+  const orderNo = pendingDeleteOrderNo;
+  if (!orderNo) return;
+  const btn = $('delConfirmBtn');
+  btn.disabled = true;
+  btn.textContent = '삭제 중...';
+  try {
+    await rpc('admin_delete_order', { p_pin: adminPin, p_order_no: orderNo });
+    orders = orders.filter(x => String(x.order_no) !== String(orderNo));
+    closeDeleteModal();
+    renderAll();
+    showToast(`${orderNo} 주문을 삭제했어요`);
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = '삭제하기';
+    if (String(err.message || '').includes('INVALID_PIN')) {
+      closeDeleteModal();
+      showToast('PIN이 바뀌었어요. 다시 입장해 주세요.');
+      logout();
+      return;
+    }
+    showToast('삭제 실패: ' + pinErrorMessage(err));
   }
 });
 
