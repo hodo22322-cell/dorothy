@@ -184,6 +184,13 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 3px; text-align: center;
   }
   .track-link-btn:active { background: var(--leaf-soft); }
+  .track-sms-btn {
+    flex: 1; min-height: 36px; padding: 0 9px; border-radius: 9px; display: inline-flex;
+    align-items: center; justify-content: center; gap: 4px; background: #12805c;
+    border: 1px solid #12805c; color: #fff; font-size: 11.5px; font-weight: 800; text-decoration: none;
+    white-space: nowrap;
+  }
+  .track-sms-btn:active { opacity: .88; }
   .raw-text { display: none; margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--ivory); border: 1px solid var(--line); font-family: inherit; font-size: 12px; white-space: pre-wrap; line-height: 1.55; color: var(--choco-2); user-select: text; -webkit-user-select: text; }
   .raw-text.open { display: block; }
   .status-msg { font-size: 11.5px; font-weight: 700; color: var(--muted); }
@@ -470,6 +477,11 @@ function shipGuideText(o) {
   ].join('\n');
 }
 
+function shipSmsHref(o) {
+  const num = digitsOnly(o.phone);
+  return 'sms:' + encodeURIComponent(num) + '?body=' + encodeURIComponent(shipGuideText(o));
+}
+
 function itemsHtml(o) {
   const items = Array.isArray(o.items) ? o.items : [];
   const gifts = Array.isArray(o.gifts) ? o.gifts : [];
@@ -506,6 +518,7 @@ function orderCardHtml(o) {
         <button type="button" class="track-save" data-save-tracking="${esc(o.order_no)}">저장·발송완료</button>
       </div>
       ${tracking ? `<div class="o-track-actions">
+        ${digitsOnly(phone) ? `<a class="track-sms-btn" href="${esc(shipSmsHref(o))}">💬 문자 발송</a>` : ''}
         <a class="track-link-btn" href="${esc(hanjinUrl(tracking))}" target="_blank" rel="noopener">🚚 한진택배 조회</a>
         <button type="button" class="copy-chip" data-ship-guide="${esc(o.order_no)}">배송안내 복사</button>
       </div>` : ''}
