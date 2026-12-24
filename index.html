@@ -947,26 +947,34 @@
   .xmas-garland svg { width: min(320px, 86%); height: auto; display: block; }
   .xmas-garland.foot { margin: 30px auto 4px; }
 
-  /* 눈송이 장식 (가볍게 12개 · pointer-events:none · transform/opacity만 애니메이션) */
+  /* 눈송이 장식 (선명하게 20개 · pointer-events:none · transform/opacity만 애니메이션) */
   .xmas-snow { position: fixed; inset: 0; z-index: 25; overflow: hidden; pointer-events: none; }
-  .xmas-snow i { position: absolute; top: -10vh; font-style: normal; line-height: 1; color: #C9A462; opacity: 0; will-change: transform, opacity; animation: xnFall linear infinite; }
+  .xmas-snow i { position: absolute; top: -10vh; font-style: normal; line-height: 1; color: #FFFFFF; opacity: 0; text-shadow: 0 1px 4px rgba(110,29,42,.42), 0 0 7px rgba(255,255,255,.85); will-change: transform, opacity; animation: xnFall linear infinite; }
   .xmas-snow i::before { content: '\2744'; }
-  .xmas-snow i:nth-child(1) { left: 3%; font-size: 12px; animation-duration: 21s; animation-delay: -3s; --dx: 24px; --o: .34; }
-  .xmas-snow i:nth-child(2) { left: 12%; font-size: 8px; animation-duration: 27s; animation-delay: -11s; --dx: -18px; --o: .26; }
-  .xmas-snow i:nth-child(3) { left: 21%; font-size: 11px; animation-duration: 19s; animation-delay: -6s; --dx: 30px; --o: .30; }
-  .xmas-snow i:nth-child(4) { left: 31%; font-size: 7px; animation-duration: 25s; animation-delay: -15s; --dx: -24px; --o: .24; }
-  .xmas-snow i:nth-child(5) { left: 41%; font-size: 13px; animation-duration: 23s; animation-delay: -9s; --dx: 22px; --o: .32; }
-  .xmas-snow i:nth-child(6) { left: 50%; font-size: 8px; animation-duration: 29s; animation-delay: -19s; --dx: -20px; --o: .24; }
-  .xmas-snow i:nth-child(7) { left: 59%; font-size: 10px; animation-duration: 20s; animation-delay: -1s; --dx: 28px; --o: .30; }
-  .xmas-snow i:nth-child(8) { left: 68%; font-size: 7px; animation-duration: 26s; animation-delay: -13s; --dx: -26px; --o: .24; }
-  .xmas-snow i:nth-child(9) { left: 77%; font-size: 12px; animation-duration: 22s; animation-delay: -7s; --dx: 20px; --o: .32; }
-  .xmas-snow i:nth-child(10) { left: 85%; font-size: 9px; animation-duration: 28s; animation-delay: -17s; --dx: -22px; --o: .26; }
-  .xmas-snow i:nth-child(11) { left: 92%; font-size: 11px; animation-duration: 18s; animation-delay: -4s; --dx: 24px; --o: .30; }
-  .xmas-snow i:nth-child(12) { left: 97%; font-size: 8px; animation-duration: 24s; animation-delay: -10s; --dx: -16px; --o: .24; }
+  .xmas-snow i:nth-child(1) { left: 2%; font-size: 18px; animation-duration: 17s; animation-delay: -2s; --dx: 26px; --o: .84; color: #FFFFFF; }
+  .xmas-snow i:nth-child(2) { left: 7%; font-size: 14px; animation-duration: 21s; animation-delay: -13s; --dx: -20px; --o: .70; color: #FFE9D2; }
+  .xmas-snow i:nth-child(3) { left: 12%; font-size: 22px; animation-duration: 16s; animation-delay: -7s; --dx: 30px; --o: .86; color: #FFFFFF; }
+  .xmas-snow i:nth-child(4) { left: 17%; font-size: 16px; animation-duration: 23s; animation-delay: -18s; --dx: -26px; --o: .74; color: #FFE3E8; }
+  .xmas-snow i:nth-child(5) { left: 23%; font-size: 24px; animation-duration: 18s; animation-delay: -10s; --dx: 24px; --o: .90; color: #FFFFFF; }
+  .xmas-snow i:nth-child(6) { left: 28%; font-size: 15px; animation-duration: 25s; animation-delay: -4s; --dx: -18px; --o: .68; color: #FFF1DC; }
+  .xmas-snow i:nth-child(7) { left: 34%; font-size: 20px; animation-duration: 19s; animation-delay: -15s; --dx: 28px; --o: .84; color: #FFFFFF; }
+  .xmas-snow i:nth-child(8) { left: 39%; font-size: 17px; animation-duration: 22s; animation-delay: -8s; --dx: -24px; --o: .76; color: #FFFFFF; }
+  .xmas-snow i:nth-child(9) { left: 45%; font-size: 23px; animation-duration: 17s; animation-delay: -19s; --dx: 22px; --o: .88; color: #FFFFFF; }
+  .xmas-snow i:nth-child(10) { left: 50%; font-size: 15px; animation-duration: 26s; animation-delay: -1s; --dx: -20px; --o: .66; color: #FFE3E8; }
+  .xmas-snow i:nth-child(11) { left: 55%; font-size: 19px; animation-duration: 20s; animation-delay: -12s; --dx: 26px; --o: .80; color: #FFFFFF; }
+  .xmas-snow i:nth-child(12) { left: 60%; font-size: 24px; animation-duration: 16s; animation-delay: -6s; --dx: -28px; --o: .90; color: #FFF6E4; }
+  .xmas-snow i:nth-child(13) { left: 65%; font-size: 14px; animation-duration: 24s; animation-delay: -16s; --dx: 18px; --o: .70; color: #FFFFFF; }
+  .xmas-snow i:nth-child(14) { left: 70%; font-size: 21px; animation-duration: 18s; animation-delay: -9s; --dx: -22px; --o: .86; color: #FFFFFF; }
+  .xmas-snow i:nth-child(15) { left: 75%; font-size: 16px; animation-duration: 22s; animation-delay: -20s; --dx: 24px; --o: .72; color: #FFE9D2; }
+  .xmas-snow i:nth-child(16) { left: 80%; font-size: 23px; animation-duration: 17s; animation-delay: -3s; --dx: -26px; --o: .88; color: #FFFFFF; }
+  .xmas-snow i:nth-child(17) { left: 85%; font-size: 18px; animation-duration: 21s; animation-delay: -14s; --dx: 22px; --o: .78; color: #FFFFFF; }
+  .xmas-snow i:nth-child(18) { left: 90%; font-size: 15px; animation-duration: 25s; animation-delay: -5s; --dx: -18px; --o: .68; color: #FFE3E8; }
+  .xmas-snow i:nth-child(19) { left: 94%; font-size: 21px; animation-duration: 19s; animation-delay: -11s; --dx: 20px; --o: .84; color: #FFFFFF; }
+  .xmas-snow i:nth-child(20) { left: 98%; font-size: 17px; animation-duration: 23s; animation-delay: -17s; --dx: -20px; --o: .74; color: #FFF1DC; }
   @keyframes xnFall {
-    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-    12%, 86% { opacity: var(--o, .30); }
-    100% { transform: translate3d(var(--dx, 22px), 110vh, 0) rotate(300deg); opacity: 0; }
+    0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+    10%, 88% { opacity: var(--o, .75); }
+    100% { transform: translate3d(var(--dx, 22px), 112vh, 0) rotate(300deg); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .xmas-snow { display: none; } }
 </style>
@@ -976,8 +984,8 @@
 <!-- 🎄 크리스마스 공지바 -->
 <div class="xmas-note" role="note" aria-label="크리스마스 시즌 혜택 안내"><span><span aria-hidden="true">🎄</span> <b>크리스마스 혜택</b> · 3.9만↑ 무배 · 4.9만↑ 1팩 · 9.9만↑ 3팩 증정 <span aria-hidden="true">🎁</span></span></div>
 
-<!-- 🎄 은은한 눈송이 장식 (pointer-events:none) -->
-<div class="xmas-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<!-- 🎄 선명한 눈송이 장식 (pointer-events:none) -->
+<div class="xmas-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="topbar">
   <div class="topbar-in">
