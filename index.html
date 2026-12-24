@@ -848,9 +848,10 @@
 
   /* 상단 크리스마스 공지바 */
   .xmas-note {
-    display: block; padding: 6px 12px; text-align: center; line-height: 1.45; word-break: keep-all;
+    display: block; padding: 6px 8px; text-align: center; line-height: 1.35;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     background: linear-gradient(90deg, #3F0D16 0%, #7B1F2E 26%, #6E1D2A 50%, #7B1F2E 74%, #3F0D16 100%);
-    color: #F7E3C2; font-size: 11.5px; font-weight: 700; letter-spacing: -.01em;
+    color: #F7E3C2; font-size: clamp(9.5px, 2.75vw, 11.5px); font-weight: 700; letter-spacing: -.025em;
     border-bottom: 1px solid rgba(201,164,98,.55);
   }
   .xmas-note b { color: #FFF3DC; font-weight: 900; }
@@ -973,7 +974,7 @@
 <body>
 
 <!-- 🎄 크리스마스 공지바 -->
-<div class="xmas-note" role="note" aria-label="크리스마스 시즌 혜택 안내"><span><span aria-hidden="true">🎄</span> <b>크리스마스 시즌 혜택</b> · 39,000원↑ 무료배송 · 49,000원↑ 1팩 증정 · 99,000원↑ 3팩 증정 <span aria-hidden="true">🎁</span></span></div>
+<div class="xmas-note" role="note" aria-label="크리스마스 시즌 혜택 안내"><span><span aria-hidden="true">🎄</span> <b>크리스마스 혜택</b> · 3.9만↑ 무배 · 4.9만↑ 1팩 · 9.9만↑ 3팩 증정 <span aria-hidden="true">🎁</span></span></div>
 
 <!-- 🎄 은은한 눈송이 장식 (pointer-events:none) -->
 <div class="xmas-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>

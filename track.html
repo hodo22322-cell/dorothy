@@ -227,9 +227,10 @@
 
   /* 상단 크리스마스 공지바 + 딥 버건디 헤더 */
   .xmas-note {
-    display: block; padding: 6px 12px; text-align: center; line-height: 1.45; word-break: keep-all;
+    display: block; padding: 6px 8px; text-align: center; line-height: 1.35;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     background: linear-gradient(90deg, #3F0D16 0%, #7B1F2E 26%, #6E1D2A 50%, #7B1F2E 74%, #3F0D16 100%);
-    color: #F7E3C2; font-size: 11.5px; font-weight: 700; letter-spacing: -.01em;
+    color: #F7E3C2; font-size: clamp(9.5px, 2.75vw, 11.5px); font-weight: 700; letter-spacing: -.025em;
   }
   .trk-head {
     background: linear-gradient(180deg, #6E1D2A 0%, #521520 100%);
@@ -303,7 +304,7 @@
 
 <header class="trk-head">
   <!-- 🎄 크리스마스 공지바 -->
-  <div class="xmas-note" role="note"><span><span aria-hidden="true">🎄</span> 도로시떡집 주문·배송 조회 · 크리스마스 시즌에도 평일 오후 3시 이전 주문 당일출고 <span aria-hidden="true">🎁</span></span></div>
+  <div class="xmas-note" role="note"><span><span aria-hidden="true">🎄</span> 도로시떡집 주문·배송 조회 · 평일 3시 전 당일출고 <span aria-hidden="true">🎁</span></span></div>
   <div class="trk-head-in">
     <a class="back" href="/">← 쇼핑몰로 돌아가기</a>
     <div class="brand">
