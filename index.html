@@ -948,8 +948,8 @@
   .xmas-garland.foot { margin: 30px auto 4px; }
 
   /* 눈송이 장식 (선명하게 20개 · pointer-events:none · transform/opacity만 애니메이션) */
-  .xmas-snow { position: fixed; inset: 0; z-index: 25; overflow: hidden; pointer-events: none; }
-  .xmas-snow i { position: absolute; top: -10vh; font-style: normal; line-height: 1; color: #FFFFFF; opacity: 0; text-shadow: 0 1px 4px rgba(110,29,42,.42), 0 0 7px rgba(255,255,255,.85); will-change: transform, opacity; animation: xnFall linear infinite; }
+  .xmas-snow { position: fixed; inset: 0; z-index: 85; overflow: hidden; pointer-events: none; }
+  .xmas-snow i { position: absolute; top: -10vh; font-style: normal; line-height: 1; color: #FFFFFF; opacity: 0; text-shadow: 0 1px 3px rgba(110,29,42,.55), 0 0 2px rgba(110,29,42,.30), 0 0 7px rgba(255,255,255,.88); will-change: transform, opacity; animation: xnFall linear infinite; }
   .xmas-snow i::before { content: '\2744'; }
   .xmas-snow i:nth-child(1) { left: 2%; font-size: 18px; animation-duration: 17s; animation-delay: -2s; --dx: 26px; --o: .84; color: #FFFFFF; }
   .xmas-snow i:nth-child(2) { left: 7%; font-size: 14px; animation-duration: 21s; animation-delay: -13s; --dx: -20px; --o: .70; color: #FFE9D2; }
