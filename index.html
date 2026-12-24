@@ -2049,10 +2049,10 @@ function syncModalBar() {
   }
 }
 
-/* ---------- 장바구니 업셀 팝업 (무료배송 · 1팩 · 총 3팩 증정 안내) ---------- */
+/* ---------- 장바구니 업셀 팝업 (무료배송 · 1팩 증정 안내, 49,000원 이상은 바로 장바구니) ---------- */
 function requestOpenCart() {
   const t = totals();
-  if (t.subtotal > 0 && t.subtotal < GIFT3_MIN && lastDismissedUpsellSubtotal !== t.subtotal) {
+  if (t.subtotal > 0 && t.subtotal < GIFT_MIN && lastDismissedUpsellSubtotal !== t.subtotal) {
     openUpsell();
     return;
   }
