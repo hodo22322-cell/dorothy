@@ -104,9 +104,17 @@
     font-size: 12px; font-weight: 800; white-space: nowrap;
   }
   .badge.wait { background: var(--berry-soft); color: var(--berry); }
+  .badge.link { background: #EAF1FE; color: #1D4ED8; }
   .badge.paid { background: #FFF4DA; color: #8A5A00; }
   .badge.sent { background: var(--leaf-soft); color: var(--leaf); }
   .badge.cancel { background: var(--soft2); color: var(--muted); }
+  .o-badges { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; align-items: center; }
+  .pay-badge {
+    display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; white-space: nowrap;
+  }
+  .pay-badge.card { background: #F1EBFF; color: #5B3DB8; }
+  .pay-badge.bank { background: var(--soft); color: var(--choco-2); }
 
   .o-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 13.5px; }
   .o-line .lab { flex: 0 0 62px; color: var(--muted); font-weight: 700; font-size: 12px; padding-top: 2px; }
@@ -124,7 +132,7 @@
   .o-items .it .pr { flex: 0 0 auto; color: var(--choco-2); font-weight: 800; }
   .o-items .gift { color: var(--berry); font-weight: 800; }
   .o-total { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); font-weight: 700; }
-  .o-total b { font-family: var(--font-jua); font-weight: 400; font-size: 21px; color: var(--berry); }
+  .o-total b { font-family: var(--font-jua); font-weight: 400; font-size: 21px; color: var(--berry); white-space: nowrap; flex: 0 0 auto; }
   .o-status-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
   .st-btn {
     flex: 1 1 auto; min-height: 42px; padding: 0 9px; border-radius: 11px;
@@ -182,7 +190,7 @@
     <div class="summary">
       <div class="sum-card hot"><div class="k">오늘 주문 (취소 제외)</div><div class="v" id="sumCount">0건</div></div>
       <div class="sum-card"><div class="k">오늘 합계 (취소 제외)</div><div class="v" id="sumTotal">0원</div></div>
-      <div class="sum-card"><div class="k">입금대기 (전체)</div><div class="v" id="sumWait">0건</div></div>
+      <div class="sum-card"><div class="k">입금대기·링크발송 (전체)</div><div class="v" id="sumWait">0건</div></div>
     </div>
 
     <div class="tabs" id="tabs" role="tablist" aria-label="주문 상태 필터"></div>
@@ -197,7 +205,7 @@
 const SUPABASE_URL = 'https://nqjlbnkjgxqhyfqranub.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_thITUjJQI9pLMRH00EIuNw_UETg3jIP';
 const PIN_STORE_KEY = 'dorothy_admin_pin';
-const STATUSES = ['입금대기', '입금확인', '발송완료', '취소'];
+const STATUSES = ['입금대기', '결제링크발송', '입금확인', '발송완료', '취소'];
 const TABS = ['전체', ...STATUSES];
 
 const $ = (id) => document.getElementById(id);
@@ -341,6 +349,7 @@ function fmtTime(iso) {
 }
 function statusClass(s) {
   if (s === '입금대기') return 'wait';
+  if (s === '결제링크발송') return 'link';
   if (s === '입금확인') return 'paid';
   if (s === '발송완료') return 'sent';
   return 'cancel';
@@ -351,7 +360,7 @@ function renderSummary() {
   const today = orders.filter(o => isToday(o.created_at));
   const valid = today.filter(o => o.status !== '취소');
   const sum = valid.reduce((a, o) => a + Number(o.total || 0), 0);
-  const wait = orders.filter(o => o.status === '입금대기').length;
+  const wait = orders.filter(o => o.status === '입금대기' || o.status === '결제링크발송').length;
   $('sumCount').textContent = `${valid.length}건`;
   $('sumTotal').textContent = won(sum);
   $('sumWait').textContent = `${wait}건`;
@@ -391,6 +400,8 @@ function itemsHtml(o) {
 function orderCardHtml(o) {
   const status = STATUSES.includes(o.status) ? o.status : '입금대기';
   const canceled = status === '취소';
+  const payRaw = String(o.payment_method || '계좌이체');
+  const isCard = /카드|간편|페이앱/.test(payRaw);
   const phone = String(o.phone || '');
   const address = `${o.address || ''}`;
   const memo = String(o.memo || '').trim();
@@ -405,7 +416,10 @@ function orderCardHtml(o) {
         <div class="o-no">${esc(o.order_no)}</div>
         <div class="o-time">${esc(fmtTime(o.created_at))}</div>
       </div>
-      <span class="badge ${statusClass(status)}">${esc(status)}</span>
+      <div class="o-badges">
+        <span class="pay-badge ${isCard ? 'card' : 'bank'}">${isCard ? '💳 카드·간편결제' : '🏦 계좌이체'}</span>
+        <span class="badge ${statusClass(status)}">${esc(status)}</span>
+      </div>
     </div>
     <div class="o-line">
       <span class="lab">받는분</span>

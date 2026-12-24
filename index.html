@@ -1084,8 +1084,8 @@
       </div>
       <div class="pay-info-box" id="payLinkBox" hidden>
         <strong>💳 카드·간편결제 안내</strong><br>
-        연락처를 입력하고 <strong>'바로 결제링크 받기'</strong> 버튼을 누르면 카톡 알림톡(또는 문자)으로 카드·간편결제(네이버페이·카카오페이·애플페이) 결제링크가 바로 발송돼요.<br>
-        <span style="color:var(--muted);font-size:12px;">주문서를 카톡으로 함께 보내주시면 주문 확인이 더 빨라요!</span>
+        연락처를 입력하고 <strong>'바로 결제링크 받기'</strong> 버튼을 누르면 주문이 자동으로 접수되고, 카톡 알림톡(또는 문자)으로 카드·간편결제(네이버페이·카카오페이·애플페이) 결제링크가 바로 발송돼요.<br>
+        <span style="color:var(--muted);font-size:12px;">결제링크에서 결제를 마치시면 주문 확인 후 발송해 드려요!</span>
       </div>
 
       <div class="form-title">📝 주문자 정보 <button type="button" class="reset-link" id="resetBtn" style="margin-left:auto;">전체 비우기</button></div>
@@ -1108,7 +1108,7 @@
         <span>💳 바로 결제링크 받기</span>
         <span class="payapp-sub">카톡 알림톡 · 문자로 즉시 발송</span>
       </button>
-      <div class="payapp-hint" id="payappHint" hidden>버튼을 누르면 입력하신 연락처로 결제링크가 바로 발송되고, <b>결제창</b>이 새 창으로 열려요.</div>
+      <div class="payapp-hint" id="payappHint" hidden>버튼을 누르면 주문이 자동 접수되고 입력하신 연락처로 결제링크가 발송되며, <b>결제창</b>이 새 창으로 열려요.</div>
       <button type="button" class="btn-copy" id="copyBtn" disabled>🚀 바로 주문 접수하기</button>
       <div class="order-error" id="orderError" role="alert" hidden>일시적으로 바로 접수가 안 돼서 아래 주문서를 카톡으로 보내 주세요!</div>
       <div class="order-success" id="orderSuccess" role="status" hidden>
@@ -2631,6 +2631,28 @@ function runPayappRequest() {
   showToast('입력하신 연락처로 결제링크 발송을 요청했어요! 카톡·문자를 확인해 주세요 💳');
   clearTimeout(payappCooldown);
   payappCooldown = setTimeout(() => { btn.disabled = false; btn.innerHTML = origHTML; }, 8000);
+
+  // Supabase 주문 자동 접수 (결제링크 발송과 병행 · 실패해도 페이앱 요청은 절대 깨지지 않음)
+  try {
+    const orderNo = makeOrderNo();
+    const rawText = buildOrderText('link');
+    const payload = buildOrderPayload(orderNo, rawText, 'link');
+    postOrderToSupabase(payload).then((res) => {
+      if (!res || !res.ok) {
+        console.warn('[payapp] 주문 자동 접수 실패 — 결제링크 발송은 정상 진행', res);
+        return;
+      }
+      lastDirectOrderText = rawText;
+      ITEMS.forEach(it => { cart[it.id] = 0; try { localStorage.setItem('dorothy_cart_' + it.id, '0'); } catch (e) {} });
+      syncAll();
+      btn.innerHTML = '<span>✅ 주문 접수 완료!</span><span class="payapp-sub">주문번호 ' + orderNo + ' · 결제링크를 확인해 주세요</span>';
+      showToast('🎉 주문이 접수됐어요! 주문번호 ' + orderNo + ' · 결제링크를 확인해 주세요 💳');
+      clearTimeout(payappCooldown);
+      payappCooldown = setTimeout(() => { btn.disabled = false; btn.innerHTML = origHTML; }, 10000);
+    }).catch(() => {});
+  } catch (e) {
+    console.warn('[payapp] 주문 자동 접수 준비 실패 — 결제링크 발송은 정상 진행', e);
+  }
 }
 $('payappBtn').addEventListener('click', () => {
   const btn = $('payappBtn');
@@ -2693,7 +2715,8 @@ function buildOrderGifts(subtotal) {
   if (subtotal >= GIFT_MIN) return [selectedGift];
   return [];
 }
-function buildOrderText() {
+function buildOrderText(method) {
+  const isLink = (method || payMethod) === 'link';
   const t = totals();
   let foodPacks = 0; const lines = [];
   ITEMS.forEach(it => {
@@ -2710,10 +2733,14 @@ function buildOrderText() {
   const giftText = t.subtotal >= GIFT3_MIN
     ? `\n🎁 증정(총 3팩): ${gift3ShortText()} (무료)`
     : (t.subtotal >= GIFT_MIN ? `\n🎁 증정 1팩 선택: ${selectedGift} (무료)` : '');
-  return `[도로시떡집 주문서]\n${lines.join('\n')}${giftText}\n총 ${foodPacks}팩 / 배송비 ${t.ship === 0 ? '무료' : fmt(t.ship)}\n합계: ${fmt(t.total)}\n\n받는분: ${name}\n연락처: ${tel}\n주소: ${addrFull}\n입금자명: ${depositor}\n요청사항: ${memo}\n\n결제방법: 계좌이체\n입금계좌: 하나은행 439-911376-85107 (박상민)\n※ 입금 완료하시면 채널에 '입금완료'라고 적어주시면 감사하겠습니다!`;
+  const payBlock = isLink
+    ? `결제방법: 카드·간편결제(페이앱) · 결제링크 발송\n※ 입력하신 연락처로 발송된 결제링크에서 카드·간편결제를 완료해 주세요.`
+    : `결제방법: 계좌이체\n입금계좌: 하나은행 439-911376-85107 (박상민)\n※ 입금 완료하시면 채널에 '입금완료'라고 적어주시면 감사하겠습니다!`;
+  return `[도로시떡집 주문서]\n${lines.join('\n')}${giftText}\n총 ${foodPacks}팩 / 배송비 ${t.ship === 0 ? '무료' : fmt(t.ship)}\n합계: ${fmt(t.total)}\n\n받는분: ${name}\n연락처: ${tel}\n주소: ${addrFull}${isLink ? '' : `\n입금자명: ${depositor}`}\n요청사항: ${memo}\n\n${payBlock}`;
 }
-function buildOrderPayload(orderNo, rawText) {
+function buildOrderPayload(orderNo, rawText, method) {
   const t = totals();
+  const isLink = (method || payMethod) === 'link';
   const name = $('buyerName').value.trim();
   const items = [];
   ITEMS.forEach(it => {
@@ -2734,8 +2761,8 @@ function buildOrderPayload(orderNo, rawText) {
     subtotal: t.subtotal,
     shipping_fee: t.ship,
     total: t.total,
-    payment_method: '계좌이체',
-    status: '입금대기',
+    payment_method: isLink ? '카드·간편결제(페이앱)' : '계좌이체',
+    status: isLink ? '결제링크발송' : '입금대기',
     raw_text: rawText
   };
 }
@@ -2809,8 +2836,8 @@ async function runDirectOrder() {
   btn.disabled = true;
   btn.textContent = '⏳ 주문 접수 중...';
   const orderNo = makeOrderNo();
-  const rawText = buildOrderText();
-  const payload = buildOrderPayload(orderNo, rawText);
+  const rawText = buildOrderText('transfer');
+  const payload = buildOrderPayload(orderNo, rawText, 'transfer');
   const res = await postOrderToSupabase(payload);
   orderSending = false;
   if (res.ok) {
