@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>도로시떡집 주문서</title>
-<meta name="description" content="도로시떡집 공식몰 — 두바이 찹쌀떡, 크림떡, 전통떡, 떡국세트, 답례떡까지. 39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 평일 오후 3시 이전 주문 당일출고(오후 3시 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고)">
+<meta name="description" content="도로시떡집 공식몰 — 두바이 찹쌀떡, 크림떡, 전통떡, 떡국세트, 답례떡까지. 39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 99,000원 이상 3팩 증정 · 평일 오후 3시 이전 주문 당일출고(오후 3시 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고)">
 <meta name="theme-color" content="#FFF9F2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="도로시떡집 주문서">
-<meta property="og:description" content="메뉴를 고르고 간편하게 주문서를 작성하세요 · 39,000원↑ 무료배송 · 49,000원↑ 1팩 증정">
+<meta property="og:description" content="메뉴를 고르고 간편하게 주문서를 작성하세요 · 39,000원↑ 무료배송 · 49,000원↑ 1팩 · 99,000원↑ 3팩 증정">
 <meta property="og:image" content="https://dorothyshop.kr/img/og-order-v3.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://dorothyshop.kr/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="도로시떡집 주문서">
-<meta name="twitter:description" content="메뉴를 고르고 간편하게 주문서를 작성하세요 · 39,000원↑ 무료배송 · 49,000원↑ 1팩 증정">
+<meta name="twitter:description" content="메뉴를 고르고 간편하게 주문서를 작성하세요 · 39,000원↑ 무료배송 · 49,000원↑ 1팩 · 99,000원↑ 3팩 증정">
 <meta name="twitter:image" content="https://dorothyshop.kr/img/og-order-v3.jpg?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=3">
 <link rel="icon" type="image/png" href="img/logo-retro.png?v=3">
@@ -163,6 +163,7 @@
   /* ---------- Perks ---------- */
   .perks { max-width: 1180px; margin: 14px auto 0; padding: 0 14px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
   @media (min-width: 880px) { .perks { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; } }
+  @media (min-width: 1060px) { .perks { grid-template-columns: repeat(5, minmax(0,1fr)); } }
   .perk {
     background: var(--card); border: 1px solid var(--gold); border-radius: 14px;
     padding: 10px 12px; display: flex; align-items: center; gap: 9px; min-width: 0;
@@ -522,8 +523,21 @@
   .gift-row.show { display: flex; }
   .gift-row .gift-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .gift-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
-  .gift-opt { flex: 1 1 130px; padding: 9px 8px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--choco); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; font-family: inherit; }
+  .gift-picker[hidden], .gift-triple[hidden] { display: none; }
+  .gift-opt { flex: 1 1 90px; padding: 9px 6px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--choco); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; font-family: inherit; white-space: nowrap; }
   .gift-opt.active { border-color: var(--leaf); background: var(--leaf-soft); color: var(--leaf); }
+  .gift-triple { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .gift-step-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 5px 8px 5px 10px; }
+  .gift-step-name { font-size: 12.5px; font-weight: 800; color: var(--choco); }
+  .gift-stepper { display: inline-flex; align-items: center; gap: 2px; background: var(--soft); border: 1.5px solid var(--gold); border-radius: 10px; padding: 2px; flex-shrink: 0; }
+  .g3-btn { width: 36px; height: 36px; border: none; border-radius: 8px; background: var(--card); font-size: 17px; font-weight: 800; cursor: pointer; display: grid; place-items: center; color: var(--choco); line-height: 1; font-family: inherit; }
+  .g3-btn.g3-plus { background: var(--leaf); color: #fff; }
+  .g3-btn:active { transform: scale(.92); }
+  .g3-btn:disabled { opacity: .32; cursor: not-allowed; transform: none; }
+  .g3-q { min-width: 22px; text-align: center; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .gift-triple-total { margin: 2px 0 0; font-size: 12.5px; font-weight: 800; color: var(--berry); text-align: left; }
+  .gift-triple-total.done { color: var(--leaf); }
+  .gift-triple-hint { margin: 0; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.4; text-align: left; }
 
   .acct-box { margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--berry-soft); border: 1px solid rgba(200,67,62,.3); font-size: 13px; line-height: 1.65; }
   .acct-box strong { font-weight: 800; }
@@ -811,7 +825,8 @@
 
 <section class="perks" id="perks" aria-label="핵심 혜택 안내">
   <div class="perk"><span class="ico">🚚</span><span class="txt"><b>39,000원↑ 무료배송</b><span>기본 배송비 4,000원</span></span></div>
-  <div class="perk accent"><span class="ico">🎁</span><span class="txt"><b>49,000원↑ 1팩 증정</b><span>피스타치오 / 1965 떡볶이 택1</span></span></div>
+  <div class="perk accent"><span class="ico">🎁</span><span class="txt"><b>49,000원↑ 1팩 증정</b><span>피스타치오 · 1965 떡볶이 · 한입방울떡 택1</span></span></div>
+  <div class="perk accent"><span class="ico">🎁</span><span class="txt"><b>99,000원↑ 3팩 증정</b><span>위 3종 중 택3 · 중복 가능</span></span></div>
   <div class="perk"><span class="ico">⏰</span><span class="txt"><b>평일 오후 3시 이전 당일출고</b><span>오후 3시 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고</span></span></div>
   <div class="perk"><span class="ico">🚫</span><span class="txt"><b>제주·도서산간 불가</b><span>신선도 유지 배송 안내</span></span></div>
 </section>
@@ -931,7 +946,7 @@
         <div class="d-price-row"><span class="d-price" id="dPrice"></span><span class="d-unit" id="dUnit"></span></div>
         <div class="d-chips">
           <span class="d-chip">🚚 39,000원↑ 무료배송</span>
-          <span class="d-chip berry">🎁 49,000원↑ 1팩 증정</span>
+          <span class="d-chip berry">🎁 49,000원↑ 1팩 · 99,000원↑ 3팩 증정</span>
           <span class="d-chip">⏰ 평일 3시 이전 당일출고 · 이후·주말·공휴일·명절은 다음 영업일 순차 출고</span>
         </div>
         <div class="d-tip" id="dTip"></div>
@@ -969,7 +984,7 @@
       <div class="benefit-box" id="benefitBox" hidden>
         <div class="benefit-text" id="benefitText"></div>
         <div class="benefit-sub" id="benefitSub" hidden></div>
-        <div class="progress-track"><div class="progress-fill" id="progressFill" role="progressbar" aria-label="무료배송·1팩 증정 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" role="progressbar" aria-label="무료배송·1팩·3팩 증정 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
       </div>
 
       <div class="summary-rows">
@@ -977,12 +992,41 @@
         <div class="sum-row"><span>배송비</span><span id="sumShip">0원</span></div>
         <div class="sum-row gift-row" id="giftRow">
           <div class="gift-top">
-            <span>🎁 49,000원 이상 증정 (택1)</span>
+            <span id="giftTitle">🎁 49,000원 이상 증정 (택1)</span>
             <span id="giftPickedLabel">피스타치오 크림떡 1팩 (무료)</span>
           </div>
           <div class="gift-picker" id="giftPicker">
-            <button type="button" class="gift-opt active" data-gift="피스타치오 크림떡 1팩">피스타치오 크림떡 1팩</button>
-            <button type="button" class="gift-opt" data-gift="1965 떡볶이(3인분) 1팩">1965 떡볶이(3인분) 1팩</button>
+            <button type="button" class="gift-opt active" data-gift="피스타치오 크림떡 1팩">피스타치오 크림떡</button>
+            <button type="button" class="gift-opt" data-gift="1965 떡볶이(3인분) 1팩">1965 떡볶이</button>
+            <button type="button" class="gift-opt" data-gift="한입방울떡 (500g) 1팩">한입방울떡</button>
+          </div>
+          <div class="gift-triple" id="giftTriple" hidden>
+            <div class="gift-step-row">
+              <span class="gift-step-name">피스타치오 크림떡</span>
+              <div class="gift-stepper" role="group" aria-label="피스타치오 크림떡 증정 수량">
+                <button type="button" class="g3-btn" data-g3-dec="0" aria-label="피스타치오 크림떡 증정 수량 빼기">−</button>
+                <b class="g3-q" id="g3q0">0</b>
+                <button type="button" class="g3-btn g3-plus" data-g3-inc="0" aria-label="피스타치오 크림떡 증정 수량 더하기">+</button>
+              </div>
+            </div>
+            <div class="gift-step-row">
+              <span class="gift-step-name">1965 떡볶이</span>
+              <div class="gift-stepper" role="group" aria-label="1965 떡볶이 증정 수량">
+                <button type="button" class="g3-btn" data-g3-dec="1" aria-label="1965 떡볶이 증정 수량 빼기">−</button>
+                <b class="g3-q" id="g3q1">0</b>
+                <button type="button" class="g3-btn g3-plus" data-g3-inc="1" aria-label="1965 떡볶이 증정 수량 더하기">+</button>
+              </div>
+            </div>
+            <div class="gift-step-row">
+              <span class="gift-step-name">한입방울떡</span>
+              <div class="gift-stepper" role="group" aria-label="한입방울떡 증정 수량">
+                <button type="button" class="g3-btn" data-g3-dec="2" aria-label="한입방울떡 증정 수량 빼기">−</button>
+                <b class="g3-q" id="g3q2">0</b>
+                <button type="button" class="g3-btn g3-plus" data-g3-inc="2" aria-label="한입방울떡 증정 수량 더하기">+</button>
+              </div>
+            </div>
+            <p class="gift-triple-total" id="gift3Total">증정 1 / 3팩 선택됨</p>
+            <p class="gift-triple-hint">3종 중 택3 · 같은 종류 여러 팩 가능 · 누적 4팩 아님</p>
           </div>
         </div>
         <div class="sum-row total"><span>예상 결제금액</span><span id="sumTotal">0원</span></div>
@@ -1156,7 +1200,7 @@
 <script>
 (function () {
 const MODE = "web";
-const ITEMS_ALL = [{"id": "pistachio", "cat": "cream", "name": "피스타치오 크림떡 (8알)", "price": 9900, "img": "img/pistachio.jpg", "badge": "BEST", "hot": true, "desc": "고소한 피스타치오 크림이 듬뿍! 49,000원 이상 구매 시 1팩 무료 증정"}, {"id": "dubai", "cat": "cream", "name": "두바이 찹쌀떡 (8알)", "price": 13900, "img": "img/dubai.jpg", "badge": "인기폭발", "hot": true, "desc": "바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합"}, {"id": "greekyogurt", "cat": "cream", "name": "그릭요거떡 (8알)", "price": 10900, "img": "img/greekyogurt.jpg", "badge": "상큼", "hot": false, "desc": "꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트"}, {"id": "chocostrawberry", "cat": "cream", "name": "초코+딸기 크림떡 (8알)", "price": 9900, "img": "img/chocostrawberry.jpg", "badge": "4알+4알", "hot": false, "desc": "진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합"}, {"id": "cheese", "cat": "cream", "name": "치즈 크림떡 (8알)", "price": 9900, "img": "img/cheese.jpg", "badge": "단짠고소", "hot": false, "desc": "진하고 부드러운 크림치즈 풍미가 입안 가득"}, {"id": "crunchpig", "cat": "cream", "name": "크런치돼지 크림떡 (8알)", "price": 9900, "img": "img/crunchpig.jpg", "badge": "바삭달콤", "hot": false, "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛"}, {"id": "mangogreek", "cat": "cream", "name": "망고그릭찹쌀떡 (8알)", "price": 12900, "img": "img/mangogreek.jpg", "badge": "신메뉴", "hot": true, "desc": "도로시떡집은 달콤한 망고와 꾸덕한 그릭요거트 크림을 쫀득한 찹쌀떡에 가득 담았습니다"}, {"id": "marlenka_walnut", "cat": "honey", "name": "말렌카 허니케이크 호두클래식 (100g)", "price": 4900, "img": "img/marlenka_walnut.jpg", "badge": "시그니처", "hot": true, "desc": "체코 정통 꿀케이크 · 달콤한 꿀 시트와 고소한 호두 토핑 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란, 호두 함유)", "blind": true}, {"id": "marlenka_cocoa", "cat": "honey", "name": "말렌카 허니케이크 코코아 (100g)", "price": 4900, "img": "img/marlenka_cocoa.jpg", "badge": "코코아", "hot": false, "desc": "체코 정통 꿀케이크 · 진한 코코아 크림과 촉촉한 꿀 시트 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란 함유)", "blind": true}, {"id": "tteokguk_set", "cat": "tteokguk", "name": "도로시 한우곰탕 떡만둣국 세트", "price": 19900, "img": "img/tteokguk_set.jpg", "badge": "세트할인", "hot": true, "desc": "이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분"}, {"id": "mandu_ibuk", "cat": "tteokguk", "name": "이북식만두 (650g)", "price": 10900, "img": "img/mandu_ibuk.jpg", "badge": "속이꽉찬", "hot": true, "desc": "큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)"}, {"id": "tteokguk_rice", "cat": "tteokguk", "name": "일반미 쌀떡국떡 (700g)", "price": 3900, "img": "img/tteokguk_rice.jpg", "badge": "국내산쌀", "hot": false, "desc": "쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g"}, {"id": "gomtang_1965", "cat": "tteokguk", "name": "1965 한우곰탕 (400g)", "price": 3900, "img": "img/gomtang_1965.jpg", "badge": "무첨가·진한국물", "hot": false, "desc": "기름제거 99% · 소금·첨가물 0% 깔끔하고 진한 한우 사골 곰탕 1팩 (400g)"}, {"id": "nurungji_sweet", "cat": "nurungji", "name": "스위트 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_sweet.jpg", "badge": "인기", "hot": true, "desc": "달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러", "blind": true}, {"id": "nurungji_nosugar", "cat": "nurungji", "name": "무가당 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_nosugar.jpg", "badge": "담백", "hot": false, "desc": "설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛", "blind": true}, {"id": "nurungji_churros", "cat": "nurungji", "name": "츄러스 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_churros.jpg", "badge": "시나몬", "hot": false, "desc": "은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식", "blind": true}, {"id": "nurungji_soy", "cat": "nurungji", "name": "달콤간장 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_soy.jpg", "badge": "단짠", "hot": false, "desc": "감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고", "blind": true}, {"id": "tteokbokki", "cat": "tteokbokki", "name": "떡담 1965 떡볶이 (600g)", "price": 4900, "img": "img/tteokbokki.jpg", "badge": "즉석조리", "hot": true, "desc": "쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이"}, {"id": "gift4", "cat": "gift", "name": "고급 답례떡 4구 (40g×4알)", "price": 5500, "img": "img/gift4.jpg", "badge": "답례인기", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!"}, {"id": "gift12", "cat": "gift", "name": "12구 찹쌀떡 선물세트", "price": 14900, "img": "img/gift12.jpg", "badge": "베스트선물", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스"}, {"id": "gift20", "cat": "gift", "name": "고급 답례떡 20구 (40g×20알)", "price": 26900, "img": "img/gift20.jpg", "badge": "프리미엄", "hot": false, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "격식 있는 자리에 어울리는 품격 있는 20구 선물세트"}, {"id": "oldmochi", "cat": "trad", "name": "옛날찹쌀떡 (40g×10알)", "price": 4900, "img": "img/oldmochi.jpg", "badge": "가성비", "hot": true, "desc": "달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡"}, {"id": "ssukbean", "cat": "trad", "name": "쑥콩떡 (40g×10알)", "price": 5500, "img": "img/ssukbean.jpg", "badge": "향긋", "hot": false, "desc": "진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡"}, {"id": "injeolmi_kong", "cat": "trad", "name": "콩고물 인절미 (200g)", "price": 5500, "img": "img/injeolmi.jpg", "badge": "고소", "hot": false, "desc": "볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미"}, {"id": "pumpkin_inj", "cat": "trad", "name": "얇은피 호박인절미 (150g)", "price": 5900, "img": "img/pumpkin_inj.jpg", "badge": "인기", "hot": true, "desc": "달콤한 카스테라 고물과 단호박 풍미가 어우러진 얇은피 인절미"}, {"id": "pumpkin_mochi", "cat": "trad", "name": "호박 찹쌀떡 (50g×8알)", "price": 8900, "img": "img/pumpkin_mochi.jpg", "badge": "은은한달콤", "hot": false, "desc": "달콤하고 은은한 호박 풍미의 쫀득한 찹쌀떡"}, {"id": "baram", "cat": "trad", "name": "바람떡 (500g)", "price": 4900, "img": "img/baram.jpg", "badge": "간식추천", "hot": false, "desc": "반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡"}, {"id": "jeolpyeon", "cat": "trad", "name": "절편 (500g)", "price": 4900, "img": "img/jeolpyeon.jpg", "badge": "구워먹어도", "hot": false, "desc": "참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편"}, {"id": "angum_garae", "cat": "trad", "name": "앙금가래떡 (500g)", "price": 4900, "img": "img/angum_garae.jpg", "badge": "달콤쫄깃", "hot": false, "desc": "가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡"}, {"id": "bangul", "cat": "trad", "name": "한입방울떡 (500g)", "price": 4900, "img": "img/bangul.jpg", "badge": "아이간식", "hot": false, "desc": "한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡"}, {"id": "susu", "cat": "trad", "name": "수수팥떡 (20g×24알)", "price": 8900, "img": "img/susu.jpg", "badge": "아이생일", "hot": false, "desc": "고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡"}, {"id": "ssukbeomuri", "cat": "trad", "name": "쑥버무리 (400g/8개입)", "price": 6900, "img": "img/ssukbeomuri.jpg", "badge": "포슬포슬", "hot": false, "desc": "향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리"}, {"id": "anheung_jjinppang", "cat": "trad", "name": "심할머니 안흥찐빵 (1.05kg)", "price": 11900, "img": "img/anheung_jjinppang.jpg", "badge": "가성비갑", "hot": false, "desc": "강원도 횡성 50년 전통의 안흥찐빵 · 꽉 찬 팥 앙금 · 1.05kg 18개입 (냉동 배송 · 밀, 대두, 계란 함유)"}, {"id": "yakgwa", "cat": "trad", "name": "찹쌀꿀약과 (10개입)", "price": 4900, "img": "img/yakgwa.jpg", "badge": "바삭달콤", "hot": true, "desc": "도로시떡집은 국내산 찹쌀과 꿀을 넣어 바삭하고 달콤하게 만든 찹쌀꿀약과 · 상온 보관 · 40g × 10개입"}, {"id": "sikhye_pumpkin", "cat": "drink", "name": "단호박식혜 (500ml)", "price": 3900, "img": "img/sikhye_pumpkin.jpg", "badge": "찰떡궁합", "hot": true, "desc": "달콤하고 시원하게 즐기는 진한 단호박식혜! 떡과 찰떡궁합 500ml (냉동 배송)"}, {"id": "bag_m", "cat": "bag", "name": "보냉쇼핑백 (중)", "price": 700, "img": "img/bag_m.jpg", "badge": "26×13×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 중형"}, {"id": "bag_l", "cat": "bag", "name": "보냉쇼핑백 (대)", "price": 1000, "img": "img/bag_l.jpg", "badge": "27×18×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 대형"}];
+const ITEMS_ALL = [{"id": "pistachio", "cat": "cream", "name": "피스타치오 크림떡 (8알)", "price": 9900, "img": "img/pistachio.jpg", "badge": "BEST", "hot": true, "desc": "고소한 피스타치오 크림이 듬뿍! 49,000원 이상 1팩 · 99,000원 이상 3팩 증정"}, {"id": "dubai", "cat": "cream", "name": "두바이 찹쌀떡 (8알)", "price": 13900, "img": "img/dubai.jpg", "badge": "인기폭발", "hot": true, "desc": "바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합"}, {"id": "greekyogurt", "cat": "cream", "name": "그릭요거떡 (8알)", "price": 10900, "img": "img/greekyogurt.jpg", "badge": "상큼", "hot": false, "desc": "꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트"}, {"id": "chocostrawberry", "cat": "cream", "name": "초코+딸기 크림떡 (8알)", "price": 9900, "img": "img/chocostrawberry.jpg", "badge": "4알+4알", "hot": false, "desc": "진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합"}, {"id": "cheese", "cat": "cream", "name": "치즈 크림떡 (8알)", "price": 9900, "img": "img/cheese.jpg", "badge": "단짠고소", "hot": false, "desc": "진하고 부드러운 크림치즈 풍미가 입안 가득"}, {"id": "crunchpig", "cat": "cream", "name": "크런치돼지 크림떡 (8알)", "price": 9900, "img": "img/crunchpig.jpg", "badge": "바삭달콤", "hot": false, "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛"}, {"id": "mangogreek", "cat": "cream", "name": "망고그릭찹쌀떡 (8알)", "price": 12900, "img": "img/mangogreek.jpg", "badge": "신메뉴", "hot": true, "desc": "도로시떡집은 달콤한 망고와 꾸덕한 그릭요거트 크림을 쫀득한 찹쌀떡에 가득 담았습니다"}, {"id": "marlenka_walnut", "cat": "honey", "name": "말렌카 허니케이크 호두클래식 (100g)", "price": 4900, "img": "img/marlenka_walnut.jpg", "badge": "시그니처", "hot": true, "desc": "체코 정통 꿀케이크 · 달콤한 꿀 시트와 고소한 호두 토핑 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란, 호두 함유)", "blind": true}, {"id": "marlenka_cocoa", "cat": "honey", "name": "말렌카 허니케이크 코코아 (100g)", "price": 4900, "img": "img/marlenka_cocoa.jpg", "badge": "코코아", "hot": false, "desc": "체코 정통 꿀케이크 · 진한 코코아 크림과 촉촉한 꿀 시트 (냉장 보관 0~10℃ · 최대 6개월 · 밀, 우유, 계란 함유)", "blind": true}, {"id": "tteokguk_set", "cat": "tteokguk", "name": "도로시 한우곰탕 떡만둣국 세트", "price": 19900, "img": "img/tteokguk_set.jpg", "badge": "세트할인", "hot": true, "desc": "이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분"}, {"id": "mandu_ibuk", "cat": "tteokguk", "name": "이북식만두 (650g)", "price": 10900, "img": "img/mandu_ibuk.jpg", "badge": "속이꽉찬", "hot": true, "desc": "큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)"}, {"id": "tteokguk_rice", "cat": "tteokguk", "name": "일반미 쌀떡국떡 (700g)", "price": 3900, "img": "img/tteokguk_rice.jpg", "badge": "국내산쌀", "hot": false, "desc": "쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g"}, {"id": "gomtang_1965", "cat": "tteokguk", "name": "1965 한우곰탕 (400g)", "price": 3900, "img": "img/gomtang_1965.jpg", "badge": "무첨가·진한국물", "hot": false, "desc": "기름제거 99% · 소금·첨가물 0% 깔끔하고 진한 한우 사골 곰탕 1팩 (400g)"}, {"id": "nurungji_sweet", "cat": "nurungji", "name": "스위트 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_sweet.jpg", "badge": "인기", "hot": true, "desc": "달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러", "blind": true}, {"id": "nurungji_nosugar", "cat": "nurungji", "name": "무가당 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_nosugar.jpg", "badge": "담백", "hot": false, "desc": "설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛", "blind": true}, {"id": "nurungji_churros", "cat": "nurungji", "name": "츄러스 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_churros.jpg", "badge": "시나몬", "hot": false, "desc": "은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식", "blind": true}, {"id": "nurungji_soy", "cat": "nurungji", "name": "달콤간장 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_soy.jpg", "badge": "단짠", "hot": false, "desc": "감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고", "blind": true}, {"id": "tteokbokki", "cat": "tteokbokki", "name": "떡담 1965 떡볶이 (600g)", "price": 4900, "img": "img/tteokbokki.jpg", "badge": "즉석조리", "hot": true, "desc": "쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이 · 49,000원 이상 1팩 · 99,000원 이상 3팩 증정"}, {"id": "gift4", "cat": "gift", "name": "고급 답례떡 4구 (40g×4알)", "price": 5500, "img": "img/gift4.jpg", "badge": "답례인기", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!"}, {"id": "gift12", "cat": "gift", "name": "12구 찹쌀떡 선물세트", "price": 14900, "img": "img/gift12.jpg", "badge": "베스트선물", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스"}, {"id": "gift20", "cat": "gift", "name": "고급 답례떡 20구 (40g×20알)", "price": 26900, "img": "img/gift20.jpg", "badge": "프리미엄", "hot": false, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "격식 있는 자리에 어울리는 품격 있는 20구 선물세트"}, {"id": "oldmochi", "cat": "trad", "name": "옛날찹쌀떡 (40g×10알)", "price": 4900, "img": "img/oldmochi.jpg", "badge": "가성비", "hot": true, "desc": "달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡"}, {"id": "ssukbean", "cat": "trad", "name": "쑥콩떡 (40g×10알)", "price": 5500, "img": "img/ssukbean.jpg", "badge": "향긋", "hot": false, "desc": "진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡"}, {"id": "injeolmi_kong", "cat": "trad", "name": "콩고물 인절미 (200g)", "price": 5500, "img": "img/injeolmi.jpg", "badge": "고소", "hot": false, "desc": "볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미"}, {"id": "pumpkin_inj", "cat": "trad", "name": "얇은피 호박인절미 (150g)", "price": 5900, "img": "img/pumpkin_inj.jpg", "badge": "인기", "hot": true, "desc": "달콤한 카스테라 고물과 단호박 풍미가 어우러진 얇은피 인절미"}, {"id": "pumpkin_mochi", "cat": "trad", "name": "호박 찹쌀떡 (50g×8알)", "price": 8900, "img": "img/pumpkin_mochi.jpg", "badge": "은은한달콤", "hot": false, "desc": "달콤하고 은은한 호박 풍미의 쫀득한 찹쌀떡"}, {"id": "baram", "cat": "trad", "name": "바람떡 (500g)", "price": 4900, "img": "img/baram.jpg", "badge": "간식추천", "hot": false, "desc": "반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡"}, {"id": "jeolpyeon", "cat": "trad", "name": "절편 (500g)", "price": 4900, "img": "img/jeolpyeon.jpg", "badge": "구워먹어도", "hot": false, "desc": "참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편"}, {"id": "angum_garae", "cat": "trad", "name": "앙금가래떡 (500g)", "price": 4900, "img": "img/angum_garae.jpg", "badge": "달콤쫄깃", "hot": false, "desc": "가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡"}, {"id": "bangul", "cat": "trad", "name": "한입방울떡 (500g)", "price": 4900, "img": "img/bangul.jpg", "badge": "아이간식", "hot": false, "desc": "한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡 · 49,000원 이상 1팩 · 99,000원 이상 3팩 증정"}, {"id": "susu", "cat": "trad", "name": "수수팥떡 (20g×24알)", "price": 8900, "img": "img/susu.jpg", "badge": "아이생일", "hot": false, "desc": "고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡"}, {"id": "ssukbeomuri", "cat": "trad", "name": "쑥버무리 (400g/8개입)", "price": 6900, "img": "img/ssukbeomuri.jpg", "badge": "포슬포슬", "hot": false, "desc": "향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리"}, {"id": "anheung_jjinppang", "cat": "trad", "name": "심할머니 안흥찐빵 (1.05kg)", "price": 11900, "img": "img/anheung_jjinppang.jpg", "badge": "가성비갑", "hot": false, "desc": "강원도 횡성 50년 전통의 안흥찐빵 · 꽉 찬 팥 앙금 · 1.05kg 18개입 (냉동 배송 · 밀, 대두, 계란 함유)"}, {"id": "yakgwa", "cat": "trad", "name": "찹쌀꿀약과 (10개입)", "price": 4900, "img": "img/yakgwa.jpg", "badge": "바삭달콤", "hot": true, "desc": "도로시떡집은 국내산 찹쌀과 꿀을 넣어 바삭하고 달콤하게 만든 찹쌀꿀약과 · 상온 보관 · 40g × 10개입"}, {"id": "sikhye_pumpkin", "cat": "drink", "name": "단호박식혜 (500ml)", "price": 3900, "img": "img/sikhye_pumpkin.jpg", "badge": "찰떡궁합", "hot": true, "desc": "달콤하고 시원하게 즐기는 진한 단호박식혜! 떡과 찰떡궁합 500ml (냉동 배송)"}, {"id": "bag_m", "cat": "bag", "name": "보냉쇼핑백 (중)", "price": 700, "img": "img/bag_m.jpg", "badge": "26×13×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 중형"}, {"id": "bag_l", "cat": "bag", "name": "보냉쇼핑백 (대)", "price": 1000, "img": "img/bag_l.jpg", "badge": "27×18×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 대형"}];
 /* 🙈 블라인드(숨김) 상품 — blind:true 항목은 원본 데이터·이미지를 그대로 두고 목록·검색·카테고리·장바구니에서만 제외 (재오픈 시 blind 플래그만 제거하면 원복) */
 const BLIND_ITEMS = ITEMS_ALL.filter(it => it.blind);
 const ITEMS = ITEMS_ALL.filter(it => !it.blind);
@@ -1175,8 +1219,9 @@ const CATS = [
   { id: 'drink',     emoji: '🥤', label: '음료' },
   { id: 'bag',       emoji: '🧊', label: '보냉쇼핑백' }
 ].filter(c => c.id === 'all' || ITEMS.some(it => it.cat === c.id)); // 판매 중 상품이 없는 카테고리(블라인드 포함)는 탭에서 숨김
-const GIFT_OPTIONS = ['피스타치오 크림떡 1팩', '1965 떡볶이(3인분) 1팩'];
-const BASE_SHIP = 4000, FREE_SHIP = 39000, GIFT_MIN = 49000;
+const GIFT_OPTIONS = ['피스타치오 크림떡 1팩', '1965 떡볶이(3인분) 1팩', '한입방울떡 (500g) 1팩'];
+const GIFT_SHORT = { '피스타치오 크림떡 1팩': '피스타치오 크림떡', '1965 떡볶이(3인분) 1팩': '1965 떡볶이', '한입방울떡 (500g) 1팩': '한입방울떡' };
+const BASE_SHIP = 4000, FREE_SHIP = 39000, GIFT_MIN = 49000, GIFT3_MIN = 99000, GIFT3_TOTAL = 3;
 const KAKAO_URL = 'https://pf.kakao.com/_XSgxmX/chat';
 const DEFAULT_SOLDOUT_LABEL = '품절 · SOLD OUT';
 const PAYAPP_USERID = 'dorothyt';
@@ -1195,6 +1240,8 @@ let modalId = null;
 let modalQty = 1;
 let selectedGift = localStorage.getItem('dorothy_gift') || GIFT_OPTIONS[0];
 if (!GIFT_OPTIONS.includes(selectedGift)) selectedGift = GIFT_OPTIONS[0];
+/* 99,000원↑ 증정 — 3종 중 총 3팩 선택(중복 가능). GIFT_OPTIONS 순서대로 각 수량 [n,n,n], 합계는 3 이하 */
+let gift3Counts = loadGift3Counts();
 let payMethod = 'transfer';
 let lastDismissedUpsellSubtotal = null;
 try {
@@ -1374,6 +1421,76 @@ function totals() {
   return { foodPacks, totalQty, subtotal, ship, total: subtotal + ship };
 }
 
+/* ---------- 3단계 혜택: 증정 선택 (39,000↑ 무료배송 · 49,000↑ 1팩 · 99,000↑ 총 3팩 [−/+]) ---------- */
+function loadGift3Counts() {
+  let arr = null;
+  try { arr = JSON.parse(localStorage.getItem('dorothy_gift3') || 'null'); } catch (e) {}
+  const base = GIFT_OPTIONS.map(() => 0);
+  if (Array.isArray(arr) && arr.length === GIFT_OPTIONS.length && arr.every(n => Number.isInteger(n) && n >= 0)) {
+    let sum = 0;
+    arr.forEach((n, i) => { const v = Math.min(n, GIFT3_TOTAL); if (sum + v <= GIFT3_TOTAL) { base[i] = v; sum += v; } });
+    if (sum > 0) return base;
+  }
+  // 저장값이 없으면 지금 골라둔 49,000원 1팩(selectedGift)을 1팩으로 이어받음
+  const idx = GIFT_OPTIONS.indexOf(selectedGift);
+  base[idx >= 0 ? idx : 0] = 1;
+  return base;
+}
+function saveGift3Counts() {
+  try { localStorage.setItem('dorothy_gift3', JSON.stringify(gift3Counts)); } catch (e) {}
+}
+function gift3Total() { return gift3Counts.reduce((a, b) => a + b, 0); }
+function gift3ShortText() {
+  const parts = [];
+  gift3Counts.forEach((n, i) => { if (n > 0) parts.push(`${GIFT_SHORT[GIFT_OPTIONS[i]]} ${n}팩`); });
+  return parts.join(', ');
+}
+function gift3MissingPrompt() {
+  if (totals().subtotal >= GIFT3_MIN && gift3Total() < GIFT3_TOTAL) {
+    showToast(`🎁 증정 3팩을 모두 골라 주세요! (현재 ${gift3Total()} / 3팩)`);
+    renderGiftTriple();
+    const gr = $('giftTriple');
+    if (gr && gr.scrollIntoView) gr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return true;
+  }
+  return false;
+}
+function pushGift3(delta, idx) {
+  if (idx < 0 || idx >= GIFT_OPTIONS.length) return;
+  const next = gift3Counts.slice();
+  if (delta > 0) {
+    if (gift3Total() >= GIFT3_TOTAL) return;
+    next[idx] += 1;
+  } else {
+    if (next[idx] <= 0) return;
+    next[idx] -= 1;
+  }
+  gift3Counts = next;
+  saveGift3Counts();
+  // 99,000원 미만(1팩 구간)으로 내려갔을 때를 대비해 첫 번째 선택 품목을 1팩 선택으로 유지
+  const first = gift3Counts.findIndex(n => n > 0);
+  if (first >= 0) {
+    selectedGift = GIFT_OPTIONS[first];
+    try { localStorage.setItem('dorothy_gift', selectedGift); } catch (e) {}
+  }
+  syncAll();
+}
+function renderGiftTriple() {
+  const total = gift3Total();
+  gift3Counts.forEach((n, i) => {
+    const q = $('g3q' + i); if (q) q.textContent = String(n);
+    const dec = document.querySelector(`[data-g3-dec="${i}"]`);
+    const inc = document.querySelector(`[data-g3-inc="${i}"]`);
+    if (dec) dec.disabled = n <= 0;
+    if (inc) inc.disabled = total >= GIFT3_TOTAL;
+  });
+  const tot = $('gift3Total');
+  if (tot) {
+    if (total >= GIFT3_TOTAL) { tot.textContent = '증정 3 / 3팩 선택 완료 ✓'; tot.classList.add('done'); }
+    else { tot.textContent = `증정 ${total} / 3팩 선택됨`; tot.classList.remove('done'); }
+  }
+}
+
 /* ---------- 탭 ---------- */
 function renderTabs() {
   const el = $('catTabs');
@@ -1532,7 +1649,17 @@ function renderCart() {
       </div>`);
     }
   });
-  if (t.subtotal >= GIFT_MIN) {
+  if (t.subtotal >= GIFT3_MIN) {
+    gift3Counts.forEach((n, i) => {
+      if (n <= 0) return;
+      rows.push(`<div class="cart-item gift">
+      <div class="cart-info">
+        <div class="cart-name">🎁 ${esc(GIFT_SHORT[GIFT_OPTIONS[i]])} ${n}팩</div>
+        <div class="cart-calc">99,000원 이상 증정 (총 3팩 중 ${n}팩) · 무료</div>
+      </div>
+    </div>`);
+    });
+  } else if (t.subtotal >= GIFT_MIN) {
     rows.push(`<div class="cart-item gift">
       <div class="cart-info">
         <div class="cart-name">🎁 ${esc(selectedGift)}</div>
@@ -1575,12 +1702,25 @@ function syncAll() {
   // 요약
   $('sumPacks').textContent = `${t.foodPacks}팩 (${fmt(t.subtotal)})`;
   $('sumShip').textContent = t.totalQty === 0 ? '0원' : (t.ship === 0 ? '무료배송 🎉' : fmt(t.ship));
-  $('giftRow').classList.toggle('show', t.subtotal >= GIFT_MIN);
-  $('giftPickedLabel').textContent = `${selectedGift} (무료)`;
+  // 증정 선택 UI (39,000↑ 무료배송 · 49,000↑ 1팩 택1 · 99,000↑ 총 3팩 [−/+] 스텝퍼)
+  const isTriple = t.subtotal >= GIFT3_MIN;
+  const hasGift = t.subtotal >= GIFT_MIN;
+  $('giftRow').classList.toggle('show', hasGift);
+  $('giftPicker').hidden = isTriple;
+  $('giftTriple').hidden = !isTriple;
+  if (isTriple) {
+    $('giftTitle').textContent = '🎁 99,000원 이상 증정 (총 3팩 · 중복 가능)';
+    $('giftPickedLabel').textContent = '총 3팩 (무료)';
+    renderGiftTriple();
+  } else {
+    $('giftTitle').textContent = '🎁 49,000원 이상 증정 (택1)';
+    $('giftPickedLabel').textContent = `${selectedGift} (무료)`;
+    document.querySelectorAll('.gift-opt').forEach(b => b.classList.toggle('active', b.dataset.gift === selectedGift));
+  }
   $('sumTotal').textContent = fmt(t.total);
   $('copyBtn').disabled = t.totalQty === 0;
 
-  // 무료배송 · 1팩 증정 게이지 (합계 요약 바로 위)
+  // 3단계 혜택 게이지 (무료배송 → 1팩 증정 → 총 3팩 증정)
   const bx = $('benefitBox'), bt = $('benefitText'), bs = $('benefitSub'), pf = $('progressFill');
   if (t.subtotal === 0) {
     bx.hidden = true;
@@ -1590,22 +1730,28 @@ function syncAll() {
   } else {
     let pct;
     bx.hidden = false;
+    bs.hidden = false;
     if (t.subtotal < FREE_SHIP) {
       bt.textContent = `🚚 ${fmt(FREE_SHIP - t.subtotal)}만 더 담으면 무료배송!`;
-      bs.textContent = `배송비 ${fmt(BASE_SHIP)}을 아낄 수 있어요`;
-      bs.hidden = false;
+      bs.textContent = `배송비 ${fmt(BASE_SHIP)} 절약 · 39,000원↑ 무료배송 / 49,000원↑ 1팩 / 99,000원↑ 총 3팩 증정`;
       bt.className = 'benefit-text';
       pct = Math.min(100, (t.subtotal / FREE_SHIP) * 100);
       pf.classList.remove('done');
     } else if (t.subtotal < GIFT_MIN) {
       bt.textContent = `✅ 무료배송 달성! 🎁 ${fmt(GIFT_MIN - t.subtotal)} 더 담으면 1팩 증정!`;
-      bs.textContent = ''; bs.hidden = true;
+      bs.textContent = '피스타치오 · 1965 떡볶이 · 한입방울떡 중 택1 · 99,000원↑ 총 3팩 증정';
       bt.className = 'benefit-text done';
       pct = Math.min(100, (t.subtotal / GIFT_MIN) * 100);
       pf.classList.add('done');
+    } else if (t.subtotal < GIFT3_MIN) {
+      bt.textContent = `🎁 ${fmt(GIFT3_MIN - t.subtotal)} 더 담으면 3팩 증정! (지금 1팩 → 총 3팩까지 +2팩)`;
+      bs.textContent = '1팩 증정 달성 ✅ · 피스타치오 · 1965 떡볶이 · 한입방울떡 중 택3 (중복 가능) · 누적 4팩 아님';
+      bt.className = 'benefit-text';
+      pct = Math.min(100, (t.subtotal / GIFT3_MIN) * 100);
+      pf.classList.remove('done');
     } else {
-      bt.textContent = '🎉 무료배송 + 1팩 증정 모두 달성!';
-      bs.textContent = ''; bs.hidden = true;
+      bt.textContent = '🎉 무료배송 + 총 3팩 증정 모두 달성!';
+      bs.textContent = '3종 중 택3 (중복 가능 · 누적 4팩 아님) · 아래 [−/+]로 3팩을 골라 주세요';
       bt.className = 'benefit-text done';
       pct = 100;
       pf.classList.add('done');
@@ -1726,10 +1872,10 @@ function syncModalBar() {
   }
 }
 
-/* ---------- 장바구니 업셀 팝업 (무료배송 · 1팩 증정 안내) ---------- */
+/* ---------- 장바구니 업셀 팝업 (무료배송 · 1팩 · 총 3팩 증정 안내) ---------- */
 function requestOpenCart() {
   const t = totals();
-  if (t.subtotal > 0 && t.subtotal < GIFT_MIN && lastDismissedUpsellSubtotal !== t.subtotal) {
+  if (t.subtotal > 0 && t.subtotal < GIFT3_MIN && lastDismissedUpsellSubtotal !== t.subtotal) {
     openUpsell();
     return;
   }
@@ -1739,20 +1885,28 @@ function requestOpenCart() {
 function openUpsell() {
   const sub = totals().subtotal;
   const m = $('upsellModal');
-  const belowShip = sub < FREE_SHIP;
-  const goal = belowShip ? FREE_SHIP : GIFT_MIN;
-  if (belowShip) {
+  let goal;
+  if (sub < FREE_SHIP) {
+    goal = FREE_SHIP;
     $('upsellTitle').textContent = `🚚 ${fmt(FREE_SHIP - sub)}만 더 담으면 무료배송!`;
     $('upsellDesc').textContent = `배송비 ${fmt(BASE_SHIP)}을 아낄 수 있어요.`;
     $('upsellGoal').textContent = `목표 ${fmt(FREE_SHIP)} · 무료배송`;
-    $('upsellSub').textContent = `${fmt(GIFT_MIN)} 이상이면 1팩 무료 증정 + 무료배송!`;
+    $('upsellSub').textContent = '39,000원↑ 무료배송 · 49,000원↑ 1팩 증정 · 99,000원↑ 총 3팩 증정 (피스타치오 · 1965 떡볶이 · 한입방울떡)';
+    $('upsellSub').hidden = false;
+  } else if (sub < GIFT_MIN) {
+    goal = GIFT_MIN;
+    $('upsellTitle').textContent = `🎁 ${fmt(GIFT_MIN - sub)} 더 담으면 1팩 무료 증정!`;
+    $('upsellDesc').textContent = '무료배송은 이미 달성! 피스타치오 · 1965 떡볶이 · 한입방울떡 중 택1 무료!';
+    $('upsellGoal').textContent = `목표 ${fmt(GIFT_MIN)} · 1팩 증정`;
+    $('upsellSub').textContent = '99,000원↑ 이면 총 3팩 증정! (3종 중 택3 · 중복 가능 · 누적 4팩 아님)';
     $('upsellSub').hidden = false;
   } else {
-    $('upsellTitle').textContent = `🎁 ${fmt(GIFT_MIN - sub)}만 더 담으면 1팩 무료 증정!`;
-    $('upsellDesc').textContent = '무료배송은 이미 달성! 피스타치오 크림떡 / 1965 떡볶이 중 택1 무료!';
-    $('upsellGoal').textContent = `목표 ${fmt(GIFT_MIN)} · 1팩 증정`;
-    $('upsellSub').textContent = '';
-    $('upsellSub').hidden = true;
+    goal = GIFT3_MIN;
+    $('upsellTitle').textContent = `🎁 ${fmt(GIFT3_MIN - sub)} 더 담으면 3팩 증정!`;
+    $('upsellDesc').textContent = '1팩 증정 달성! 지금 1팩 → 총 3팩까지 +2팩 더! 피스타치오 · 1965 떡볶이 · 한입방울떡 중 택3 (중복 가능)';
+    $('upsellGoal').textContent = `목표 ${fmt(GIFT3_MIN)} · 총 3팩 증정`;
+    $('upsellSub').textContent = '누적 4팩 아님 · 99,000원 달성 시 3팩 증정으로 바뀝니다';
+    $('upsellSub').hidden = false;
   }
   $('upsellNow').textContent = fmt(sub);
   const pct = Math.max(0, Math.min(100, (sub / goal) * 100));
@@ -1986,6 +2140,10 @@ $('cartDrawer').addEventListener('click', (e) => {
   if (dec) { chg(dec.dataset.dec, -1); return; }
   const del = e.target.closest('[data-del]');
   if (del) { removeItem(del.dataset.del); return; }
+  const g3inc = e.target.closest('[data-g3-inc]');
+  if (g3inc) { pushGift3(1, Number(g3inc.dataset.g3Inc)); return; }
+  const g3dec = e.target.closest('[data-g3-dec]');
+  if (g3dec) { pushGift3(-1, Number(g3dec.dataset.g3Dec)); return; }
   const g = e.target.closest('.gift-opt');
   if (g) {
     selectedGift = g.dataset.gift;
@@ -2217,7 +2375,7 @@ function runPayappRequest() {
   goodname = goodname.replace(/https?:\/\//gi, '').slice(0, 70);
 
   const memoRaw = $('buyerMemo').value.trim().replace(/\s+/g, ' ');
-  const giftLine = t.subtotal >= GIFT_MIN ? ` / 🎁 ${selectedGift}` : '';
+  const giftLine = t.subtotal >= GIFT3_MIN ? ` / 🎁 증정(총 3팩): ${gift3ShortText()}` : (t.subtotal >= GIFT_MIN ? ` / 🎁 증정: ${selectedGift}` : '');
   let memo = `받는분:${name} / 주소:${fullAddress() || addr}${memoRaw ? ' / 요청:' + memoRaw : ''}${giftLine}`;
   memo = memo.replace(/https?:\/\//gi, '').slice(0, 200);
 
@@ -2259,6 +2417,7 @@ $('payappBtn').addEventListener('click', () => {
     showToast('결제요청은 1,000원 이상부터 가능해요.');
     return;
   }
+  if (gift3MissingPrompt()) return;
 
   const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
   const name = nameEl.value.trim(), addr = addrEl.value.trim();
@@ -2311,9 +2470,11 @@ function runCopyOrder() {
   const memo = $('buyerMemo').value.trim() || '없음';
 
   const isLink = payMethod === 'link';
+  const giftText = subtotal >= GIFT3_MIN
+    ? `\n🎁 증정(총 3팩): ${gift3ShortText()} (무료)`
+    : (subtotal >= GIFT_MIN ? `\n🎁 증정 1팩 선택: ${selectedGift} (무료)` : '');
   const msg = `[도로시떡집 주문서]
-${lines.join('\n')}${subtotal >= GIFT_MIN ? `
-🎁 증정: ${selectedGift} (무료)` : ''}
+${lines.join('\n')}${giftText}
 총 ${foodPacks}팩 / 배송비 ${ship === 0 ? '무료' : fmt(ship)}
 합계: ${fmt(subtotal + ship)}
 
@@ -2348,6 +2509,7 @@ $('copyBtn').addEventListener('click', () => {
   let totalQty = 0;
   ITEMS.forEach(it => { const q = cart[it.id] || 0; if (q > 0 && !it.soldout) totalQty += q; });
   if (totalQty === 0) return;
+  if (gift3MissingPrompt()) return;
 
   const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
   const name = nameEl.value.trim(), addr = addrEl.value.trim();
