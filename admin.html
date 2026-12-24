@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#FFF9F2">
+<meta name="theme-color" content="#3e2d24">
+<link rel="manifest" href="manifest-admin.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="도로시관리">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>도로시떡집 주문 관리</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,6 +152,38 @@
   .del-btn { border: 1px solid #f0b8b8; background: #fff5f5; color: #b42318; border-radius: 9px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
   .del-btn:hover { background: #ffe4e4; }
   .raw-toggle { border: none; background: none; padding: 6px 0; color: var(--muted); font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* 한진택배 송장 입력 */
+  .o-track { margin-top: 10px; padding: 10px 11px 9px; border-radius: 13px; background: var(--soft); border: 1.5px dashed var(--line); }
+  .o-track.has { background: var(--leaf-soft); border: 1.5px solid rgba(62,123,79,.38); }
+  .o-track-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .o-track-title { font-size: 12px; font-weight: 800; color: var(--choco-2); }
+  .o-track-state { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .o-track.has .o-track-state { color: var(--leaf); }
+  .o-track-row { display: flex; gap: 6px; }
+  .track-input {
+    flex: 1; min-width: 0; min-height: 42px; padding: 8px 11px; border-radius: 11px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--choco);
+    font-size: 14px; font-weight: 700; outline: none;
+  }
+  .track-input:focus { border-color: var(--gold); }
+  .track-input.err { border-color: var(--berry); background: rgba(200,67,62,.05); }
+  .track-save {
+    flex: 0 0 auto; min-height: 42px; padding: 0 11px; border-radius: 11px;
+    border: 1.5px solid var(--choco); background: var(--choco); color: #fff;
+    font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  }
+  .track-save:active { background: var(--choco-2); }
+  .track-save:disabled { opacity: .55; cursor: default; }
+  .o-track-actions { display: flex; gap: 6px; margin-top: 6px; }
+  .o-track-actions .copy-chip { flex: 1; min-height: 36px; }
+  .track-link-btn {
+    flex: 1; min-height: 36px; padding: 0 9px; border-radius: 9px;
+    border: 1.5px solid var(--leaf); background: var(--card); color: var(--leaf);
+    font-size: 12px; font-weight: 800; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px; text-align: center;
+  }
+  .track-link-btn:active { background: var(--leaf-soft); }
   .raw-text { display: none; margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--ivory); border: 1px solid var(--line); font-family: inherit; font-size: 12px; white-space: pre-wrap; line-height: 1.55; color: var(--choco-2); user-select: text; -webkit-user-select: text; }
   .raw-text.open { display: block; }
   .status-msg { font-size: 11.5px; font-weight: 700; color: var(--muted); }
@@ -416,6 +453,23 @@ function renderTabs() {
   });
 }
 
+const HANJIN_BASE = 'https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillResult.do?mCode=MN038&schLang=KR&wblnumText2=';
+const digitsOnly = (v) => String(v == null ? '' : v).replace(/[^0-9]/g, '');
+const hanjinUrl = (no) => HANJIN_BASE + encodeURIComponent(digitsOnly(no));
+
+function shipGuideText(o) {
+  return [
+    '도로시떡집입니다 🍡 주문하신 떡이 발송됐어요!',
+    '',
+    '· 주문번호: ' + o.order_no,
+    '· 택배사: 한진택배',
+    '· 송장번호: ' + (o.tracking_no || ''),
+    '',
+    '📦 배송조회: https://dorothyshop.kr/track.html',
+    '   (받는 분 성함 + 연락처만 입력하면 바로 조회돼요)'
+  ].join('\n');
+}
+
 function itemsHtml(o) {
   const items = Array.isArray(o.items) ? o.items : [];
   const gifts = Array.isArray(o.gifts) ? o.gifts : [];
@@ -440,6 +494,22 @@ function orderCardHtml(o) {
   const address = `${o.address || ''}`;
   const memo = String(o.memo || '').trim();
   const depositor = String(o.depositor || '').trim();
+  const tracking = String(o.tracking_no == null ? '' : o.tracking_no).trim();
+  const trackBox = `
+    <div class="o-track${tracking ? ' has' : ''}">
+      <div class="o-track-head">
+        <span class="o-track-title">🚚 한진택배 송장번호</span>
+        <span class="o-track-state">${tracking ? '등록됨' : '미등록'}</span>
+      </div>
+      <div class="o-track-row">
+        <input class="track-input" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="숫자만 입력 (예: 123456789012)" value="${esc(tracking)}" data-track-input="${esc(o.order_no)}" aria-label="한진택배 송장번호">
+        <button type="button" class="track-save" data-save-tracking="${esc(o.order_no)}">저장·발송완료</button>
+      </div>
+      ${tracking ? `<div class="o-track-actions">
+        <a class="track-link-btn" href="${esc(hanjinUrl(tracking))}" target="_blank" rel="noopener">🚚 한진택배 조회</a>
+        <button type="button" class="copy-chip" data-ship-guide="${esc(o.order_no)}">배송안내 복사</button>
+      </div>` : ''}
+    </div>`;
   const stBtns = STATUSES.map(st =>
     `<button type="button" class="st-btn${st === status ? ' active' : ''}${st === '취소' ? ' cancel-btn' : ''}" data-status="${esc(st)}" data-id="${esc(o.id)}" ${st === status ? 'disabled' : ''}>${esc(st)}</button>`
   ).join('');
@@ -479,6 +549,7 @@ function orderCardHtml(o) {
       <span>상품 ${esc(won(o.subtotal))} + 배송 ${Number(o.shipping_fee || 0) === 0 ? '무료' : esc(won(o.shipping_fee))} · ${esc(String(o.payment_method || '계좌이체'))}</span>
       <b>${esc(won(o.total))}</b>
     </div>
+    ${trackBox}
     <div class="o-status-row" role="group" aria-label="주문 상태 변경">${stBtns}</div>
     <div class="o-foot">
       <div class="o-foot-left">
@@ -551,6 +622,21 @@ $('orderList').addEventListener('click', async (e) => {
     return;
   }
 
+  const saveTrackBtn = e.target.closest('[data-save-tracking]');
+  if (saveTrackBtn) {
+    saveTracking(saveTrackBtn.dataset.saveTracking, saveTrackBtn.closest('.order'));
+    return;
+  }
+
+  const guideBtn = e.target.closest('[data-ship-guide]');
+  if (guideBtn) {
+    const order = orders.find(x => String(x.order_no) === String(guideBtn.dataset.shipGuide));
+    if (!order) return;
+    const ok = copyText(shipGuideText(order));
+    showToast(ok ? '배송안내 문구를 복사했어요 — 카톡에 붙여넣어 보내세요' : '복사가 안 됐어요. 길게 눌러 복사해 주세요');
+    return;
+  }
+
   const rawToggle = e.target.closest('[data-raw-toggle]');
   if (rawToggle) {
     const card = rawToggle.closest('.order');
@@ -588,6 +674,65 @@ $('orderList').addEventListener('click', async (e) => {
       renderAll();
     }
   }
+});
+
+/* ---------- 한진택배 송장 저장 ---------- */
+async function saveTracking(orderNo, card) {
+  const order = orders.find(x => String(x.order_no) === String(orderNo));
+  if (!order) return;
+  const input = card ? card.querySelector('.track-input') : null;
+  const saveBtn = card ? card.querySelector('[data-save-tracking]') : null;
+  if (saveBtn && saveBtn.disabled) return;
+  const digits = digitsOnly(input ? input.value : '');
+  if (!digits) {
+    if (input) { input.classList.add('err'); input.focus(); }
+    showToast('한진택배 송장번호를 입력해 주세요');
+    return;
+  }
+  if (digits.length < 8 || digits.length > 20) {
+    if (input) { input.classList.add('err'); input.focus(); }
+    showToast('송장번호를 숫자 8자리 이상으로 정확히 입력해 주세요');
+    return;
+  }
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '저장 중...'; }
+  if (input) input.disabled = true;
+  try {
+    const ok = await rpc('admin_update_tracking', {
+      p_pin: adminPin,
+      p_order_no: order.order_no,
+      p_tracking_no: digits,
+      p_carrier: '한진택배',
+      p_mark_shipped: true
+    });
+    if (ok === false) throw new Error('해당 주문번호를 찾지 못했어요');
+    order.tracking_no = digits;
+    order.carrier = '한진택배';
+    order.status = '발송완료';
+    renderAll();
+    showToast(`${order.order_no} 송장 저장 · 발송완료로 바꿨어요`);
+  } catch (err) {
+    if (String(err.message || '').includes('INVALID_PIN')) {
+      showToast('PIN이 바뀌었어요. 다시 입장해 주세요.');
+      logout();
+      return;
+    }
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '저장·발송완료'; }
+    if (input) { input.disabled = false; input.classList.add('err'); }
+    showToast('송장 저장 실패: ' + pinErrorMessage(err));
+  }
+}
+
+$('orderList').addEventListener('input', (e) => {
+  const input = e.target.closest('.track-input');
+  if (input) input.classList.remove('err');
+});
+
+$('orderList').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const input = e.target.closest('.track-input');
+  if (!input) return;
+  e.preventDefault();
+  saveTracking(input.dataset.trackInput, input.closest('.order'));
 });
 
 /* ---------- 삭제 확인 팝업 ---------- */
@@ -643,6 +788,11 @@ $('delConfirmBtn').addEventListener('click', async () => {
     $('pinInput').focus();
   }
 })();
+
+/* ---------- PWA: 서비스 워커 등록 (안드로이드 홈 화면 설치용) ---------- */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>

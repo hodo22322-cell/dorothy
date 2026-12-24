@@ -97,6 +97,14 @@
   .brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; letter-spacing: .02em; display: none; }
   @media (min-width: 520px) { .brand-sub { display: block; } }
   .top-actions { display: flex; align-items: center; gap: 2px; }
+  .track-pill {
+    display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px; margin-right: 2px;
+    border-radius: 999px; border: 1.5px solid var(--line); background: var(--card);
+    color: var(--choco); font-size: 12.5px; font-weight: 800; text-decoration: none;
+    white-space: nowrap; flex-shrink: 0; line-height: 1;
+  }
+  .track-pill svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .track-pill:active { background: var(--soft); }
   .icon-btn {
     width: 44px; height: 44px; border: none; background: transparent; border-radius: 12px;
     display: grid; place-items: center; cursor: pointer; color: var(--choco); position: relative;
@@ -110,6 +118,13 @@
   }
   .cart-badge.bump { animation: pop .3s ease; }
   .cart-badge[hidden] { display: none; }
+  @media (max-width: 370px) {
+    .topbar-in { padding: 0 8px 0 10px; gap: 4px; }
+    .brand-name { font-size: 19px; }
+    .track-pill { padding: 0 8px; font-size: 11.5px; gap: 0; margin-right: 0; }
+    .track-pill svg { display: none; }
+    .icon-btn { width: 40px; }
+  }
 
   /* ---------- 담기 이펙트: +1 비행 · 바운스 · 눌림 ---------- */
   .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 400; overflow: hidden; }
@@ -625,6 +640,8 @@
   .order-success .os-acct { margin: 10px 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--berry-soft); border: 1px solid rgba(200,67,62,.3); font-size: 13px; line-height: 1.7; color: var(--choco); }
   .order-success .os-desc { margin: 4px 0 12px; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.55; text-align: center; }
   .order-success .os-kakao { display: block; width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 14px; font-weight: 800; text-align: center; text-decoration: none; line-height: 46px; box-sizing: border-box; }
+  .order-success .os-track { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--choco); background: var(--card); color: var(--choco); font-size: 13.5px; font-weight: 800; text-align: center; text-decoration: none; line-height: 41px; box-sizing: border-box; }
+  .order-success .os-track:active { background: var(--soft); }
   .order-error { margin-top: 10px; padding: 11px 13px; border-radius: 12px; background: rgba(200,67,62,.08); border: 1px solid rgba(200,67,62,.35); color: var(--berry); font-size: 13px; font-weight: 800; line-height: 1.5; text-align: center; }
   .reset-link { border: none; background: none; color: var(--muted); font-size: 12.5px; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
@@ -825,6 +842,10 @@
       </span>
     </a>
     <div class="top-actions">
+      <a class="track-pill" href="./track.html" aria-label="주문·배송 조회">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"></path><path d="M3 8l9 5 9-5"></path><path d="M12 13v8"></path></svg>
+        <span>주문조회</span>
+      </a>
       <button type="button" class="icon-btn" id="searchToggle" aria-label="상품 검색" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
       </button>
@@ -1121,6 +1142,7 @@
         </div>
         <p class="os-desc">따로 카톡에 붙여 넣지 않으셔도 사장님께 바로 전달됐어요! 위 계좌로 입금만 해 주시면 됩니다.</p>
         <a class="os-kakao" id="osKakaoBtn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">주문서 카톡으로도 보내기</a>
+        <a class="os-track" id="osTrackBtn" href="./track.html">📦 주문/배송 조회하기</a>
       </div>
       <pre class="order-preview" id="orderPreview"></pre>
       <div class="copy-toast" id="copyToast"></div>

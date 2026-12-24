@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EE">
+<title>주문·배송 조회 | 도로시떡집</title>
+<meta name="description" content="도로시떡집 공식몰에서 주문하신 내역과 한진택배 송장번호를 받는 분 성함·연락처로 조회하세요.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="img/logo-retro.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<style>
+  :root {
+    --ivory: #FBF6EE; --card: #FFFFFF; --soft: #FFF9F2; --soft2: #EFE3D2;
+    --line: #E8DCCB; --choco: #3E2D24; --choco-2: #5B4639; --muted: #8A7768;
+    --berry: #C8433E; --berry-dark: #A93632; --berry-soft: #FDECE9;
+    --gold: #D9B77A; --leaf: #3E7B4F; --leaf-soft: #EAF5EC;
+    --font-jua: 'Jua', 'Pretendard', sans-serif;
+    --shadow-sm: 0 2px 10px rgba(62,45,36,.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ivory); color: var(--choco);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    font-size: 14px; line-height: 1.5; min-height: 100vh;
+    padding-bottom: calc(34px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust: 100%;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 14px 16px 0; }
+
+  /* ---------- 헤더 ---------- */
+  .back {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 11px;
+    border-radius: 999px; border: 1.5px solid var(--line); background: var(--card);
+    color: var(--choco-2); font-size: 12.5px; font-weight: 800; text-decoration: none;
+  }
+  .back:active { background: var(--soft2); }
+  .brand { display: flex; align-items: center; gap: 11px; margin: 14px 2px 16px; }
+  .brand img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; flex-shrink: 0; }
+  .brand h1 { font-family: var(--font-jua); font-weight: 400; font-size: 25px; margin: 0; line-height: 1.2; letter-spacing: -.01em; }
+  .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+
+  /* ---------- 검색 카드 ---------- */
+  .search-card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+    padding: 18px 16px 16px; box-shadow: var(--shadow-sm);
+  }
+  .search-card .lead { margin: 0 0 14px; font-size: 13px; color: var(--choco-2); font-weight: 600; line-height: 1.55; }
+  .search-card .lead b { color: var(--berry); font-weight: 800; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; margin: 0 0 5px 2px; font-size: 12.5px; font-weight: 800; color: var(--choco-2); }
+  .field input {
+    width: 100%; min-height: 50px; padding: 11px 14px; border-radius: 14px;
+    border: 1.5px solid var(--line); background: var(--soft); color: var(--choco);
+    font-size: 16px; font-weight: 700; outline: none;
+  }
+  .field input::placeholder { color: #B6A595; font-weight: 600; }
+  .field input:focus { border-color: var(--gold); background: #fff; }
+  .field input.err { border-color: var(--berry); background: rgba(200,67,62,.05); }
+  .field .f-msg { min-height: 16px; margin: 4px 2px 0; font-size: 12px; font-weight: 700; color: var(--berry); }
+  .search-btn {
+    width: 100%; min-height: 54px; margin-top: 2px; border: none; border-radius: 15px;
+    background: var(--berry); color: #fff; font-size: 16.5px; font-weight: 800; letter-spacing: -.01em;
+    box-shadow: 0 6px 16px rgba(200,67,62,.22);
+  }
+  .search-btn:active { background: var(--berry-dark); }
+  .search-btn:disabled { opacity: .65; cursor: default; box-shadow: none; }
+  .privacy-note { margin: 10px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; font-weight: 600; }
+
+  /* ---------- 결과 ---------- */
+  .result-area { margin-top: 16px; }
+  .res-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 8px; }
+  .res-head .who { font-size: 13px; font-weight: 800; color: var(--choco-2); }
+  .res-head .cnt { font-size: 12px; font-weight: 800; color: var(--berry); background: var(--berry-soft); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+
+  .order-card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+    padding: 15px 14px 14px; box-shadow: var(--shadow-sm); margin-bottom: 12px;
+  }
+  .order-card.canceled { background: #FCFAF7; }
+  .oc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .oc-no { font-family: var(--font-jua); font-size: 19px; letter-spacing: .01em; color: var(--choco); line-height: 1.25; word-break: break-all; }
+  .oc-time { margin-top: 1px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .oc-badges { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; align-items: center; flex-shrink: 0; }
+  .badge {
+    display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; white-space: nowrap;
+  }
+  .badge.wait { background: var(--berry-soft); color: var(--berry); }
+  .badge.link { background: #EAF1FE; color: #1D4ED8; }
+  .badge.paid { background: #FFF4DA; color: #8A5A00; }
+  .badge.sent { background: var(--leaf-soft); color: var(--leaf); }
+  .badge.cancel { background: var(--soft2); color: var(--muted); }
+  .pay-badge {
+    display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; white-space: nowrap;
+  }
+  .pay-badge.card { background: #F1EBFF; color: #5B3DB8; }
+  .pay-badge.bank { background: var(--soft); color: var(--choco-2); border: 1px solid var(--line); }
+
+  /* 진행 단계 바 */
+  .steps { list-style: none; display: flex; margin: 14px 0 8px; padding: 0; }
+  .step { flex: 1; position: relative; text-align: center; min-width: 0; }
+  .step::before {
+    content: ''; position: absolute; top: 10px; left: -50%; width: 100%; height: 3px;
+    background: var(--line); border-radius: 2px;
+  }
+  .step:first-child::before { display: none; }
+  .step.done::before, .step.active::before { background: var(--leaf); }
+  .step .dot {
+    position: relative; z-index: 1; width: 22px; height: 22px; margin: 0 auto 5px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 11px; font-weight: 900;
+    background: var(--card); border: 2px solid var(--line); color: var(--muted);
+  }
+  .step.done .dot { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .step.active .dot { background: var(--berry-soft); border-color: var(--berry); color: var(--berry); box-shadow: 0 0 0 3px rgba(200,67,62,.12); }
+  .step .lab { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); line-height: 1.3; word-break: keep-all; }
+  .step.done .lab { color: var(--leaf); }
+  .step.active .lab { color: var(--berry); }
+  .step-hint {
+    margin: 6px 0 0; padding: 9px 11px; border-radius: 11px; background: var(--soft);
+    border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--choco-2); line-height: 1.5;
+  }
+  .cancel-box {
+    margin: 12px 0 0; padding: 11px 12px; border-radius: 12px; background: var(--soft2);
+    font-size: 12.5px; font-weight: 700; color: var(--choco-2); line-height: 1.55;
+  }
+
+  /* 상품 내역 */
+  .items { margin: 12px 0 0; padding: 10px 12px; border-radius: 13px; background: var(--soft); border: 1px solid var(--line); }
+  .items .items-title { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+  .items .it { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 3px 0; font-size: 13px; font-weight: 700; }
+  .items .it .nm { min-width: 0; word-break: break-word; }
+  .items .it .pr { flex: 0 0 auto; color: var(--choco-2); font-weight: 800; white-space: nowrap; }
+  .items .it.gift { color: var(--berry); font-weight: 800; }
+  .oc-total { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 2px 0; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .oc-total b { font-family: var(--font-jua); font-weight: 400; font-size: 23px; color: var(--berry); white-space: nowrap; flex: 0 0 auto; }
+
+  /* 한진택배 박스 */
+  .ship-box { margin-top: 12px; border-radius: 15px; padding: 13px 13px 12px; }
+  .ship-box.has { background: var(--leaf-soft); border: 1.5px solid rgba(62,123,79,.4); }
+  .ship-box.pending { background: var(--soft); border: 1.5px dashed var(--line); }
+  .ship-box .ship-brand { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--leaf); }
+  .ship-box.pending .ship-brand { color: var(--muted); }
+  .ship-no { margin: 3px 0 9px; font-family: var(--font-jua); font-size: 27px; letter-spacing: .03em; color: var(--choco); line-height: 1.2; word-break: break-all; }
+  .ship-btns { display: flex; gap: 7px; }
+  .ship-copy {
+    flex: 0 0 auto; min-height: 44px; padding: 0 15px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--choco-2);
+    font-size: 13px; font-weight: 800;
+  }
+  .ship-copy:active { background: var(--soft2); }
+  .ship-go {
+    flex: 1; min-height: 44px; padding: 0 10px; border-radius: 12px; background: var(--choco); color: #fff;
+    font-size: 13.5px; font-weight: 800; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 4px;
+  }
+  .ship-go:active { background: var(--choco-2); }
+  .ship-pending-title { font-size: 13.5px; font-weight: 800; color: var(--choco-2); }
+  .ship-pending-sub { margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  /* 안내/빈 결과 */
+  .notice-box {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 26px 18px; text-align: center; box-shadow: var(--shadow-sm);
+  }
+  .notice-box .n-emoji { font-size: 32px; line-height: 1; margin-bottom: 8px; }
+  .notice-box .n-title { font-family: var(--font-jua); font-weight: 400; font-size: 19px; color: var(--choco); margin-bottom: 6px; }
+  .notice-box .n-desc { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.6; word-break: keep-all; }
+  .notice-box.error { border-color: rgba(200,67,62,.35); }
+  .notice-box.error .n-title { color: var(--berry); }
+  .loading-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 28px 18px; text-align: center; color: var(--muted); font-weight: 700; font-size: 13px; }
+  .spinner {
+    width: 26px; height: 26px; margin: 0 auto 10px; border-radius: 50%;
+    border: 3px solid var(--soft2); border-top-color: var(--berry); animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 하단 문의 */
+  .help { margin-top: 22px; text-align: center; }
+  .help-title { margin: 0; font-family: var(--font-jua); font-weight: 400; font-size: 17px; color: var(--choco); }
+  .help-sub { margin: 3px 0 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kakao-btn {
+    display: block; width: 100%; min-height: 48px; padding: 0 12px; border-radius: 14px;
+    background: #FEE500; color: #191919; font-size: 14px; font-weight: 800;
+    text-decoration: none; line-height: 48px; text-align: center;
+  }
+  .kakao-btn:active { filter: brightness(.96); }
+  .foot-note { margin: 14px 0 0; font-size: 11px; color: var(--muted); font-weight: 600; text-align: center; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 18px);
+    background: rgba(62,45,36,.95); color: #fff; font-size: 13px; font-weight: 700;
+    padding: 11px 18px; border-radius: 999px; z-index: 50; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; max-width: min(90vw, 420px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 360px) {
+    .wrap { padding-left: 12px; padding-right: 12px; }
+    .brand h1 { font-size: 22px; }
+    .ship-no { font-size: 23px; }
+    .oc-no { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="/">← 쇼핑몰로 돌아가기</a>
+
+  <div class="brand">
+    <img src="img/logo-retro.png" alt="도로시떡집 로고" onerror="this.style.display='none'">
+    <div>
+      <h1>주문·배송 조회</h1>
+      <p>도로시떡집 공식몰</p>
+    </div>
+  </div>
+
+  <section class="search-card" aria-label="주문 조회 검색">
+    <p class="lead">주문하실 때 적어 주신 <b>받는 분 성함</b>과 <b>연락처</b>로 주문 내역과 <b>한진택배 송장번호</b>를 확인할 수 있어요.</p>
+    <form id="trackForm" novalidate autocomplete="off">
+      <div class="field">
+        <label for="trackName">받는 분 성함</label>
+        <input id="trackName" name="name" type="text" inputmode="text" autocomplete="name" enterkeyhint="next" placeholder="예: 홍길동" maxlength="30" aria-describedby="nameMsg">
+        <div class="f-msg" id="nameMsg" role="alert"></div>
+      </div>
+      <div class="field">
+        <label for="trackPhone">연락처</label>
+        <input id="trackPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="search" placeholder="예: 010-1234-5678" maxlength="13" aria-describedby="phoneMsg">
+        <div class="f-msg" id="phoneMsg" role="alert"></div>
+      </div>
+      <button type="submit" class="search-btn" id="trackBtn">🔍 주문/배송 조회하기</button>
+    </form>
+    <p class="privacy-note">🔒 조회하신 이름·연락처는 저장되지 않아요. 받는 분 성함과 연락처가 정확히 일치하는 주문만 보여 드려요.</p>
+  </section>
+
+  <section class="result-area" id="resultArea" aria-live="polite"></section>
+
+  <footer class="help">
+    <p class="help-title">주문·배송이 궁금하신가요?</p>
+    <p class="help-sub">카카오톡 채널로 문의해 주시면 빠르게 도와드릴게요.</p>
+    <a class="kakao-btn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 카카오톡 채널 문의하기</a>
+    <p class="foot-note">도로시떡집 · 평일 오후 3시 이전 주문 당일 출고</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Supabase 공개 연결 정보 (publishable key만 사용, 개인정보는 RPC가 반환하지 않음) ---------- */
+const SUPABASE_URL = 'https://nqjlbnkjgxqhyfqranub.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_thITUjJQI9pLMRH00EIuNw_UETg3jIP';
+const HANJIN_BASE = 'https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillResult.do?mCode=MN038&schLang=KR&wblnumText2=';
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const won = (n) => Number(n || 0).toLocaleString('ko-KR') + '원';
+const digitsOnly = (v) => String(v == null ? '' : v).replace(/[^0-9]/g, '');
+const hanjinUrl = (trackingNo) => HANJIN_BASE + encodeURIComponent(digitsOnly(trackingNo));
+
+let loading = false;
+let lastPhoneDigits = '';
+let toastTimer = null;
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- 연락처 자동 하이픈 ---------- */
+function formatPhone(digits) {
+  const d = digitsOnly(digits).slice(0, 11);
+  if (!d) return '';
+  if (d.startsWith('02')) {
+    if (d.length <= 2) return d;
+    if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2);
+    if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+    return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+  }
+  if (d.length <= 3) return d;
+  if (d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+  if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+  return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+}
+
+/* ---------- 날짜 ---------- */
+function fmtDateTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const p = (n) => String(n).padStart(2, '0');
+  try {
+    const parts = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(d);
+    const get = (t) => (parts.find(x => x.type === t) || {}).value || '';
+    const hh = get('hour') === '24' ? '00' : get('hour');
+    return `${get('year')}.${get('month')}.${get('day')} ${p(Number(hh))}:${get('minute')}`;
+  } catch (e) {
+    return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+}
+
+/* ---------- 상태 ---------- */
+const STATUS_SET = ['입금대기', '결제링크발송', '입금확인', '발송완료', '취소'];
+function statusClass(s) {
+  if (s === '입금대기') return 'wait';
+  if (s === '결제링크발송') return 'link';
+  if (s === '입금확인') return 'paid';
+  if (s === '발송완료') return 'sent';
+  return 'cancel';
+}
+function statusHint(s) {
+  if (s === '결제링크발송') return '결제링크를 보내드렸어요. 결제를 완료해 주시면 입금 확인 후 발송돼요.';
+  if (s === '입금확인') return '입금이 확인됐어요. 곧 정성껏 포장해서 보내드릴게요.';
+  if (s === '발송완료') return '상품이 발송됐어요. 아래 송장번호로 배송 위치를 확인해 보세요.';
+  if (s === '취소') return '';
+  return '입금을 기다리고 있어요. 입금이 확인되면 바로 준비해서 보내드릴게요.';
+}
+
+/* 진행 단계: 주문접수 → 입금·결제확인 → 발송완료 */
+function stepsHtml(status) {
+  const labels = ['주문접수', '입금·결제확인', '발송완료'];
+  let done = 1;   // 완료된 단계 수
+  let active = 1; // 현재 진행 중인 단계 index
+  if (status === '입금확인') { done = 2; active = 2; }
+  else if (status === '발송완료') { done = 3; active = -1; }
+  else if (status === '결제링크발송') { done = 1; active = 1; }
+  else if (status === '입금대기') { done = 1; active = 1; }
+  // 취소는 별도 안내로 대체하므로 여기까지 오지 않음
+  const items = labels.map((lab, i) => {
+    let cls = 'pending';
+    if (i < done) cls = 'done';
+    else if (i === active) cls = 'active';
+    const mark = cls === 'done' ? '✓' : (cls === 'active' ? '●' : String(i + 1));
+    return `<li class="step ${cls}"><span class="dot" aria-hidden="true">${mark}</span><span class="lab">${esc(lab)}</span></li>`;
+  }).join('');
+  return `<ol class="steps" aria-label="주문 진행 단계">${items}</ol>`;
+}
+
+/* ---------- 카드 렌더 (전 필드 esc 이스케이프) ---------- */
+function itemsHtml(o) {
+  const items = Array.isArray(o.items) ? o.items : [];
+  const gifts = Array.isArray(o.gifts) ? o.gifts : [];
+  let html = '<div class="items"><div class="items-title">주문 상품</div>';
+  if (!items.length) html += '<div class="it"><span class="nm">(상품 내역 없음)</span></div>';
+  items.forEach(it => {
+    const qty = Number(it.qty || 0);
+    const price = Number(it.price || 0);
+    const name = it && (it.name || it.id) ? (it.name || it.id) : '상품';
+    html += `<div class="it"><span class="nm">${esc(name)} × ${esc(qty)}</span><span class="pr">${esc(won(price * qty))}</span></div>`;
+  });
+  gifts.forEach(g => {
+    html += `<div class="it gift"><span class="nm">🎁 증정: ${esc(g)}</span><span class="pr">무료</span></div>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+function shipHtml(o, status) {
+  const tracking = String(o.tracking_no == null ? '' : o.tracking_no).trim();
+  const carrier = String(o.carrier || '한진택배').trim() || '한진택배';
+  if (tracking) {
+    return `
+    <div class="ship-box has">
+      <span class="ship-brand">🚚 ${esc(carrier)}</span>
+      <div class="ship-no">${esc(tracking)}</div>
+      <div class="ship-btns">
+        <button type="button" class="ship-copy" data-copy-tracking="${esc(tracking)}">복사</button>
+        <a class="ship-go" href="${esc(hanjinUrl(tracking))}" target="_blank" rel="noopener">🚚 ${esc(carrier)} 배송조회</a>
+      </div>
+    </div>`;
+  }
+  if (status === '취소') return '';
+  return `
+    <div class="ship-box pending">
+      <div class="ship-pending-title">🚚 송장 등록 대기 중이에요</div>
+      <div class="ship-pending-sub">(오후 3시 이전 주문 당일 출고)</div>
+    </div>`;
+}
+
+function orderCardHtml(o) {
+  const status = STATUS_SET.includes(o.status) ? o.status : '입금대기';
+  const canceled = status === '취소';
+  const payRaw = String(o.payment_method || '계좌이체');
+  const isCard = /카드|간편|페이앱/.test(payRaw);
+  const itemCount = Number(o.item_count || 0);
+  return `
+  <article class="order-card${canceled ? ' canceled' : ''}">
+    <div class="oc-top">
+      <div>
+        <div class="oc-no">${esc(o.order_no)}</div>
+        <div class="oc-time">${esc(fmtDateTime(o.created_at))} 주문</div>
+      </div>
+      <div class="oc-badges">
+        <span class="pay-badge ${isCard ? 'card' : 'bank'}">${isCard ? '💳 카드·간편결제' : '🏦 계좌이체'}</span>
+        <span class="badge ${statusClass(status)}">${esc(status)}</span>
+      </div>
+    </div>
+    ${canceled
+      ? `<div class="cancel-box">이 주문은 취소됐어요. 결제·환불이 궁금하시면 아래 카카오톡 채널로 문의해 주세요.</div>`
+      : `${stepsHtml(status)}<p class="step-hint">${esc(statusHint(status))}</p>`}
+    ${itemsHtml(o)}
+    <div class="oc-total">
+      <span>${itemCount > 0 ? '총 ' + esc(itemCount) + '개 · ' : ''}결제 금액</span>
+      <b>${esc(won(o.total))}</b>
+    </div>
+    ${canceled ? '' : shipHtml(o, status)}
+  </article>`;
+}
+
+/* ---------- 결과 영역 ---------- */
+function clearMessages() {
+  const nm = $('nameMsg'); const pm = $('phoneMsg');
+  if (nm) nm.textContent = '';
+  if (pm) pm.textContent = '';
+  $('trackName').classList.remove('err');
+  $('trackPhone').classList.remove('err');
+}
+
+function showNotice(kind, emoji, title, desc) {
+  $('resultArea').innerHTML = `
+    <div class="notice-box${kind === 'error' ? ' error' : ''}" role="status">
+      <div class="n-emoji" aria-hidden="true">${emoji}</div>
+      <div class="n-title">${esc(title)}</div>
+      <p class="n-desc">${esc(desc)}</p>
+    </div>`;
+}
+
+function renderOrders(orders, name) {
+  const list = orders
+    .slice()
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    .slice(0, 20);
+  if (!list.length) {
+    $('resultArea').innerHTML = `
+      <div class="notice-box" role="status">
+        <div class="n-emoji" aria-hidden="true">🔎</div>
+        <div class="n-title">일치하는 주문이 없어요</div>
+        <p class="n-desc">입력하신 이름·연락처와 일치하는 주문이 없어요. 주문 시 적은 정보와 같은지 확인해 주세요.</p>
+      </div>`;
+    return;
+  }
+  const cards = list.map(orderCardHtml).join('');
+  $('resultArea').innerHTML = `
+    <div class="res-head">
+      <span class="who">${esc(name)} 님의 주문 내역</span>
+      <span class="cnt">총 ${list.length}건</span>
+    </div>
+    ${cards}`;
+}
+
+/* ---------- 조회 ---------- */
+async function lookupOrders(name, phoneDigits) {
+  let res;
+  try {
+    res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/lookup_orders`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ p_name: name, p_phone: phoneDigits })
+    });
+  } catch (e) {
+    const err = new Error('NETWORK'); err.status = 0; throw err;
+  }
+  const text = await res.text();
+  let data = null;
+  if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+  if (!res.ok) {
+    const msg = (data && (data.message || data.error_description || data.msg)) || ('HTTP ' + res.status);
+    const err = new Error(msg); err.status = res.status; err.code = data && data.code;
+    throw err;
+  }
+  return Array.isArray(data) ? data : [];
+}
+
+async function submitLookup() {
+  if (loading) return;
+  clearMessages();
+  const nameEl = $('trackName');
+  const phoneEl = $('trackPhone');
+  const name = nameEl.value.trim().replace(/\s+/g, ' ');
+  const phoneDigits = digitsOnly(phoneEl.value);
+
+  let bad = false;
+  if (!name) {
+    $('nameMsg').textContent = '받는 분 성함을 입력해 주세요.';
+    nameEl.classList.add('err');
+    bad = true;
+  }
+  if (phoneDigits.length < 9 || phoneDigits.length > 11) {
+    $('phoneMsg').textContent = '연락처를 정확하게 입력해 주세요. (예: 010-1234-5678)';
+    phoneEl.classList.add('err');
+    bad = true;
+  }
+  if (bad) {
+    (name ? phoneEl : nameEl).focus();
+    return;
+  }
+  phoneEl.value = formatPhone(phoneDigits);
+
+  loading = true;
+  const btn = $('trackBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ 조회 중...';
+  $('resultArea').innerHTML = '<div class="loading-box"><div class="spinner" aria-hidden="true"></div>주문 내역을 찾고 있어요...</div>';
+
+  try {
+    const orders = await lookupOrders(name, phoneDigits);
+    renderOrders(orders, name);
+  } catch (e) {
+    if (e && e.status === 0) {
+      showNotice('error', '📡', '인터넷 연결을 확인해 주세요', '연결이 불안정해요. 잠시 후 다시 시도해 주세요.');
+    } else {
+      console.warn('lookup failed:', e);
+      showNotice('error', '😢', '조회 중 문제가 생겼어요', '잠시 후 다시 시도해 주세요. 계속 안 되면 카카오톡 채널로 문의해 주세요.');
+    }
+  } finally {
+    loading = false;
+    btn.disabled = false;
+    btn.textContent = '🔍 주문/배송 조회하기';
+  }
+}
+
+/* ---------- 복사 ---------- */
+function copyText(text) {
+  let ok = false;
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  } catch (e) {}
+  if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+    try { navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  }
+  return ok;
+}
+
+/* ---------- 이벤트 ---------- */
+$('trackForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  submitLookup();
+});
+
+$('trackName').addEventListener('input', () => {
+  $('nameMsg').textContent = '';
+  $('trackName').classList.remove('err');
+});
+
+$('trackPhone').addEventListener('input', () => {
+  const el = $('trackPhone');
+  const raw = el.value;
+  const d = digitsOnly(raw).slice(0, 11);
+  if (d.length >= lastPhoneDigits.length) {
+    el.value = formatPhone(d);
+  } else {
+    el.value = raw.replace(/[^0-9-]/g, '');
+  }
+  lastPhoneDigits = d;
+  $('phoneMsg').textContent = '';
+  el.classList.remove('err');
+});
+
+$('trackPhone').addEventListener('blur', () => {
+  const el = $('trackPhone');
+  const d = digitsOnly(el.value).slice(0, 11);
+  if (d) el.value = formatPhone(d);
+  lastPhoneDigits = d;
+});
+
+$('trackPhone').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    submitLookup();
+  }
+});
+
+$('resultArea').addEventListener('click', (e) => {
+  const copyBtn = e.target.closest('[data-copy-tracking]');
+  if (copyBtn) {
+    const ok = copyText(digitsOnly(copyBtn.dataset.copyTracking || ''));
+    showToast(ok ? '송장번호를 복사했어요' : '복사가 안 됐어요. 길게 눌러 복사해 주세요');
+  }
+});
+
+</script>
+</body>
+</html>

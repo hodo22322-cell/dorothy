@@ -4,14 +4,17 @@
  * - 아이콘·매니페스트는 stale-while-revalidate (cache-first + 백그라운드 갱신)
  * - 상품 이미지·배너·상세페이지도 stale-while-revalidate로 오프라인 대비
  */
-const VERSION = 'v28';
+const VERSION = 'v29';
 const CACHE = 'dorothy-pwa-' + VERSION;
 const BASE = new URL('./', self.location).pathname; // 커스텀 도메인에선 '/', github.io/dorothy/에선 '/dorothy/'
 
 const CORE_ASSETS = [
   BASE,
   BASE + 'index.html',
+  BASE + 'track.html',
+  BASE + 'admin.html',
   BASE + 'manifest.webmanifest',
+  BASE + 'manifest-admin.webmanifest',
   BASE + 'icons/icon-192.png',
   BASE + 'icons/icon-512.png',
   BASE + 'icons/icon-maskable-512.png',
