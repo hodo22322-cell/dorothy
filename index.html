@@ -110,6 +110,30 @@
   }
   .cart-badge.bump { animation: pop .3s ease; }
   .cart-badge[hidden] { display: none; }
+
+  /* ---------- 담기 이펙트: +1 비행 · 바운스 · 눌림 ---------- */
+  .fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 400; overflow: hidden; }
+  .fx-chip {
+    position: fixed; left: 0; top: 0; transform: translate(-50%, -50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 34px; padding: 0 9px; border-radius: 999px;
+    background: var(--berry); color: #fff; font-size: 14px; font-weight: 900;
+    font-family: inherit; line-height: 1; white-space: nowrap;
+    border: 2px solid #fff; box-shadow: 0 4px 12px rgba(200,67,62,.35);
+    will-change: transform, opacity; pointer-events: none;
+  }
+  .fx-chip.minus {
+    background: var(--choco-2); box-shadow: 0 4px 12px rgba(62,45,36,.28);
+    transition: transform .46s cubic-bezier(.22,.61,.36,1), opacity .46s ease;
+  }
+  @keyframes tapPop { 0% { transform: scale(1); } 35% { transform: scale(.92); } 70% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  button.tap-pop { animation: tapPop .22s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes cartBounce { 0% { transform: scale(1); } 35% { transform: scale(1.22); } 65% { transform: scale(.94); } 100% { transform: scale(1); } }
+  .icon-btn.cart-bounce { animation: cartBounce .42s cubic-bezier(.34,1.56,.64,1); }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-layer { display: none; }
+    button.tap-pop, .icon-btn.cart-bounce, .cart-badge.bump { animation: none !important; }
+  }
   .searchbar {
     display: none; max-width: 1180px; margin: 0 auto; padding: 0 14px 10px;
   }
@@ -590,6 +614,18 @@
     background: #FEE500; color: #191919; font-size: 15px; font-weight: 800; text-align: center; text-decoration: none;
     box-sizing: border-box;
   }
+
+  /* ---------- 원클릭 주문 접수: 성공 / 실패 안내 ---------- */
+  .order-success { margin-top: 12px; padding: 16px 14px; border-radius: 16px; border: 1.5px solid var(--leaf); background: var(--card); box-shadow: var(--shadow-sm); }
+  .order-success[hidden], .order-error[hidden] { display: none; }
+  .order-success .os-title { font-family: var(--font-jua); font-weight: 400; font-size: 20px; color: var(--leaf); text-align: center; margin-bottom: 10px; line-height: 1.3; }
+  .order-success .os-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px dashed var(--line); font-size: 13px; color: var(--muted); font-weight: 700; }
+  .order-success .os-row b { color: var(--choco); font-size: 15px; font-weight: 900; letter-spacing: .01em; }
+  .order-success .os-row .os-amount { color: var(--berry); font-family: var(--font-jua); font-weight: 400; font-size: 21px; }
+  .order-success .os-acct { margin: 10px 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--berry-soft); border: 1px solid rgba(200,67,62,.3); font-size: 13px; line-height: 1.7; color: var(--choco); }
+  .order-success .os-desc { margin: 4px 0 12px; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.55; text-align: center; }
+  .order-success .os-kakao { display: block; width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 14px; font-weight: 800; text-align: center; text-decoration: none; line-height: 46px; box-sizing: border-box; }
+  .order-error { margin-top: 10px; padding: 11px 13px; border-radius: 12px; background: rgba(200,67,62,.08); border: 1px solid rgba(200,67,62,.35); color: var(--berry); font-size: 13px; font-weight: 800; line-height: 1.5; text-align: center; }
   .reset-link { border: none; background: none; color: var(--muted); font-size: 12.5px; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
   /* ---------- Toast ---------- */
@@ -1064,7 +1100,7 @@
         <input class="input-box" id="buyerAddr" placeholder="도로명 주소 (필수 · 검색 또는 직접 입력)" autocomplete="street-address" required>
         <input class="input-box" id="buyerAddrDetail" placeholder="상세주소 (동·호수 등, 선택)" autocomplete="address-line2">
         <div class="addr-warn" id="addrWarn" role="alert" hidden>⚠️ 제주·도서산간 지역은 신선도 유지를 위해 배송이 어려워요. 다른 주소를 입력해 주세요.</div>
-        <input class="input-box" id="buyerDepositor" placeholder="입금자명 (받는 분과 다를 경우만 입력)">
+        <input class="input-box" id="buyerDepositor" placeholder="입금자명 (필수 · 받는 분과 같으면 성함 그대로)">
         <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
       </div>
 
@@ -1073,7 +1109,19 @@
         <span class="payapp-sub">카톡 알림톡 · 문자로 즉시 발송</span>
       </button>
       <div class="payapp-hint" id="payappHint" hidden>버튼을 누르면 입력하신 연락처로 결제링크가 바로 발송되고, <b>결제창</b>이 새 창으로 열려요.</div>
-      <button type="button" class="btn-copy" id="copyBtn" disabled>📋 주문서 양식 만들기</button>
+      <button type="button" class="btn-copy" id="copyBtn" disabled>🚀 바로 주문 접수하기</button>
+      <div class="order-error" id="orderError" role="alert" hidden>일시적으로 바로 접수가 안 돼서 아래 주문서를 카톡으로 보내 주세요!</div>
+      <div class="order-success" id="orderSuccess" role="status" hidden>
+        <div class="os-title">🎉 주문이 바로 접수됐어요!</div>
+        <div class="os-row"><span>주문번호</span><b id="osOrderNo">DR-000000-0000</b></div>
+        <div class="os-row"><span>입금할 금액</span><b class="os-amount" id="osAmount">0원</b></div>
+        <div class="os-acct">
+          입금계좌 <b>하나은행 439-911376-85107 (박상민)</b>
+          <button type="button" class="acct-copy-btn" id="osCopyAcct">계좌번호 복사</button>
+        </div>
+        <p class="os-desc">따로 카톡에 붙여 넣지 않으셔도 사장님께 바로 전달됐어요! 위 계좌로 입금만 해 주시면 됩니다.</p>
+        <a class="os-kakao" id="osKakaoBtn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">주문서 카톡으로도 보내기</a>
+      </div>
       <pre class="order-preview" id="orderPreview"></pre>
       <div class="copy-toast" id="copyToast"></div>
       <a class="kakao-btn" id="kakaoSendBtn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 복사한 주문서 카톡으로 바로 보내기</a>
@@ -1223,6 +1271,9 @@ const GIFT_OPTIONS = ['피스타치오 크림떡 1팩', '1965 떡볶이(3인분)
 const GIFT_SHORT = { '피스타치오 크림떡 1팩': '피스타치오 크림떡', '1965 떡볶이(3인분) 1팩': '1965 떡볶이', '한입방울떡 (500g) 1팩': '한입방울떡' };
 const BASE_SHIP = 4000, FREE_SHIP = 39000, GIFT_MIN = 49000, GIFT3_MIN = 99000, GIFT3_TOTAL = 3;
 const KAKAO_URL = 'https://pf.kakao.com/_XSgxmX/chat';
+/* ---------- Supabase 원클릭 주문 직행 접수 (공개용 Publishable Key) ---------- */
+const SUPABASE_URL = 'https://nqjlbnkjgxqhyfqranub.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_thITUjJQI9pLMRH00EIuNw_UETg3jIP';
 const DEFAULT_SOLDOUT_LABEL = '품절 · SOLD OUT';
 const PAYAPP_USERID = 'dorothyt';
 const PAYAPP_SHOPNAME = '도로시떡집';
@@ -1596,6 +1647,131 @@ function removeItem(id) {
   localStorage.setItem('dorothy_cart_' + id, '0');
   syncAll();
 }
+
+/* ---------- 담기 이펙트: 햅틱 · 눌림 탄성 · +1 비행 · 장바구니 바운스 ---------- */
+function prefersReducedMotion() {
+  try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+}
+function haptic(ms) {
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+}
+function tapPop(el) {
+  if (!el || prefersReducedMotion()) return;
+  el.classList.remove('tap-pop');
+  void el.offsetWidth;
+  el.classList.add('tap-pop');
+  setTimeout(() => el.classList.remove('tap-pop'), 260);
+}
+function fxLayer() {
+  let layer = $('fxLayer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'fxLayer';
+    layer.className = 'fx-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+  }
+  return layer;
+}
+function cartIconPoint() {
+  const top = $('cartOpenTop');
+  if (top) {
+    const r = top.getBoundingClientRect();
+    if (r.width && r.bottom > 0 && r.top < window.innerHeight) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  const fb = $('fbOpen');
+  if (fb && fb.offsetParent !== null) {
+    const r = fb.getBoundingClientRect();
+    if (r.width && r.bottom > 0 && r.top < window.innerHeight) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  return { x: window.innerWidth - 30, y: 34 };
+}
+function cartIconBounce() {
+  if (prefersReducedMotion()) return;
+  const top = $('cartOpenTop');
+  if (top) {
+    top.classList.remove('cart-bounce'); void top.offsetWidth; top.classList.add('cart-bounce');
+    setTimeout(() => top.classList.remove('cart-bounce'), 460);
+  }
+  const badge = $('topBadge');
+  if (badge && !badge.hidden) {
+    badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+  }
+  const fb = $('fbOpen');
+  if (fb && fb.offsetParent !== null) {
+    fb.classList.remove('tap-pop'); void fb.offsetWidth; fb.classList.add('tap-pop');
+    setTimeout(() => fb.classList.remove('tap-pop'), 260);
+  }
+}
+function fxOrigin(ev, el) {
+  if (ev && ev.clientX > 0 && ev.clientY > 0) return { x: ev.clientX, y: ev.clientY };
+  if (el && el.getBoundingClientRect) {
+    const r = el.getBoundingClientRect();
+    if (r.width) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+}
+function playAddFx(ev, el, label) {
+  haptic(12);
+  if (prefersReducedMotion()) return;
+  const o = fxOrigin(ev, el);
+  const target = cartIconPoint();
+  const chip = document.createElement('span');
+  chip.className = 'fx-chip';
+  chip.textContent = label || '+1';
+  chip.style.left = o.x + 'px';
+  chip.style.top = o.y + 'px';
+  fxLayer().appendChild(chip);
+  const dx = target.x - o.x, dy = target.y - o.y;
+  const cx = dx * 0.12;
+  const cy = Math.min(-70, -Math.abs(dy) * 0.3 - 30);
+  const N = 14;
+  const frames = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, u = 1 - t;
+    const px = 2 * u * t * cx + t * t * dx;
+    const py = 2 * u * t * cy + t * t * dy;
+    frames.push({
+      transform: `translate(-50%,-50%) translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) scale(${(1 - 0.6 * t).toFixed(3)}) rotate(${(Math.sin(t * Math.PI) * -14).toFixed(1)}deg)`,
+      opacity: t > 0.8 ? String(Math.max(0, (1 - t) / 0.2)) : '1'
+    });
+  }
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    chip.remove();
+    cartIconBounce();
+  };
+  if (typeof chip.animate === 'function') {
+    const anim = chip.animate(frames, { duration: 480, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' });
+    anim.onfinish = finish;
+    setTimeout(finish, 800);
+  } else {
+    chip.style.transition = 'transform .48s cubic-bezier(.22,.61,.36,1), opacity .48s ease';
+    requestAnimationFrame(() => {
+      chip.style.transform = `translate(-50%,-50%) translate(${dx}px, ${dy}px) scale(.4)`;
+      chip.style.opacity = '0';
+    });
+    setTimeout(finish, 520);
+  }
+}
+function playMinusFx(ev, el) {
+  haptic(8);
+  if (prefersReducedMotion()) return;
+  const o = fxOrigin(ev, el);
+  const chip = document.createElement('span');
+  chip.className = 'fx-chip minus';
+  chip.textContent = '-1';
+  chip.style.left = o.x + 'px';
+  chip.style.top = o.y + 'px';
+  fxLayer().appendChild(chip);
+  requestAnimationFrame(() => {
+    chip.style.transform = `translate(-50%,-50%) translate(${(Math.random() * 14 - 7).toFixed(1)}px, -46px) scale(.72)`;
+    chip.style.opacity = '0';
+  });
+  setTimeout(() => chip.remove(), 520);
+}
 function clearCart() {
   ITEMS.forEach(it => { cart[it.id] = 0; localStorage.setItem('dorothy_cart_' + it.id, '0'); });
   syncAll();
@@ -1719,6 +1895,7 @@ function syncAll() {
   }
   $('sumTotal').textContent = fmt(t.total);
   $('copyBtn').disabled = t.totalQty === 0;
+  if (t.totalQty > 0) hideOrderSuccess();
 
   // 3단계 혜택 게이지 (무료배송 → 1팩 증정 → 총 3팩 증정)
   const bx = $('benefitBox'), bt = $('benefitText'), bs = $('benefitSub'), pf = $('progressFill');
@@ -2084,11 +2261,34 @@ $('sortSelect').addEventListener('change', (e) => { sortMode = e.target.value; r
 // 그리드 클릭 위임
 $('grid').addEventListener('click', (e) => {
   const inc = e.target.closest('[data-inc]');
-  if (inc) { e.stopPropagation(); chg(inc.dataset.inc, 1); return; }
+  if (inc) {
+    e.stopPropagation();
+    const id = inc.dataset.inc, ctrl = inc.closest('[data-ctrl]');
+    playAddFx(e, inc);
+    if (chg(id, 1)) tapPop(ctrl && ctrl.querySelector('[data-inc="' + id + '"]'));
+    return;
+  }
   const dec = e.target.closest('[data-dec]');
-  if (dec) { e.stopPropagation(); chg(dec.dataset.dec, -1); return; }
+  if (dec) {
+    e.stopPropagation();
+    const id = dec.dataset.dec, ctrl = dec.closest('[data-ctrl]');
+    if (chg(id, -1)) {
+      playMinusFx(e, dec);
+      tapPop(ctrl && ctrl.querySelector('[data-dec="' + id + '"]'));
+    }
+    return;
+  }
   const add = e.target.closest('[data-add]');
-  if (add) { e.stopPropagation(); if (chg(add.dataset.add, 1)) showToast('장바구니에 담았어요 🛒'); return; }
+  if (add) {
+    e.stopPropagation();
+    const id = add.dataset.add, ctrl = add.closest('[data-ctrl]');
+    if (chg(id, 1)) {
+      playAddFx(e, add);
+      tapPop(ctrl && ctrl.querySelector('[data-inc="' + id + '"]'));
+      showToast('장바구니에 담았어요 🛒');
+    }
+    return;
+  }
   const card = e.target.closest('.card');
   if (card) openModal(card.dataset.id);
 });
@@ -2102,17 +2302,30 @@ $('grid').addEventListener('keydown', (e) => {
 $('itemModal').addEventListener('click', (e) => {
   if (e.target.closest('[data-close-modal]')) closeModal();
 });
-$('dMinus').addEventListener('click', () => { if (modalId && modalQty > 1) { modalQty--; syncModalBar(); } });
-$('dPlus').addEventListener('click', () => { if (modalId && modalQty < 99) { modalQty++; syncModalBar(); } });
-$('dAdd').addEventListener('click', () => {
+$('dMinus').addEventListener('click', (e) => {
+  if (modalId && modalQty > 1) {
+    modalQty--; syncModalBar();
+    playMinusFx(e, $('dMinus')); tapPop($('dMinus'));
+  }
+});
+$('dPlus').addEventListener('click', (e) => {
+  if (modalId && modalQty < 99) {
+    modalQty++; syncModalBar();
+    playAddFx(e, $('dPlus')); tapPop($('dPlus'));
+  }
+});
+$('dAdd').addEventListener('click', (e) => {
   if (!modalId) return;
   const it = ITEM_MAP[modalId];
   if (!it || it.soldout) return;
+  const addQty = modalQty;
   cart[modalId] = Math.min(99, (cart[modalId] || 0) + modalQty);
   localStorage.setItem('dorothy_cart_' + modalId, String(cart[modalId]));
   syncAll();
   const badge = $('topBadge');
   badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+  playAddFx(e, $('dAdd'), addQty > 1 ? `+${addQty}` : '+1');
+  tapPop($('dAdd'));
   showToast(`${it.name} ${modalQty}${it.isAddon ? '개' : '팩'} 담았어요 🛒`);
   modalQty = 1; syncModalBar();
 });
@@ -2135,9 +2348,23 @@ $('cartDrawer').addEventListener('click', (e) => { if (e.target.closest('[data-c
 
 $('cartDrawer').addEventListener('click', (e) => {
   const inc = e.target.closest('[data-inc]');
-  if (inc) { chg(inc.dataset.inc, 1); return; }
+  if (inc) {
+    const id = inc.dataset.inc;
+    if (chg(id, 1)) {
+      playAddFx(e, inc);
+      tapPop(document.querySelector('#cartList [data-inc="' + id + '"]'));
+    }
+    return;
+  }
   const dec = e.target.closest('[data-dec]');
-  if (dec) { chg(dec.dataset.dec, -1); return; }
+  if (dec) {
+    const id = dec.dataset.dec;
+    if (chg(id, -1)) {
+      playMinusFx(e, dec);
+      tapPop(document.querySelector('#cartList [data-dec="' + id + '"]'));
+    }
+    return;
+  }
   const del = e.target.closest('[data-del]');
   if (del) { removeItem(del.dataset.del); return; }
   const g3inc = e.target.closest('[data-g3-inc]');
@@ -2174,6 +2401,7 @@ function applyPayMethod() {
   $('payLinkBox').hidden = !isLink;
   $('payappBtn').hidden = !isLink;
   $('payappHint').hidden = !isLink;
+  applyPayMethodLabel();
 }
 
 $('resetBtn').addEventListener('click', openClearConfirm);
@@ -2216,7 +2444,7 @@ $('copyAcctBtn').addEventListener('click', () => {
 });
 
 // 필수 입력 오류 해제
-['buyerName', 'buyerTel', 'buyerAddr'].forEach(id => {
+['buyerName', 'buyerTel', 'buyerAddr', 'buyerDepositor'].forEach(id => {
   $(id).addEventListener('input', (e) => { if (e.target.value.trim()) e.target.classList.remove('err'); });
 });
 
@@ -2445,6 +2673,161 @@ $('payappBtn').addEventListener('click', () => {
   openPhoneConfirm(() => runPayappRequest());
 });
 
+/* ---------- Supabase 원클릭 주문 직행 접수 ---------- */
+let orderSending = false;
+let lastDirectOrderText = '';
+function makeOrderNo() {
+  const d = new Date();
+  const ymd = String(d.getFullYear()).slice(-2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return `DR-${ymd}-${code}`;
+}
+function buildOrderGifts(subtotal) {
+  if (subtotal >= GIFT3_MIN) {
+    const arr = [];
+    gift3Counts.forEach((n, i) => { if (n > 0) arr.push(`${GIFT_SHORT[GIFT_OPTIONS[i]]} ${n}팩`); });
+    return arr;
+  }
+  if (subtotal >= GIFT_MIN) return [selectedGift];
+  return [];
+}
+function buildOrderText() {
+  const t = totals();
+  let foodPacks = 0; const lines = [];
+  ITEMS.forEach(it => {
+    const q = cart[it.id] || 0;
+    if (q > 0 && !it.soldout) {
+      if (!it.isAddon) foodPacks += q;
+      lines.push(`- ${it.name} ${q}${it.isAddon ? '개' : '팩'} (${fmt(q * it.price)})`);
+    }
+  });
+  const name = $('buyerName').value.trim(), tel = formatPhone($('buyerTel').value);
+  const addrFull = fullAddress() || $('buyerAddr').value.trim();
+  const depositor = $('buyerDepositor').value.trim() || name;
+  const memo = $('buyerMemo').value.trim() || '없음';
+  const giftText = t.subtotal >= GIFT3_MIN
+    ? `\n🎁 증정(총 3팩): ${gift3ShortText()} (무료)`
+    : (t.subtotal >= GIFT_MIN ? `\n🎁 증정 1팩 선택: ${selectedGift} (무료)` : '');
+  return `[도로시떡집 주문서]\n${lines.join('\n')}${giftText}\n총 ${foodPacks}팩 / 배송비 ${t.ship === 0 ? '무료' : fmt(t.ship)}\n합계: ${fmt(t.total)}\n\n받는분: ${name}\n연락처: ${tel}\n주소: ${addrFull}\n입금자명: ${depositor}\n요청사항: ${memo}\n\n결제방법: 계좌이체\n입금계좌: 하나은행 439-911376-85107 (박상민)\n※ 입금 완료하시면 채널에 '입금완료'라고 적어주시면 감사하겠습니다!`;
+}
+function buildOrderPayload(orderNo, rawText) {
+  const t = totals();
+  const name = $('buyerName').value.trim();
+  const items = [];
+  ITEMS.forEach(it => {
+    const q = cart[it.id] || 0;
+    if (q > 0 && !it.soldout) items.push({ id: it.id, name: it.name, qty: q, price: it.price });
+  });
+  return {
+    order_no: orderNo,
+    customer_name: name,
+    phone: formatPhone($('buyerTel').value),
+    zip_code: $('buyerPostcode') ? $('buyerPostcode').value.trim() : '',
+    address: fullAddress() || $('buyerAddr').value.trim(),
+    depositor: $('buyerDepositor').value.trim() || name,
+    memo: $('buyerMemo').value.trim(),
+    items: items,
+    gifts: buildOrderGifts(t.subtotal),
+    item_count: t.totalQty,
+    subtotal: t.subtotal,
+    shipping_fee: t.ship,
+    total: t.total,
+    payment_method: '계좌이체',
+    status: '입금대기',
+    raw_text: rawText
+  };
+}
+async function postOrderToSupabase(payload) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 9000);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    if (!res.ok) {
+      let detail = '';
+      try { detail = await res.text(); } catch (e) {}
+      console.warn('[order] Supabase 접수 실패', res.status, detail);
+      return { ok: false, status: res.status, detail: detail };
+    }
+    return { ok: true, status: res.status };
+  } catch (e) {
+    console.warn('[order] Supabase 네트워크 실패', e);
+    return { ok: false, status: 0, detail: '' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function hideOrderError() { const el = $('orderError'); if (el) el.hidden = true; }
+function showOrderError() { const el = $('orderError'); if (el) el.hidden = false; }
+function hideOrderSuccess() { const el = $('orderSuccess'); if (el) el.hidden = true; }
+function copyPlainText(text) {
+  let ok = false;
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  } catch (e) {}
+  if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+    try { navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  }
+  return ok;
+}
+function showOrderSuccess(orderNo, total) {
+  $('osOrderNo').textContent = orderNo;
+  $('osAmount').textContent = fmt(total);
+  hideOrderError();
+  const pre = $('orderPreview'); if (pre) pre.style.display = 'none';
+  const kb = $('kakaoSendBtn'); if (kb) kb.style.display = 'none';
+  const toast = $('copyToast'); if (toast) { toast.className = 'copy-toast'; toast.textContent = ''; }
+  const box = $('orderSuccess');
+  box.hidden = false;
+  try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+}
+function applyPayMethodLabel() {
+  const btn = $('copyBtn');
+  if (btn && !orderSending) btn.textContent = payMethod === 'link' ? '📋 주문서 양식 만들기' : '🚀 바로 주문 접수하기';
+}
+async function runDirectOrder() {
+  if (orderSending) return;
+  const btn = $('copyBtn');
+  orderSending = true;
+  hideOrderError();
+  hideOrderSuccess();
+  btn.disabled = true;
+  btn.textContent = '⏳ 주문 접수 중...';
+  const orderNo = makeOrderNo();
+  const rawText = buildOrderText();
+  const payload = buildOrderPayload(orderNo, rawText);
+  const res = await postOrderToSupabase(payload);
+  orderSending = false;
+  if (res.ok) {
+    lastDirectOrderText = rawText;
+    applyPayMethodLabel();
+    ITEMS.forEach(it => { cart[it.id] = 0; try { localStorage.setItem('dorothy_cart_' + it.id, '0'); } catch (e) {} });
+    syncAll();
+    showOrderSuccess(orderNo, payload.total);
+    showToast('🎉 주문이 바로 접수됐어요! 주문번호 ' + orderNo);
+    return;
+  }
+  btn.disabled = totals().totalQty === 0;
+  applyPayMethodLabel();
+  showOrderError();
+  runCopyOrder();
+}
+
 // 주문서 만들기 (기존 포맷 그대로)
 function runCopyOrder() {
   let foodPacks = 0, totalQty = 0, subtotal = 0;
@@ -2510,6 +2893,21 @@ $('copyBtn').addEventListener('click', () => {
   ITEMS.forEach(it => { const q = cart[it.id] || 0; if (q > 0 && !it.soldout) totalQty += q; });
   if (totalQty === 0) return;
   if (gift3MissingPrompt()) return;
+  hideOrderError();
+  hideOrderSuccess();
+  if (payMethod === 'transfer') {
+    const depEl = $('buyerDepositor');
+    if (!depEl.value.trim()) {
+      depEl.classList.add('err');
+      depEl.focus();
+      const tst = $('copyToast');
+      tst.className = 'copy-toast err';
+      tst.textContent = '입금자명을 입력해 주세요! (받는 분과 같으면 성함 그대로)';
+      showToast('입금자명을 입력해 주세요!');
+      return;
+    }
+    depEl.classList.remove('err');
+  }
 
   const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
   const name = nameEl.value.trim(), addr = addrEl.value.trim();
@@ -2550,7 +2948,21 @@ $('copyBtn').addEventListener('click', () => {
     showToast(ADDR_WARN_MSG);
     return;
   }
-  openPhoneConfirm(() => runCopyOrder());
+  openPhoneConfirm(() => (payMethod === 'transfer' ? runDirectOrder() : runCopyOrder()));
+});
+
+// 원클릭 주문 접수 성공 화면: 계좌번호 복사 / 카톡 보조 전송
+$('osCopyAcct').addEventListener('click', () => {
+  const btn = $('osCopyAcct');
+  const ok = copyPlainText('439-911376-85107');
+  btn.textContent = ok ? '복사됨 ✓' : '길게 눌러 복사하세요';
+  setTimeout(() => { btn.textContent = '계좌번호 복사'; }, 2000);
+});
+$('osKakaoBtn').addEventListener('click', () => {
+  if (!lastDirectOrderText) return;
+  const pre = $('orderPreview');
+  if (pre) { pre.textContent = lastDirectOrderText; pre.style.display = 'block'; }
+  copyPlainText(lastDirectOrderText);
 });
 
 /* ---------- PWA: 앱 설치 UX ---------- */
