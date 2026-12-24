@@ -85,6 +85,16 @@
   .sum-card .k { font-size: 11.5px; color: var(--muted); font-weight: 700; }
   .sum-card .v { font-family: var(--font-jua); font-weight: 400; font-size: 20px; color: var(--choco); margin-top: 2px; line-height: 1.25; word-break: keep-all; }
   .sum-card.hot .v { color: var(--berry); }
+  .tab-sum-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -3px 2px 10px; }
+  .tab-sum { font-size: 12.5px; font-weight: 800; color: var(--muted); line-height: 1.4; }
+  .tab-sum b { color: var(--berry); }
+  .tab-sum .tab-sum-note { font-weight: 700; opacity: .8; }
+  .csv-btn {
+    flex: 0 0 auto; min-height: 40px; padding: 0 12px; border-radius: 11px;
+    border: 1.5px solid rgba(62,123,79,.45); background: var(--leaf-soft); color: var(--leaf);
+    font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  }
+  .csv-btn:active { background: #dcefdf; }
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 4px; margin-bottom: 10px; }
   .tab {
     flex: 0 0 auto; min-height: 42px; padding: 0 13px; border-radius: 999px;
@@ -256,6 +266,11 @@
       <div class="sum-card hot"><div class="k">오늘 주문 (취소 제외)</div><div class="v" id="sumCount">0건</div></div>
       <div class="sum-card"><div class="k">오늘 합계 (취소 제외)</div><div class="v" id="sumTotal">0원</div></div>
       <div class="sum-card"><div class="k">입금대기·링크발송 (전체)</div><div class="v" id="sumWait">0건</div></div>
+    </div>
+
+    <div class="tab-sum-row">
+      <div class="tab-sum" id="tabSum">현재 탭 0건 · 0원</div>
+      <button type="button" class="csv-btn" id="csvBtn">📥 한진택배 CSV</button>
     </div>
 
     <div class="tabs" id="tabs" role="tablist" aria-label="주문 상태 필터"></div>
@@ -442,6 +457,20 @@ function renderSummary() {
   $('sumCount').textContent = `${valid.length}건`;
   $('sumTotal').textContent = won(sum);
   $('sumWait').textContent = `${wait}건`;
+  renderTabSum();
+}
+
+/* ---------- 현재 탭 집계 (취소 제외) ---------- */
+function currentTabList() {
+  const base = activeTab === '전체' ? orders : orders.filter(o => o.status === activeTab);
+  return base.filter(o => o.status !== '취소');
+}
+function renderTabSum() {
+  const el = $('tabSum');
+  if (!el) return;
+  const list = currentTabList();
+  const sum = list.reduce((a, o) => a + Number(o.total || 0), 0);
+  el.innerHTML = `현재 탭 <b>${list.length}건</b> · <b>${esc(won(sum))}</b> <span class="tab-sum-note">(취소 제외)</span>`;
 }
 
 function renderTabs() {
@@ -481,6 +510,78 @@ function shipSmsHref(o) {
   const num = digitsOnly(o.phone);
   return 'sms:' + encodeURIComponent(num) + '?body=' + encodeURIComponent(shipGuideText(o));
 }
+
+/* ---------- 한진택배 CSV (현재 탭 · 취소 제외) ---------- */
+const HANJIN_CSV_HEADER = ['주문번호', '주문일시', '상태', '받는분', '연락처', '우편번호', '주소', '상품요약', '증정내역', '수량합계', '결제금액', '결제수단', '요청사항', '송장번호'];
+function seoulParts(date) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  }).formatToParts(date);
+  const get = (t) => (parts.find(p => p.type === t) || {}).value || '';
+  let hh = get('hour'); if (hh === '24') hh = '00';
+  return { y: get('year'), m: get('month'), d: get('day'), hh, mm: get('minute') };
+}
+function fmtDateTimeSeoul(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const p = seoulParts(d);
+  return `${p.y}-${p.m}-${p.d} ${p.hh}:${p.mm}`;
+}
+function seoulDateStamp(date) {
+  const p = seoulParts(date);
+  return `${p.y}${p.m}${p.d}`;
+}
+/* RFC 4180 이스케이프 + CSV 수식 인젝션(=,+,-,@) 방어 */
+function csvCell(value, opts) {
+  let s = String(value == null ? '' : value);
+  if (opts && opts.num) return s;
+  s = s.replace(/\r\n?/g, '\n').trim();
+  if (/^[=+\-@\t]/.test(s)) s = "'" + s;
+  if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function hanjinCsvRow(o) {
+  const items = Array.isArray(o.items) ? o.items : [];
+  const gifts = Array.isArray(o.gifts) ? o.gifts : [];
+  let zip = String(o.zip_code == null ? '' : o.zip_code).trim();
+  let addr = String(o.address || '').trim();
+  const zm = addr.match(/^\[(\d{5})\]\s*/);
+  if (zm) { if (!zip) zip = zm[1]; addr = addr.slice(zm[0].length); }
+  const itemSummary = items.map(it => `${it.name || it.id || ''} × ${Number(it.qty || 0)}`).join(' / ');
+  const qtySum = items.reduce((a, it) => a + Number(it.qty || 0), 0) || Number(o.item_count || 0);
+  return [
+    csvCell(o.order_no), csvCell(fmtDateTimeSeoul(o.created_at)), csvCell(o.status),
+    csvCell(o.customer_name), csvCell(o.phone), csvCell(zip), csvCell(addr),
+    csvCell(itemSummary), csvCell(gifts.join(', ')),
+    csvCell(qtySum, { num: true }), csvCell(Number(o.total || 0), { num: true }),
+    csvCell(o.payment_method || '계좌이체'), csvCell(o.memo), csvCell(o.tracking_no)
+  ];
+}
+function buildHanjinCsv(list) {
+  const rows = [HANJIN_CSV_HEADER.map(h => csvCell(h)).join(',')];
+  list.forEach(o => rows.push(hanjinCsvRow(o).join(',')));
+  return '\uFEFF' + rows.join('\r\n') + '\r\n';
+}
+function downloadHanjinCsv() {
+  const list = currentTabList();
+  if (!list.length) {
+    showToast(activeTab === '취소' ? '취소 탭에는 내려받을 주문이 없어요' : `‘${activeTab}’ 탭에 내려받을 주문이 없어요`);
+    return;
+  }
+  const csv = buildHanjinCsv(list);
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `dorothy-hanjin-${seoulDateStamp(new Date())}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+  showToast(`${list.length}건 한진택배 CSV 다운로드 완료!`);
+}
+$('csvBtn').addEventListener('click', downloadHanjinCsv);
 
 function itemsHtml(o) {
   const items = Array.isArray(o.items) ? o.items : [];
@@ -602,6 +703,7 @@ $('tabs').addEventListener('click', (e) => {
   const tab = e.target.closest('[data-tab]');
   if (!tab) return;
   activeTab = tab.dataset.tab;
+  renderSummary();
   renderTabs();
   renderList();
 });
