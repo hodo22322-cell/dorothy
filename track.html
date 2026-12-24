@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#FBF6EE">
+<meta name="theme-color" content="#6E1D2A">
 <title>주문·배송 조회 | 도로시떡집</title>
 <meta name="description" content="도로시떡집 공식몰에서 주문하신 내역과 한진택배 송장번호를 받는 분 성함·연락처로 조회하세요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -16,12 +16,16 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <style>
   :root {
-    --ivory: #FBF6EE; --card: #FFFFFF; --soft: #FFF9F2; --soft2: #EFE3D2;
-    --line: #E8DCCB; --choco: #3E2D24; --choco-2: #5B4639; --muted: #8A7768;
-    --berry: #C8433E; --berry-dark: #A93632; --berry-soft: #FDECE9;
-    --gold: #D9B77A; --leaf: #3E7B4F; --leaf-soft: #EAF5EC;
+    /* [원복용 이전 HEX · 2026-12-25 크리스마스 버건디 테마 이전]
+       ivory #FBF6EE · card #FFFFFF · soft #FFF9F2 · soft2 #EFE3D2 · line #E8DCCB · choco #3E2D24 · choco-2 #5B4639
+       muted #8A7768 · berry #C8433E · berry-dark #A93632 · berry-soft #FDECE9 · gold #D9B77A · leaf #3E7B4F · leaf-soft #EAF5EC
+       shadow rgba(82,21,32,.08) */
+    --ivory: #FAF2F0; --card: #FFFDFB; --soft: #F8EDEB; --soft2: #F1DEDA;
+    --line: #E8D3CF; --choco: #3B2024; --choco-2: #5C3A3F; --muted: #7E5E61;
+    --berry: #6E1D2A; --berry-dark: #521520; --berry-soft: #F7E7E7;
+    --gold: #C9A462; --leaf: #3F6B4A; --leaf-soft: #EAF2EB;
     --font-jua: 'Jua', 'Pretendard', sans-serif;
-    --shadow-sm: 0 2px 10px rgba(62,45,36,.08);
+    --shadow-sm: 0 3px 12px rgba(82,21,32,.09);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -64,14 +68,14 @@
     border: 1.5px solid var(--line); background: var(--soft); color: var(--choco);
     font-size: 16px; font-weight: 700; outline: none;
   }
-  .field input::placeholder { color: #B6A595; font-weight: 600; }
+  .field input::placeholder { color: #A88F8F; font-weight: 600; }
   .field input:focus { border-color: var(--gold); background: #fff; }
-  .field input.err { border-color: var(--berry); background: rgba(200,67,62,.05); }
+  .field input.err { border-color: var(--berry); background: rgba(110,29,42,.05); }
   .field .f-msg { min-height: 16px; margin: 4px 2px 0; font-size: 12px; font-weight: 700; color: var(--berry); }
   .search-btn {
     width: 100%; min-height: 54px; margin-top: 2px; border: none; border-radius: 15px;
     background: var(--berry); color: #fff; font-size: 16.5px; font-weight: 800; letter-spacing: -.01em;
-    box-shadow: 0 6px 16px rgba(200,67,62,.22);
+    box-shadow: 0 6px 16px rgba(110,29,42,.22);
   }
   .search-btn:active { background: var(--berry-dark); }
   .search-btn:disabled { opacity: .65; cursor: default; box-shadow: none; }
@@ -87,7 +91,7 @@
     background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
     padding: 15px 14px 14px; box-shadow: var(--shadow-sm); margin-bottom: 12px;
   }
-  .order-card.canceled { background: #FCFAF7; }
+  .order-card.canceled { background: #FBF5F4; }
   .oc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .oc-no { font-family: var(--font-jua); font-size: 19px; letter-spacing: .01em; color: var(--choco); line-height: 1.25; word-break: break-all; }
   .oc-time { margin-top: 1px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
@@ -123,7 +127,7 @@
     background: var(--card); border: 2px solid var(--line); color: var(--muted);
   }
   .step.done .dot { background: var(--leaf); border-color: var(--leaf); color: #fff; }
-  .step.active .dot { background: var(--berry-soft); border-color: var(--berry); color: var(--berry); box-shadow: 0 0 0 3px rgba(200,67,62,.12); }
+  .step.active .dot { background: var(--berry-soft); border-color: var(--berry); color: var(--berry); box-shadow: 0 0 0 3px rgba(110,29,42,.12); }
   .step .lab { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); line-height: 1.3; word-break: keep-all; }
   .step.done .lab { color: var(--leaf); }
   .step.active .lab { color: var(--berry); }
@@ -148,7 +152,7 @@
 
   /* 한진택배 박스 */
   .ship-box { margin-top: 12px; border-radius: 15px; padding: 13px 13px 12px; }
-  .ship-box.has { background: var(--leaf-soft); border: 1.5px solid rgba(62,123,79,.4); }
+  .ship-box.has { background: var(--leaf-soft); border: 1.5px solid rgba(63,107,74,.4); }
   .ship-box.pending { background: var(--soft); border: 1.5px dashed var(--line); }
   .ship-box .ship-brand { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--leaf); }
   .ship-box.pending .ship-brand { color: var(--muted); }
@@ -177,7 +181,7 @@
   .notice-box .n-emoji { font-size: 32px; line-height: 1; margin-bottom: 8px; }
   .notice-box .n-title { font-family: var(--font-jua); font-weight: 400; font-size: 19px; color: var(--choco); margin-bottom: 6px; }
   .notice-box .n-desc { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.6; word-break: keep-all; }
-  .notice-box.error { border-color: rgba(200,67,62,.35); }
+  .notice-box.error { border-color: rgba(110,29,42,.35); }
   .notice-box.error .n-title { color: var(--berry); }
   .loading-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 28px 18px; text-align: center; color: var(--muted); font-weight: 700; font-size: 13px; }
   .spinner {
@@ -200,7 +204,7 @@
 
   .toast {
     position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 18px);
-    background: rgba(62,45,36,.95); color: #fff; font-size: 13px; font-weight: 700;
+    background: rgba(82,21,32,.95); color: #fff; font-size: 13px; font-weight: 700;
     padding: 11px 18px; border-radius: 999px; z-index: 50; opacity: 0; pointer-events: none;
     transition: opacity .2s ease, transform .2s ease; max-width: min(90vw, 420px); text-align: center;
   }
@@ -212,23 +216,128 @@
     .ship-no { font-size: 23px; }
     .oc-no { font-size: 17px; }
   }
+
+  /* ============================================================
+     🎄 Christmas Burgundy Theme (2026-12-25) — dorothyshop.kr / track.html
+     - 딥와인 #6E1D2A / #7B1F2E / #521520 + 샴페인골드 #C9A462, 배경 크림로즈 #FAF2F0~#F7ECEB
+     - 1초 원복: 이 블록 삭제 + :root 주석의 이전 HEX 복구 (또는 git revert)
+     ============================================================ */
+  html { background: #F7ECEB; }
+  body { background: linear-gradient(180deg, #FAF2F0 0%, #F7ECEB 30%, #FAF4F2 60%, #F7ECEB 100%); }
+
+  /* 상단 크리스마스 공지바 + 딥 버건디 헤더 */
+  .xmas-note {
+    display: block; padding: 6px 12px; text-align: center; line-height: 1.45; word-break: keep-all;
+    background: linear-gradient(90deg, #3F0D16 0%, #7B1F2E 26%, #6E1D2A 50%, #7B1F2E 74%, #3F0D16 100%);
+    color: #F7E3C2; font-size: 11.5px; font-weight: 700; letter-spacing: -.01em;
+  }
+  .trk-head {
+    background: linear-gradient(180deg, #6E1D2A 0%, #521520 100%);
+    border-bottom: 2px solid #C9A462; box-shadow: 0 4px 16px rgba(82,21,32,.25);
+    position: relative; overflow: hidden;
+  }
+  .trk-head::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .42;
+    background-image: radial-gradient(circle, rgba(201,164,98,.5) 1px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+  .trk-head-in { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 16px; }
+  .back { border: 1.5px solid rgba(201,164,98,.78); background: rgba(255,255,255,.08); color: #FBEEDD; }
+  .back:active { background: rgba(255,255,255,.18); }
+  .brand { margin: 14px 2px 0; color: #FFF6EC; }
+  .brand h1 { color: #FFF6EC; text-shadow: 0 1px 2px rgba(0,0,0,.22); }
+  .brand p { color: #E9CFA9; }
+  .wrap { padding-top: 12px; }
+
+  /* 가랜드 구분선 */
+  .xmas-garland { display: flex; justify-content: center; margin: 0 0 12px; }
+  .xmas-garland svg { width: min(300px, 88%); height: auto; display: block; }
+
+  /* 검색 카드 · 버건디 CTA */
+  .search-card { border: 1.5px solid rgba(201,164,98,.6); box-shadow: 0 6px 18px rgba(82,21,32,.08); }
+  .field input { background: #FBF3F1; }
+  .field input:focus { border-color: #C9A462; background: #FFFDFB; }
+  .search-btn { background: linear-gradient(135deg, #7B1F2E 0%, #6E1D2A 55%, #521520 100%); box-shadow: 0 6px 16px rgba(82,21,32,.26); }
+  .search-btn:active { background: #521520; }
+
+  /* 결과 카드 */
+  .order-card { border-color: #EAD6D2; box-shadow: 0 4px 14px rgba(82,21,32,.07); }
+  .notice-box { border-color: #EAD6D2; }
+  .loading-box { border-color: #EAD6D2; }
+  .ship-go { background: linear-gradient(135deg, #7B1F2E 0%, #521520 100%); color: #FFF6EC; }
+  .ship-go:active { background: #521520; }
+  .oc-no { color: #521520; }
+  .res-head .cnt { background: var(--berry-soft); color: var(--berry); border: 1px solid rgba(201,164,98,.55); }
+
+  /* 하단 문의 · 크리스마스 문구 */
+  .help-title { color: #521520; }
+  .help-xmas { margin: 12px 0 0; font-family: var(--font-jua); font-weight: 400; font-size: 15px; color: #A84452; text-align: center; line-height: 1.4; }
+
+  /* 눈송이 장식 (가볍게 10개 · pointer-events:none · transform/opacity만 애니메이션) */
+  .xmas-snow { position: fixed; inset: 0; z-index: 25; overflow: hidden; pointer-events: none; }
+  .xmas-snow i { position: absolute; top: -10vh; font-style: normal; line-height: 1; color: #C9A462; opacity: 0; will-change: transform, opacity; animation: xnFall linear infinite; }
+  .xmas-snow i::before { content: '\2744'; }
+  .xmas-snow i:nth-child(1) { left: 3%; font-size: 12px; animation-duration: 21s; animation-delay: -3s; --dx: 24px; --o: .34; }
+  .xmas-snow i:nth-child(2) { left: 12%; font-size: 8px; animation-duration: 27s; animation-delay: -11s; --dx: -18px; --o: .26; }
+  .xmas-snow i:nth-child(3) { left: 21%; font-size: 11px; animation-duration: 19s; animation-delay: -6s; --dx: 30px; --o: .30; }
+  .xmas-snow i:nth-child(4) { left: 31%; font-size: 7px; animation-duration: 25s; animation-delay: -15s; --dx: -24px; --o: .24; }
+  .xmas-snow i:nth-child(5) { left: 41%; font-size: 13px; animation-duration: 23s; animation-delay: -9s; --dx: 22px; --o: .32; }
+  .xmas-snow i:nth-child(6) { left: 50%; font-size: 8px; animation-duration: 29s; animation-delay: -19s; --dx: -20px; --o: .24; }
+  .xmas-snow i:nth-child(7) { left: 59%; font-size: 10px; animation-duration: 20s; animation-delay: -1s; --dx: 28px; --o: .30; }
+  .xmas-snow i:nth-child(8) { left: 68%; font-size: 7px; animation-duration: 26s; animation-delay: -13s; --dx: -26px; --o: .24; }
+  .xmas-snow i:nth-child(9) { left: 77%; font-size: 12px; animation-duration: 22s; animation-delay: -7s; --dx: 20px; --o: .32; }
+  .xmas-snow i:nth-child(10) { left: 85%; font-size: 9px; animation-duration: 28s; animation-delay: -17s; --dx: -22px; --o: .26; }
+  @keyframes xnFall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    12%, 86% { opacity: var(--o, .30); }
+    100% { transform: translate3d(var(--dx, 22px), 110vh, 0) rotate(300deg); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .xmas-snow { display: none; } }
+
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <a class="back" href="/">← 쇼핑몰로 돌아가기</a>
+<!-- 🎄 은은한 눈송이 장식 (pointer-events:none) -->
+<div class="xmas-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <div class="brand">
-    <img src="img/logo-retro.png" alt="도로시떡집 로고" onerror="this.style.display='none'">
-    <div>
-      <h1>주문·배송 조회</h1>
-      <p>도로시떡집 공식몰</p>
+<header class="trk-head">
+  <!-- 🎄 크리스마스 공지바 -->
+  <div class="xmas-note" role="note"><span><span aria-hidden="true">🎄</span> 도로시떡집 주문·배송 조회 · 크리스마스 시즌에도 평일 오후 3시 이전 주문 당일출고 <span aria-hidden="true">🎁</span></span></div>
+  <div class="trk-head-in">
+    <a class="back" href="/">← 쇼핑몰로 돌아가기</a>
+    <div class="brand">
+      <img src="img/logo-retro.png" alt="도로시떡집 로고" onerror="this.style.display='none'">
+      <div>
+        <h1>🎄 주문·배송 조회 ❄️</h1>
+        <p>🎁 도로시떡집 공식몰</p>
+      </div>
     </div>
   </div>
+</header>
+
+<div class="wrap">
+<div class="xmas-garland" aria-hidden="true">
+<svg viewBox="0 0 320 28" xmlns="http://www.w3.org/2000/svg">
+  <line x1="6" y1="14" x2="112" y2="14" stroke="#C9A462" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+  <line x1="208" y1="14" x2="314" y2="14" stroke="#C9A462" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+  <circle cx="112" cy="14" r="2.2" fill="#C9A462"/>
+  <circle cx="208" cy="14" r="2.2" fill="#C9A462"/>
+  <g transform="translate(160 13)">
+    <path d="M0 0 C-8 -8 -20 -9 -27 -4 C-19 3 -9 4 0 0 Z" fill="#3F6B4A"/>
+    <path d="M0 0 C8 -8 20 -9 27 -4 C19 3 9 4 0 0 Z" fill="#4A7A54"/>
+    <path d="M0 0 C-5 6 -13 8 -19 7 C-13 2 -6 0 0 0 Z" fill="#3F6B4A" opacity=".9"/>
+    <path d="M0 0 C5 6 13 8 19 7 C13 2 6 0 0 0 Z" fill="#4A7A54" opacity=".9"/>
+    <circle cx="-4" cy="2" r="2.6" fill="#8E2438"/>
+    <circle cx="4" cy="2" r="2.6" fill="#6E1D2A"/>
+    <circle cx="0" cy="6" r="2.6" fill="#A13A4C"/>
+    <path d="M0 -13 l1.5 4.2 4.3.4 -3.2 2.8 .9 4.2 -3.5-2.3 -3.5 2.3 .9-4.2 -3.2-2.8 4.3-.4z" fill="#C9A462"/>
+  </g>
+</svg>
+</div>
 
   <section class="search-card" aria-label="주문 조회 검색">
-    <p class="lead">주문하실 때 적어 주신 <b>받는 분 성함</b>과 <b>연락처</b>로 주문 내역과 <b>한진택배 송장번호</b>를 확인할 수 있어요.</p>
+    <p class="lead">🎄 주문하실 때 적어 주신 <b>받는 분 성함</b>과 <b>연락처</b>로 주문 내역과 <b>한진택배 송장번호</b>를 확인할 수 있어요.</p>
     <form id="trackForm" novalidate autocomplete="off">
       <div class="field">
         <label for="trackName">받는 분 성함</label>
@@ -251,7 +360,8 @@
     <p class="help-title">주문·배송이 궁금하신가요?</p>
     <p class="help-sub">카카오톡 채널로 문의해 주시면 빠르게 도와드릴게요.</p>
     <a class="kakao-btn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">💬 카카오톡 채널 문의하기</a>
-    <p class="foot-note">도로시떡집 · 평일 오후 3시 이전 주문 당일 출고</p>
+    <p class="help-xmas">❄️ 메리 크리스마스 · 도로시떡집과 함께 따뜻한 연말 보내세요 ✨</p>
+    <p class="foot-note">🎄 도로시떡집 · 평일 오후 3시 이전 주문 당일 출고</p>
   </footer>
 </div>
 
