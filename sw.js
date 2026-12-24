@@ -4,9 +4,9 @@
  * - 아이콘·매니페스트는 stale-while-revalidate (cache-first + 백그라운드 갱신)
  * - 상품 이미지·배너·상세페이지도 stale-while-revalidate로 오프라인 대비
  */
-const VERSION = 'v21';
+const VERSION = 'v22';
 const CACHE = 'dorothy-pwa-' + VERSION;
-const BASE = new URL('./', self.location).pathname; // '/dorothy/'
+const BASE = new URL('./', self.location).pathname; // 커스텀 도메인에선 '/', github.io/dorothy/에선 '/dorothy/'
 
 const CORE_ASSETS = [
   BASE,
@@ -95,7 +95,7 @@ self.addEventListener('fetch', (event) => {
 
   // 외부 도메인(페이앱 결제 등)은 절대 가로채지 않는다
   if (url.origin !== self.location.origin) return;
-  // 서비스 워커 범위(/dorothy/) 밖도 건드리지 않는다
+  // 서비스 워커 범위(BASE) 밖도 건드리지 않는다
   if (!url.pathname.startsWith(BASE)) return;
 
   const path = url.pathname.slice(BASE.length);
