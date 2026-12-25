@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="ko" data-mode="control">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>도로시떡집 🎡 라방 닉네임 룰렛</title>
+<meta name="description" content="도로시떡집 라이브 방송용 닉네임 룰렛 — 유튜브 라이브 채팅 자동 수집 · OBS 투명 오버레이 · 당첨 팝업">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6E1D2A">
+<link rel="icon" type="image/png" href="img/logo-retro.png?v=3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+  :root {
+    --ivory: #FFF9F2;
+    --cream: #FFF4E3;
+    --card: #FFFDFB;
+    --soft: #F8EDEB;
+    --soft2: #F1DEDA;
+    --choco: #3B2024;
+    --choco-2: #5C3A3F;
+    --muted: #7E5E61;
+    --line: #E8D3CF;
+    --gold: #C9A462;
+    --gold-light: #F1D9A0;
+    --gold-dark: #9C7636;
+    --berry: #6E1D2A;
+    --berry-dark: #521520;
+    --berry-light: #8A2436;
+    --rose: #B2475E;
+    --rose-soft: #F7E7E7;
+    --leaf: #3F6B4A;
+    --leaf-soft: #EAF2EB;
+    --shadow: 0 10px 28px rgba(82,21,32,.12);
+    --shadow-sm: 0 3px 12px rgba(82,21,32,.08);
+    --font-jua: 'Jua', 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    --font-body: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 480px at 50% -8%, #F8E9DA 0%, rgba(248,233,218,0) 62%),
+      var(--ivory);
+    color: var(--choco);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 44px;
+  }
+  button { font-family: inherit; }
+  .jua { font-family: var(--font-jua); font-weight: 400; }
+  a { color: inherit; }
+
+  /* ============ Topbar (control only) ============ */
+  .topbar {
+    position: sticky; top: 0; z-index: 80;
+    background: rgba(255,249,242,.94);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 1180px; margin: 0 auto; min-height: 60px; padding: 8px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--choco); min-width: 0; }
+  .brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; flex-shrink: 0; }
+  .brand-name { font-family: var(--font-jua); font-size: 22px; line-height: 1; white-space: nowrap; }
+  .brand-sep { width: 1px; height: 20px; background: var(--line); }
+  .brand-page { font-family: var(--font-jua); font-size: 19px; color: var(--berry); white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    border: 0; border-radius: 12px; padding: 11px 14px;
+    font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform .08s ease, filter .15s ease, background .15s ease;
+    line-height: 1.25;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .55; cursor: default; transform: none; }
+  .btn-sm { padding: 8px 11px; font-size: 12.5px; border-radius: 10px; }
+  .btn-berry { background: linear-gradient(180deg, #7E2233 0%, #5E1824 100%); color: #FFF7EC; box-shadow: 0 6px 14px rgba(82,21,32,.22); }
+  .btn-berry:hover { filter: brightness(1.06); }
+  .btn-ghost { background: #fff; border: 1.5px solid var(--line); color: var(--choco-2); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--berry); }
+  .btn-gold {
+    background: linear-gradient(180deg, #F9E9BE 0%, #E7C787 42%, #C9A462 100%);
+    color: #521520; font-family: var(--font-jua); font-weight: 400; font-size: 16px;
+    border: 2px solid #FFF3D6; box-shadow: 0 6px 14px rgba(156,118,54,.26), inset 0 1px 0 rgba(255,255,255,.75);
+  }
+  .btn-gold:hover { filter: brightness(1.04); }
+
+  /* ============ Layout ============ */
+  .layout {
+    max-width: 1180px; margin: 0 auto; padding: 16px 14px 0;
+    display: grid; grid-template-columns: 404px minmax(0, 1fr); gap: 16px; align-items: start;
+  }
+  .panel { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: var(--shadow-sm); padding: 15px 15px 17px; min-width: 0;
+  }
+  .sec-title {
+    display: flex; align-items: center; gap: 7px; margin: 0 0 10px;
+    font-family: var(--font-jua); font-weight: 400; font-size: 19px; line-height: 1.2; color: var(--berry);
+  }
+  .sec-title .badge {
+    margin-left: auto; background: var(--berry); color: #FFF7EC;
+    font-family: var(--font-body); font-weight: 800; font-size: 12px;
+    padding: 3px 10px; border-radius: 999px; letter-spacing: .01em;
+  }
+  .sec-note { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 8px 0 0; }
+  .lb { display: block; font-size: 12.5px; font-weight: 700; color: var(--choco-2); margin: 10px 0 5px; }
+  .field {
+    width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 12px;
+    padding: 10px 12px; font: inherit; font-size: 14px; color: var(--choco); line-height: 1.45;
+  }
+  .field::placeholder { color: #B49C9E; }
+  .field:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,164,98,.22); }
+  textarea.field { resize: vertical; min-height: 78px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { min-width: 0; }
+  .grow { flex: 1 1 auto; }
+  .check-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .check { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--choco-2); cursor: pointer; }
+  .check input { width: 15px; height: 15px; accent-color: var(--berry); margin: 0; }
+  .link-btn { border: 0; background: none; padding: 0; color: var(--berry); font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .mt8 { margin-top: 8px; }
+  .mt10 { margin-top: 10px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; max-height: 214px; overflow: auto; padding: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+    background: var(--soft); border: 1px solid var(--line); color: var(--berry-dark);
+    font-weight: 700; font-size: 13px; padding: 5px 7px 5px 11px; border-radius: 999px;
+  }
+  .chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px; }
+  .chip > button {
+    border: 0; background: rgba(110,29,42,.12); color: var(--berry); width: 19px; height: 19px;
+    border-radius: 50%; cursor: pointer; line-height: 1; font-size: 13px; padding: 0; display: grid; place-items: center; flex: 0 0 auto;
+  }
+  .chip > button:hover { background: var(--berry); color: #fff; }
+  .empty-list { font-size: 12.5px; color: var(--muted); padding: 8px 2px; line-height: 1.6; }
+
+  .yt-status {
+    margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: var(--choco-2);
+    background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px;
+    word-break: break-word;
+  }
+  .yt-status.on { background: var(--leaf-soft); border-color: #CBE0CE; color: #2E5A39; }
+  .yt-status.err { background: var(--rose-soft); border-color: #EFC6C6; color: #8C2430; }
+  .yt-status.wait { background: #FFF6E4; border-color: #EBD6AF; color: #75531D; }
+  details.help { margin-top: 10px; font-size: 12.5px; color: var(--choco-2); }
+  details.help summary { cursor: pointer; font-weight: 700; color: var(--berry); outline: none; }
+  details.help ol { margin: 8px 0 0; padding-left: 19px; line-height: 1.7; }
+  details.help code { background: var(--soft); padding: 1px 5px; border-radius: 5px; font-size: 11.5px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .preset { border: 1px solid var(--line); background: var(--soft); color: var(--berry-dark); font-weight: 700; font-size: 12px; border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+  .preset:hover { border-color: var(--gold); background: #FFF4E0; }
+
+  .history { display: flex; flex-direction: column; gap: 6px; }
+  .hist-row { font-size: 13px; color: var(--choco-2); line-height: 1.45; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
+  .hist-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hist-time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; margin-right: 6px; }
+  .hist-row b { color: var(--berry-dark); }
+  .hist-prize { color: var(--muted); font-size: 12px; }
+
+  /* ============ Stage ============ */
+  .stage {
+    position: relative; min-height: 640px; overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #7E2233 0%, #6E1D2A 46%, #521520 100%);
+    border-radius: 26px; border: 1px solid rgba(201,164,98,.6);
+    box-shadow: 0 18px 40px rgba(82,21,32,.28);
+    padding: 18px 20px 20px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: radial-gradient(rgba(201,164,98,.20) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+  }
+  .stage::after {
+    content: ""; position: absolute; inset: 9px; border-radius: 19px; pointer-events: none;
+    border: 1px solid rgba(201,164,98,.28);
+  }
+  .stage-top { position: relative; z-index: 2; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,249,242,.1); border: 1px solid rgba(201,164,98,.5);
+    color: #F6E3C2; font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px;
+  }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(201,164,98,.55);
+    background: rgba(255,249,242,.1); color: #F6E3C2; font-size: 17px; cursor: pointer;
+    display: grid; place-items: center; padding: 0;
+  }
+  .icon-btn:hover { background: rgba(255,249,242,.2); }
+  .wheel-wrap { position: relative; width: min(100%, 606px); aspect-ratio: 1 / 1; margin: 2px auto 0; flex: 0 0 auto; }
+  #wheel { width: 100%; height: 100%; display: block; }
+  .pointer {
+    position: absolute; left: 50%; top: -4.6%; width: 12%; aspect-ratio: 100 / 128;
+    transform: translateX(-50%); z-index: 3; pointer-events: none;
+    filter: drop-shadow(0 7px 9px rgba(0,0,0,.4));
+  }
+  .pointer svg { width: 100%; height: 100%; display: block; }
+  .stage-actions { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; margin-top: 12px; }
+  .spin-btn {
+    font-family: var(--font-jua); font-weight: 400; font-size: 27px; letter-spacing: .01em;
+    color: #521520; padding: 14px 46px; border-radius: 999px; cursor: pointer;
+    border: 3px solid #FFF3D6;
+    background: linear-gradient(180deg, #F9E9BE 0%, #E7C787 40%, #C9A462 100%);
+    box-shadow: 0 10px 24px rgba(0,0,0,.35), 0 0 0 3px rgba(201,164,98,.35), inset 0 2px 0 rgba(255,255,255,.85);
+    transition: transform .08s ease, filter .15s ease;
+    white-space: nowrap;
+  }
+  .spin-btn:hover { filter: brightness(1.05); }
+  .spin-btn:active { transform: translateY(2px) scale(.985); }
+  .spin-btn:disabled { filter: grayscale(.35) brightness(.88); cursor: default; transform: none; opacity: .82; }
+  .stage-hint {
+    position: relative; z-index: 2; margin: 12px auto 0; max-width: 600px; text-align: center;
+    font-size: 12px; color: rgba(255,240,220,.74); line-height: 1.6;
+  }
+  .stage-hint code { background: rgba(0,0,0,.28); padding: 2px 6px; border-radius: 6px; color: #F9E9BE; font-size: 11.5px; }
+
+  /* ============ OBS overlay header & note (obs only) ============ */
+  .obs-header { display: none; align-items: center; gap: 2.2vw; position: relative; z-index: 2; flex: 0 0 auto; }
+  .obs-header img {
+    width: 9vw; height: 9vw; border-radius: 50%; object-fit: cover;
+    border: .45vw solid var(--gold); background: #FFF9F2;
+    box-shadow: 0 1vw 3vw rgba(0,0,0,.45);
+  }
+  .obs-title { display: flex; flex-direction: column; align-items: flex-start; gap: .55vw; }
+  .obs-name {
+    font-family: var(--font-jua); font-size: 5.4vw; line-height: 1; color: #FFF7EA; letter-spacing: .01em;
+    text-shadow: 0 .25vw 0 rgba(82,21,32,.9), 0 .9vw 2.6vw rgba(0,0,0,.6);
+  }
+  .obs-sub {
+    display: inline-flex; align-items: center; font-family: var(--font-jua); font-size: 2.35vw;
+    color: #521520; background: linear-gradient(180deg, #F9E9BE, #D9B470);
+    padding: .5vw 1.7vw; border-radius: 999px; border: .22vw solid #FFF3D6;
+    box-shadow: 0 .5vw 1.6vw rgba(0,0,0,.35); line-height: 1.2; white-space: nowrap;
+  }
+  .obs-prize {
+    display: none; align-items: center; gap: 1vw; position: relative; z-index: 2;
+    background: rgba(30,10,14,.6); border: 1.5px solid rgba(201,164,98,.65);
+    border-radius: 999px; padding: .8vw 2.4vw; max-width: 92vw;
+  }
+  .obs-prize-tag {
+    font-family: var(--font-jua); font-size: 2.05vw; color: #521520; line-height: 1.25;
+    background: linear-gradient(180deg, #F9E9BE, #D9B470); border-radius: 999px;
+    padding: .35vw 1.3vw; white-space: nowrap; flex: 0 0 auto;
+  }
+  .obs-prize-text {
+    font-family: var(--font-jua); font-size: 2.15vw; color: #FFF6E6; line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 6px rgba(0,0,0,.5);
+  }
+  .obs-note {
+    display: none; position: relative; z-index: 2; margin-top: .4vh;
+    font-family: var(--font-jua); font-size: 2.6vw; color: #FFF3DC;
+    background: rgba(30,10,14,.55); border: 1px solid rgba(201,164,98,.55);
+    padding: .9vw 2.4vw; border-radius: 999px; line-height: 1.35;
+    text-shadow: 0 2px 6px rgba(0,0,0,.5); white-space: nowrap;
+  }
+
+  /* ============ Winner popup ============ */
+  .popup {
+    position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(40,12,18,.46);
+    -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px);
+  }
+  .popup[hidden] { display: none !important; }
+  .popup-card {
+    width: min(94vw, 470px); position: relative; text-align: center;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF4E3 100%);
+    border: 3px solid var(--gold); border-radius: 28px;
+    padding: 24px 22px 22px;
+    box-shadow: 0 26px 70px rgba(20,6,10,.55), inset 0 0 0 1px rgba(255,255,255,.5);
+    will-change: transform, opacity;
+  }
+  .popup-chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: var(--font-jua); font-weight: 400; font-size: 17px; color: #521520; line-height: 1.25;
+    background: linear-gradient(180deg, #F9E9BE 0%, #E2BE7B 55%, #C9A462 100%);
+    border: 1.5px solid #FFF3D6; border-radius: 999px; padding: 7px 18px;
+    box-shadow: 0 4px 10px rgba(156,118,54,.25);
+  }
+  .popup-name {
+    font-family: var(--font-jua); font-weight: 400; font-size: 44px; line-height: 1.16;
+    color: var(--berry-dark); margin: 12px 0 2px; word-break: break-word;
+    text-shadow: 0 2px 0 rgba(201,164,98,.35);
+  }
+  .popup-divider { color: var(--gold); font-size: 13px; letter-spacing: 2px; margin: 4px 0 12px; }
+  .popup-prize {
+    background: linear-gradient(135deg, #6E1D2A 0%, #8A2436 55%, #521520 100%);
+    border: 2.5px solid var(--gold); border-radius: 18px; padding: 14px 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .popup-prize-main { font-family: var(--font-jua); font-weight: 400; font-size: 21px; line-height: 1.42; color: #FFF9F2; word-break: keep-all; }
+  .popup-prize-sub { margin-top: 7px; font-weight: 700; font-size: 14px; line-height: 1.45; color: #F3D9A4; word-break: keep-all; }
+  .popup-prize-sub[hidden] { display: none !important; }
+  .popup-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  .popup-actions button { cursor: pointer; }
+  .popup-continue {
+    font-family: var(--font-jua); font-weight: 400; font-size: 17.5px; color: #521520;
+    padding: 11px 20px; border-radius: 999px; border: 2px solid #FFF3D6;
+    background: linear-gradient(180deg, #F9E9BE 0%, #E7C787 45%, #C9A462 100%);
+    box-shadow: 0 6px 14px rgba(156,118,54,.28), inset 0 1px 0 rgba(255,255,255,.75);
+  }
+  .popup-continue:hover { filter: brightness(1.04); }
+  .popup-close {
+    font-weight: 800; font-size: 15px; color: var(--berry);
+    padding: 11px 20px; border-radius: 999px; border: 2px solid rgba(110,29,42,.32); background: #fff;
+  }
+  .popup-close:hover { border-color: var(--berry); }
+
+  #confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 300; display: none; }
+  #confetti.on { display: block; }
+
+  /* ============ OBS overlay mode ============ */
+  html[data-mode="obs"], html[data-mode="obs"] body { background: transparent !important; }
+  html[data-mode="obs"] body { padding: 0 !important; overflow: hidden; }
+  html[data-mode="obs"] .topbar,
+  html[data-mode="obs"] .panel,
+  html[data-mode="obs"] .stage-top,
+  html[data-mode="obs"] .stage-actions,
+  html[data-mode="obs"] .stage-hint { display: none !important; }
+  html[data-mode="obs"] .layout { display: block; max-width: none; margin: 0; padding: 0; }
+  html[data-mode="obs"] .stage {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+    background: transparent; border: 0; box-shadow: none; border-radius: 0; overflow: hidden;
+    padding: 3.6vh 0 0; gap: 1.6vh; min-height: 0;
+  }
+  html[data-mode="obs"] .stage::before,
+  html[data-mode="obs"] .stage::after { display: none; }
+  html[data-mode="obs"] .obs-header { display: flex; }
+  html[data-mode="obs"] .wheel-wrap { width: min(84vw, 46vh); margin: 0 auto; }
+  html[data-mode="obs"] .obs-note { display: block; }
+  html[data-mode="obs"] .obs-prize { display: inline-flex; }
+  html[data-mode="obs"] .popup { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 6vw; }
+  html[data-mode="obs"] .popup-card {
+    width: min(88vw, 900px); border-width: .45vw; border-radius: 4.4vw;
+    padding: 4.6vw 4.2vw 4vw; box-shadow: 0 2.6vw 7vw rgba(10,3,5,.62), inset 0 0 0 1px rgba(255,255,255,.5);
+  }
+  html[data-mode="obs"] .popup-chip { font-size: 4vw; padding: 1vw 3vw; border-width: .3vw; gap: .8vw; }
+  html[data-mode="obs"] .popup-name { font-size: 10.6vw; margin: 2.2vw 0 .4vw; text-shadow: 0 .4vw 0 rgba(201,164,98,.35); }
+  html[data-mode="obs"] .popup-divider { font-size: 2.6vw; margin: .6vw 0 2.2vw; }
+  html[data-mode="obs"] .popup-prize { border-width: .34vw; border-radius: 2.8vw; padding: 2.4vw 2.8vw; }
+  html[data-mode="obs"] .popup-prize-main { font-size: 3.9vw; }
+  html[data-mode="obs"] .popup-prize-sub { font-size: 2.6vw; margin-top: 1.2vw; }
+  html[data-mode="obs"] .popup-actions { margin-top: 2.8vw; gap: 1.6vw; }
+  html[data-mode="obs"] .popup-continue { font-size: 3.2vw; padding: 1.8vw 3.4vw; border-width: .3vw; border-radius: 999px; }
+  html[data-mode="obs"] .popup-close { font-size: 2.8vw; padding: 1.8vw 3.4vw; border-width: .3vw; }
+
+  @media (max-width: 940px) {
+    .layout { grid-template-columns: 1fr; }
+    .stage { order: -1; min-height: 0; padding: 14px 12px 16px; }
+    .wheel-wrap { width: min(100%, 460px); }
+    .spin-btn { font-size: 23px; padding: 12px 34px; }
+  }
+  @media (max-width: 480px) {
+    .brand-page { font-size: 16px; }
+    .brand-name { font-size: 19px; }
+    .card { padding: 13px 13px 15px; border-radius: 18px; }
+    .popup-name { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="도로시떡집 홈">
+      <img src="img/logo-retro.png" alt="도로시떡집 로고" width="40" height="40">
+      <span class="brand-name">도로시떡집</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-page">🎡 라방 닉네임 룰렛</span>
+    </a>
+    <div class="top-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="copyObsBtn">OBS 주소 복사</button>
+      <a class="btn btn-ghost btn-sm" href="roulette.html?obs=1" target="_blank" rel="noopener">오버레이 미리보기 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ================= CONTROL PANEL ================= -->
+  <aside class="panel" id="panel" aria-label="룰렛 조작 패널">
+
+    <section class="card" aria-labelledby="secParticipants">
+      <h2 class="sec-title" id="secParticipants">🎟️ 참여자 닉네임 <span class="badge" id="listCountBadge">0명</span></h2>
+      <textarea id="pasteBox" class="field" rows="3" spellcheck="false" autocomplete="off"
+        placeholder="닉네임을 한 줄에 하나씩 붙여넣어 주세요.&#10;예) 떡순이맘&#10;    인절미러버"></textarea>
+      <div class="row mt8">
+        <button type="button" class="btn btn-berry grow" id="addBtn">닉네임 추가</button>
+        <button type="button" class="btn btn-ghost" id="clearBtn">전체 비우기</button>
+      </div>
+      <div class="chips" id="participantList" aria-live="polite"></div>
+      <p class="sec-note">같은 닉네임은 자동으로 한 번만 들어가요. 칩의 ×를 누르면 한 명씩 뺄 수 있어요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="secYt">
+      <h2 class="sec-title" id="secYt">🔴 유튜브 라이브 채팅 자동 수집</h2>
+
+      <label class="lb" for="ytKey">YouTube Data API v3 키 (무료)</label>
+      <div class="row">
+        <input id="ytKey" class="field grow" type="password" autocomplete="off" spellcheck="false" placeholder="AIza… 로 시작하는 API 키">
+        <button type="button" class="btn btn-ghost btn-sm" id="ytKeyToggle" aria-label="API 키 보기/숨기기">보기</button>
+      </div>
+      <div class="check-row">
+        <label class="check"><input type="checkbox" id="ytSaveKey"> 이 브라우저에 API 키 저장</label>
+        <span class="sec-note" style="margin:0">키는 이 기기에만 저장돼요</span>
+      </div>
+
+      <label class="lb" for="ytUrl">유튜브 라이브 주소 또는 영상 ID</label>
+      <input id="ytUrl" class="field" type="text" autocomplete="off" spellcheck="false"
+        placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX · youtu.be/… · @채널/live">
+
+      <label class="lb" for="ytKeyword">참여 키워드 (이 단어가 들어간 채팅만 모아요)</label>
+      <input id="ytKeyword" class="field" type="text" autocomplete="off" value="도로시" maxlength="20">
+
+      <div class="row mt10">
+        <button type="button" class="btn btn-berry grow" id="ytToggle">채팅 자동 수집 시작</button>
+      </div>
+      <div class="yt-status" id="ytStatus">대기 중 — 라이브 주소와 API 키를 넣고 시작을 누르면, 채팅에 “도로시”가 들어간 시청자 닉네임을 중복 없이 룰렛에 담아요.</div>
+
+      <button type="button" class="btn btn-gold mt10" id="demoFill" style="width:100%">✨ 데모 채팅 불러오기</button>
+      <p class="sec-note">API 키 없이 체험용 — 가상의 시청자 10명이 차례로 룰렛에 들어와요.</p>
+
+      <details class="help">
+        <summary>무료 API 키 발급 방법 (3분)</summary>
+        <ol>
+          <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud Console → YouTube Data API v3</a> 에서 <b>사용</b> 설정</li>
+          <li><b>사용자 인증 정보 → 사용자 인증 정보 만들기 → API 키</b> 클릭해 키 복사</li>
+          <li>(권장) 키 수정 → <b>API 제한사항 → HTTP 리퍼러(웹사이트)</b> 에 <code>https://dorothyshop.kr/*</code> 입력</li>
+          <li>위 칸에 키를 붙여넣고 라이브 주소를 넣으면 끝! (하루 무료 할당량 10,000유닛 — 보통 1~2시간 방송은 충분해요)</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="secPrize">
+      <h2 class="sec-title" id="secPrize">🎁 경품 · 조건 문구</h2>
+      <textarea id="prizeInput" class="field" rows="2" maxlength="160" spellcheck="false"></textarea>
+      <p class="sec-note">‘·’(가운뎃점)으로 구분하면 앞은 <b>경품</b>, 뒤는 <b>조건 안내</b>로 나뉘어 당첨 팝업에 크게 표시돼요.</p>
+      <div class="preset-row" id="presetRow">
+        <button type="button" class="preset" data-prize="오늘 주문 시 피스타치오 크림떡 1팩 추가 증정! · 요청사항에 [닉네임+당첨] 기입">피스타치오 크림떡 1팩</button>
+        <button type="button" class="preset" data-prize="오늘 주문 시 두바이 찹쌀떡 1팩 추가 증정! · 요청사항에 [닉네임+당첨] 기입">두바이 찹쌀떡 1팩</button>
+        <button type="button" class="preset" data-prize="오늘 주문 시 1965 떡볶이 1팩 추가 증정! · 요청사항에 [닉네임+당첨] 기입">1965 떡볶이 1팩</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="secHistory">
+      <h2 class="sec-title" id="secHistory">🏆 당첨 기록</h2>
+      <div class="history" id="winnerHistory"></div>
+    </section>
+  </aside>
+
+  <!-- ================= STAGE (shared by control & OBS overlay) ================= -->
+  <section class="stage" id="stage" aria-label="닉네임 룰렛">
+    <div class="obs-header" id="obsHeader">
+      <img src="img/logo-retro.png" alt="">
+      <div class="obs-title">
+        <span class="obs-name">도로시떡집</span>
+        <span class="obs-sub">🎡 라방 닉네임 룰렛</span>
+      </div>
+    </div>
+
+    <div class="stage-top">
+      <span class="pill" id="countPill">참여 0명</span>
+      <button type="button" class="icon-btn" id="muteBtn" aria-label="효과음 끄기" aria-pressed="false" title="효과음 끄기">🔊</button>
+    </div>
+
+    <div class="wheel-wrap" id="wheelWrap">
+      <canvas id="wheel" role="img" aria-label="닉네임 룰렛"></canvas>
+      <div class="pointer" aria-hidden="true">
+        <svg viewBox="0 0 100 128" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pointerGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FBEDC8"/>
+              <stop offset="0.42" stop-color="#E4C07E"/>
+              <stop offset="1" stop-color="#A87F3F"/>
+            </linearGradient>
+            <linearGradient id="pointerGem" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8A2436"/>
+              <stop offset="1" stop-color="#521520"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 124 L13 60 A37 37 0 1 1 87 60 Z" fill="url(#pointerGold)" stroke="#521520" stroke-width="5.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="42" r="15" fill="url(#pointerGem)" stroke="#FFF3D6" stroke-width="3"/>
+          <circle cx="45" cy="36" r="4.2" fill="#FFF3D6" opacity=".65"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stage-actions">
+      <button type="button" class="spin-btn" id="spinBtn" disabled>🎡 룰렛 돌리기!</button>
+    </div>
+
+    <div class="obs-prize" id="obsPrize">
+      <span class="obs-prize-tag">🎁 오늘의 경품</span>
+      <span class="obs-prize-text" id="obsPrizeText"></span>
+    </div>
+
+    <div class="obs-note" id="obsNote">채팅에 “도로시 참여!” 남겨주시면 룰렛에 쏙 들어와요 🎡</div>
+
+    <p class="stage-hint">
+      OBS 브라우저 소스: <code id="obsUrlText">roulette.html?obs=1</code> · 크기 <b>1080×1920</b> · ‘소스에 오디오 캡처’를 켜면 틱·팡파르 소리도 방송에 나가요.<br>
+      같은 브라우저(또는 OBS ‘사용자 지정 브라우저 도크’)에서 이 컨트롤 화면을 열어 두면 오버레이와 자동으로 맞춰져요. · <b>Space</b> = 돌리기, <b>M</b> = 음소거
+    </p>
+  </section>
+</main>
+
+<!-- ================= WINNER POPUP ================= -->
+<div class="popup" id="popup" hidden>
+  <div class="popup-card" id="popupCard" role="dialog" aria-modal="true" aria-label="당첨자 발표">
+    <div class="popup-chip">🎉 당첨 축하합니다!</div>
+    <div class="popup-name" id="popupName"></div>
+    <div class="popup-divider" aria-hidden="true">✦ ─── ✦</div>
+    <div class="popup-prize">
+      <div class="popup-prize-main" id="popupPrizeMain"></div>
+      <div class="popup-prize-sub" id="popupPrizeSub" hidden></div>
+    </div>
+    <div class="popup-actions">
+      <button type="button" class="popup-continue" id="btnContinue" title="당첨자를 명단에서 빼고 팝업을 닫아요">당첨자 제외하고 계속</button>
+      <button type="button" class="popup-close" id="btnClose">닫기</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------
+   * 0. 환경 / 상수
+   * ------------------------------------------------------------- */
+  const IS_OBS = new URLSearchParams(location.search).get('obs') === '1';
+  document.documentElement.dataset.mode = IS_OBS ? 'obs' : 'control';
+
+  const DEFAULT_PRIZE = '오늘 주문 시 피스타치오 크림떡 1팩 추가 증정! · 요청사항에 [닉네임+당첨] 기입';
+  const STORAGE_KEY = 'dorothy.roulette.state.v1';
+  const YT_KEY_STORE = 'dorothy.roulette.ytkey.v1';
+  const SYNC_KEY = 'dorothy.roulette.sync.v1';
+  const BC_NAME = 'dorothy-roulette-sync';
+  const MAX_NAME = 28;
+  const MAX_PARTICIPANTS = 300;
+  const SPIN_MS = 5000;
+  const DEMO_NAMES = ['아침햇살', '떡순이맘', '인절미러버', '호두과자', '의정부댁', '초코초코', '찹쌀공주', '단호박식혜', '달콤한하루', '떡보러왔어요'];
+
+  // 버건디 · 골드 · 크림 · 로즈
+  const PALETTE = [
+    { bg: '#6E1D2A', fg: '#FFF6E6' },
+    { bg: '#D9B36C', fg: '#4A1420' },
+    { bg: '#FFF4E3', fg: '#6E1D2A' },
+    { bg: '#A8405A', fg: '#FFF2E8' }
+  ];
+  const CONFETTI_COLORS = ['#C9A462', '#F3D9A4', '#6E1D2A', '#FFF4E3', '#D96C7E', '#FFFFFF', '#E8B04B', '#8A2436'];
+
+  /* ---------------------------------------------------------------
+   * 1. DOM 레퍼런스
+   * ------------------------------------------------------------- */
+  const $ = (id) => document.getElementById(id);
+
+  const wheelWrap = $('wheelWrap');
+  const wheelCanvas = $('wheel');
+  const wctx = wheelCanvas.getContext('2d');
+  const popupEl = $('popup');
+  const popupCard = $('popupCard');
+  const popupNameEl = $('popupName');
+  const popupPrizeMain = $('popupPrizeMain');
+  const popupPrizeSub = $('popupPrizeSub');
+  const confettiCanvas = $('confetti');
+  const cctx = confettiCanvas.getContext('2d');
+  const obsNote = $('obsNote');
+  const obsPrize = $('obsPrize');
+  const obsPrizeText = $('obsPrizeText');
+
+  // control UI
+  const pasteBox = $('pasteBox');
+  const addBtn = $('addBtn');
+  const clearBtn = $('clearBtn');
+  const participantList = $('participantList');
+  const listCountBadge = $('listCountBadge');
+  const countPill = $('countPill');
+  const spinBtn = $('spinBtn');
+  const muteBtn = $('muteBtn');
+  const ytKey = $('ytKey');
+  const ytKeyToggle = $('ytKeyToggle');
+  const ytSaveKey = $('ytSaveKey');
+  const ytUrl = $('ytUrl');
+  const ytKeyword = $('ytKeyword');
+  const ytToggle = $('ytToggle');
+  const ytStatus = $('ytStatus');
+  const demoFill = $('demoFill');
+  const prizeInput = $('prizeInput');
+  const presetRow = $('presetRow');
+  const winnerHistoryEl = $('winnerHistory');
+  const copyObsBtn = $('copyObsBtn');
+  const obsUrlText = $('obsUrlText');
+  const btnContinue = $('btnContinue');
+  const btnClose = $('btnClose');
+
+  /* ---------------------------------------------------------------
+   * 2. 상태
+   * ------------------------------------------------------------- */
+  const state = {
+    participants: [],   // [{ name }]
+    prize: DEFAULT_PRIZE,
+    muted: false,
+    winners: [],        // [{ winId, name, prize, at }]
+    spin: null,         // { id, fromRotation, delta, duration, startAt, winnerIndex, winnerName, prize }
+    popup: null         // { id, name, prize, at }
+  };
+  let rotation = 0;           // 현재 룰렛 회전각 (rad)
+  let lastFrame = 0;
+  let lastTickAt = 0;
+  let lastPointerSeg = -1;
+  let highlight = null;       // { index, until }
+  let popupAnim = null;       // { start, done }
+  let pendingAdds = [];       // 회전 중 들어온 참여자 → 팝업 닫을 때 반영
+
+  /* ---------------------------------------------------------------
+   * 3. 저장 / 동기화
+   * ------------------------------------------------------------- */
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (Array.isArray(s.participants)) {
+        const seen = new Set();
+        state.participants = [];
+        s.participants.forEach((x) => {
+          const name = cleanName(typeof x === 'string' ? x : (x && x.name) || '');
+          if (!name) return;
+          const k = name.toLowerCase();
+          if (seen.has(k)) return;
+          seen.add(k);
+          if (state.participants.length < MAX_PARTICIPANTS) state.participants.push({ name });
+        });
+      }
+      if (typeof s.prize === 'string' && s.prize.trim()) state.prize = s.prize.slice(0, 160);
+      state.muted = !!s.muted;
+      if (Array.isArray(s.winners)) state.winners = s.winners.slice(-30);
+    } catch (e) { /* ignore */ }
+  }
+  function saveLocal() {
+    if (IS_OBS) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        participants: state.participants.map((p) => p.name),
+        prize: state.prize,
+        muted: state.muted,
+        winners: state.winners.slice(-30)
+      }));
+    } catch (e) { /* ignore */ }
+  }
+
+  const clientId = Math.random().toString(36).slice(2, 10);
+  let bc = null;
+  try { if ('BroadcastChannel' in window) bc = new BroadcastChannel(BC_NAME); } catch (e) { bc = null; }
+
+  function syncPayload() {
+    return {
+      sender: clientId,
+      ts: Date.now(),
+      state: {
+        participants: state.participants.map((p) => p.name),
+        prize: state.prize,
+        muted: state.muted,
+        winners: state.winners.slice(-30),
+        spin: state.spin,
+        popup: state.popup
+      }
+    };
+  }
+  function broadcastState() {
+    const payload = syncPayload();
+    if (bc) { try { bc.postMessage(payload); } catch (e) { /* ignore */ } }
+    try { localStorage.setItem(SYNC_KEY, JSON.stringify(payload)); } catch (e) { /* ignore */ }
+  }
+  function applyRemote(payload) {
+    if (!payload || payload.sender === clientId || !payload.state) return;
+    const s = payload.state;
+
+    let needRender = false;
+    if (Array.isArray(s.participants)) {
+      const incoming = s.participants.map((n) => cleanName(String(n))).filter(Boolean).slice(0, MAX_PARTICIPANTS);
+      if (incoming.join('\u0001') !== state.participants.map((p) => p.name).join('\u0001')) {
+        state.participants = incoming.map((name) => ({ name }));
+        needRender = true;
+      }
+    }
+    if (typeof s.prize === 'string' && s.prize !== state.prize) {
+      state.prize = s.prize.slice(0, 160);
+      if (prizeInput && document.activeElement !== prizeInput) prizeInput.value = state.prize;
+      updateObsNote();
+    }
+    if (typeof s.muted === 'boolean') state.muted = s.muted;
+    if (Array.isArray(s.winners)) state.winners = s.winners.slice(-30);
+
+    const incSpin = s.spin || null;
+    const incPopup = s.popup || null;
+
+    if (incSpin && (!state.spin || state.spin.id !== incSpin.id)) {
+      state.spin = incSpin;
+      rotation = incSpin.fromRotation;
+      lastPointerSeg = -1;
+      highlight = null;
+      if (state.popup) { state.popup = null; popupEl.hidden = true; popupAnim = null; stopConfetti(); }
+      updateObsNote();
+    } else if (!incSpin && state.spin) {
+      if (incPopup) {
+        rotation = state.spin.fromRotation + state.spin.delta;
+        state.spin = null;
+        showPopup(incPopup, { addHistory: false });
+      } else {
+        state.spin = null;
+      }
+    }
+
+    if (incPopup) {
+      if (!state.popup || state.popup.id !== incPopup.id) {
+        if (state.spin) {
+          rotation = state.spin.fromRotation + state.spin.delta;
+          state.spin = null;
+        }
+        showPopup(incPopup, { addHistory: false });
+      } else {
+        state.popup = incPopup;
+      }
+    } else if (state.popup) {
+      state.popup = null;
+      popupEl.hidden = true;
+      popupAnim = null;
+      stopConfetti();
+      updateObsNote();
+    }
+
+    if (needRender) { renderParticipants(); updateObsNote(); }
+    renderHistory();
+    renderControlsState();
+  }
+  if (bc) {
+    bc.onmessage = (ev) => {
+      const d = ev.data;
+      if (!d || d.sender === clientId) return;
+      if (d.hello) { if (!IS_OBS) broadcastState(); return; }
+      applyRemote(d);
+    };
+  }
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === SYNC_KEY && ev.newValue) {
+      try {
+        const d = JSON.parse(ev.newValue);
+        if (d && d.sender !== clientId) applyRemote(d);
+      } catch (e) { /* ignore */ }
+    }
+  });
+
+  /* ---------------------------------------------------------------
+   * 4. 텍스트 유틸 (XSS 방지: 사용자 값은 항상 textContent 로만 그림)
+   * ------------------------------------------------------------- */
+  function cleanName(raw) {
+    let s = String(raw == null ? '' : raw)
+      .replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (s.length > MAX_NAME) s = s.slice(0, MAX_NAME).trim();
+    return s;
+  }
+  function splitPrize(text) {
+    const t = String(text == null ? '' : text).trim();
+    if (!t) return ['', ''];
+    const idx = t.indexOf('·');
+    if (idx < 0) return [t, ''];
+    const main = t.slice(0, idx).trim();
+    const sub = t.slice(idx + 1).replace(/^[\s·]+/, '').trim();
+    return [main, sub];
+  }
+
+  /* ---------------------------------------------------------------
+   * 5. 사운드 (Web Audio API)
+   * ------------------------------------------------------------- */
+  let audioCtx = null;
+  function getAudio() {
+    if (state.muted) return null;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function playTick(t) {
+    const ac = getAudio(); if (!ac) return;
+    try {
+      const now = ac.currentTime;
+      const o = ac.createOscillator(); const g = ac.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(1250 + 520 * (1 - t), now);
+      o.frequency.exponentialRampToValueAtTime(820, now + 0.03);
+      const amp = 0.035 + 0.085 * Math.pow(1 - t, 2.5);
+      g.gain.setValueAtTime(amp, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + 0.035);
+      o.connect(g); g.connect(ac.destination);
+      o.start(now); o.stop(now + 0.05);
+    } catch (e) { /* ignore */ }
+  }
+  function playFanfare() {
+    const ac = getAudio(); if (!ac) return;
+    try {
+      const t0 = ac.currentTime + 0.02;
+      const arp = [[523.25, 0], [659.25, 0.085], [783.99, 0.17], [1046.5, 0.26], [1318.51, 0.37]];
+      arp.forEach(([f, d], i) => {
+        const o = ac.createOscillator(); const g = ac.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t0 + d);
+        const dur = i === arp.length - 1 ? 0.95 : 0.34;
+        g.gain.setValueAtTime(0.0001, t0 + d);
+        g.gain.exponentialRampToValueAtTime(0.15, t0 + d + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0008, t0 + d + dur);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t0 + d); o.stop(t0 + d + dur + 0.05);
+      });
+      // sustain chord
+      [523.25, 659.25, 783.99, 1046.5].forEach((f) => {
+        const o = ac.createOscillator(); const g = ac.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t0 + 0.42);
+        g.gain.setValueAtTime(0.0001, t0 + 0.42);
+        g.gain.exponentialRampToValueAtTime(0.055, t0 + 0.46);
+        g.gain.exponentialRampToValueAtTime(0.0008, t0 + 1.35);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t0 + 0.42); o.stop(t0 + 1.4);
+      });
+      // confetti "pop"
+      const len = Math.floor(ac.sampleRate * 0.2);
+      const buf = ac.createBuffer(1, len, ac.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2100; bp.Q.value = 0.7;
+      const g = ac.createGain(); g.gain.value = 0.11;
+      src.connect(bp); bp.connect(g); g.connect(ac.destination);
+      src.start(t0);
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------------------------------------------------------
+   * 6. 컨페티 (캔버스 폭죽)
+   * ------------------------------------------------------------- */
+  let particles = [];
+  let confettiOn = false;
+  let confettiStartedAt = 0;
+  let lastConfettiStep = 0;
+  let extraBursts = [];
+
+  function resizeConfetti() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth, h = window.innerHeight;
+    const W = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
+    if (confettiCanvas.width !== W || confettiCanvas.height !== H) {
+      confettiCanvas.width = W; confettiCanvas.height = H;
+    }
+    confettiCanvas.style.width = w + 'px';
+    confettiCanvas.style.height = h + 'px';
+  }
+  function spawnBurst(origin, count, power) {
+    const w = window.innerWidth, h = window.innerHeight;
+    for (let i = 0; i < count; i++) {
+      const angle = origin.dir + (Math.random() - 0.5) * origin.spread;
+      const sp = power * (0.45 + Math.random() * 0.75);
+      particles.push({
+        x: origin.x * w, y: origin.y * h,
+        vx: Math.cos(angle) * sp, vy: Math.sin(angle) * sp,
+        w: (0.6 + Math.random() * 0.9) * (w * 0.0105),
+        h: (0.36 + Math.random() * 0.5) * (w * 0.0105),
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 10,
+        color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+        shape: Math.random() < 0.26 ? 'circle' : (Math.random() < 0.34 ? 'ribbon' : 'rect'),
+        life: 0,
+        ttl: 2.7 + Math.random() * 1.9,
+        drag: 0.985,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 1.5 + Math.random() * 2.6,
+        grav: (0.5 + Math.random() * 0.34) * h
+      });
+    }
+  }
+  function startConfetti() {
+    resizeConfetti();
+    confettiCanvas.classList.add('on');
+    confettiOn = true;
+    confettiStartedAt = performance.now();
+    lastConfettiStep = 0;
+    particles = [];
+    const w = window.innerWidth;
+    spawnBurst({ x: 0.02, y: 0.99, dir: -Math.PI / 2 + 0.5, spread: 0.55 }, 68, w * 1.15);
+    spawnBurst({ x: 0.98, y: 0.99, dir: -Math.PI / 2 - 0.5, spread: 0.55 }, 68, w * 1.15);
+    spawnBurst({ x: 0.5, y: 0.42, dir: -Math.PI / 2, spread: Math.PI * 1.1 }, 84, w * 0.95);
+    extraBursts = [
+      { at: 520, done: false, fn: () => {
+          spawnBurst({ x: 0.1, y: 0.92, dir: -Math.PI / 2 + 0.35, spread: 0.5 }, 42, w * 1.0);
+          spawnBurst({ x: 0.9, y: 0.92, dir: -Math.PI / 2 - 0.35, spread: 0.5 }, 42, w * 1.0);
+        } },
+      { at: 1150, done: false, fn: () => {
+          spawnBurst({ x: 0.5, y: 0.35, dir: -Math.PI / 2, spread: Math.PI * 1.2 }, 56, w * 0.8);
+        } }
+    ];
+  }
+  function stopConfetti() {
+    confettiOn = false;
+    particles = [];
+    extraBursts = [];
+    confettiCanvas.classList.remove('on');
+    cctx.setTransform(1, 0, 0, 1, 0, 0);
+    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  }
+  function stepConfetti(now) {
+    if (!confettiOn) return;
+    resizeConfetti();
+    const w = window.innerWidth, h = window.innerHeight;
+    const dpr = confettiCanvas.width / Math.max(1, w);
+    const dt = lastConfettiStep ? Math.min(0.05, (now - lastConfettiStep) / 1000) : 0.016;
+    lastConfettiStep = now;
+    const el = now - confettiStartedAt;
+    extraBursts.forEach((b) => { if (!b.done && el >= b.at) { b.done = true; b.fn(); } });
+
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cctx.clearRect(0, 0, w, h);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life += dt;
+      if (p.life > p.ttl || p.y > h + 80) { particles.splice(i, 1); continue; }
+      const dragK = Math.pow(p.drag, dt * 60);
+      p.vx *= dragK;
+      p.vy = p.vy * dragK + p.grav * dt;
+      p.x += (p.vx + Math.sin(p.life * p.swaySpeed + p.sway) * 46) * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      const fade = p.life > p.ttl - 0.5 ? Math.max(0, (p.ttl - p.life) / 0.5) : 1;
+      cctx.save();
+      cctx.globalAlpha = fade;
+      cctx.translate(p.x, p.y);
+      cctx.rotate(p.rot);
+      cctx.fillStyle = p.color;
+      if (p.shape === 'circle') {
+        cctx.beginPath(); cctx.arc(0, 0, p.w * 0.36, 0, Math.PI * 2); cctx.fill();
+      } else if (p.shape === 'ribbon') {
+        cctx.fillRect(-p.w * 0.22, -p.h * 1.65, p.w * 0.44, p.h * 3.3);
+      } else {
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      }
+      cctx.restore();
+    }
+    if (particles.length === 0 && el > 3000) stopConfetti();
+  }
+
+  /* ---------------------------------------------------------------
+   * 7. 룰렛 캔버스 렌더링
+   * ------------------------------------------------------------- */
+  let wheelSize = 0;
+  let wheelDpr = 1;
+
+  function resizeWheel() {
+    const rect = wheelWrap.getBoundingClientRect();
+    const size = Math.max(60, Math.round(Math.min(rect.width, rect.height) || rect.width || 0));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (size !== wheelSize || dpr !== wheelDpr) {
+      wheelSize = size; wheelDpr = dpr;
+      wheelCanvas.width = Math.round(size * dpr);
+      wheelCanvas.height = Math.round(size * dpr);
+    }
+  }
+
+  function paletteIndexFor(i, n) {
+    return Math.floor((i * 4) / n) % 4;
+  }
+
+  function drawWheel(now) {
+    resizeWheel();
+    const S = wheelSize, dpr = wheelDpr;
+    if (!S) return;
+
+    wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    wctx.clearRect(0, 0, S, S);
+    const cx = S / 2, cy = S / 2;
+    const R = S / 2 - S * 0.012;
+    const ringW = R * 0.062;
+    const faceR = R - ringW * 0.78;
+    const hubR = faceR * 0.215;
+    const n = state.participants.length;
+    const seg = n ? (Math.PI * 2) / n : 0;
+
+    // 바닥 그림자
+    wctx.save();
+    wctx.shadowColor = 'rgba(0,0,0,.38)'; wctx.shadowBlur = S * 0.04; wctx.shadowOffsetY = S * 0.014;
+    wctx.beginPath(); wctx.arc(cx, cy, R, 0, Math.PI * 2); wctx.fillStyle = '#521520'; wctx.fill();
+    wctx.restore();
+
+    // 얼굴(빈 상태)
+    if (n === 0) {
+      const g = wctx.createRadialGradient(cx, cy, faceR * 0.1, cx, cy, faceR);
+      g.addColorStop(0, '#7E2233'); g.addColorStop(1, '#4C121C');
+      wctx.beginPath(); wctx.arc(cx, cy, faceR, 0, Math.PI * 2); wctx.fillStyle = g; wctx.fill();
+      wctx.save();
+      wctx.setLineDash([S * 0.012, S * 0.016]);
+      wctx.strokeStyle = 'rgba(201,164,98,.5)';
+      wctx.lineWidth = Math.max(1.5, S * 0.004);
+      wctx.beginPath(); wctx.arc(cx, cy, faceR * 0.72, 0, Math.PI * 2); wctx.stroke();
+      wctx.restore();
+    } else {
+      // 조각들
+      for (let i = 0; i < n; i++) {
+        const a0 = rotation + i * seg;
+        const a1 = a0 + seg;
+        const pal = PALETTE[paletteIndexFor(i, n)];
+        wctx.beginPath();
+        wctx.moveTo(cx, cy);
+        wctx.arc(cx, cy, faceR, a0, a1);
+        wctx.closePath();
+        wctx.fillStyle = pal.bg;
+        wctx.fill();
+
+        // 입체감(안쪽 밝게 / 바깥쪽 어둡게)
+        wctx.save();
+        wctx.beginPath(); wctx.moveTo(cx, cy); wctx.arc(cx, cy, faceR, a0, a1); wctx.closePath(); wctx.clip();
+        const sh = wctx.createRadialGradient(cx, cy, faceR * 0.2, cx, cy, faceR);
+        sh.addColorStop(0, 'rgba(255,255,255,.16)');
+        sh.addColorStop(0.55, 'rgba(255,255,255,0)');
+        sh.addColorStop(1, 'rgba(0,0,0,.2)');
+        wctx.fillStyle = sh;
+        wctx.fillRect(cx - faceR, cy - faceR, faceR * 2, faceR * 2);
+        // 새로 추가된 칸 반짝
+        if (highlight && highlight.index === i) {
+          const rem = Math.max(0, Math.min(1, (highlight.until - now) / 420));
+          wctx.fillStyle = 'rgba(255,240,200,' + (0.62 * rem).toFixed(3) + ')';
+          wctx.fillRect(cx - faceR, cy - faceR, faceR * 2, faceR * 2);
+        }
+        wctx.restore();
+
+        // 칸 구분선
+        if (n > 1) {
+          wctx.beginPath();
+          wctx.moveTo(cx, cy);
+          wctx.lineTo(cx + Math.cos(a0) * faceR, cy + Math.sin(a0) * faceR);
+          wctx.strokeStyle = 'rgba(255,249,242,.30)';
+          wctx.lineWidth = Math.max(1, S * 0.0026);
+          wctx.stroke();
+        }
+      }
+
+      // 닉네임 텍스트
+      for (let i = 0; i < n; i++) {
+        const mid = rotation + (i + 0.5) * seg;
+        const pal = PALETTE[paletteIndexFor(i, n)];
+        let fs = Math.min(S * 0.058, Math.max(S * 0.014, seg * faceR * 0.62 * 0.52));
+        if (n === 1) fs = S * 0.058;
+        wctx.save();
+        wctx.translate(cx, cy);
+        wctx.rotate(mid);
+        wctx.font = '800 ' + fs.toFixed(1) + 'px Pretendard, "Pretendard Variable", -apple-system, "Noto Sans KR", sans-serif';
+        wctx.textBaseline = 'middle';
+        wctx.textAlign = 'right';
+        let label = state.participants[i].name;
+        const maxLen = faceR * 0.655;
+        if (wctx.measureText(label).width > maxLen) {
+          while (label.length > 1 && wctx.measureText(label + '…').width > maxLen) label = label.slice(0, -1);
+          label += '…';
+        }
+        wctx.fillStyle = pal.fg;
+        wctx.shadowColor = 'rgba(0,0,0,.25)';
+        wctx.shadowBlur = fs * 0.12;
+        wctx.shadowOffsetY = fs * 0.05;
+        wctx.fillText(label, faceR * 0.935, 0);
+        wctx.restore();
+      }
+
+      // 안쪽 비네트
+      wctx.save();
+      wctx.beginPath(); wctx.arc(cx, cy, faceR, 0, Math.PI * 2); wctx.clip();
+      const vig = wctx.createRadialGradient(cx, cy, faceR * 0.6, cx, cy, faceR);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(30,6,10,.34)');
+      wctx.fillStyle = vig;
+      wctx.fillRect(0, 0, S, S);
+      wctx.restore();
+    }
+
+    // 골드 링
+    wctx.save();
+    const rg = wctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    rg.addColorStop(0, '#F6E3B4');
+    rg.addColorStop(0.25, '#C9A462');
+    rg.addColorStop(0.5, '#F9E9BE');
+    rg.addColorStop(0.75, '#A87F3F');
+    rg.addColorStop(1, '#D9B470');
+    wctx.beginPath(); wctx.arc(cx, cy, R - ringW / 2, 0, Math.PI * 2);
+    wctx.strokeStyle = rg; wctx.lineWidth = ringW; wctx.stroke();
+    wctx.beginPath(); wctx.arc(cx, cy, R, 0, Math.PI * 2);
+    wctx.strokeStyle = '#521520'; wctx.lineWidth = Math.max(2, S * 0.006); wctx.stroke();
+    wctx.beginPath(); wctx.arc(cx, cy, R - ringW, 0, Math.PI * 2);
+    wctx.strokeStyle = 'rgba(82,21,32,.55)'; wctx.lineWidth = Math.max(1.5, S * 0.004); wctx.stroke();
+    wctx.restore();
+
+    // 링 위 전구들
+    const bulbR = ringW * 0.24;
+    const bulbCount = n > 1 ? n : 16;
+    for (let i = 0; i < bulbCount; i++) {
+      const ang = rotation + i * ((Math.PI * 2) / bulbCount);
+      const bx = cx + Math.cos(ang) * (R - ringW / 2);
+      const by = cy + Math.sin(ang) * (R - ringW / 2);
+      const tw = 0.55 + 0.45 * Math.sin(now / 260 + i * 1.7);
+      wctx.beginPath(); wctx.arc(bx, by, bulbR, 0, Math.PI * 2);
+      wctx.fillStyle = 'rgba(255,246,220,' + (0.5 + 0.5 * tw).toFixed(3) + ')';
+      wctx.shadowColor = 'rgba(255,230,170,.9)';
+      wctx.shadowBlur = bulbR * 1.7 * tw;
+      wctx.fill();
+    }
+    wctx.shadowBlur = 0;
+
+    // 중앙 허브
+    wctx.save();
+    wctx.shadowColor = 'rgba(0,0,0,.35)';
+    wctx.shadowBlur = S * 0.018;
+    wctx.shadowOffsetY = S * 0.006;
+    wctx.beginPath(); wctx.arc(cx, cy, hubR, 0, Math.PI * 2);
+    const hg = wctx.createRadialGradient(cx - hubR * 0.3, cy - hubR * 0.4, hubR * 0.1, cx, cy, hubR);
+    hg.addColorStop(0, '#FFFDF7'); hg.addColorStop(1, '#F3E2C4');
+    wctx.fillStyle = hg; wctx.fill();
+    wctx.restore();
+    wctx.beginPath(); wctx.arc(cx, cy, hubR, 0, Math.PI * 2);
+    wctx.strokeStyle = '#C9A462'; wctx.lineWidth = Math.max(2, S * 0.008); wctx.stroke();
+    wctx.beginPath(); wctx.arc(cx, cy, hubR * 0.87, 0, Math.PI * 2);
+    wctx.strokeStyle = 'rgba(110,29,42,.22)'; wctx.lineWidth = Math.max(1, S * 0.0025); wctx.stroke();
+    wctx.fillStyle = '#6E1D2A';
+    wctx.textAlign = 'center'; wctx.textBaseline = 'middle';
+    wctx.font = Math.round(hubR * 0.56) + 'px Jua, Pretendard, sans-serif';
+    wctx.fillText('도로시', cx, cy - hubR * 0.17);
+    wctx.font = Math.round(hubR * 0.37) + 'px Jua, Pretendard, sans-serif';
+    wctx.fillStyle = '#9C7636';
+    wctx.fillText('룰렛', cx, cy + hubR * 0.44);
+  }
+
+  /* ---------------------------------------------------------------
+   * 8. 참여자 / 팝업 / 회전 로직
+   * ------------------------------------------------------------- */
+  function updateObsNote() {
+    if (obsNote) obsNote.style.display = (IS_OBS && state.participants.length === 0 && !state.popup) ? 'block' : 'none';
+    if (obsPrize) {
+      if (obsPrizeText) obsPrizeText.textContent = splitPrize(state.prize)[0] || '';
+      obsPrize.style.display = (IS_OBS && state.popup) ? 'none' : '';
+    }
+  }
+
+  function renderParticipants() {
+    const count = state.participants.length;
+    if (listCountBadge) listCountBadge.textContent = count + '명';
+    if (countPill) countPill.textContent = '참여 ' + count + '명';
+    if (participantList) {
+      participantList.textContent = '';
+      if (count === 0) {
+        const em = document.createElement('div');
+        em.className = 'empty-list';
+        em.textContent = '아직 참여자가 없어요. 아래에 닉네임을 붙여넣거나 유튜브 채팅을 불러와 주세요.';
+        participantList.appendChild(em);
+      } else {
+        state.participants.forEach((p, i) => {
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          const nm = document.createElement('span');
+          nm.textContent = p.name;
+          const x = document.createElement('button');
+          x.type = 'button';
+          x.setAttribute('aria-label', p.name + ' 삭제');
+          x.title = '삭제';
+          x.textContent = '×';
+          x.addEventListener('click', () => removeParticipant(i));
+          chip.append(nm, x);
+          participantList.appendChild(chip);
+        });
+      }
+    }
+    renderControlsState();
+  }
+
+  function renderControlsState() {
+    if (spinBtn) {
+      const disabled = state.spin !== null || state.participants.length < 2;
+      spinBtn.disabled = disabled;
+      spinBtn.textContent = state.spin ? '🎡 룰렛 회전 중…' : '🎡 룰렛 돌리기!';
+      spinBtn.title = state.participants.length < 2 ? '참여자가 2명 이상일 때 돌릴 수 있어요' : '';
+    }
+    if (muteBtn) {
+      muteBtn.textContent = state.muted ? '🔇' : '🔊';
+      muteBtn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+      muteBtn.setAttribute('aria-label', state.muted ? '효과음 켜기' : '효과음 끄기');
+      muteBtn.title = state.muted ? '효과음 켜기' : '효과음 끄기';
+    }
+    if (ytToggle) {
+      ytToggle.textContent = yt.running ? '⏹ 채팅 자동 수집 중지' : '채팅 자동 수집 시작';
+      ytToggle.classList.toggle('btn-ghost', yt.running);
+      ytToggle.classList.toggle('btn-berry', !yt.running);
+    }
+  }
+
+  function renderHistory() {
+    if (!winnerHistoryEl) return;
+    winnerHistoryEl.textContent = '';
+    const list = state.winners.slice().reverse().slice(0, 12);
+    if (!list.length) {
+      const e = document.createElement('div');
+      e.className = 'empty-list';
+      e.textContent = '아직 당첨자가 없어요.';
+      winnerHistoryEl.appendChild(e);
+      return;
+    }
+    list.forEach((w) => {
+      const row = document.createElement('div');
+      row.className = 'hist-row';
+      const time = document.createElement('span');
+      time.className = 'hist-time';
+      const d = new Date(w.at || Date.now());
+      time.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      const nm = document.createElement('b');
+      nm.textContent = w.name || '';
+      const pr = document.createElement('span');
+      pr.className = 'hist-prize';
+      pr.textContent = w.prize ? ' — ' + splitPrize(w.prize)[0] : '';
+      row.append(time, nm, pr);
+      winnerHistoryEl.appendChild(row);
+    });
+  }
+
+  function addParticipant(rawName, opts) {
+    opts = opts || {};
+    if (state.spin) {
+      if (!opts.remote) sendYtStatusLater('잠깐! 룰렛 회전 중이에요. 이 참여자는 당첨 팝업을 닫은 뒤에 넣을게요.');
+      pendingAdds.push(rawName);
+      return { ok: false, reason: 'spinning' };
+    }
+    const name = cleanName(rawName);
+    if (!name) return { ok: false, reason: 'empty' };
+    if (state.participants.length >= MAX_PARTICIPANTS) return { ok: false, reason: 'full' };
+    const k = name.toLowerCase();
+    if (state.participants.some((p) => p.name.toLowerCase() === k)) return { ok: false, reason: 'duplicate' };
+    state.participants.push({ name });
+    highlight = { index: state.participants.length - 1, until: performance.now() + 420 };
+    renderParticipants();
+    updateObsNote();
+    if (!opts.remote) { saveLocal(); broadcastState(); }
+    return { ok: true, name };
+  }
+  function removeParticipant(index) {
+    if (state.spin) return;
+    if (index < 0 || index >= state.participants.length) return;
+    state.participants.splice(index, 1);
+    renderParticipants();
+    updateObsNote();
+    saveLocal();
+    broadcastState();
+  }
+  function clearParticipants() {
+    if (state.spin) return;
+    state.participants = [];
+    pendingAdds = [];
+    if (yt && yt.seen) yt.seen.clear();
+    renderParticipants();
+    updateObsNote();
+    saveLocal();
+    broadcastState();
+  }
+
+  function splitPrizeToPopup(prize) {
+    const parts = splitPrize(prize || state.prize);
+    popupPrizeMain.textContent = parts[0] || '경품 안내를 확인해 주세요';
+    popupPrizeSub.textContent = parts[1] || '';
+    popupPrizeSub.hidden = !parts[1];
+  }
+
+  function showPopup(popup, opts) {
+    opts = opts || {};
+    const isNew = !state.popup || state.popup.id !== popup.id;
+    state.popup = popup;
+    if (isNew) {
+      popupNameEl.textContent = popup.name + '님';
+      splitPrizeToPopup(popup.prize);
+      popupEl.hidden = false;
+      popupAnim = { start: performance.now(), done: false };
+      popupCard.style.opacity = '0';
+      popupCard.style.transform = 'scale(.78) translateY(18px)';
+      if (opts.addHistory !== false) {
+        if (!state.winners.some((w) => w.winId === popup.id)) {
+          state.winners.push({ winId: popup.id, name: popup.name, prize: popup.prize, at: popup.at });
+          if (state.winners.length > 30) state.winners = state.winners.slice(-30);
+          renderHistory();
+          saveLocal();
+        }
+      }
+      startConfetti();
+      playFanfare();
+    }
+    updateObsNote();
+    renderControlsState();
+  }
+
+  function hidePopup() {
+    state.popup = null;
+    popupEl.hidden = true;
+    popupAnim = null;
+    stopConfetti();
+    popupCard.style.opacity = '';
+    popupCard.style.transform = '';
+  }
+
+  function closePopup(excludeWinner) {
+    if (!state.popup) return;
+    const popup = state.popup;
+    hidePopup();
+    if (excludeWinner) {
+      const idx = state.participants.findIndex((p) => p.name === popup.name);
+      if (idx >= 0) state.participants.splice(idx, 1);
+      renderParticipants();
+    }
+    // 회전 중 대기했던 참여자 반영
+    if (pendingAdds.length) {
+      const q = pendingAdds.slice();
+      pendingAdds = [];
+      q.forEach((nm) => addParticipant(nm, { silent: true }));
+    }
+    updateObsNote();
+    renderControlsState();
+    renderHistory();
+    saveLocal();
+    broadcastState();
+  }
+
+  function spin(opts) {
+    opts = opts || {};
+    if (state.spin) return false;
+    const n = state.participants.length;
+    if (n < 2) return false;
+    if (state.popup) hidePopup();
+
+    let winnerIndex;
+    if (typeof opts.forceIndex === 'number' && opts.forceIndex >= 0 && opts.forceIndex < n) {
+      winnerIndex = Math.floor(opts.forceIndex);
+    } else {
+      winnerIndex = Math.floor(Math.random() * n);
+    }
+    const seg = (Math.PI * 2) / n;
+    const fromRotation = rotation;
+    const targetBase = -Math.PI / 2 - (winnerIndex + 0.5) * seg;
+    const baseDelta = ((targetBase - fromRotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const jitter = (Math.random() - 0.5) * seg * 0.5;
+    const turns = 5 + Math.floor(Math.random() * 2); // 5~6바퀴
+    const delta = turns * Math.PI * 2 + baseDelta + jitter;
+    const now = Date.now();
+    state.spin = {
+      id: 'sp-' + now.toString(36) + '-' + Math.floor(Math.random() * 1e6).toString(36),
+      fromRotation: fromRotation,
+      delta: delta,
+      duration: SPIN_MS,
+      startAt: now,
+      winnerIndex: winnerIndex,
+      winnerName: state.participants[winnerIndex].name,
+      prize: state.prize
+    };
+    lastPointerSeg = -1;
+    lastTickAt = 0;
+    highlight = null;
+    renderControlsState();
+    updateObsNote();
+    broadcastState();
+    return true;
+  }
+
+  function finishSpin(sp) {
+    state.spin = null;
+    rotation = sp.fromRotation + sp.delta;
+    const popup = { id: 'win-' + sp.id, name: sp.winnerName, prize: sp.prize, at: Date.now() };
+    showPopup(popup, { addHistory: true });
+    broadcastState();
+  }
+
+  function pointerSegmentIndex() {
+    const n = state.participants.length;
+    if (n < 1) return -1;
+    const seg = (Math.PI * 2) / n;
+    const local = -Math.PI / 2 - rotation;
+    const norm = ((local % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    return Math.min(n - 1, Math.floor(norm / seg));
+  }
+
+  function handleTicks(now, sp, t) {
+    const n = state.participants.length;
+    if (n < 2) return;
+    const idx = pointerSegmentIndex();
+    if (idx !== lastPointerSeg) {
+      lastPointerSeg = idx;
+      if (!state.muted && now - lastTickAt > 16) {
+        lastTickAt = now;
+        playTick(t);
+      }
+    }
+  }
+
+  function stepPopupAnim(now) {
+    if (!popupAnim || popupAnim.done) return;
+    const t = Math.min(1, (now - popupAnim.start) / 420);
+    const e = 1 - Math.pow(1 - t, 3);
+    const scale = 0.78 + 0.22 * e + 0.035 * Math.sin(t * Math.PI);
+    popupCard.style.opacity = String(Math.min(1, t * 1.7).toFixed(3));
+    popupCard.style.transform = 'scale(' + scale.toFixed(4) + ') translateY(' + (18 * (1 - e)).toFixed(1) + 'px)';
+    if (t >= 1) {
+      popupAnim.done = true;
+      popupCard.style.opacity = '1';
+      popupCard.style.transform = 'none';
+    }
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = lastFrame ? Math.min(0.05, (now - lastFrame) / 1000) : 0;
+    lastFrame = now;
+
+    if (state.spin) {
+      const sp = state.spin;
+      const elapsed = Math.max(0, Date.now() - sp.startAt);
+      const t = Math.min(1, elapsed / sp.duration);
+      const eased = 1 - Math.pow(1 - t, 4); // easeOutQuart
+      rotation = sp.fromRotation + sp.delta * eased;
+      if (t < 1) {
+        handleTicks(now, sp, t);
+      } else {
+        finishSpin(sp);
+      }
+    } else if (!state.popup && state.participants.length >= 2) {
+      rotation += 0.07 * dt; // 초당 약 4° 천천히 도는 대기 모션
+    }
+
+    drawWheel(now);
+    if (popupAnim) stepPopupAnim(now);
+    if (confettiOn) stepConfetti(now);
+    if (highlight && now > highlight.until) highlight = null;
+  }
+
+  /* ---------------------------------------------------------------
+   * 9. 유튜브 라이브 채팅 자동 수집 (YouTube Data API v3)
+   * ------------------------------------------------------------- */
+  const yt = {
+    running: false, session: 0, apiKey: '', keyword: '도로시', videoId: '', chatId: '',
+    nextPageToken: '', seen: new Set()
+  };
+
+  function ytSetStatus(kind, text) {
+    if (!ytStatus) return;
+    ytStatus.className = 'yt-status' + (kind ? ' ' + kind : '');
+    ytStatus.textContent = text;
+  }
+  let ytStatusLaterTimer = 0;
+  function sendYtStatusLater(text) {
+    if (IS_OBS || !ytStatus) return;
+    clearTimeout(ytStatusLaterTimer);
+    ytSetStatus('wait', text);
+    ytStatusLaterTimer = setTimeout(() => {
+      if (yt.running) ytSetStatus('on', '🔴 라이브 채팅 수집 중 · 참여 키워드 “' + yt.keyword + '” · 지금까지 ' + state.participants.length + '명');
+      else ytSetStatus('', '대기 중 — 라이브 주소와 API 키를 넣고 시작을 누르면, 채팅에 “도로시”가 들어간 시청자 닉네임을 중복 없이 룰렛에 담아요.');
+    }, 2600);
+  }
+
+  function parseVideoInput(input) {
+    const s = String(input || '').trim();
+    if (!s) return { type: 'none' };
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return { type: 'id', id: s };
+    let m = s.match(/(?:v=|\/live\/|\/shorts\/|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (m) return { type: 'id', id: m[1] };
+    m = s.match(/youtube\.com\/(@[^\/\s?#]+|channel\/[^\/\s?#]+)\/live/i);
+    if (m) return { type: 'handle', handle: m[1] };
+    if (/^@[^\/\s]{2,}$/.test(s)) return { type: 'handle', handle: s };
+    return { type: 'bad' };
+  }
+
+  async function ytFetch(path, params) {
+    const url = new URL('https://www.googleapis.com/youtube/v3/' + path);
+    Object.keys(params).forEach((k) => {
+      if (params[k] !== undefined && params[k] !== null && params[k] !== '') url.searchParams.set(k, params[k]);
+    });
+    url.searchParams.set('key', yt.apiKey);
+    const res = await fetch(url.toString());
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok) {
+      const errObj = (data && data.error && data.error.errors && data.error.errors[0]) || {};
+      let detailReason = '';
+      let detailMsg = '';
+      try {
+        const det = (data && data.error && data.error.details) || [];
+        for (let di = 0; di < det.length; di++) {
+          const dt = det[di];
+          if (dt && dt['@type'] && String(dt['@type']).indexOf('ErrorInfo') >= 0 && dt.reason) detailReason = String(dt.reason);
+          if (dt && dt['@type'] && String(dt['@type']).indexOf('LocalizedMessage') >= 0 && dt.message) detailMsg = String(dt.message);
+        }
+      } catch (e2) { /* ignore */ }
+      const err = new Error((data && data.error && data.error.message) || ('HTTP ' + res.status));
+      err.status = res.status;
+      err.reason = errObj.reason || detailReason || '';
+      err.detailReason = detailReason;
+      err.detailMsg = detailMsg;
+      err.apiMsg = (data && data.error && data.error.message) || '';
+      throw err;
+    }
+    return data || {};
+  }
+
+  function ytErrText(err) {
+    const reason = (err && err.reason) || '';
+    const detailReason = (err && err.detailReason) || '';
+    const apiMsg = (err && err.apiMsg) || (err && err.message) || '';
+    const status = err && err.status;
+    if (reason === 'keyInvalid' || reason === 'API_KEY_INVALID' || detailReason === 'API_KEY_INVALID' || /API key not valid/i.test(apiMsg)) return 'API 키가 올바르지 않아요. 키를 다시 확인해 주세요.';
+    if (reason === 'quotaExceeded' || detailReason === 'RATE_LIMIT_EXCEEDED' || reason === 'dailyLimitExceeded') return '오늘 무료 할당량(10,000유닛)을 다 썼어요. 내일 다시 시도하거나 다른 키를 넣어 주세요.';
+    if (reason === 'SERVICE_DISABLED' || reason === 'accessNotConfigured' || detailReason === 'SERVICE_DISABLED') return 'YouTube Data API v3가 사용 설정되지 않았어요. Google Cloud Console에서 API를 먼저 켜 주세요.';
+    if (reason === 'ipRefererBlocked' || reason === 'forbidden' || detailReason === 'IP_REFERER_BLOCKED') return 'API 키의 HTTP 리퍼러 제한을 확인해 주세요. (dorothyshop.kr/* 허용)';
+    if (reason === 'liveChatDisabled') return '이 방송은 라이브 채팅이 꺼져 있어요. 유튜브 스튜디오에서 라이브 채팅을 켜 주세요.';
+    if (status === 404) return '영상을 찾을 수 없어요. 주소나 영상 ID를 확인해 주세요.';
+    if (status === 403) return '권한 또는 할당량 문제로 요청이 막혔어요. API 키와 YouTube Data API v3 사용 설정을 확인해 주세요.';
+    if (status === 400) return '요청이 올바르지 않아요. 라이브 주소와 API 키를 확인해 주세요.';
+    if (err && err.message) return '오류: ' + err.message;
+    return '연결 중 문제가 생겼어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+  }
+
+  function ytSleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  async function resolveLiveVideoId(handle) {
+    let channelId = '';
+    if (handle.indexOf('channel/') === 0) {
+      channelId = handle.slice('channel/'.length);
+    } else {
+      const h = handle.charAt(0) === '@' ? handle.slice(1) : handle;
+      const c = await ytFetch('channels', { part: 'id', forHandle: '@' + h });
+      channelId = (c.items && c.items[0] && c.items[0].id) || '';
+    }
+    if (!channelId) return '';
+    const s = await ytFetch('search', { part: 'snippet', channelId: channelId, eventType: 'live', type: 'video', maxResults: 5 });
+    return (s.items && s.items[0] && s.items[0].id && s.items[0].id.videoId) || '';
+  }
+
+  async function ytPollLoop(session) {
+    while (yt.running && session === yt.session) {
+      try {
+        if (!yt.chatId) {
+          const data = await ytFetch('videos', { part: 'liveStreamingDetails,snippet', id: yt.videoId });
+          if (session !== yt.session) return;
+          const item = data.items && data.items[0];
+          if (!item) {
+            const e = new Error('not found'); e.status = 404; throw e;
+          }
+          const lsd = item.liveStreamingDetails;
+          if (!lsd || !lsd.activeLiveChatId) {
+            const st = item.snippet && item.snippet.liveBroadcastContent;
+            if (st === 'live') {
+              throw Object.assign(new Error('live chat disabled'), { reason: 'liveChatDisabled' });
+            }
+            ytSetStatus('wait', '라이브 시작을 기다리는 중… 방송이 시작되면 채팅을 자동으로 모으기 시작해요.');
+            await ytSleep(12000);
+            continue;
+          }
+          yt.chatId = lsd.activeLiveChatId;
+        }
+
+        const params = { liveChatId: yt.chatId, part: 'snippet,authorDetails', maxResults: 200 };
+        if (yt.nextPageToken) params.pageToken = yt.nextPageToken;
+        const data = await ytFetch('liveChat/messages', params);
+        if (session !== yt.session) return;
+
+        (data.items || []).forEach((item) => {
+          const sn = item.snippet || {};
+          const msg = sn.displayMessage || (sn.textMessageDetails && sn.textMessageDetails.messageText) || '';
+          if (!msg || msg.toLowerCase().indexOf(yt.keyword.toLowerCase()) < 0) return;
+          const ad = item.authorDetails || {};
+          const chId = ad.channelId || ad.displayName || '';
+          if (!chId || yt.seen.has(chId)) return;
+          const res = addParticipant(ad.displayName || '', { silent: true });
+          if (res.ok) yt.seen.add(chId);
+        });
+        if (data.nextPageToken) yt.nextPageToken = data.nextPageToken;
+        if (yt.running) ytSetStatus('on', '🔴 라이브 채팅 수집 중 · 참여 키워드 “' + yt.keyword + '” · 지금까지 ' + state.participants.length + '명');
+        if (data.offlineAt) {
+          ytSetStatus('wait', '방송이 종료돼서 채팅 수집을 멈췄어요. (지금까지 참여자 ' + state.participants.length + '명)');
+          ytStopInternal();
+          return;
+        }
+        const wait = Math.max(2000, Math.min(15000, Number(data.pollingIntervalMillis) || 4000));
+        await ytSleep(wait);
+      } catch (err) {
+        if (session !== yt.session) return;
+        ytSetStatus('err', ytErrText(err));
+        ytStopInternal();
+        return;
+      }
+    }
+  }
+
+  function ytStopInternal() {
+    yt.running = false;
+    yt.session++;
+    yt.chatId = '';
+    yt.nextPageToken = '';
+    renderControlsState();
+  }
+
+  function ytStart() {
+    if (yt.running) { // stop
+      ytStopInternal();
+      ytSetStatus('', '채팅 자동 수집을 멈췄어요. (참여자 ' + state.participants.length + '명)');
+      return;
+    }
+    const key = (ytKey.value || '').trim();
+    const urlIn = (ytUrl.value || '').trim();
+    const kw = (ytKeyword.value || '').trim() || '도로시';
+    if (!key) {
+      ytSetStatus('err', 'YouTube Data API v3 키를 먼저 넣어 주세요. 무료 발급 방법은 아래 “무료 API 키 발급 방법”을 펼쳐보세요.');
+      ytKey.focus();
+      return;
+    }
+    const p = parseVideoInput(urlIn);
+    if (p.type === 'none' || p.type === 'bad') {
+      ytSetStatus('err', '유튜브 라이브 주소(또는 영상 ID 11자리)를 넣어 주세요. 예) https://www.youtube.com/watch?v=XXXXXXXXXXX');
+      ytUrl.focus();
+      return;
+    }
+
+    yt.apiKey = key;
+    yt.keyword = kw;
+    yt.running = true;
+    yt.seen = new Set();
+    yt.chatId = '';
+    yt.nextPageToken = '';
+    yt.videoId = '';
+    try {
+      if (ytSaveKey.checked) localStorage.setItem(YT_KEY_STORE, key);
+      else localStorage.removeItem(YT_KEY_STORE);
+    } catch (e) { /* ignore */ }
+    const session = ++yt.session;
+    renderControlsState();
+    ytSetStatus('wait', '라이브 방송 정보를 확인하는 중…');
+
+    (async () => {
+      try {
+        let videoId = '';
+        if (p.type === 'id') {
+          videoId = p.id;
+        } else {
+          videoId = await resolveLiveVideoId(p.handle);
+        }
+        if (session !== yt.session) return;
+        if (!videoId) {
+          ytSetStatus('err', '진행 중인 라이브 방송을 찾지 못했어요. 방송이 시작된 뒤 영상 주소를 넣어 주세요.');
+          ytStopInternal();
+          return;
+        }
+        yt.videoId = videoId;
+        await ytPollLoop(session);
+      } catch (err) {
+        if (session !== yt.session) return;
+        ytSetStatus('err', ytErrText(err));
+        ytStopInternal();
+      }
+    })();
+  }
+
+  /* ---------------------------------------------------------------
+   * 10. UI 바인딩
+   * ------------------------------------------------------------- */
+  function bindUi() {
+    addBtn && addBtn.addEventListener('click', () => {
+      const lines = (pasteBox.value || '').split(/\r?\n/);
+      let added = 0, dup = 0, skipped = 0;
+      lines.forEach((line) => {
+        if (!line.trim()) return;
+        const res = addParticipant(line, { silent: true });
+        if (res.ok) added++;
+        else if (res.reason === 'duplicate') dup++;
+        else if (res.reason === 'spinning') skipped++;
+        else if (res.reason === 'full') skipped++;
+      });
+      pasteBox.value = '';
+      sendYtStatusLater('닉네임 ' + added + '명 추가' + (dup ? ' · 중복 ' + dup + '명 제외' : '') + (skipped ? ' · ' + skipped + '명은 나중에' : '') + ' · 지금 ' + state.participants.length + '명');
+      pasteBox.focus();
+    });
+
+    clearBtn && clearBtn.addEventListener('click', () => {
+      if (state.spin) return;
+      if (!state.participants.length) return;
+      if (!window.confirm('참여자 ' + state.participants.length + '명을 모두 비울까요?')) return;
+      clearParticipants();
+    });
+
+    pasteBox && pasteBox.addEventListener('keydown', (ev) => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); addBtn.click(); }
+    });
+
+    spinBtn && spinBtn.addEventListener('click', () => {
+      getAudio(); // 사용자 제스처에서 오디오 컨텍스트 준비
+      spin();
+    });
+
+    muteBtn && muteBtn.addEventListener('click', () => {
+      state.muted = !state.muted;
+      renderControlsState();
+      saveLocal();
+      broadcastState();
+    });
+
+    ytKeyToggle && ytKeyToggle.addEventListener('click', () => {
+      const showing = ytKey.type === 'text';
+      ytKey.type = showing ? 'password' : 'text';
+      ytKeyToggle.textContent = showing ? '보기' : '숨기기';
+    });
+
+    ytToggle && ytToggle.addEventListener('click', () => {
+      getAudio();
+      ytStart();
+    });
+
+    demoFill && demoFill.addEventListener('click', () => {
+      if (state.spin) return;
+      if (state.popup) closePopup(false);
+      DEMO_NAMES.forEach((name, i) => {
+        setTimeout(() => { addParticipant(name, { silent: true }); }, i * 240);
+      });
+      ytSetStatus('wait', '데모 채팅을 불러오는 중… 가상의 시청자 10명이 차례로 들어와요.');
+      setTimeout(() => {
+        if (!yt.running) ytSetStatus('', '데모 채팅 10명을 불러왔어요. 이제 [룰렛 돌리기!]를 눌러 보세요 🎡');
+      }, DEMO_NAMES.length * 240 + 200);
+    });
+
+    prizeInput && prizeInput.addEventListener('input', () => {
+      state.prize = (prizeInput.value || '').slice(0, 160);
+      updateObsNote();
+      saveLocal();
+      broadcastState();
+    });
+
+    presetRow && presetRow.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.preset');
+      if (!btn) return;
+      state.prize = btn.getAttribute('data-prize') || DEFAULT_PRIZE;
+      prizeInput.value = state.prize;
+      updateObsNote();
+      saveLocal();
+      broadcastState();
+    });
+
+    btnContinue && btnContinue.addEventListener('click', () => {
+      getAudio();
+      closePopup(true);
+    });
+    btnClose && btnClose.addEventListener('click', () => {
+      closePopup(false);
+    });
+
+    copyObsBtn && copyObsBtn.addEventListener('click', async () => {
+      const url = location.origin + location.pathname + '?obs=1';
+      try {
+        await navigator.clipboard.writeText(url);
+        copyObsBtn.textContent = '복사됨 ✓';
+      } catch (e) {
+        copyObsBtn.textContent = url;
+      }
+      setTimeout(() => { copyObsBtn.textContent = 'OBS 주소 복사'; }, 1800);
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (IS_OBS) return;
+      const t = ev.target;
+      const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      if (typing) return;
+      if (ev.code === 'Space') {
+        ev.preventDefault();
+        if (!state.spin && state.participants.length >= 2) { getAudio(); spin(); }
+      } else if (ev.key === 'm' || ev.key === 'M') {
+        state.muted = !state.muted; renderControlsState(); saveLocal(); broadcastState();
+      } else if (ev.key === 'Escape') {
+        if (state.popup) closePopup(false);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------
+   * 11. 외부 제어 API (데모 촬영 · 콘솔 테스트용)
+   * ------------------------------------------------------------- */
+  window.DorothyRoulette = {
+    version: '1.0',
+    getState: function () {
+      return {
+        mode: IS_OBS ? 'obs' : 'control',
+        participants: state.participants.map((p) => p.name),
+        prize: state.prize,
+        muted: state.muted,
+        winners: state.winners.slice(),
+        rotation: rotation,
+        spinning: !!state.spin,
+        spin: state.spin ? Object.assign({}, state.spin) : null,
+        popup: state.popup ? Object.assign({}, state.popup) : null,
+        pointerIndex: pointerSegmentIndex()
+      };
+    },
+    addParticipant: function (name, opts) { return addParticipant(name, opts || { silent: true }); },
+    removeParticipant: removeParticipant,
+    clearParticipants: clearParticipants,
+    setPrize: function (text) {
+      state.prize = String(text || '').slice(0, 160);
+      if (prizeInput) prizeInput.value = state.prize;
+      saveLocal(); broadcastState();
+    },
+    spin: spin,
+    closePopup: function (exclude) { closePopup(!!exclude); },
+    setMuted: function (m) { state.muted = !!m; renderControlsState(); saveLocal(); broadcastState(); },
+    _refresh: function () { renderParticipants(); renderHistory(); renderControlsState(); updateObsNote(); }
+  };
+
+  /* ---------------------------------------------------------------
+   * 12. 초기화
+   * ------------------------------------------------------------- */
+  function init() {
+    loadSaved();
+    bindUi();
+
+    if (obsUrlText) obsUrlText.textContent = location.origin + location.pathname + '?obs=1';
+    if (prizeInput) prizeInput.value = state.prize;
+
+    try {
+      const savedKey = localStorage.getItem(YT_KEY_STORE);
+      if (savedKey && ytKey) { ytKey.value = savedKey; if (ytSaveKey) ytSaveKey.checked = true; }
+    } catch (e) { /* ignore */ }
+
+    renderParticipants();
+    renderHistory();
+    renderControlsState();
+    updateObsNote();
+
+    if (ytStatus) ytSetStatus('', '대기 중 — 라이브 주소와 API 키를 넣고 시작을 누르면, 채팅에 “도로시”가 들어간 시청자 닉네임을 중복 없이 룰렛에 담아요.');
+
+    if (IS_OBS) {
+      // 컨트롤 화면에 현재 상태를 요청
+      if (bc) { try { bc.postMessage({ sender: clientId, ts: Date.now(), hello: true }); } catch (e) { /* ignore */ } }
+    } else {
+      broadcastState();
+    }
+
+    if (window.ResizeObserver) {
+      try {
+        new ResizeObserver(() => { resizeWheel(); }).observe(wheelWrap);
+      } catch (e) { /* ignore */ }
+    }
+    window.addEventListener('resize', () => { resizeWheel(); if (confettiOn) resizeConfetti(); });
+    window.addEventListener('beforeunload', () => { if (bc) { try { bc.close(); } catch (e) { /* ignore */ } } });
+
+    resizeWheel();
+    requestAnimationFrame(frame);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
