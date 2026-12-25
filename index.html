@@ -1772,6 +1772,12 @@ function renderTabs() {
     const n = c.id === 'all' ? ITEMS.length : ITEMS.filter(it => it.cat === c.id).length;
     return `<button type="button" class="tab${c.id === currentCat && !query ? ' active' : ''}" role="tab" aria-selected="${c.id === currentCat && !query}" data-cat="${c.id}">${c.emoji} ${esc(c.label)} (${n})</button>`;
   }).join('');
+  // 활성 탭이 가로 스크롤 밖에 있으면(예: 배너 클릭으로 '1알 골라담기' 선택) 보이도록 가운데로 스크롤
+  const act = el.querySelector('.tab.active');
+  if (act) {
+    const left = act.offsetLeft - (el.clientWidth - act.offsetWidth) / 2;
+    try { el.scrollTo({ left: Math.max(0, left), behavior: 'smooth' }); } catch (e) { el.scrollLeft = Math.max(0, left); }
+  }
 }
 
 /* ---------- 그리드 ---------- */
