@@ -6,7 +6,7 @@
 <title>도로시떡집</title>
 <meta name="naver-site-verification" content="66906319367ee9a5f8ea0d232fa7f7f90f73831f" />
 <meta name="description" content="도로시떡집 공식몰 — 두바이 찹쌀떡, 크림떡, 전통떡, 떡국세트, 답례떡까지. 39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 99,000원 이상 3팩 증정 · 평일 오후 3시 이전 주문 당일출고(오후 3시 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고)">
-<meta name="theme-color" content="#6E1D2A">
+<meta name="theme-color" content="#14233C">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -38,27 +38,32 @@
 <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <style>
   :root {
-    /* [원복용 이전 HEX · 2026-12-25 크리스마스 버건디 테마 이전]
-       ivory #FDF9F2 · card #FFFFFF · soft #F8F1E6 · soft2 #F1E6D5 · choco #3E2D24 · choco-2 #5B4639
-       muted #836E60 · line #EBDFCD · gold #D8C3A5 · berry #C8433E · berry-dark #A93430 · berry-soft #FBEAE7
-       leaf #4F7A44 · leaf-soft #EDF4E7 · shadow rgba(62,45,36,.09 / .06) */
-    --ivory: #FAF2F0;
-    --card: #FFFDFB;
-    --soft: #F8EDEB;
-    --soft2: #F1DEDA;
-    --choco: #3B2024;
-    --choco-2: #5C3A3F;
-    --muted: #7E5E61;
-    --line: #E8D3CF;
-    --gold: #C9A462;
-    --berry: #6E1D2A;
-    --berry-dark: #521520;
-    --berry-light: #7B1F2E;
-    --berry-soft: #F7E7E7;
-    --leaf: #3F6B4A;
-    --leaf-soft: #EAF2EB;
-    --shadow: 0 10px 28px rgba(82,21,32,.12);
-    --shadow-sm: 0 3px 12px rgba(82,21,32,.08);
+    /* [원복용 이전 HEX · 2026-12-26 2027 새해 에디션 이전 = v45 크리스마스 버건디]
+       ivory #FAF2F0 · card #FFFDFB · soft #F8EDEB · soft2 #F1DEDA · choco #3B2024 · choco-2 #5C3A3F
+       muted #7E5E61 · line #E8D3CF · gold #C9A462 · berry #6E1D2A · berry-dark #521520 · berry-light #7B1F2E · berry-soft #F7E7E7
+       leaf #3F6B4A · leaf-soft #EAF2EB · shadow rgba(20,35,60,.12 / .08) */
+    --ivory: #FBF7F0;
+    --card: #FFFEFB;
+    --soft: #F4EEE2;
+    --soft2: #EAE1D0;
+    --choco: #1C222D;
+    --choco-2: #39424F;
+    --muted: #5E6470;
+    --line: #E3DACA;
+    --gold: #C9A24B;
+    --gold-hi: #E8CFA0;
+    --gold-soft: #F6EEDC;
+    --berry: #1F3458;
+    --berry-dark: #14233C;
+    --berry-light: #2A4670;
+    --berry-soft: #EEF1F6;
+    --vermilion: #C84B31;
+    --vermilion-dark: #A63A24;
+    --vermilion-soft: #FBEBE5;
+    --leaf: #3E6B52;
+    --leaf-soft: #EAF2EC;
+    --shadow: 0 10px 28px rgba(20,35,60,.14);
+    --shadow-sm: 0 3px 12px rgba(20,35,60,.08);
     --font-jua: 'Jua', 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
     --font-body: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
     --safe-b: env(safe-area-inset-bottom, 0px);
@@ -140,11 +145,11 @@
     min-width: 34px; height: 34px; padding: 0 9px; border-radius: 999px;
     background: var(--berry); color: #fff; font-size: 14px; font-weight: 900;
     font-family: inherit; line-height: 1; white-space: nowrap;
-    border: 2px solid #fff; box-shadow: 0 4px 12px rgba(110,29,42,.35);
+    border: 2px solid #fff; box-shadow: 0 4px 12px rgba(31,52,88,.35);
     will-change: transform, opacity; pointer-events: none;
   }
   .fx-chip.minus {
-    background: var(--choco-2); box-shadow: 0 4px 12px rgba(82,21,32,.28);
+    background: var(--choco-2); box-shadow: 0 4px 12px rgba(20,35,60,.28);
     transition: transform .46s cubic-bezier(.22,.61,.36,1), opacity .46s ease;
   }
   @keyframes tapPop { 0% { transform: scale(1); } 35% { transform: scale(.92); } 70% { transform: scale(1.04); } 100% { transform: scale(1); } }
@@ -267,7 +272,7 @@
   .card-img { position: relative; aspect-ratio: 1 / 1; background: var(--soft); overflow: hidden; }
   .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
   .chip-badge {
-    position: absolute; top: 8px; left: 8px; background: rgba(82,21,32,.86); color: #fff;
+    position: absolute; top: 8px; left: 8px; background: rgba(20,35,60,.86); color: #fff;
     font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: .01em;
     backdrop-filter: blur(4px);
   }
@@ -282,17 +287,17 @@
   .card.soldout .card-img img { filter: grayscale(1) brightness(.6); }
   .soldout-overlay {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    padding: 6px; background: rgba(30,10,16,.3); pointer-events: none;
+    padding: 6px; background: rgba(10,18,32,.3); pointer-events: none;
   }
   .soldout-label {
-    display: block; text-align: center; background: rgba(82,21,32,.95); color: #fff;
+    display: block; text-align: center; background: rgba(20,35,60,.95); color: #fff;
     font-weight: 900; font-size: clamp(15px, 4.4vw, 19px); line-height: 1.22; letter-spacing: -.02em;
     padding: 8px 12px; border-radius: 14px; border: 2px solid #fff;
     box-shadow: 0 6px 18px rgba(0,0,0,.4); white-space: normal; word-break: keep-all; max-width: 100%;
   }
   .soldout-label small { display: block; font-size: .62em; font-weight: 800; opacity: .92; margin-top: 2px; letter-spacing: 0; }
-  .card.soldout .card-name { color: #A08888; }
-  .card.soldout .price { color: #A08888; text-decoration: line-through; }
+  .card.soldout .card-name { color: #9A9384; }
+  .card.soldout .price { color: #9A9384; text-decoration: line-through; }
   .card-body { padding: 11px 11px 12px; display: flex; flex-direction: column; flex: 1; gap: 3px; }
   .card-name { font-size: 13.5px; font-weight: 800; line-height: 1.32; margin: 0; letter-spacing: -.015em; }
   .card-desc {
@@ -308,7 +313,7 @@
   }
   .add-btn:active { transform: scale(.94); background: var(--berry-dark); }
   .add-btn.is-soldout {
-    background: #B9A5A3; color: #fff; cursor: not-allowed; font-size: 10.5px; line-height: 1.2;
+    background: #B4B0A5; color: #fff; cursor: not-allowed; font-size: 10.5px; line-height: 1.2;
     padding: 4px 8px; white-space: normal; max-width: 104px; text-align: center; letter-spacing: -.02em;
   }
   .stepper {
@@ -362,7 +367,7 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
     padding: 9px 14px calc(9px + var(--safe-b));
     background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(82,21,32,.1);
+    border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(20,35,60,.1);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     transition: transform .24s ease, opacity .24s ease;
   }
@@ -427,7 +432,7 @@
     position: absolute; left: 50%; bottom: calc(18px + var(--safe-b)); transform: translateX(-50%);
     width: min(400px, calc(100vw - 24px)); box-sizing: border-box;
     background: linear-gradient(160deg, #FFFDF9 0%, var(--berry-soft) 100%);
-    border: 1.5px solid rgba(110,29,42,.28);
+    border: 1.5px solid rgba(31,52,88,.28);
     border-radius: 22px; padding: 20px 18px 16px;
     box-shadow: 0 -12px 40px rgba(0,0,0,.25);
     animation: slideUp .22s cubic-bezier(.22,.61,.36,1); text-align: center;
@@ -437,21 +442,21 @@
   .upsell-progress { margin: 0 0 10px; }
   .upsell-nums { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 2px 6px; }
   .upsell-nums b { color: var(--choco); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .upsell-bar { height: 11px; background: rgba(110,29,42,.13); border-radius: 999px; overflow: hidden; }
-  .upsell-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--berry) 0%, #B4465A 100%); border-radius: 999px; transition: width .35s ease; }
+  .upsell-bar { height: 11px; background: rgba(31,52,88,.13); border-radius: 999px; overflow: hidden; }
+  .upsell-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--berry) 0%, #C9A24B 100%); border-radius: 999px; transition: width .35s ease; }
   .upsell-sub { margin: 0 0 14px; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.45; word-break: keep-all; }
   .upsell-sub[hidden] { display: none; }
   .upsell-actions { display: flex; gap: 8px; }
   .upsell-actions button { flex: 1; min-height: 48px; border-radius: 14px; padding: 0 6px; font-size: 14px; font-weight: 800; font-family: inherit; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
   .upsell-skip { border: 1.5px solid var(--gold); background: var(--card); color: var(--choco-2); }
   .upsell-skip:active { background: var(--soft); transform: scale(.98); }
-  .upsell-go { border: none; background: var(--berry); color: #fff; box-shadow: 0 4px 12px rgba(110,29,42,.28); }
+  .upsell-go { border: none; background: var(--berry); color: #fff; box-shadow: 0 4px 12px rgba(31,52,88,.28); }
   .upsell-go:active { background: var(--berry-dark); transform: scale(.98); }
 
   /* ---------- Modal (product detail) ---------- */
   .modal { position: fixed; inset: 0; z-index: 100; display: none; }
   .modal.open { display: block; }
-  .modal-backdrop { position: absolute; inset: 0; background: rgba(40,10,18,.58); animation: fadeIn .2s ease; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(12,20,36,.58); animation: fadeIn .2s ease; }
   .modal-panel {
     position: absolute; left: 0; right: 0; bottom: 0; height: 94dvh; max-height: 94dvh;
     background: var(--ivory); border-radius: 22px 22px 0 0; overflow: hidden;
@@ -467,14 +472,14 @@
   }
   .modal-close {
     position: absolute; top: 12px; right: 12px; z-index: 6; width: 38px; height: 38px; border-radius: 50%;
-    border: none; background: rgba(82,21,32,.74); color: #fff; font-size: 16px; cursor: pointer;
+    border: none; background: rgba(20,35,60,.74); color: #fff; font-size: 16px; cursor: pointer;
     display: grid; place-items: center; backdrop-filter: blur(4px);
   }
   .detail-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
   .d-hero { position: relative; display: flex; justify-content: center; background: var(--soft); }
   .d-hero img { width: min(100%, 420px); aspect-ratio: 1 / 1; object-fit: cover; display: block; }
   .d-hero .chip-badge { top: 12px; left: 12px; font-size: 11.5px; padding: 4px 10px; }
-  .d-hero .soldout-overlay { background: rgba(30,10,16,.25); }
+  .d-hero .soldout-overlay { background: rgba(10,18,32,.25); }
   .d-hero .soldout-label { font-size: clamp(20px, 6vw, 26px); padding: 12px 20px; border-radius: 16px; }
   .d-info { padding: 16px 16px 8px; }
   .d-name { font-family: var(--font-jua); font-weight: 400; font-size: 25px; line-height: 1.25; margin: 0 0 5px; letter-spacing: -.01em; }
@@ -484,7 +489,7 @@
   .d-unit { font-size: 12px; color: var(--muted); font-weight: 600; }
   .d-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .d-chip { font-size: 11.5px; font-weight: 700; background: var(--card); border: 1px solid var(--gold); border-radius: 999px; padding: 5px 10px; color: var(--choco); }
-  .d-chip.berry { color: var(--berry); border-color: rgba(110,29,42,.4); background: var(--berry-soft); }
+  .d-chip.berry { color: var(--berry); border-color: rgba(31,52,88,.4); background: var(--berry-soft); }
   .d-tip { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
   .d-tip h4 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; }
   .d-tip ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
@@ -493,14 +498,14 @@
   .d-food dl { margin: 0; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 6px 10px; }
   .d-food dt { font-size: 12px; font-weight: 800; color: var(--choco); line-height: 1.5; }
   .d-food dd { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
-  .d-soldout { margin: 0 0 10px; background: var(--berry-soft); border: 1px solid rgba(110,29,42,.35); border-radius: 14px; padding: 13px 14px; text-align: center; }
+  .d-soldout { margin: 0 0 10px; background: var(--berry-soft); border: 1px solid rgba(31,52,88,.35); border-radius: 14px; padding: 13px 14px; text-align: center; }
   .d-soldout strong { display: block; color: var(--berry); font-size: 15.5px; font-weight: 900; margin-bottom: 9px; }
   .d-soldout a { display: inline-flex; align-items: center; gap: 5px; background: #FEE500; color: #191919; font-weight: 800; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-size: 13.5px; min-height: 42px; }
   .d-pages { background: var(--ivory); margin-top: 6px; }
   .d-pages img { display: block; width: 100%; height: auto; }
   .d-bar {
     flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(10px + var(--safe-b));
-    background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(82,21,32,.08);
+    background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(20,35,60,.08);
   }
   .d-qty { display: inline-flex; align-items: center; border: 1.5px solid var(--gold); border-radius: 12px; background: var(--soft); padding: 3px; flex-shrink: 0; }
   .d-qty button { width: 36px; height: 36px; border: none; border-radius: 9px; background: var(--card); font-size: 18px; font-weight: 800; cursor: pointer; color: var(--choco); display: grid; place-items: center; line-height: 1; }
@@ -512,12 +517,12 @@
     font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; letter-spacing: -.01em; padding: 0 8px;
   }
   .d-add:active { transform: scale(.985); background: var(--berry-dark); }
-  .d-add:disabled { background: #B9A5A3; cursor: not-allowed; font-size: 13px; }
+  .d-add:disabled { background: #B4B0A5; cursor: not-allowed; font-size: 13px; }
 
   /* ---------- Cart drawer ---------- */
   .drawer { position: fixed; inset: 0; z-index: 110; display: none; }
   .drawer.open { display: block; }
-  .drawer-backdrop { position: absolute; inset: 0; background: rgba(40,10,18,.58); animation: fadeIn .2s ease; }
+  .drawer-backdrop { position: absolute; inset: 0; background: rgba(12,20,36,.58); animation: fadeIn .2s ease; }
   .drawer-panel {
     position: absolute; left: 0; right: 0; bottom: 0; height: 92dvh; max-height: 92dvh;
     background: var(--ivory); border-radius: 22px 22px 0 0; overflow: hidden;
@@ -533,14 +538,14 @@
   .drawer-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 16px calc(26px + var(--safe-b)); }
 
   /* ---------- 무료배송 · 1팩 증정 게이지 (합계 요약 바로 위) ---------- */
-  .benefit-box { background: linear-gradient(135deg, #FFFDF9 0%, var(--berry-soft) 100%); border: 1px solid rgba(110,29,42,.32); border-radius: 16px; padding: 12px 14px 13px; margin: 0 0 12px; box-shadow: 0 4px 14px rgba(110,29,42,.07); }
+  .benefit-box { background: linear-gradient(135deg, #FFFDF9 0%, var(--berry-soft) 100%); border: 1px solid rgba(31,52,88,.32); border-radius: 16px; padding: 12px 14px 13px; margin: 0 0 12px; box-shadow: 0 4px 14px rgba(31,52,88,.07); }
   .benefit-box[hidden] { display: none; }
   .benefit-text { font-size: 13.5px; font-weight: 800; margin: 0; line-height: 1.4; color: var(--berry); letter-spacing: -.01em; }
   .benefit-text.done { color: var(--leaf); }
   .benefit-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); margin: 2px 0 0; line-height: 1.35; }
   .benefit-sub[hidden] { display: none; }
   .benefit-box .progress-track { margin-top: 9px; height: 10px; background: var(--soft2); border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--berry) 0%, #B4465A 100%); border-radius: 999px; transition: width .3s ease; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--berry) 0%, #C9A24B 100%); border-radius: 999px; transition: width .3s ease; }
   .progress-fill.done { background: linear-gradient(90deg, var(--leaf) 0%, #7BA66B 100%); }
 
   .cart-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 8px; }
@@ -591,10 +596,10 @@
   .gift-triple-total.done { color: var(--leaf); }
   .gift-triple-hint { margin: 0; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.4; text-align: left; }
 
-  .acct-box { margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--berry-soft); border: 1px solid rgba(110,29,42,.3); font-size: 13px; line-height: 1.65; }
+  .acct-box { margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--berry-soft); border: 1px solid rgba(31,52,88,.3); font-size: 13px; line-height: 1.65; }
   .acct-box strong { font-weight: 800; }
   .acct-num { user-select: text; -webkit-user-select: text; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .acct-copy-btn { margin-left: 4px; padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(110,29,42,.4); background: var(--card); color: var(--berry); font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle; font-family: inherit; }
+  .acct-copy-btn { margin-left: 4px; padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(31,52,88,.4); background: var(--card); color: var(--berry); font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle; font-family: inherit; }
   .acct-note { color: var(--muted); font-size: 12px; display: block; margin-top: 3px; }
 
   .pay-box { margin: 0 0 10px; }
@@ -604,10 +609,10 @@
   .pay-opt.active { border-color: var(--berry); background: var(--berry-soft); color: var(--berry); }
   .pay-opt.active .pay-sub { color: var(--berry); }
   .pay-opt:active { transform: scale(.97); }
-  .pay-info-box { margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--berry-soft); border: 1px solid rgba(110,29,42,.3); font-size: 13px; line-height: 1.65; }
+  .pay-info-box { margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--berry-soft); border: 1px solid rgba(31,52,88,.3); font-size: 13px; line-height: 1.65; }
   .acct-box[hidden], .pay-info-box[hidden] { display: none; }
-  .btn-payapp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; margin-top: 12px; min-height: 58px; padding: 12px 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, #521520 0%, #7B1F2E 100%); color: #fff; font-family: inherit; font-size: 16px; font-weight: 900; letter-spacing: -.01em; line-height: 1.3; cursor: pointer; box-shadow: 0 6px 16px rgba(82,21,32,.22); text-decoration: none; box-sizing: border-box; }
-  .btn-payapp .payapp-sub { font-size: 11.5px; font-weight: 700; color: #F0D9AE; }
+  .btn-payapp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; margin-top: 12px; min-height: 58px; padding: 12px 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, #14233C 0%, #1F3458 100%); color: #fff; font-family: inherit; font-size: 16px; font-weight: 900; letter-spacing: -.01em; line-height: 1.3; cursor: pointer; box-shadow: 0 6px 16px rgba(20,35,60,.22); text-decoration: none; box-sizing: border-box; }
+  .btn-payapp .payapp-sub { font-size: 11.5px; font-weight: 700; color: #E8CFA0; }
   .btn-payapp:active { transform: scale(.985); }
   .btn-payapp:disabled { opacity: .72; cursor: default; }
   .btn-payapp[hidden], .payapp-hint[hidden] { display: none; }
@@ -622,8 +627,8 @@
     min-height: 46px;
   }
   .input-box:focus { border-color: var(--gold); }
-  .input-box.err { border-color: var(--berry); background: rgba(110,29,42,.05); }
-  .input-box::placeholder { color: #A88F8F; }
+  .input-box.err { border-color: var(--berry); background: rgba(31,52,88,.05); }
+  .input-box::placeholder { color: #A39A8B; }
   .btn-copy {
     width: 100%; margin-top: 12px; min-height: 52px; padding: 14px; border: none; border-radius: 14px;
     background: var(--berry); color: #fff; font-size: 15.5px; font-weight: 800; cursor: pointer; font-family: inherit;
@@ -650,18 +655,18 @@
   .order-success .os-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px dashed var(--line); font-size: 13px; color: var(--muted); font-weight: 700; }
   .order-success .os-row b { color: var(--choco); font-size: 15px; font-weight: 900; letter-spacing: .01em; }
   .order-success .os-row .os-amount { color: var(--berry); font-family: var(--font-jua); font-weight: 400; font-size: 21px; }
-  .order-success .os-acct { margin: 10px 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--berry-soft); border: 1px solid rgba(110,29,42,.3); font-size: 13px; line-height: 1.7; color: var(--choco); }
+  .order-success .os-acct { margin: 10px 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--berry-soft); border: 1px solid rgba(31,52,88,.3); font-size: 13px; line-height: 1.7; color: var(--choco); }
   .order-success .os-desc { margin: 4px 0 12px; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.55; text-align: center; }
   .order-success .os-kakao { display: block; width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 14px; font-weight: 800; text-align: center; text-decoration: none; line-height: 46px; box-sizing: border-box; }
   .order-success .os-track { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--choco); background: var(--card); color: var(--choco); font-size: 13.5px; font-weight: 800; text-align: center; text-decoration: none; line-height: 41px; box-sizing: border-box; }
   .order-success .os-track:active { background: var(--soft); }
-  .order-error { margin-top: 10px; padding: 11px 13px; border-radius: 12px; background: rgba(110,29,42,.08); border: 1px solid rgba(110,29,42,.35); color: var(--berry); font-size: 13px; font-weight: 800; line-height: 1.5; text-align: center; }
+  .order-error { margin-top: 10px; padding: 11px 13px; border-radius: 12px; background: rgba(31,52,88,.08); border: 1px solid rgba(31,52,88,.35); color: var(--berry); font-size: 13px; font-weight: 800; line-height: 1.5; text-align: center; }
   .reset-link { border: none; background: none; color: var(--muted); font-size: 12.5px; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
   /* ---------- Toast ---------- */
   .toast {
     position: fixed; left: 50%; bottom: calc(92px + var(--safe-b)); transform: translate(-50%, 20px);
-    background: rgba(82,21,32,.95); color: #fff; font-size: 13.5px; font-weight: 700;
+    background: rgba(20,35,60,.95); color: #fff; font-size: 13.5px; font-weight: 700;
     padding: 11px 18px; border-radius: 999px; z-index: 200; opacity: 0; pointer-events: none;
     transition: opacity .22s ease, transform .22s ease; max-width: min(88vw, 420px); text-align: center;
     box-shadow: 0 8px 24px rgba(0,0,0,.22); white-space: normal; line-height: 1.4;
@@ -688,7 +693,7 @@
     flex: 0 0 auto; min-height: 42px; padding: 0 13px; border: none; border-radius: 12px;
     background: var(--berry); color: #fff; font-weight: 800; font-size: 12.5px; letter-spacing: -.02em;
     cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
-    box-shadow: 0 4px 12px rgba(110,29,42,.28);
+    box-shadow: 0 4px 12px rgba(31,52,88,.28);
   }
   .install-btn:active { transform: scale(.97); background: var(--berry-dark); }
   @media (max-width: 390px) {
@@ -724,7 +729,7 @@
   .install-head p { margin: 0; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.45; }
   .install-env {
     display: inline-flex; align-items: center; gap: 5px; margin-bottom: 12px;
-    background: var(--berry-soft); color: var(--berry); border: 1px solid rgba(110,29,42,.3);
+    background: var(--berry-soft); color: var(--berry); border: 1px solid rgba(31,52,88,.3);
     border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 800;
   }
   .install-steps { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -748,16 +753,16 @@
   .install-ok:active { transform: scale(.98); background: var(--choco-2); }
 
   /* ---------- 도서산간 주소 경고 ---------- */
-  .input-box.addr-blocked { border-color: var(--berry); background: rgba(110,29,42,.04); }
+  .input-box.addr-blocked { border-color: var(--berry); background: rgba(31,52,88,.04); }
   .addr-warn {
     margin: -2px 2px 0; padding: 10px 12px; border-radius: 12px;
-    background: var(--berry-soft); border: 1px solid rgba(110,29,42,.4);
+    background: var(--berry-soft); border: 1px solid rgba(31,52,88,.4);
     color: var(--berry-dark); font-size: 12.5px; font-weight: 700; line-height: 1.45;
   }
   .addr-warn[hidden] { display: none; }
   .tel-warn {
     margin: -2px 2px 0; padding: 8px 11px; border-radius: 12px;
-    background: var(--berry-soft); border: 1px solid rgba(110,29,42,.4);
+    background: var(--berry-soft); border: 1px solid rgba(31,52,88,.4);
     color: var(--berry-dark); font-size: 12.5px; font-weight: 700; line-height: 1.45;
   }
   .tel-warn[hidden] { display: none; }
@@ -844,149 +849,343 @@
   .policy-ok:active { transform: scale(.98); background: var(--choco-2); }
 
   /* ============================================================
-     🎄 Christmas Burgundy Theme (2026-12-25)
-     - 딥와인 #6E1D2A / #7B1F2E / #521520 + 샴페인골드 #C9A462
-     - 배경 크림로즈 #FAF2F0 ~ #F7ECEB · 카드 #FFFDFB
-     - 1초 원복: 이 블록 삭제 + :root 주석의 이전 HEX 복구
-       (또는 이 커밋을 `git revert` — 직전 테마 커밋 bf66c82)
+     🌅 2027 정미년 새해 에디션 테마 (2026-12-26 · v46)
+     - 한지 크림 #FBF7F0 · 딥 인디고(먹남색) #14233C / #1F3458
+     - 샴페인 골드 #C9A24B / 하이라이트 #E8CFA0 · 주홍 낙관 #C84B31
+     - 1초 원복: 이 블록 삭제 + :root 주석의 이전 HEX(v45 크리스마스 버건디) 복구
+       또는 직전 테마 커밋 `e435d62` 기준 `git revert`
      ============================================================ */
-  html { background: #F7ECEB; }
-  body { background: linear-gradient(180deg, #FAF2F0 0%, #F7ECEB 22%, #FAF4F2 55%, #F7ECEB 100%); }
+  html {
+    background-color: #FBF7F0;
+    background-image:
+      radial-gradient(1000px 460px at 50% 0%, rgba(232,207,160,.34) 0%, rgba(251,247,240,0) 68%),
+      linear-gradient(180deg, #FDFAF4 0%, #FBF7F0 34%, #F8F1E6 70%, #FBF7F0 100%);
+    background-attachment: fixed;
+  }
+  body { background: transparent; position: relative; }
 
-  /* 상단 크리스마스 공지바 */
-  .xmas-note {
+  /* ---------- 배경 레이어: 한지 결 + 해돋이 · 매화 · 창살 · 낙관 워터마크 ---------- */
+  .ny-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .ny-bg::before { /* 한지 섬유 노이즈 */
+    content: ''; position: absolute; inset: 0; opacity: .55; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .52 0 0 0 0 .34 0 0 0 .085 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .ny-bg::after { /* 은은한 금빛 창살문(뇌문) 타일 */
+    content: ''; position: absolute; inset: 0; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='1.1' stroke-opacity='.15'%3E%3Cpath d='M14 14h44v44H14z'/%3E%3Cpath d='M22 22h28v28H22z'/%3E%3Cpath d='M30 30h12v12H30z'/%3E%3Cpath d='M0 0l14 14M72 0L58 14M0 72l14-14M72 72L58 58'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 72px 72px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+  .ny-bg svg { position: absolute; display: block; }
+  .ny-sun { top: -14px; left: 50%; width: min(880px, 132vw); transform: translateX(-50%); opacity: .6; }
+  .ny-plum-left { top: 30%; left: -96px; width: 320px; opacity: .5; }
+  .ny-plum-right { bottom: -70px; right: -110px; width: 310px; opacity: .42; transform: scaleX(-1); }
+  .ny-lattice { top: 15%; right: -68px; width: 250px; opacity: .5; }
+  .ny-seal-big { bottom: 11%; left: 8px; width: 216px; opacity: .4; }
+  @media (max-width: 760px) {
+    .ny-plum-left { left: -138px; width: 290px; opacity: .45; }
+    .ny-plum-right { right: -156px; width: 290px; }
+    .ny-lattice { right: -128px; width: 220px; opacity: .4; }
+    .ny-seal-big { left: 4px; width: 176px; opacity: .34; }
+  }
+
+  /* 섹션 안 인플로우 워터마크 */
+  .menu, .guide { position: relative; }
+  .ny-wm { position: absolute; z-index: -1; pointer-events: none; display: block; }
+  .ny-wm-plum { top: -10px; right: 0; width: 220px; opacity: .55; }
+  .ny-wm-seal { top: -6px; right: 2px; width: 148px; opacity: .5; }
+  @media (max-width: 480px) {
+    .ny-wm-plum { width: 168px; top: 0; right: 0; opacity: .5; }
+    .ny-wm-seal { width: 118px; }
+  }
+
+  /* 상단 2027 새해 공지바 (한 줄 고정) */
+  .ny-note {
     display: block; padding: 6px 8px; text-align: center; line-height: 1.35;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    background: linear-gradient(90deg, #3F0D16 0%, #7B1F2E 26%, #6E1D2A 50%, #7B1F2E 74%, #3F0D16 100%);
-    color: #F7E3C2; font-size: clamp(9.5px, 2.75vw, 11.5px); font-weight: 700; letter-spacing: -.025em;
-    border-bottom: 1px solid rgba(201,164,98,.55);
+    background: linear-gradient(90deg, #0E1A30 0%, #1F3458 28%, #14233C 50%, #1F3458 72%, #0E1A30 100%);
+    color: #E8CFA0; font-size: clamp(9px, 2.55vw, 11.5px); font-weight: 700; letter-spacing: -.025em;
+    border-bottom: 1px solid rgba(201,162,75,.6);
   }
-  .xmas-note b { color: #FFF3DC; font-weight: 900; }
+  .ny-note b { color: #FBEFD2; font-weight: 900; letter-spacing: -.01em; }
+  .ny-note .ny-star { color: #C9A24B; margin: 0 2px; }
 
-  /* 딥 버건디 헤더 */
+  /* 2027 정미년 새해 인사 띠배너 */
+  .ny-greeting { max-width: 1180px; margin: 10px auto 0; padding: 0 14px; position: relative; z-index: 1; }
+  .ny-greeting-in {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 38px; padding: 5px 12px; border-radius: 999px;
+    background: linear-gradient(100deg, #14233C 0%, #1F3458 48%, #14233C 100%);
+    border: 1px solid rgba(201,162,75,.72);
+    box-shadow: 0 4px 14px rgba(20,35,60,.18), inset 0 0 0 2px rgba(201,162,75,.14);
+    color: #F6E7C4; font-size: clamp(11px, 3vw, 13px); font-weight: 700; letter-spacing: -.01em;
+    white-space: nowrap;
+  }
+  .ny-greeting-in::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-opacity='.26' stroke-width='1.2'%3E%3Cpath d='M0 21H56'/%3E%3Cpath d='M2 21a9 9 0 0 1 18 0'/%3E%3Cpath d='M20 21a9 9 0 0 1 18 0'/%3E%3Cpath d='M38 21a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x; background-position: center; background-size: 56px 28px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  }
+  .ny-greeting-in > * { position: relative; z-index: 1; }
+  .ny-gr-sun { display: inline-grid; place-items: center; width: 22px; height: 22px; color: #E8CFA0; flex-shrink: 0; }
+  .ny-gr-sun svg { width: 20px; height: 20px; display: block; }
+  .ny-gr-txt { overflow: hidden; text-overflow: ellipsis; }
+  .ny-gr-txt b { font-family: var(--font-jua); font-weight: 400; font-size: 1.16em; color: #FFF3D6; letter-spacing: .02em; margin-right: 2px; }
+  .ny-gr-seal {
+    display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; flex-shrink: 0;
+    background: #C84B31; color: #FFF3D9; font-family: var(--font-jua); font-size: 13px; line-height: 1;
+    box-shadow: inset 0 0 0 1.5px rgba(255,240,210,.55); transform: rotate(-4deg);
+  }
+
+  /* 딥 인디고 헤더 — 금박 하단선 · 해돋이 빛 · 구름문 결 */
   .topbar {
-    background: linear-gradient(180deg, #6E1D2A 0%, #521520 100%);
+    background: linear-gradient(180deg, #1E3559 0%, #14233C 100%);
     -webkit-backdrop-filter: none; backdrop-filter: none;
-    border-bottom: 2px solid #C9A462;
-    box-shadow: 0 4px 16px rgba(82,21,32,.28);
+    border-bottom: 1.5px solid #C9A24B;
+    box-shadow: 0 4px 18px rgba(20,35,60,.30);
     overflow: hidden;
   }
   .topbar::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .42;
-    background-image: radial-gradient(circle, rgba(201,164,98,.5) 1px, transparent 1.5px);
-    background-size: 28px 28px;
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-opacity='.26' stroke-width='1.2'%3E%3Cpath d='M0 21H56'/%3E%3Cpath d='M2 21a9 9 0 0 1 18 0'/%3E%3Cpath d='M20 21a9 9 0 0 1 18 0'/%3E%3Cpath d='M38 21a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 28px;
+  }
+  .topbar::after {
+    content: ''; position: absolute; left: 50%; bottom: -80px; width: 320px; height: 124px; transform: translateX(-50%);
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(232,207,160,.42) 0%, rgba(232,207,160,.16) 52%, rgba(232,207,160,0) 78%);
   }
   .topbar-in, .searchbar { position: relative; z-index: 1; }
-  .brand { color: #FFF6EC; }
-  .brand-name { color: #FFF6EC; text-shadow: 0 1px 2px rgba(0,0,0,.22); }
-  .brand-sub { color: #E9CFA9; }
-  .track-pill { border: 1.5px solid rgba(201,164,98,.78); background: rgba(255,255,255,.08); color: #FFF3E6; }
-  .track-pill:active { background: rgba(255,255,255,.18); }
-  .icon-btn { color: #FFF3E6; }
-  .icon-btn:active { background: rgba(255,255,255,.14); }
-  .cart-badge { background: #C9A462; color: #521520; border-color: #521520; }
+  .brand { color: #FFF6E6; }
+  .brand > span:last-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .brand-name { color: #FFF6E6; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .brand-sub { color: #E8CFA0; }
+  .track-pill { border: 1.5px solid rgba(201,162,75,.78); background: rgba(255,255,255,.07); color: #F8ECD2; }
+  .track-pill:active { background: rgba(255,255,255,.16); }
+  .icon-btn { color: #F8ECD2; }
+  .icon-btn:active { background: rgba(255,255,255,.12); }
+  .cart-badge { background: #C9A24B; color: #14233C; border-color: #14233C; }
+  .search-row { background: #FFFDF8; border-color: rgba(201,162,75,.9); }
 
-  /* 카테고리 탭 */
+  /* 카테고리 탭 — 활성: 딥 인디고 + 샴페인 골드 */
   .tabs-wrap {
-    background: rgba(250,242,240,.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(201,164,98,.5); box-shadow: 0 2px 10px rgba(82,21,32,.06);
+    background: rgba(251,247,240,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,162,75,.45); box-shadow: 0 2px 10px rgba(20,35,60,.05);
   }
-  .tab { border-color: rgba(201,164,98,.85); background: #FFFDFB; color: #5C3A3F; }
-  .tab.active { background: linear-gradient(135deg, #7B1F2E 0%, #521520 100%); border-color: #521520; color: #FFF6EC; box-shadow: 0 3px 10px rgba(82,21,32,.28); }
-
-  /* 히어로 · 섹션 · 상품 카드 */
-  .slider { border: 2px solid rgba(201,164,98,.75); box-shadow: 0 14px 34px rgba(82,21,32,.16); }
-  .dot.active { background: #6E1D2A; box-shadow: 0 0 0 2px rgba(255,253,251,.85); }
-  .perk { border-color: rgba(201,164,98,.85); box-shadow: 0 2px 8px rgba(82,21,32,.05); }
-  .sec-head h2 { color: #521520; }
-  .card { border-color: #EAD6D2; box-shadow: 0 4px 14px rgba(82,21,32,.07); }
-  @media (hover: hover) { .card:hover { box-shadow: 0 12px 28px rgba(82,21,32,.14); } }
-  .chip-badge { background: rgba(82,21,32,.88); }
-  .chip-badge.hot { background: linear-gradient(135deg, #7B1F2E 0%, #521520 100%); }
-  .chip-badge.single { background: linear-gradient(135deg, #4A7A54 0%, #2F5338 100%); }
-  .card.single { border-color: rgba(63,107,74,.5); }
-  .g-card { border-color: #EAD6D2; box-shadow: 0 4px 14px rgba(82,21,32,.06); }
-  .g-card h3 { color: #521520; }
-
-  /* 주요 CTA — 버건디 그라데이션 */
-  .add-btn, .fb-btn, .d-add, .btn-copy, .install-btn, .clear-ok, .upsell-go, .search-btn {
-    background: linear-gradient(135deg, #7B1F2E 0%, #6E1D2A 55%, #521520 100%);
-    box-shadow: 0 3px 10px rgba(82,21,32,.24);
+  .tab { border-color: rgba(201,162,75,.72); background: #FFFDF8; color: #39424F; }
+  .tab.active {
+    background: linear-gradient(135deg, #2A4670 0%, #1F3458 45%, #14233C 100%);
+    border-color: #C9A24B; color: #F4DDA8; box-shadow: 0 3px 10px rgba(20,35,60,.28);
   }
-  .add-btn:active, .fb-btn:active, .d-add:active, .btn-copy:active, .install-btn:active, .clear-ok:active, .upsell-go:active { background: #521520; }
-  .stepper button[data-inc], .cart-qty button[data-inc] { background: #6E1D2A; }
-  .btn-payapp { background: linear-gradient(135deg, #521520 0%, #7B1F2E 100%); box-shadow: 0 6px 16px rgba(82,21,32,.28); }
-  .btn-payapp .payapp-sub { color: #F0D9AE; }
-  .fb-clear { border-color: rgba(201,164,98,.85); background: #FFFDFB; color: #5C3A3F; }
-  .upsell-skip { border-color: rgba(201,164,98,.85); }
+
+  /* 히어로 · 혜택 · 섹션 · 상품 카드 */
+  .slider {
+    border: 2px solid rgba(201,162,75,.85);
+    box-shadow: 0 14px 34px rgba(20,35,60,.16), 0 0 0 6px rgba(201,162,75,.10);
+  }
+  .dot.active { background: #E8CFA0; box-shadow: 0 0 0 2px rgba(20,35,60,.45); }
+  .perk {
+    border-color: rgba(201,162,75,.72);
+    background: linear-gradient(180deg, #FFFEFB 0%, #FBF7EE 100%);
+    box-shadow: 0 2px 10px rgba(20,35,60,.05);
+  }
+  .perk .ico {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; position: relative;
+    display: grid; place-items: center; color: #1F3458;
+    background: linear-gradient(160deg, #FCF4E2 0%, #F1E4C6 100%);
+    border: 1px solid rgba(201,162,75,.55);
+  }
+  .perk .ico svg { width: 19px; height: 19px; display: block; }
+  .perk.accent .ico { color: #C84B31; background: linear-gradient(160deg, #FCEEE8 0%, #F4D9CF 100%); border-color: rgba(200,75,49,.38); }
+  .perk .ico .n {
+    position: absolute; right: -4px; top: -4px; width: 16px; height: 16px; border-radius: 50%;
+    background: #C84B31; color: #FFF5E6; font-size: 10px; font-weight: 900; line-height: 1;
+    display: grid; place-items: center; border: 1.5px solid #FFFDF8; letter-spacing: 0;
+  }
+  .sec-head h2 { color: #14233C; display: flex; align-items: center; gap: 7px; }
+  .sec-orn { display: inline-flex; width: 24px; height: 24px; flex-shrink: 0; }
+  .sec-orn svg { width: 24px; height: 24px; display: block; }
+  .sec-seal {
+    display: inline-grid; place-items: center; height: 21px; padding: 0 6px; margin-left: 3px;
+    border-radius: 5px; background: #C84B31; color: #FFF3D9;
+    font-family: var(--font-jua); font-size: 11.5px; letter-spacing: .03em; line-height: 1;
+    box-shadow: inset 0 0 0 1.5px rgba(255,240,210,.5); transform: rotate(-3deg);
+  }
+  .card {
+    border: 1px solid rgba(201,162,75,.5);
+    background: linear-gradient(180deg, #FFFEFB 0%, #FFFCF6 100%);
+    box-shadow: 0 4px 14px rgba(20,35,60,.06);
+  }
+  @media (hover: hover) {
+    .card:hover { border-color: rgba(201,162,75,.95); box-shadow: 0 14px 30px rgba(20,35,60,.14), 0 0 0 3px rgba(201,162,75,.14); }
+  }
+  .card.single { border-color: rgba(62,107,82,.55); }
+  .chip-badge { background: rgba(20,35,60,.9); }
+  .chip-badge.hot { background: linear-gradient(135deg, #D2563A 0%, #A83A24 100%); }
+  .chip-badge.single { background: linear-gradient(135deg, #4F8268 0%, #2F5742 100%); }
+  .g-card { border-color: rgba(201,162,75,.45); box-shadow: 0 4px 14px rgba(20,35,60,.05); }
+  .g-card h3 { color: #14233C; }
+  .sort-select { border-color: rgba(201,162,75,.6); }
+  .d-chip.berry { color: var(--vermilion-dark); border-color: rgba(200,75,49,.42); background: var(--vermilion-soft); }
+
+  /* 주요 CTA — 딥 인디고 + 금박 림 */
+  .add-btn, .fb-btn, .d-add, .btn-copy, .install-btn, .clear-ok, .upsell-go {
+    background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%);
+    color: #FFF8EA;
+    box-shadow: 0 3px 10px rgba(20,35,60,.24), inset 0 0 0 1px rgba(201,162,75,.5);
+  }
+  .add-btn:active, .fb-btn:active, .d-add:active, .btn-copy:active, .install-btn:active, .clear-ok:active, .upsell-go:active { background: #14233C; }
+  .stepper button[data-inc], .cart-qty button[data-inc] { background: #1F3458; color: #FFF8EA; }
+  .btn-payapp { background: linear-gradient(135deg, #14233C 0%, #2A4670 100%); box-shadow: 0 6px 16px rgba(20,35,60,.28), inset 0 0 0 1px rgba(201,162,75,.55); color: #FFF8EA; }
+  .btn-payapp .payapp-sub { color: #E8CFA0; }
+  .fb-clear { border-color: rgba(201,162,75,.8); background: #FFFDF8; color: #39424F; }
+  .upsell-skip { border-color: rgba(201,162,75,.8); }
+  .btn-postcode { background: #14233C; border-color: #14233C; color: #F8ECD2; }
 
   /* 장바구니 하단 바 · 혜택 게이지 */
   .float-bar {
-    background: linear-gradient(180deg, rgba(255,253,251,.97) 0%, rgba(248,237,235,.97) 100%);
-    border-top: 2px solid #C9A462; box-shadow: 0 -6px 24px rgba(82,21,32,.14);
+    background: linear-gradient(180deg, rgba(255,253,248,.97) 0%, rgba(248,242,230,.97) 100%);
+    border-top: 2px solid #C9A24B; box-shadow: 0 -6px 24px rgba(20,35,60,.14);
   }
-  .benefit-box, .upsell-panel { border-color: rgba(201,164,98,.75); }
-  .progress-fill, .upsell-fill { background: linear-gradient(90deg, #6E1D2A 0%, #A84452 62%, #C9A462 100%); }
-  .progress-fill.done { background: linear-gradient(90deg, #3F6B4A 0%, #7BA66B 100%); }
-  .upsell-bar { background: rgba(110,29,42,.12); }
-  .upsell-title { color: #6E1D2A; }
+  .benefit-box { background: linear-gradient(135deg, #FFFDF8 0%, #EEF1F6 100%); border-color: rgba(201,162,75,.7); box-shadow: 0 4px 14px rgba(20,35,60,.07); }
+  .upsell-panel { background: linear-gradient(160deg, #FFFDF8 0%, #EEF1F6 100%); border-color: rgba(201,162,75,.72); }
+  .progress-fill, .upsell-fill { background: linear-gradient(90deg, #14233C 0%, #1F3458 55%, #C9A24B 100%); }
+  .progress-fill.done { background: linear-gradient(90deg, #3E6B52 0%, #6FA085 100%); }
+  .upsell-bar { background: rgba(31,52,88,.12); }
+  .upsell-title { color: #14233C; }
 
   /* 장바구니 드로어 헤더 · 상품 상세 모달 */
-  .drawer-head { background: linear-gradient(180deg, #6E1D2A 0%, #521520 100%); border-bottom: 2px solid #C9A462; color: #FFF6EC; }
-  .drawer-head h2 { color: #FFF6EC; }
-  .drawer-head .drawer-count { color: #E9CFA9; }
-  .drawer-close { background: rgba(255,255,255,.14); color: #FFF3E6; }
-  .d-bar { border-top: 1px solid rgba(201,164,98,.6); box-shadow: 0 -6px 20px rgba(82,21,32,.1); }
-  .modal-close { background: rgba(82,21,32,.8); }
+  .drawer-head { background: linear-gradient(180deg, #1E3559 0%, #14233C 100%); border-bottom: 2px solid #C9A24B; color: #FFF6E6; }
+  .drawer-head h2 { color: #FFF6E6; }
+  .drawer-head .drawer-count { color: #E8CFA0; }
+  .drawer-close { background: rgba(255,255,255,.14); color: #F8ECD2; }
+  .d-bar { border-top: 1px solid rgba(201,162,75,.6); box-shadow: 0 -6px 20px rgba(20,35,60,.1); }
+  .modal-close { background: rgba(20,35,60,.82); }
+  .modal-backdrop, .drawer-backdrop { background: rgba(10,18,32,.6); }
+  .toast { background: rgba(20,35,60,.96); color: #FFF6E6; }
 
-  /* 푸터 — 딥와인 + 샴페인골드 */
-  footer { background: linear-gradient(180deg, #521520 0%, #3B0D15 100%); border-top: 2px solid #C9A462; color: #F3DFC8; }
-  .foot-brand span { color: #FFF6EC; }
-  .foot-xmas { margin: 0; font-family: var(--font-jua); font-weight: 400; font-size: 16px; color: #E7C88E; letter-spacing: -.01em; text-align: center; line-height: 1.4; }
-  .foot-link { background: rgba(255,255,255,.07); border-color: rgba(201,164,98,.55); color: #FBEEDD; }
+  /* 푸터 — 딥 인디고 + 샴페인 골드 */
+  footer {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #1B3156 0%, #0E1A30 100%);
+    border-top: 2px solid #C9A24B; color: #EFE3C8;
+  }
+  footer::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-opacity='.26' stroke-width='1.2'%3E%3Cpath d='M0 21H56'/%3E%3Cpath d='M2 21a9 9 0 0 1 18 0'/%3E%3Cpath d='M20 21a9 9 0 0 1 18 0'/%3E%3Cpath d='M38 21a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 28px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 76%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 76%);
+  }
+  footer .foot-in { position: relative; z-index: 1; }
+  .foot-brand span { color: #FFF6E6; }
+  .foot-newyear { margin: 0; font-family: var(--font-jua); font-weight: 400; font-size: 16px; color: #E8CFA0; letter-spacing: -.005em; text-align: center; line-height: 1.4; }
+  .foot-link { background: rgba(255,255,255,.07); border-color: rgba(201,162,75,.55); color: #F6EAD0; }
   .foot-link:active { background: rgba(255,255,255,.15); }
   .foot-link.kakao { background: #FEE500; border-color: #FEE500; color: #191919; }
-  .foot-info { color: #E5C9C2; }
-  .foot-info b { color: #FFF1DE; }
-  .foot-legal-btn { background: rgba(255,255,255,.06); border-color: rgba(201,164,98,.45); color: #F3DFC8; }
+  .foot-info { color: #CBC2B2; }
+  .foot-info b { color: #FFF1D9; }
+  .foot-legal-btn { background: rgba(255,255,255,.06); border-color: rgba(201,162,75,.45); color: #EFE3C8; }
   .foot-legal-btn:active { background: rgba(255,255,255,.15); }
 
-  /* 홀리 가랜드 구분선 */
-  .xmas-garland { display: flex; justify-content: center; max-width: 1180px; margin: 20px auto 2px; padding: 0 14px; }
-  .xmas-garland svg { width: min(320px, 86%); height: auto; display: block; }
-  .xmas-garland.foot { margin: 30px auto 4px; }
+  /* 매화 구분선 */
+  .ny-divider { display: flex; justify-content: center; max-width: 1180px; margin: 20px auto 2px; padding: 0 14px; }
+  .ny-divider svg { width: min(340px, 86%); height: auto; display: block; }
+  .ny-divider.foot { margin: 30px auto 4px; }
 
-  /* 눈송이 장식 (가볍게 12개 · pointer-events:none · transform/opacity만 애니메이션) */
-  .xmas-snow { position: fixed; inset: 0; z-index: 25; overflow: hidden; pointer-events: none; }
-  .xmas-snow i { position: absolute; top: -10vh; font-style: normal; line-height: 1; color: #C9A462; opacity: 0; will-change: transform, opacity; animation: xnFall linear infinite; }
-  .xmas-snow i::before { content: '\2744'; }
-  .xmas-snow i:nth-child(1) { left: 3%; font-size: 12px; animation-duration: 21s; animation-delay: -3s; --dx: 24px; --o: .34; }
-  .xmas-snow i:nth-child(2) { left: 12%; font-size: 8px; animation-duration: 27s; animation-delay: -11s; --dx: -18px; --o: .26; }
-  .xmas-snow i:nth-child(3) { left: 21%; font-size: 11px; animation-duration: 19s; animation-delay: -6s; --dx: 30px; --o: .30; }
-  .xmas-snow i:nth-child(4) { left: 31%; font-size: 7px; animation-duration: 25s; animation-delay: -15s; --dx: -24px; --o: .24; }
-  .xmas-snow i:nth-child(5) { left: 41%; font-size: 13px; animation-duration: 23s; animation-delay: -9s; --dx: 22px; --o: .32; }
-  .xmas-snow i:nth-child(6) { left: 50%; font-size: 8px; animation-duration: 29s; animation-delay: -19s; --dx: -20px; --o: .24; }
-  .xmas-snow i:nth-child(7) { left: 59%; font-size: 10px; animation-duration: 20s; animation-delay: -1s; --dx: 28px; --o: .30; }
-  .xmas-snow i:nth-child(8) { left: 68%; font-size: 7px; animation-duration: 26s; animation-delay: -13s; --dx: -26px; --o: .24; }
-  .xmas-snow i:nth-child(9) { left: 77%; font-size: 12px; animation-duration: 22s; animation-delay: -7s; --dx: 20px; --o: .32; }
-  .xmas-snow i:nth-child(10) { left: 85%; font-size: 9px; animation-duration: 28s; animation-delay: -17s; --dx: -22px; --o: .26; }
-  .xmas-snow i:nth-child(11) { left: 92%; font-size: 11px; animation-duration: 18s; animation-delay: -4s; --dx: 24px; --o: .30; }
-  .xmas-snow i:nth-child(12) { left: 97%; font-size: 8px; animation-duration: 24s; animation-delay: -10s; --dx: -16px; --o: .24; }
-  @keyframes xnFall {
-    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
-    12%, 86% { opacity: var(--o, .30); }
-    100% { transform: translate3d(var(--dx, 22px), 110vh, 0) rotate(300deg); opacity: 0; }
+  /* 금빛 가루 (가볍게 10개 · pointer-events:none · transform/opacity만 애니메이션) */
+  .ny-dust { position: fixed; inset: 0; z-index: 26; overflow: hidden; pointer-events: none; }
+  .ny-dust i {
+    position: absolute; left: var(--x, 50%); top: 102%; width: var(--s, 4px); height: var(--s, 4px); border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,243,210,.95) 0%, rgba(201,162,75,.72) 42%, rgba(201,162,75,0) 72%);
+    opacity: 0; will-change: transform, opacity;
+    animation: nyRise var(--t, 36s) linear infinite; animation-delay: var(--d, 0s);
   }
-  @media (prefers-reduced-motion: reduce) { .xmas-snow { display: none; } }
+  .ny-dust i:nth-child(1) { --x: 4%; --s: 4px; --t: 40s; --d: -5s; --dx: 18px; --o: .5; }
+  .ny-dust i:nth-child(2) { --x: 14%; --s: 3px; --t: 46s; --d: -18s; --dx: -14px; --o: .42; }
+  .ny-dust i:nth-child(3) { --x: 27%; --s: 5px; --t: 52s; --d: -9s; --dx: 22px; --o: .46; }
+  .ny-dust i:nth-child(4) { --x: 39%; --s: 3px; --t: 44s; --d: -27s; --dx: -18px; --o: .4; }
+  .ny-dust i:nth-child(5) { --x: 52%; --s: 4px; --t: 50s; --d: -14s; --dx: 16px; --o: .48; }
+  .ny-dust i:nth-child(6) { --x: 63%; --s: 3px; --t: 42s; --d: -33s; --dx: -20px; --o: .4; }
+  .ny-dust i:nth-child(7) { --x: 74%; --s: 5px; --t: 54s; --d: -7s; --dx: 20px; --o: .46; }
+  .ny-dust i:nth-child(8) { --x: 84%; --s: 3px; --t: 48s; --d: -22s; --dx: -16px; --o: .42; }
+  .ny-dust i:nth-child(9) { --x: 92%; --s: 4px; --t: 38s; --d: -11s; --dx: 14px; --o: .5; }
+  .ny-dust i:nth-child(10) { --x: 97%; --s: 3px; --t: 45s; --d: -29s; --dx: -12px; --o: .38; }
+  @keyframes nyRise {
+    0% { transform: translate3d(0, 0, 0) scale(.7); opacity: 0; }
+    14% { opacity: var(--o, .45); }
+    50% { transform: translate3d(var(--dx, 14px), -56vh, 0) scale(1); opacity: var(--o, .45); }
+    86% { opacity: var(--o, .45); }
+    100% { transform: translate3d(calc(var(--dx, 14px) * -0.6), -114vh, 0) scale(.85); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ny-dust { display: none; } }
 </style>
 </head>
 <body>
 
-<!-- 🎄 크리스마스 공지바 -->
-<div class="xmas-note" role="note" aria-label="크리스마스 시즌 혜택 안내"><span><span aria-hidden="true">🎄</span> <b>크리스마스 혜택</b> · 3.9만↑ 무배 · 4.9만↑ 1팩 · 9.9만↑ 3팩 증정 <span aria-hidden="true">🎁</span></span></div>
+<!-- 🌅 2027 새해 배경 장식 (한지 결 · 해돋이 · 매화 · 창살 · 낙관 워터마크 · pointer-events:none) -->
+<div class="ny-bg" aria-hidden="true">
+  <svg class="ny-sun" viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="nySunG" cx="50%" cy="72%" r="58%">
+        <stop offset="0%" stop-color="#E8CFA0" stop-opacity=".55"/>
+        <stop offset="55%" stop-color="#C9A24B" stop-opacity=".18"/>
+        <stop offset="100%" stop-color="#C9A24B" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="nyCloudG" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#C9A24B" stop-opacity="0"/>
+        <stop offset=".22" stop-color="#C9A24B" stop-opacity=".7"/>
+        <stop offset=".78" stop-color="#C9A24B" stop-opacity=".7"/>
+        <stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="450" cy="360" r="292" fill="url(#nySunG)"/>
+    <circle cx="450" cy="360" r="186" fill="none" stroke="#C9A24B" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="450" cy="360" r="168" fill="none" stroke="#E8CFA0" stroke-opacity=".85" stroke-width="1.4" stroke-dasharray="1 9" stroke-linecap="round"/>
+    <circle cx="450" cy="360" r="212" fill="none" stroke="#C9A24B" stroke-opacity=".25" stroke-width="1"/>
+    <g fill="none" stroke="url(#nyCloudG)" stroke-width="2.2" stroke-linecap="round">
+      <path d="M118 332 h30 a18 18 0 0 1 36 0 h30 a24 24 0 0 1 48 0 h44 a30 30 0 0 1 60 0 h48 a36 36 0 0 1 72 0 h48 a30 30 0 0 1 60 0 h44 a24 24 0 0 1 48 0 h30 a18 18 0 0 1 36 0 h30"/>
+      <path d="M146 352 h40 a14 14 0 0 1 28 0 h20 a20 20 0 0 1 40 0 h36 a26 26 0 0 1 52 0 h56 a32 32 0 0 1 64 0 h56 a26 26 0 0 1 52 0 h36 a20 20 0 0 1 40 0 h20 a14 14 0 0 1 28 0 h40"/>
+      <path d="M60 372 h780" stroke-opacity=".5" stroke-dasharray="2 10"/>
+    </g>
+  </svg>
+  <svg class="ny-lattice" viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="#C9A24B" stroke-width="2" stroke-linecap="round">
+      <rect x="10" y="10" width="220" height="340" rx="12"/>
+      <rect x="24" y="24" width="192" height="312" rx="7" stroke-width="1.2"/>
+      <circle cx="120" cy="118" r="58"/>
+      <circle cx="120" cy="118" r="46" stroke-width="1"/>
+      <path d="M120 60V24M120 176V216M62 118H24M178 118H216M79 77L55 53M161 77L185 53M79 159L55 183M161 159L185 183"/>
+      <path d="M120 100l15 9v18l-15 9-15-9v-18z" stroke-width="1.4"/>
+      <path d="M24 220H216M24 260H216M24 300H216M72 216V336M120 216V336M168 216V336" stroke-width="1.4"/>
+      <path d="M24 240L72 220M72 240L24 220M168 240L216 220M216 240L168 220M168 300L216 280M216 300L168 280M24 300L72 280M72 300L24 280" stroke-width="1"/>
+    </g>
+    <circle cx="120" cy="118" r="6" fill="#C84B31"/>
+  </svg>
+  <svg class="ny-plum-left" viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#8C6B32" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 640 C 40 560 70 500 90 440 C 108 388 150 350 196 300 C 236 256 256 196 300 150 C 330 118 356 80 372 20" stroke-width="9"/><path d="M96 430 C 140 438 176 470 236 486 C 268 494 296 486 320 470" stroke-width="5.5"/><path d="M196 300 C 230 306 262 296 292 272" stroke-width="4.5"/><path d="M300 150 C 332 162 360 150 386 122" stroke-width="4"/><path d="M112 392 C 80 380 58 350 46 316" stroke-width="4.5"/><path d="M262 470 C 276 500 300 516 330 522" stroke-width="3.5"/></g><g transform="translate(90 440) rotate(12) scale(1.0)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(196 300) rotate(30) scale(1.1)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(300 150) rotate(-8) scale(1.0)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(236 486) rotate(20) scale(0.9)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(58 344) rotate(40) scale(0.85)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(386 122) rotate(5) scale(0.82)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(330 522) rotate(0) scale(0.8)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(150 352) rotate(24) scale(0.78)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(292 272) rotate(18) scale(0.8)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(372 24) rotate(-14) scale(0.9)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(120 470) rotate(8) scale(0.72)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><circle cx="70" cy="500" r="3.5" fill="#C9A24B" opacity="1.0"/> <circle cx="128" cy="402" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="214" cy="334" r="3.2" fill="#C9A24B" opacity="1.0"/> <circle cx="268" cy="232" r="3.5" fill="#C9A24B" opacity="1.0"/> <circle cx="340" cy="122" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="250" cy="462" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="180" cy="300" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="30" cy="300" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="306" cy="492" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="60" cy="436" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="228" cy="290" r="2.6" fill="#C9A24B" opacity="1.0"/> <circle cx="320" cy="160" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="52" cy="380" r="2.6" fill="#C9A24B" opacity="1.0"/> <circle cx="280" cy="480" r="2.6" fill="#C9A24B" opacity="1.0"/></svg>
+  <svg class="ny-plum-right" viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#8C6B32" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 640 C 40 560 70 500 90 440 C 108 388 150 350 196 300 C 236 256 256 196 300 150 C 330 118 356 80 372 20" stroke-width="9"/><path d="M96 430 C 140 438 176 470 236 486 C 268 494 296 486 320 470" stroke-width="5.5"/><path d="M196 300 C 230 306 262 296 292 272" stroke-width="4.5"/><path d="M300 150 C 332 162 360 150 386 122" stroke-width="4"/><path d="M112 392 C 80 380 58 350 46 316" stroke-width="4.5"/><path d="M262 470 C 276 500 300 516 330 522" stroke-width="3.5"/></g><g transform="translate(90 440) rotate(12) scale(1.0)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(196 300) rotate(30) scale(1.1)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(300 150) rotate(-8) scale(1.0)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(236 486) rotate(20) scale(0.9)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(58 344) rotate(40) scale(0.85)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(386 122) rotate(5) scale(0.82)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(330 522) rotate(0) scale(0.8)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(150 352) rotate(24) scale(0.78)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(292 272) rotate(18) scale(0.8)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(372 24) rotate(-14) scale(0.9)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(120 470) rotate(8) scale(0.72)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><circle cx="70" cy="500" r="3.5" fill="#C9A24B" opacity="1.0"/> <circle cx="128" cy="402" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="214" cy="334" r="3.2" fill="#C9A24B" opacity="1.0"/> <circle cx="268" cy="232" r="3.5" fill="#C9A24B" opacity="1.0"/> <circle cx="340" cy="122" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="250" cy="462" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="180" cy="300" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="30" cy="300" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="306" cy="492" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="60" cy="436" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="228" cy="290" r="2.6" fill="#C9A24B" opacity="1.0"/> <circle cx="320" cy="160" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="52" cy="380" r="2.6" fill="#C9A24B" opacity="1.0"/> <circle cx="280" cy="480" r="2.6" fill="#C9A24B" opacity="1.0"/></svg>
+  <svg class="ny-seal-big" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><path id="nySealArcBg" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+    <circle cx="100" cy="100" r="94" fill="none" stroke="#C84B31" stroke-width="4"/>
+    <circle cx="100" cy="100" r="86" fill="none" stroke="#C84B31" stroke-width="1.6"/>
+    <circle cx="100" cy="100" r="60" fill="none" stroke="#C84B31" stroke-width="1.2" stroke-dasharray="2 6"/>
+    <text font-family="Jua, Pretendard, sans-serif" font-size="12.5" letter-spacing="1.6" fill="#C84B31">
+      <textPath href="#nySealArcBg" startOffset="0">정미년 · 새해 복 많이 받으세요 · 2027 · 도로시떡집 · </textPath>
+    </text>
+    <text x="100" y="113" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="46" letter-spacing="1" fill="#C84B31">2027</text>
+    <text x="100" y="138" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="15" letter-spacing="4" fill="#C84B31">정미년</text>
+  </svg>
+</div>
 
-<!-- 🎄 은은한 눈송이 장식 (pointer-events:none) -->
-<div class="xmas-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<!-- ✨ 은은하게 떠오르는 금빛 가루 (pointer-events:none) -->
+<div class="ny-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- 🌅 2027 새해 공지바 -->
+<div class="ny-note" role="note" aria-label="2027 새해 혜택 안내"><span><span class="ny-star" aria-hidden="true">✦</span> <b>2027 새해 혜택</b> · 39,000원↑ 무배 · 49,000원↑ 1팩 · 99,000원↑ 3팩 <span class="ny-star" aria-hidden="true">✦</span></span></div>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -994,6 +1193,7 @@
       <img src="img/logo-retro.png" alt="도로시떡집 로고" width="38" height="38">
       <span>
         <span class="brand-name">도로시떡집</span>
+        <span class="brand-sub">2027 정미년 · 새해 선물</span>
       </span>
     </a>
     <div class="top-actions">
@@ -1019,6 +1219,19 @@
   </div>
 </header>
 
+<!-- 🌅 2027 정미년 새해 인사 띠배너 -->
+<div class="ny-greeting" role="note" aria-label="2027 정미년 새해 인사">
+  <div class="ny-greeting-in">
+    <span class="ny-gr-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+  <circle cx="12" cy="15" r="4.4" fill="currentColor" fill-opacity=".35"/>
+  <path d="M12 4.6v2M5.4 7.6l1.5 1.5M18.6 7.6l-1.5 1.5M2.8 15h2M19.2 15h2"/>
+  <path d="M3.6 21h16.8"/>
+</svg></span>
+    <span class="ny-gr-txt"><b>2027 정미년</b> · 황금빛 새해, 복 많이 받으세요</span>
+    <span class="ny-gr-seal" aria-hidden="true">복</span>
+  </div>
+</div>
+
 <section class="hero" aria-label="도로시떡집 추천 배너">
   <div class="slider" id="slider">
     <div class="slides" id="slides">
@@ -1037,35 +1250,49 @@
 </section>
 
 <section class="perks" id="perks" aria-label="핵심 혜택 안내">
-  <div class="perk"><span class="ico">🚚</span><span class="txt"><b>39,000원↑ 무료배송</b><span>기본 배송비 4,000원</span></span></div>
-  <div class="perk accent"><span class="ico">🎁</span><span class="txt"><b>49,000원↑ 1팩 증정</b><span>피스타치오 · 1965 떡볶이 · 한입방울떡 택1</span></span></div>
-  <div class="perk accent"><span class="ico">🎁</span><span class="txt"><b>99,000원↑ 3팩 증정</b><span>위 3종 중 택3 · 중복 가능</span></span></div>
-  <div class="perk"><span class="ico">⏰</span><span class="txt"><b>평일 오후 3시 이전 당일출고</b><span>오후 3시 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고</span></span></div>
-  <div class="perk"><span class="ico">🚫</span><span class="txt"><b>제주·도서산간 불가</b><span>신선도 유지 배송 안내</span></span></div>
+  <div class="perk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"/><path d="M14 9.5h3.6l3.4 3.4V16h-7z"/><circle cx="7.2" cy="17.6" r="1.8"/><circle cx="17.2" cy="17.6" r="1.8"/></svg></span><span class="txt"><b>39,000원↑ 무료배송</b><span>기본 배송비 4,000원</span></span></div>
+  <div class="perk accent"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.2" rx="1"/><path d="M5.2 12.2V20h13.6v-7.8"/><path d="M12 8v12"/><path d="M12 8c-1.4-3.2-5-3.2-5-1.2S10.6 8 12 8zm0 0c1.4-3.2 5-3.2 5-1.2S13.4 8 12 8z"/></svg></span><span class="txt"><b>49,000원↑ 1팩 증정</b><span>피스타치오 · 1965 떡볶이 · 한입방울떡 택1</span></span></div>
+  <div class="perk accent"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.2" rx="1"/><path d="M5.2 12.2V20h13.6v-7.8"/><path d="M12 8v12"/><path d="M12 8c-1.4-3.2-5-3.2-5-1.2S10.6 8 12 8zm0 0c1.4-3.2 5-3.2 5-1.2S13.4 8 12 8z"/></svg><b class="n">3</b></span><span class="txt"><b>99,000원↑ 3팩 증정</b><span>위 3종 중 택3 · 중복 가능</span></span></div>
+  <div class="perk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12.8" r="8.1"/><path d="M12 8.4v4.6l3 2"/><path d="M9.6 3h4.8"/></svg></span><span class="txt"><b>평일 오후 3시 이전 당일출고</b><span>오후 3시 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고</span></span></div>
+  <div class="perk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s5.8-5.2 5.8-10a5.8 5.8 0 1 0-11.6 0c0 4.8 5.8 10 5.8 10z"/><circle cx="12" cy="11" r="2.2"/><path d="M4 4l16 16.5"/></svg></span><span class="txt"><b>제주·도서산간 불가</b><span>신선도 유지 배송 안내</span></span></div>
 </section>
 
-<div class="xmas-garland" aria-hidden="true">
-<svg viewBox="0 0 320 28" xmlns="http://www.w3.org/2000/svg">
-  <line x1="6" y1="14" x2="112" y2="14" stroke="#C9A462" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-  <line x1="208" y1="14" x2="314" y2="14" stroke="#C9A462" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-  <circle cx="112" cy="14" r="2.2" fill="#C9A462"/>
-  <circle cx="208" cy="14" r="2.2" fill="#C9A462"/>
-  <g transform="translate(160 13)">
-    <path d="M0 0 C-8 -8 -20 -9 -27 -4 C-19 3 -9 4 0 0 Z" fill="#3F6B4A"/>
-    <path d="M0 0 C8 -8 20 -9 27 -4 C19 3 9 4 0 0 Z" fill="#4A7A54"/>
-    <path d="M0 0 C-5 6 -13 8 -19 7 C-13 2 -6 0 0 0 Z" fill="#3F6B4A" opacity=".9"/>
-    <path d="M0 0 C5 6 13 8 19 7 C13 2 6 0 0 0 Z" fill="#4A7A54" opacity=".9"/>
-    <circle cx="-4" cy="2" r="2.6" fill="#8E2438"/>
-    <circle cx="4" cy="2" r="2.6" fill="#6E1D2A"/>
-    <circle cx="0" cy="6" r="2.6" fill="#A13A4C"/>
-    <path d="M0 -13 l1.5 4.2 4.3.4 -3.2 2.8 .9 4.2 -3.5-2.3 -3.5 2.3 .9-4.2 -3.2-2.8 4.3-.4z" fill="#C9A462"/>
+<div class="ny-divider" aria-hidden="true">
+<svg viewBox="0 0 360 30" xmlns="http://www.w3.org/2000/svg">
+  <line x1="12" y1="15" x2="120" y2="15" stroke="#C9A24B" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+  <line x1="240" y1="15" x2="348" y2="15" stroke="#C9A24B" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+  <circle cx="120" cy="15" r="2.2" fill="#C9A24B"/>
+  <circle cx="240" cy="15" r="2.2" fill="#C9A24B"/>
+  <circle cx="60" cy="15" r="1.4" fill="#C9A24B" opacity=".7"/>
+  <circle cx="300" cy="15" r="1.4" fill="#C9A24B" opacity=".7"/>
+  <path d="M160 17 C 148 14 138 15 130 10 C 140 8 152 10 160 17 Z" fill="#C9A24B" opacity=".55"/>
+  <path d="M200 17 C 212 14 222 15 230 10 C 220 8 208 10 200 17 Z" fill="#C9A24B" opacity=".55"/>
+  <g transform="translate(180 15)">
+    <circle cx="0" cy="-7.6" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="7.23" cy="-2.35" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="4.47" cy="6.15" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="-4.47" cy="6.15" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="-7.23" cy="-2.35" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="0" cy="0" r="2.4" fill="#C84B31"/>
   </g>
+  <circle cx="154" cy="8" r="2.6" fill="#C9A24B" opacity=".8"/>
+  <circle cx="206" cy="22" r="2.6" fill="#C9A24B" opacity=".8"/>
 </svg>
 </div>
 
 <main class="menu" id="menu">
+  <svg class="ny-wm ny-wm-plum" viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#8C6B32" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 640 C 40 560 70 500 90 440 C 108 388 150 350 196 300 C 236 256 256 196 300 150 C 330 118 356 80 372 20" stroke-width="9"/><path d="M96 430 C 140 438 176 470 236 486 C 268 494 296 486 320 470" stroke-width="5.5"/><path d="M196 300 C 230 306 262 296 292 272" stroke-width="4.5"/><path d="M300 150 C 332 162 360 150 386 122" stroke-width="4"/><path d="M112 392 C 80 380 58 350 46 316" stroke-width="4.5"/><path d="M262 470 C 276 500 300 516 330 522" stroke-width="3.5"/></g><g transform="translate(90 440) rotate(12) scale(1.0)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(196 300) rotate(30) scale(1.1)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(300 150) rotate(-8) scale(1.0)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(236 486) rotate(20) scale(0.9)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(58 344) rotate(40) scale(0.85)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(386 122) rotate(5) scale(0.82)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(330 522) rotate(0) scale(0.8)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(150 352) rotate(24) scale(0.78)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(292 272) rotate(18) scale(0.8)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(372 24) rotate(-14) scale(0.9)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(120 470) rotate(8) scale(0.72)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><circle cx="70" cy="500" r="3.5" fill="#C9A24B" opacity="1.0"/> <circle cx="128" cy="402" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="214" cy="334" r="3.2" fill="#C9A24B" opacity="1.0"/> <circle cx="268" cy="232" r="3.5" fill="#C9A24B" opacity="1.0"/> <circle cx="340" cy="122" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="250" cy="462" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="180" cy="300" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="30" cy="300" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="306" cy="492" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="60" cy="436" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="228" cy="290" r="2.6" fill="#C9A24B" opacity="1.0"/> <circle cx="320" cy="160" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="52" cy="380" r="2.6" fill="#C9A24B" opacity="1.0"/> <circle cx="280" cy="480" r="2.6" fill="#C9A24B" opacity="1.0"/></svg>
   <div class="sec-head">
-    <h2><span aria-hidden="true">🎄</span> 도로시떡집 메뉴 <span aria-hidden="true">✨</span></h2>
+    <h2><span class="sec-orn" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(16 16)">
+    <circle cx="0" cy="-7.8" r="5.2" fill="#C9A24B"/>
+    <circle cx="7.42" cy="-2.41" r="5.2" fill="#C9A24B"/>
+    <circle cx="4.58" cy="6.31" r="5.2" fill="#C9A24B"/>
+    <circle cx="-4.58" cy="6.31" r="5.2" fill="#C9A24B"/>
+    <circle cx="-7.42" cy="-2.41" r="5.2" fill="#C9A24B"/>
+    <circle cx="0" cy="0" r="2.6" fill="#C84B31"/>
+  </g>
+</svg></span>도로시떡집 메뉴<span class="sec-seal" aria-hidden="true">2027</span></h2>
     <span>마음에 드는 떡을 골라 담아보세요</span>
   </div>
 
@@ -1088,8 +1315,23 @@
 </main>
 
 <section class="guide" id="guide">
+  <svg class="ny-wm ny-wm-seal" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><path id="nySealArcWm" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+    <circle cx="100" cy="100" r="94" fill="none" stroke="#C84B31" stroke-width="4"/>
+    <circle cx="100" cy="100" r="86" fill="none" stroke="#C84B31" stroke-width="1.6"/>
+    <circle cx="100" cy="100" r="60" fill="none" stroke="#C84B31" stroke-width="1.2" stroke-dasharray="2 6"/>
+    <text font-family="Jua, Pretendard, sans-serif" font-size="12.5" letter-spacing="1.6" fill="#C84B31">
+      <textPath href="#nySealArcWm" startOffset="0">정미년 · 새해 복 많이 받으세요 · 2027 · 도로시떡집 · </textPath>
+    </text>
+    <text x="100" y="113" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="46" letter-spacing="1" fill="#C84B31">2027</text>
+    <text x="100" y="138" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="15" letter-spacing="4" fill="#C84B31">정미년</text>
+  </svg>
   <div class="sec-head">
-    <h2>❄️ 맛있게 먹는 법 &amp; 배송 안내 <span aria-hidden="true">🎁</span></h2>
+    <h2><span class="sec-orn" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#C9A24B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="16" cy="19" r="6" fill="#E8CFA0" fill-opacity=".55"/>
+  <path d="M16 5v3.2M7.4 8.9l2.3 2.3M24.6 8.9l-2.3 2.3M3.5 19h3M25.5 19h3"/>
+  <path d="M4 27h24" stroke="#C9A24B"/>
+</svg></span>맛있게 먹는 법 &amp; 배송 안내</h2>
     <span>꼭 읽어주세요</span>
   </div>
   <div class="guide-grid">
@@ -1125,29 +1367,33 @@
   </div>
 </section>
 
-<div class="xmas-garland foot" aria-hidden="true">
-<svg viewBox="0 0 320 28" xmlns="http://www.w3.org/2000/svg">
-  <line x1="6" y1="14" x2="112" y2="14" stroke="#C9A462" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-  <line x1="208" y1="14" x2="314" y2="14" stroke="#C9A462" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-  <circle cx="112" cy="14" r="2.2" fill="#C9A462"/>
-  <circle cx="208" cy="14" r="2.2" fill="#C9A462"/>
-  <g transform="translate(160 13)">
-    <path d="M0 0 C-8 -8 -20 -9 -27 -4 C-19 3 -9 4 0 0 Z" fill="#3F6B4A"/>
-    <path d="M0 0 C8 -8 20 -9 27 -4 C19 3 9 4 0 0 Z" fill="#4A7A54"/>
-    <path d="M0 0 C-5 6 -13 8 -19 7 C-13 2 -6 0 0 0 Z" fill="#3F6B4A" opacity=".9"/>
-    <path d="M0 0 C5 6 13 8 19 7 C13 2 6 0 0 0 Z" fill="#4A7A54" opacity=".9"/>
-    <circle cx="-4" cy="2" r="2.6" fill="#8E2438"/>
-    <circle cx="4" cy="2" r="2.6" fill="#6E1D2A"/>
-    <circle cx="0" cy="6" r="2.6" fill="#A13A4C"/>
-    <path d="M0 -13 l1.5 4.2 4.3.4 -3.2 2.8 .9 4.2 -3.5-2.3 -3.5 2.3 .9-4.2 -3.2-2.8 4.3-.4z" fill="#C9A462"/>
+<div class="ny-divider foot" aria-hidden="true">
+<svg viewBox="0 0 360 30" xmlns="http://www.w3.org/2000/svg">
+  <line x1="12" y1="15" x2="120" y2="15" stroke="#C9A24B" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+  <line x1="240" y1="15" x2="348" y2="15" stroke="#C9A24B" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+  <circle cx="120" cy="15" r="2.2" fill="#C9A24B"/>
+  <circle cx="240" cy="15" r="2.2" fill="#C9A24B"/>
+  <circle cx="60" cy="15" r="1.4" fill="#C9A24B" opacity=".7"/>
+  <circle cx="300" cy="15" r="1.4" fill="#C9A24B" opacity=".7"/>
+  <path d="M160 17 C 148 14 138 15 130 10 C 140 8 152 10 160 17 Z" fill="#C9A24B" opacity=".55"/>
+  <path d="M200 17 C 212 14 222 15 230 10 C 220 8 208 10 200 17 Z" fill="#C9A24B" opacity=".55"/>
+  <g transform="translate(180 15)">
+    <circle cx="0" cy="-7.6" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="7.23" cy="-2.35" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="4.47" cy="6.15" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="-4.47" cy="6.15" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="-7.23" cy="-2.35" r="5" fill="#C9A24B" opacity=".95"/>
+    <circle cx="0" cy="0" r="2.4" fill="#C84B31"/>
   </g>
+  <circle cx="154" cy="8" r="2.6" fill="#C9A24B" opacity=".8"/>
+  <circle cx="206" cy="22" r="2.6" fill="#C9A24B" opacity=".8"/>
 </svg>
 </div>
 
 <footer>
   <div class="foot-in">
-    <div class="foot-brand"><img src="img/logo-retro.png" alt="도로시떡집"><span>도로시떡집</span><span aria-hidden="true">🎄</span></div>
-    <p class="foot-xmas">❄️ 메리 크리스마스 · 도로시떡집과 함께 따뜻한 연말 보내세요 ✨</p>
+    <div class="foot-brand"><img src="img/logo-retro.png" alt="도로시떡집"><span>도로시떡집</span></div>
+    <p class="foot-newyear">2027 정미년 · 새해 복 많이 받으세요</p>
     <div class="foot-links">
       <a class="foot-link" href="https://smartstore.naver.com/dorothyt" target="_blank" rel="noopener">🛒 네이버 스마트스토어</a>
       <a class="foot-link" href="https://www.youtube.com/@%EB%8F%84%EB%A1%9C%EC%8B%9C%EB%96%A1%EC%A7%91" target="_blank" rel="noopener">▶️ 유튜브 @도로시떡집</a>
@@ -1158,7 +1404,7 @@
     <div class="foot-info">
       상호 <b>도로시</b> (도로시떡집) · 대표 <b>박상민</b> · 사업자등록번호 <b>716-18-02466</b><br>
       경기도 의정부시 경의로145번길 4 지하 1층 · 고객센터 <a href="tel:010-6461-3714" style="color:inherit;font-weight:700;">010-6461-3714</a><br>
-      © 2026 도로시떡집
+      © 2027 도로시떡집
     </div>
     <div class="foot-legal">
       <button type="button" class="foot-legal-btn" id="refundOpenBtn" aria-haspopup="dialog">교환·환불 안내</button>
@@ -1218,7 +1464,7 @@
   <div class="drawer-backdrop" data-close-cart></div>
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
     <div class="drawer-head">
-      <h2 id="cartTitle"><span aria-hidden="true">🎄</span> 장바구니<span class="drawer-count" id="cartHeadCount"></span></h2>
+      <h2 id="cartTitle"><span aria-hidden="true">🍡</span> 장바구니<span class="drawer-count" id="cartHeadCount"></span></h2>
       <button type="button" class="drawer-close" data-close-cart aria-label="장바구니 닫기">✕</button>
     </div>
     <div class="drawer-body" id="cartBody">
