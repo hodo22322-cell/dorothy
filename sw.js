@@ -4,7 +4,7 @@
  * - 아이콘·매니페스트는 stale-while-revalidate (cache-first + 백그라운드 갱신)
  * - 상품 이미지·배너·상세페이지도 stale-while-revalidate로 오프라인 대비
  */
-const VERSION = 'v46';
+const VERSION = 'v47';
 const CACHE = 'dorothy-pwa-' + VERSION;
 const BASE = new URL('./', self.location).pathname; // 커스텀 도메인에선 '/', github.io/dorothy/에선 '/dorothy/'
 
@@ -118,8 +118,8 @@ self.addEventListener('fetch', (event) => {
   // 서비스 워커 스크립트 자체는 가로채지 않음
   if (path === 'sw.js') return;
 
-  // 아이콘·매니페스트: stale-while-revalidate
-  if (path === 'manifest.webmanifest' || path.startsWith('icons/')) {
+  // 아이콘·매니페스트·효과음 엔진: stale-while-revalidate
+  if (path === 'manifest.webmanifest' || path === 'sound.js' || path.startsWith('icons/')) {
     staleWhileRevalidate(event, request);
     return;
   }

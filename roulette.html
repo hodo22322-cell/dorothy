@@ -74,6 +74,14 @@
   .brand-sep { width: 1px; height: 20px; background: var(--line); }
   .brand-page { font-family: var(--font-jua); font-size: 19px; color: var(--berry); white-space: nowrap; }
   .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rt-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font-size: 12px; font-weight: 800; color: var(--choco-2); white-space: nowrap; }
+  .rt-dot { width: 8px; height: 8px; border-radius: 50%; background: #C9B8A8; flex: none; }
+  .rt-pill.wait { color: #75531D; background: #FFF6E4; border-color: #EBD6AF; }
+  .rt-pill.wait .rt-dot { background: #E0A23C; box-shadow: 0 0 0 3px rgba(224,162,60,.18); }
+  .rt-pill.on { color: #2E5A39; background: var(--leaf-soft); border-color: #CBE0CE; }
+  .rt-pill.on .rt-dot { background: #3F8A4E; box-shadow: 0 0 0 3px rgba(63,138,78,.22); }
+  .rt-pill.off { color: #8C2430; background: var(--rose-soft); border-color: #EFC6C6; }
+  .rt-pill.off .rt-dot { background: #C4452F; box-shadow: 0 0 0 3px rgba(196,69,47,.18); }
 
   .btn {
     border: 0; border-radius: 12px; padding: 11px 14px;
@@ -383,8 +391,9 @@
       <span class="brand-page">🎡 라방 닉네임 룰렛</span>
     </a>
     <div class="top-actions">
+      <span class="rt-pill wait" id="rtPill" role="status" title="Supabase 실시간 동기화 상태"><span class="rt-dot"></span><span id="rtText">연결 중...</span></span>
       <button type="button" class="btn btn-ghost btn-sm" id="copyObsBtn">OBS 주소 복사</button>
-      <a class="btn btn-ghost btn-sm" href="roulette.html?obs=1" target="_blank" rel="noopener">오버레이 미리보기 ↗</a>
+      <a class="btn btn-ghost btn-sm" id="obsPreviewLink" href="roulette.html?obs=1" target="_blank" rel="noopener">오버레이 미리보기 ↗</a>
     </div>
   </div>
 </header>
@@ -541,14 +550,24 @@
   /* ---------------------------------------------------------------
    * 0. 환경 / 상수
    * ------------------------------------------------------------- */
-  const IS_OBS = new URLSearchParams(location.search).get('obs') === '1';
+  const PAGE_PARAMS = new URLSearchParams(location.search);
+  const IS_OBS = PAGE_PARAMS.get('obs') === '1';
+  function sanitizeRoom(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) || 'main';
+  }
+  const ROOM = sanitizeRoom(PAGE_PARAMS.get('room'));
   document.documentElement.dataset.mode = IS_OBS ? 'obs' : 'control';
 
   const DEFAULT_PRIZE = '오늘 주문 시 피스타치오 크림떡 1팩 추가 증정! · 요청사항에 [닉네임+당첨] 기입';
-  const STORAGE_KEY = 'dorothy.roulette.state.v1';
+  const STORAGE_KEY = 'dorothy.roulette.state.v1' + (ROOM === 'main' ? '' : '.' + ROOM);
   const YT_KEY_STORE = 'dorothy.roulette.ytkey.v1';
-  const SYNC_KEY = 'dorothy.roulette.sync.v1';
-  const BC_NAME = 'dorothy-roulette-sync';
+  const SYNC_KEY = 'dorothy.roulette.sync.v1' + (ROOM === 'main' ? '' : '.' + ROOM);
+  const BC_NAME = 'dorothy-roulette-sync' + (ROOM === 'main' ? '' : '-' + ROOM);
+  // Supabase Realtime Broadcast — 도로시떡집 공개 Publishable Key (DB 테이블 없이 채널 방송만 사용)
+  const RT_URL = 'https://nqjlbnkjgxqhyfqranub.supabase.co';
+  const RT_KEY = 'sb_publishable_thITUjJQI9pLMRH00EIuNw_UETg3jIP';
+  const RT_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  const RT_CHANNEL = 'dorothy-roulette-' + ROOM;
   const MAX_NAME = 28;
   const MAX_PARTICIPANTS = 300;
   const SPIN_MS = 5000;
@@ -603,7 +622,10 @@
   const presetRow = $('presetRow');
   const winnerHistoryEl = $('winnerHistory');
   const copyObsBtn = $('copyObsBtn');
+  const obsPreviewLink = $('obsPreviewLink');
   const obsUrlText = $('obsUrlText');
+  const rtPill = $('rtPill');
+  const rtText = $('rtText');
   const btnContinue = $('btnContinue');
   const btnClose = $('btnClose');
 
@@ -663,13 +685,141 @@
     } catch (e) { /* ignore */ }
   }
 
-  const clientId = Math.random().toString(36).slice(2, 10);
+  const clientId = Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+  let clientSeq = 0;
   let bc = null;
   try { if ('BroadcastChannel' in window) bc = new BroadcastChannel(BC_NAME); } catch (e) { bc = null; }
 
+  function obsUrl() {
+    const base = location.origin + location.pathname;
+    return base + '?obs=1' + (ROOM === 'main' ? '' : '&room=' + encodeURIComponent(ROOM));
+  }
+
+  /* ---------- Supabase Realtime Broadcast (다른 브라우저·OBS와 실시간 동기화) ---------- */
+  const rt = {
+    client: null,
+    channel: null,
+    status: 'init',      // init | connecting | on | off
+    retryTimer: 0,
+    libLoading: false
+  };
+  const seenSeqBySender = new Map();   // sender -> 마지막으로 적용한 seq (중복·역순 패킷 폐기 → 두 번 회전 방지)
+
+  function setRtStatus(status) {
+    rt.status = status;
+    if (!rtPill) return;
+    rtPill.classList.toggle('on', status === 'on');
+    rtPill.classList.toggle('wait', status === 'init' || status === 'connecting');
+    rtPill.classList.toggle('off', status === 'off');
+    if (rtText) rtText.textContent = status === 'on' ? 'OBS 실시간 연결됨' : (status === 'off' ? '오프라인' : '연결 중...');
+    rtPill.title = status === 'on'
+      ? 'Supabase 실시간 동기화 연결됨 — OBS(?obs=1)와 다른 브라우저·휴대폰까지 그대로 맞춰져요.'
+      : (status === 'off' ? '실시간 서버 연결이 끊겼어요. 같은 브라우저 안에서만 자동 동기화돼요.' : 'Supabase 실시간 동기화에 연결하는 중…');
+  }
+
+  function rtUnwrap(arg) {
+    if (arg && typeof arg === 'object' && arg.payload && arg.event) return arg.payload;
+    return arg;
+  }
+  function rtSend(event, payload) {
+    const ch = rt.channel;
+    if (!ch || rt.status !== 'on') return false;
+    try {
+      const p = ch.send({ type: 'broadcast', event: event, payload: payload });
+      if (p && typeof p.catch === 'function') p.catch(function () { /* ignore */ });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function loadSupabaseLib() {
+    return new Promise(function (resolve) {
+      if (window.supabase && typeof window.supabase.createClient === 'function') return resolve(true);
+      if (rt.libLoading) return resolve(false);
+      rt.libLoading = true;
+      const s = document.createElement('script');
+      s.src = RT_LIB;
+      s.async = true;
+      let done = false;
+      const finish = function (ok) { if (done) return; done = true; rt.libLoading = false; resolve(!!ok && !!(window.supabase && window.supabase.createClient)); };
+      s.onload = function () { finish(true); };
+      s.onerror = function () { finish(false); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function scheduleRtRetry(ms) {
+    clearTimeout(rt.retryTimer);
+    rt.retryTimer = setTimeout(function () {
+      if (rt.status !== 'on') setupRealtime();
+    }, ms);
+  }
+
+  function setupRealtime() {
+    clearTimeout(rt.retryTimer);
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      if (rt.status === 'off') setRtStatus('connecting');
+      loadSupabaseLib().then(function (ok) {
+        if (ok) setupRealtime();
+        else { setRtStatus('off'); scheduleRtRetry(8000); }
+      });
+      return;
+    }
+    try {
+      if (rt.channel) {
+        const old = rt.channel;
+        rt.channel = null;
+        try { rt.client.removeChannel(old); } catch (e) { /* ignore */ }
+      }
+      if (!rt.client) {
+        rt.client = window.supabase.createClient(RT_URL, RT_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+          realtime: { params: { eventsPerSecond: 20 } }
+        });
+      }
+      setRtStatus('connecting');
+      const ch = rt.client.channel(RT_CHANNEL, { config: { broadcast: { self: false, ack: false } } });
+      rt.channel = ch;
+
+      ch.on('broadcast', { event: 'sync' }, function (msg) {
+        if (rt.channel !== ch) return;
+        applyRemote(rtUnwrap(msg));
+      });
+      ch.on('broadcast', { event: 'state_req' }, function (msg) {
+        if (rt.channel !== ch || IS_OBS) return;
+        const p = rtUnwrap(msg);
+        if (p && p.sender === clientId) return;
+        broadcastState();
+      });
+
+      ch.subscribe(function (status) {
+        if (rt.channel !== ch) return;
+        if (status === 'SUBSCRIBED') {
+          setRtStatus('on');
+          if (IS_OBS) sendStateReq(); else broadcastState();
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          setRtStatus('connecting');
+          scheduleRtRetry(4000);
+        } else if (status === 'CLOSED') {
+          setRtStatus('off');
+          scheduleRtRetry(2500);
+        }
+      });
+    } catch (e) {
+      setRtStatus('off');
+      scheduleRtRetry(6000);
+    }
+  }
+
+  function sendStateReq() {
+    rtSend('state_req', { sender: clientId, ts: Date.now() });
+    try { if (bc) bc.postMessage({ sender: clientId, ts: Date.now(), hello: true }); } catch (e) { /* ignore */ }
+  }
+
   function syncPayload() {
+    clientSeq += 1;
     return {
       sender: clientId,
+      seq: clientSeq,
       ts: Date.now(),
       state: {
         participants: state.participants.map((p) => p.name),
@@ -685,9 +835,18 @@
     const payload = syncPayload();
     if (bc) { try { bc.postMessage(payload); } catch (e) { /* ignore */ } }
     try { localStorage.setItem(SYNC_KEY, JSON.stringify(payload)); } catch (e) { /* ignore */ }
+    rtSend('sync', payload);
   }
   function applyRemote(payload) {
     if (!payload || payload.sender === clientId || !payload.state) return;
+    // 같은 발신자의 중복(로컬+Realtime)·역순 패킷은 버림 → 같은 스핀이 두 번 돌지 않음
+    const sender = String(payload.sender || '');
+    const pseq = Number(payload.seq) || 0;
+    if (sender) {
+      const last = seenSeqBySender.get(sender) || 0;
+      if (pseq && pseq <= last) return;
+      if (pseq) seenSeqBySender.set(sender, pseq);
+    }
     const s = payload.state;
 
     let needRender = false;
@@ -1774,7 +1933,7 @@
     });
 
     copyObsBtn && copyObsBtn.addEventListener('click', async () => {
-      const url = location.origin + location.pathname + '?obs=1';
+      const url = obsUrl();
       try {
         await navigator.clipboard.writeText(url);
         copyObsBtn.textContent = '복사됨 ✓';
@@ -1804,7 +1963,13 @@
    * 11. 외부 제어 API (데모 촬영 · 콘솔 테스트용)
    * ------------------------------------------------------------- */
   window.DorothyRoulette = {
-    version: '1.0',
+    version: '1.1',
+    room: ROOM,
+    obsUrl: obsUrl,
+    getRealtime: function () {
+      return { status: rt.status, channel: RT_CHANNEL, clientId: clientId, seq: clientSeq, seenSenders: seenSeqBySender.size, lib: !!(window.supabase && window.supabase.createClient) };
+    },
+    requestState: function () { sendStateReq(); },
     getState: function () {
       return {
         mode: IS_OBS ? 'obs' : 'control',
@@ -1840,7 +2005,8 @@
     loadSaved();
     bindUi();
 
-    if (obsUrlText) obsUrlText.textContent = location.origin + location.pathname + '?obs=1';
+    if (obsUrlText) obsUrlText.textContent = obsUrl();
+    if (obsPreviewLink) obsPreviewLink.href = obsUrl();
     if (prizeInput) prizeInput.value = state.prize;
 
     try {
@@ -1856,11 +2022,18 @@
     if (ytStatus) ytSetStatus('', '대기 중 — 라이브 주소와 API 키를 넣고 시작을 누르면, 채팅에 “도로시”가 들어간 시청자 닉네임을 중복 없이 룰렛에 담아요.');
 
     if (IS_OBS) {
-      // 컨트롤 화면에 현재 상태를 요청
-      if (bc) { try { bc.postMessage({ sender: clientId, ts: Date.now(), hello: true }); } catch (e) { /* ignore */ } }
+      // 컨트롤 화면에 현재 상태를 요청 (같은 브라우저 BroadcastChannel + 다른 브라우저는 Supabase Realtime)
+      sendStateReq();
     } else {
       broadcastState();
     }
+    setRtStatus('init');
+    setupRealtime();
+    setInterval(function () { if (rt.status !== 'on') setupRealtime(); }, 15000);
+    window.addEventListener('online', function () { if (rt.status !== 'on') setupRealtime(); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && rt.status !== 'on') setupRealtime();
+    });
 
     if (window.ResizeObserver) {
       try {
@@ -1868,7 +2041,10 @@
       } catch (e) { /* ignore */ }
     }
     window.addEventListener('resize', () => { resizeWheel(); if (confettiOn) resizeConfetti(); });
-    window.addEventListener('beforeunload', () => { if (bc) { try { bc.close(); } catch (e) { /* ignore */ } } });
+    window.addEventListener('beforeunload', () => {
+      if (bc) { try { bc.close(); } catch (e) { /* ignore */ } }
+      if (rt.client && rt.channel) { try { rt.client.removeChannel(rt.channel); } catch (e) { /* ignore */ } }
+    });
 
     resizeWheel();
     requestAnimationFrame(frame);
