@@ -1123,6 +1123,127 @@
     100% { transform: translate3d(calc(var(--dx, 14px) * -0.6), -114vh, 0) scale(.85); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .ny-dust { display: none; } }
+
+  /* ============================================================
+     v48 — 복주머니 추천 세트 · 운명의 떡 테스트 · 금액 딱 맞추기 · 선물 메시지 카드
+     (2027 정미년 한지 · 먹남색 · 샴페인골드 · 주홍낙관)
+     ============================================================ */
+  .ny-fun { max-width: 1180px; margin: 18px auto 0; padding: 0 14px; position: relative; z-index: 1; }
+  .ny-fun-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 9px; }
+  .ny-fun-title { font-family: var(--font-jua); font-weight: 400; font-size: 20px; color: #14233C; letter-spacing: -.01em; display: flex; align-items: center; gap: 7px; line-height: 1.2; margin: 0; }
+  .ny-fun-title .seal { display: inline-grid; place-items: center; height: 20px; padding: 0 6px; border-radius: 5px; background: #C84B31; color: #FFF3D9; font-size: 11px; letter-spacing: .03em; box-shadow: inset 0 0 0 1.5px rgba(255,240,210,.5); transform: rotate(-3deg); }
+  .ny-fun-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  @media (max-width: 480px) { .ny-fun-sub { display: none; } .ny-fun-title { font-size: 18px; } }
+
+  /* 복주머니 원클릭 세트 */
+  .fortune-scroll { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; margin: 0 -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .fortune-scroll::-webkit-scrollbar { display: none; }
+  .fortune-card { flex: 0 0 min(78vw, 300px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(165deg, #FFFDF8 0%, #FBF3E4 100%); border: 1.5px solid rgba(201,162,75,.78); border-radius: 18px; padding: 12px 13px 11px; box-shadow: 0 5px 16px rgba(20,35,60,.08); position: relative; overflow: hidden; }
+  .fortune-card::before { content: ''; position: absolute; top: -26px; right: -22px; width: 86px; height: 86px; border-radius: 50%; background: radial-gradient(circle, rgba(200,75,49,.14) 0%, rgba(200,75,49,0) 70%); pointer-events: none; }
+  @media (min-width: 880px) { .fortune-scroll { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); overflow: visible; } .fortune-card { flex: none; } }
+  .fc-head { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
+  .fc-emoji { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; flex-shrink: 0; background: linear-gradient(150deg, #F9EED6 0%, #ECDAB4 100%); border: 1px solid rgba(201,162,75,.6); }
+  .fc-title { font-family: var(--font-jua); font-weight: 400; font-size: 15.5px; color: #14233C; margin: 0; line-height: 1.22; letter-spacing: -.01em; }
+  .fc-perk { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; color: #1F3458; background: #EEF1F6; border: 1px solid rgba(31,52,88,.22); border-radius: 999px; padding: 2px 7px; margin-top: 3px; white-space: nowrap; }
+  .fc-perk.hot { color: #A63A24; background: #FBEBE5; border-color: rgba(200,75,49,.32); }
+  .fc-items { list-style: none; margin: 0; padding: 7px 9px; display: flex; flex-direction: column; gap: 3px; background: rgba(255,255,255,.7); border: 1px dashed rgba(201,162,75,.55); border-radius: 11px; position: relative; z-index: 1; }
+  .fc-items li { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; line-height: 1.38; color: var(--choco-2); font-weight: 600; }
+  .fc-items li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fc-items li b { flex-shrink: 0; font-weight: 800; color: var(--choco); font-variant-numeric: tabular-nums; }
+  .fc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 1; margin-top: auto; padding-top: 2px; }
+  .fc-total { display: flex; flex-direction: column; line-height: 1.18; min-width: 0; }
+  .fc-total small { font-size: 10px; font-weight: 700; color: var(--muted); }
+  .fc-total b { font-family: var(--font-jua); font-weight: 400; font-size: 19px; color: #C84B31; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .fc-add { flex: 0 0 auto; min-height: 40px; padding: 0 12px; border: none; border-radius: 12px; background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%); color: #FFF8EA; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(20,35,60,.22), inset 0 0 0 1px rgba(201,162,75,.5); }
+  .fc-add:active { transform: scale(.97); background: #14233C; }
+
+  /* 운명의 떡 테스트 콤팩트 배너 */
+  .quiz-banner { width: 100%; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: 1.5px solid rgba(200,75,49,.42); background: linear-gradient(100deg, #14233C 0%, #1F3458 55%, #2A4670 100%); color: #FFF3D9; cursor: pointer; font-family: inherit; text-align: left; box-shadow: 0 5px 16px rgba(20,35,60,.18); position: relative; overflow: hidden; }
+  .quiz-banner::after { content: '福'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%) rotate(-6deg); font-family: var(--font-jua); font-size: 44px; color: rgba(232,207,160,.16); pointer-events: none; line-height: 1; }
+  .quiz-banner .qb-orb { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 20px; background: radial-gradient(circle at 35% 30%, #FBF0D8 0%, #D9B87A 58%, #9E7A3B 100%); box-shadow: inset 0 0 0 2px rgba(255,248,230,.5), 0 3px 8px rgba(0,0,0,.25); }
+  .quiz-banner .qb-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; position: relative; z-index: 1; }
+  .quiz-banner .qb-txt b { font-family: var(--font-jua); font-weight: 400; font-size: 15.5px; color: #FFF6E2; letter-spacing: -.005em; }
+  .quiz-banner .qb-txt span { font-size: 11.5px; color: #E8CFA0; font-weight: 600; }
+  .quiz-banner .qb-go { flex-shrink: 0; font-size: 12px; font-weight: 800; color: #14233C; background: #E8CFA0; border-radius: 999px; padding: 6px 10px; white-space: nowrap; position: relative; z-index: 1; }
+  .quiz-banner:active { transform: scale(.99); }
+
+  /* 테스트 모달 */
+  .modal.quiz-modal { z-index: 240; }
+  .quiz-panel { position: absolute; left: 50%; bottom: calc(14px + var(--safe-b)); transform: translateX(-50%); width: min(430px, calc(100vw - 20px)); max-height: 88dvh; overflow-y: auto; background: linear-gradient(170deg, #FFFDF8 0%, #FBF3E4 100%); border: 1.5px solid rgba(201,162,75,.8); border-radius: 22px; padding: 18px 16px 16px; box-shadow: 0 -12px 40px rgba(0,0,0,.28); animation: slideUp .24s cubic-bezier(.22,.61,.36,1); }
+  @media (min-width: 760px) { .quiz-panel { top: 50%; bottom: auto; transform: translate(-50%, -50%); animation: fadeIn .2s ease; } }
+  .quiz-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(20,35,60,.08); color: var(--choco); font-size: 14px; cursor: pointer; display: grid; place-items: center; }
+  .quiz-step-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #C84B31; letter-spacing: .02em; }
+  .quiz-step-tag i { display: inline-block; width: 16px; height: 3px; border-radius: 999px; background: rgba(200,75,49,.25); }
+  .quiz-step-tag i.on { background: #C84B31; }
+  .quiz-step-tag span { margin-left: 3px; }
+  .quiz-q { font-family: var(--font-jua); font-weight: 400; font-size: 20px; color: #14233C; margin: 8px 0 12px; line-height: 1.28; letter-spacing: -.01em; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 13px; border-radius: 14px; border: 1.5px solid rgba(201,162,75,.6); background: #FFFEFB; color: var(--choco); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; text-align: left; box-shadow: 0 2px 8px rgba(20,35,60,.05); }
+  .quiz-opt em { font-style: normal; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; background: var(--gold-soft); border: 1px solid rgba(201,162,75,.5); }
+  .quiz-opt:active { transform: scale(.985); border-color: #C84B31; background: #FFF6EC; }
+  .quiz-result-head { text-align: center; margin: 2px 0 10px; }
+  .quiz-result-head .qr-emoji { font-size: 30px; line-height: 1; display: block; margin-bottom: 5px; }
+  .quiz-result-head h3 { font-family: var(--font-jua); font-weight: 400; font-size: 21px; color: #14233C; margin: 0 0 3px; line-height: 1.25; }
+  .quiz-result-head p { margin: 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .quiz-result-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .quiz-res-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 14px; background: #FFFEFB; border: 1px solid rgba(201,162,75,.55); }
+  .quiz-res-item img { width: 58px; height: 58px; border-radius: 11px; object-fit: cover; flex-shrink: 0; background: var(--soft); }
+  .quiz-res-item .qri-info { min-width: 0; flex: 1; }
+  .quiz-res-item .qri-name { font-size: 13.5px; font-weight: 800; line-height: 1.3; margin: 0 0 2px; }
+  .quiz-res-item .qri-desc { font-size: 11.5px; color: var(--muted); line-height: 1.38; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .quiz-res-item .qri-price { font-size: 14px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--berry); }
+  .quiz-actions { display: flex; flex-direction: column; gap: 7px; }
+  .quiz-add-btn { width: 100%; min-height: 50px; border: none; border-radius: 14px; background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%); color: #FFF8EA; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(20,35,60,.25), inset 0 0 0 1px rgba(201,162,75,.5); }
+  .quiz-add-btn:active { transform: scale(.985); }
+  .quiz-row2 { display: flex; gap: 7px; }
+  .quiz-row2 button { flex: 1; min-height: 42px; border-radius: 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .quiz-copy-btn { border: 1.5px solid rgba(201,162,75,.8); background: #FFFDF8; color: var(--choco-2); }
+  .quiz-retry-btn { border: 1.5px solid rgba(31,52,88,.28); background: var(--berry-soft); color: #1F3458; }
+
+  /* 장바구니 금액 딱 맞추기 (1알 추천 바) */
+  .ladder-bar { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(201,162,75,.7); }
+  .ladder-bar[hidden] { display: none; }
+  .ladder-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 1px 6px; }
+  .ladder-head b { font-size: 12.5px; font-weight: 800; color: #C84B31; letter-spacing: -.01em; line-height: 1.35; }
+  .ladder-head span { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .ladder-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ladder-chip { display: flex; align-items: center; gap: 5px; padding: 4px 7px 4px 4px; min-height: 40px; border-radius: 12px; border: 1.5px solid rgba(201,162,75,.7); background: #FFFEFB; color: var(--choco); cursor: pointer; font-family: inherit; text-align: left; min-width: 0; }
+  .ladder-chip img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+  .ladder-chip .lc-txt { display: flex; flex-direction: column; line-height: 1.18; min-width: 0; flex: 1; }
+  .ladder-chip .lc-txt b { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ladder-chip .lc-txt small { font-size: 10.5px; font-weight: 800; color: #1F3458; font-variant-numeric: tabular-nums; }
+  .ladder-chip .lc-plus { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #2A4670 0%, #14233C 100%); color: #FFF8EA; font-size: 14px; font-weight: 900; line-height: 1; }
+  .ladder-chip:active { transform: scale(.96); border-color: #C84B31; }
+
+  /* 하단 플로팅 바: 금액 딱 맞추기 한 줄 */
+  .float-bar { flex-direction: column; gap: 6px; }
+  .fb-ladder { width: 100%; max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 1px; }
+  .fb-ladder::-webkit-scrollbar { display: none; }
+  .fb-ladder[hidden] { display: none; }
+  .fb-ladder .fbl-msg { flex-shrink: 0; font-size: 11px; font-weight: 800; color: #C84B31; letter-spacing: -.01em; white-space: nowrap; }
+  .fb-ladder .fbl-chips { display: flex; gap: 5px; flex-shrink: 0; }
+  .fb-ladder .fbl-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; height: 28px; padding: 0 8px 0 4px; border-radius: 999px; border: 1px solid rgba(201,162,75,.75); background: #FFFEFB; color: var(--choco); font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .fb-ladder .fbl-chip img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+  .fb-ladder .fbl-chip b { color: #1F3458; font-weight: 900; }
+  .fb-ladder .fbl-chip:active { transform: scale(.96); }
+  .toast { bottom: calc(130px + var(--safe-b)); }
+
+  /* 주문서: 새해 선물 메시지 카드 + 가격 미표기 */
+  .gift-order { border: 1.5px solid rgba(200,75,49,.28); background: linear-gradient(160deg, #FFFDF8 0%, #FBF0E6 100%); border-radius: 14px; padding: 9px 10px; }
+  .gift-order-chk { display: flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; position: relative; }
+  .gift-order-chk input { position: absolute; left: 0; top: 0; width: 22px; height: 22px; opacity: 0; cursor: pointer; margin: 0; z-index: 2; }
+  .gift-order-chk .goc-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #C84B31; background: #FFFEFB; flex-shrink: 0; display: grid; place-items: center; color: #FFF8EA; font-size: 13px; font-weight: 900; line-height: 1; transition: background .12s ease; }
+  .gift-order-chk input:checked + .goc-box { background: #C84B31; }
+  .gift-order-chk input:checked + .goc-box::after { content: '✓'; }
+  .gift-order-chk input:focus-visible + .goc-box { outline: 2px solid #C9A24B; outline-offset: 2px; }
+  .gift-order-chk .goc-txt { display: flex; flex-direction: column; line-height: 1.28; }
+  .gift-order-chk .goc-txt b { font-size: 13px; font-weight: 800; color: var(--choco); }
+  .gift-order-chk .goc-txt small { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .gift-msg-wrap { position: relative; margin-top: 8px; }
+  .gift-msg-wrap[hidden] { display: none; }
+  .gift-msg-wrap .input-box { padding-right: 54px; font-size: 13px; }
+  .gift-msg-count { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .gift-msg-hint { margin: 5px 2px 0; font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -1280,6 +1401,20 @@
 </svg>
 </div>
 
+<!-- 🔮 v48: 2027 정미년 복주머니 추천 세트 + 3문항 운명의 떡 테스트 -->
+<section class="ny-fun" id="newyearFun" aria-label="2027 새해 복주머니 추천 세트와 운명의 떡 테스트">
+  <button type="button" class="quiz-banner" id="quizOpenBtn" aria-haspopup="dialog">
+    <span class="qb-orb" aria-hidden="true">🔮</span>
+    <span class="qb-txt"><b>3초 만에 찾는 내 운명의 떡</b><span>3문항만 고르면 딱 맞는 떡을 골라드려요</span></span>
+    <span class="qb-go">테스트 시작 →</span>
+  </button>
+  <div class="ny-fun-head">
+    <h2 class="ny-fun-title">🧧 2027 복주머니 추천 세트<span class="seal">福</span></h2>
+    <span class="ny-fun-sub">버튼 한 번으로 세트가 장바구니에 쏙!</span>
+  </div>
+  <div class="fortune-scroll" id="fortuneSets"></div>
+</section>
+
 <main class="menu" id="menu">
   <svg class="ny-wm ny-wm-plum" viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#8C6B32" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 640 C 40 560 70 500 90 440 C 108 388 150 350 196 300 C 236 256 256 196 300 150 C 330 118 356 80 372 20" stroke-width="9"/><path d="M96 430 C 140 438 176 470 236 486 C 268 494 296 486 320 470" stroke-width="5.5"/><path d="M196 300 C 230 306 262 296 292 272" stroke-width="4.5"/><path d="M300 150 C 332 162 360 150 386 122" stroke-width="4"/><path d="M112 392 C 80 380 58 350 46 316" stroke-width="4.5"/><path d="M262 470 C 276 500 300 516 330 522" stroke-width="3.5"/></g><g transform="translate(90 440) rotate(12) scale(1.0)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(196 300) rotate(30) scale(1.1)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(300 150) rotate(-8) scale(1.0)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(236 486) rotate(20) scale(0.9)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(58 344) rotate(40) scale(0.85)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(386 122) rotate(5) scale(0.82)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(330 522) rotate(0) scale(0.8)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(150 352) rotate(24) scale(0.78)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(292 272) rotate(18) scale(0.8)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(372 24) rotate(-14) scale(0.9)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><g transform="translate(120 470) rotate(8) scale(0.72)" fill="#C9A24B" opacity="1.0"><circle cx="0" cy="-7.5" r="5.2"/><circle cx="7.13" cy="-2.32" r="5.2"/><circle cx="4.41" cy="6.07" r="5.2"/><circle cx="-4.41" cy="6.07" r="5.2"/><circle cx="-7.13" cy="-2.32" r="5.2"/><circle cx="0" cy="0" r="2.3" fill="#C84B31"/></g><circle cx="70" cy="500" r="3.5" fill="#C9A24B" opacity="1.0"/> <circle cx="128" cy="402" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="214" cy="334" r="3.2" fill="#C9A24B" opacity="1.0"/> <circle cx="268" cy="232" r="3.5" fill="#C9A24B" opacity="1.0"/> <circle cx="340" cy="122" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="250" cy="462" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="180" cy="300" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="30" cy="300" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="306" cy="492" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="60" cy="436" r="3" fill="#C9A24B" opacity="1.0"/> <circle cx="228" cy="290" r="2.6" fill="#C9A24B" opacity="1.0"/> <circle cx="320" cy="160" r="2.8" fill="#C9A24B" opacity="1.0"/> <circle cx="52" cy="380" r="2.6" fill="#C9A24B" opacity="1.0"/> <circle cx="280" cy="480" r="2.6" fill="#C9A24B" opacity="1.0"/></svg>
   <div class="sec-head">
@@ -1414,6 +1549,10 @@
 </footer>
 
 <div class="float-bar" id="floatBar">
+  <div class="fb-ladder" id="fbLadder" hidden>
+    <span class="fbl-msg" id="fbLadderMsg"></span>
+    <div class="fbl-chips" id="fbLadderChips"></div>
+  </div>
   <div class="float-in">
     <div class="fb-info">
       <span class="fb-line">장바구니 (<b id="fbCount">0</b>) · <span id="fbShip">+배송비 4,000원</span></span>
@@ -1478,6 +1617,11 @@
         <div class="benefit-text" id="benefitText"></div>
         <div class="benefit-sub" id="benefitSub" hidden></div>
         <div class="progress-track"><div class="progress-fill" id="progressFill" role="progressbar" aria-label="무료배송·1팩·3팩 증정 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+        <!-- v48: 금액 딱 맞추기 1알 추천 바 -->
+        <div class="ladder-bar" id="ladderBar" hidden>
+          <div class="ladder-head"><b id="ladderMsg"></b><span id="ladderGoal">1알로 딱 맞추기</span></div>
+          <div class="ladder-list" id="ladderList"></div>
+        </div>
       </div>
 
       <div class="summary-rows">
@@ -1559,6 +1703,19 @@
         <div class="addr-warn" id="addrWarn" role="alert" hidden>⚠️ 제주·도서산간 지역은 신선도 유지를 위해 배송이 어려워요. 다른 주소를 입력해 주세요.</div>
         <input class="input-box" id="buyerDepositor" placeholder="입금자명 (필수 · 받는 분과 같으면 성함 그대로)">
         <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
+        <!-- v48: 새해 선물 메시지 카드 + 명세표 가격 미표기 -->
+        <div class="gift-order" id="giftOrderBox">
+          <label class="gift-order-chk" for="giftOrderChk">
+            <input type="checkbox" id="giftOrderChk">
+            <span class="goc-box" aria-hidden="true"></span>
+            <span class="goc-txt"><b>🎁 선물용 주문이에요</b><small>명세표에 가격을 표기하지 않아요</small></span>
+          </label>
+          <div class="gift-msg-wrap" id="giftMsgWrap" hidden>
+            <input class="input-box" id="giftMsgInput" maxlength="80" placeholder="선물 메시지 카드 — 한 줄 덕담 (최대 80자, 선택)" autocomplete="off">
+            <span class="gift-msg-count" id="giftMsgCount">0 / 80</span>
+            <p class="gift-msg-hint">새해 덕담을 적어 주시면 주문 메모와 함께 전달돼요 · 가격은 표시되지 않아요</p>
+          </div>
+        </div>
       </div>
 
       <button type="button" class="btn-payapp" id="payappBtn" hidden>
@@ -1701,6 +1858,15 @@
   </div>
 </div>
 
+<!-- 🔮 v48: 3문항 '나랑 맞는 떡 찾기' 미니 테스트 모달 -->
+<div class="modal quiz-modal" id="tasteQuizModal" aria-hidden="true">
+  <div class="modal-backdrop" data-quiz-close></div>
+  <div class="quiz-panel" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <button type="button" class="quiz-x" data-quiz-close aria-label="운명의 떡 테스트 닫기">✕</button>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1741,6 +1907,29 @@ const PAYAPP_MIN_PRICE = 1000;
 
 const ITEM_MAP = {};
 ITEMS.forEach(it => { ITEM_MAP[it.id] = it; });
+
+/* ---------- v48: 2027 복주머니 추천 세트 (ids → 실제 ITEMS 가격으로 합계 자동 계산) ---------- */
+const FORTUNE_SETS = [
+  { id: 'fortune-free', emoji: '🎁', title: '복주머니 무배 맞춤 세트', sub: '무료배송 최소 금액 딱 맞춤', ids: ['pistachio', 'dubai', 'chocostrawberry', 'ssukbean'] },
+  { id: 'cream-allstar', emoji: '✨', title: '크림떡 인기 올스타', sub: '무배 + 1팩 증정 한 번에', ids: ['pistachio', 'dubai', 'greekyogurt', 'chocostrawberry', 'cheese'] },
+  { id: 'newyear-gift', emoji: '🧧', title: '2027 새해 떡선물 세트', sub: '설기 3종 + 전통떡 무료배송', ids: ['honey_seolgi', 'milk_seolgi', 'rainbow_seolgi', 'injeolmi_kong', 'ssukbeomuri', 'yakgwa'] }
+];
+/* ---------- v48: 3문항 '나랑 맞는 떡 찾기' 미니 테스트 ---------- */
+const TASTE_QUESTIONS = [
+  { key: 'taste', q: '① 입맛은 어느 쪽이 좋아?', a: '달콤한 크림·앙금', b: '담백·고소한 맛', emojiA: '🍯', emojiB: '🌾', idA: 'sweet', idB: 'savory' },
+  { key: 'texture', q: '② 좋아하는 식감은?', a: '쫀득·부드러움', b: '바삭·톡톡', emojiA: '🍡', emojiB: '🍪', idA: 'chewy', idB: 'crispy' },
+  { key: 'mood', q: '③ 언제 먹을까?', a: '카페 디저트·간식', b: '든든 한 끼·선물', emojiA: '☕', emojiB: '🎁', idA: 'dessert', idB: 'meal' }
+];
+const TASTE_RESULTS = {
+  'sweet-chewy-dessert': { emoji: '🍡', title: '크림 입문은 두바이 & 피스타치오!', ids: ['dubai', 'pistachio'] },
+  'sweet-chewy-meal': { emoji: '🎁', title: '달콤 쫀득 설기 선물 세트!', ids: ['honey_seolgi', 'rainbow_seolgi'] },
+  'sweet-crispy-dessert': { emoji: '🍪', title: '바삭달콤 간식 최강자!', ids: ['ricepie_chocostrawberry', 'yakgwa'] },
+  'sweet-crispy-meal': { emoji: '🥟', title: '달콤 바삭 든든 조합!', ids: ['anheung_jjinppang', 'yakgwa'] },
+  'savory-chewy-dessert': { emoji: '🥛', title: '꾸덕·고소한 웰빙 디저트!', ids: ['greekyogurt', 'cheese'] },
+  'savory-chewy-meal': { emoji: '🍲', title: '든든 한 상 떡만둣국 세트!', ids: ['tteokguk_set', 'mandu_ibuk'] },
+  'savory-crispy-dessert': { emoji: '🫧', title: '포슬포슬 고소한 전통 간식!', ids: ['ssukbeomuri', 'injeolmi_kong'] },
+  'savory-crispy-meal': { emoji: '🌶️', title: '매콤달콤 든든 한 그릇!', ids: ['tteokbokki', 'tteokguk_rice'] }
+};
 
 /* ---------- 상태 ---------- */
 let currentCat = sessionStorage.getItem('dorothy_cat') || 'all';
@@ -1813,6 +2002,7 @@ function closeTopOverlayById(id) {
   else if (id === 'phoneConfirm') closePhoneConfirm(false);
   else if (id === 'clearConfirm') closeClearConfirm();
   else if (id === 'upsellModal') closeUpsell();
+  else if (id === 'tasteQuizModal') closeTasteQuiz();
   else if (id === 'cartDrawer') closeCart();
   else if (id === 'itemModal') closeModal();
 }
@@ -1939,6 +2129,150 @@ function totals() {
   });
   const ship = totalQty === 0 ? 0 : (subtotal >= FREE_SHIP ? 0 : BASE_SHIP);
   return { foodPacks, singleQty, totalQty, subtotal, ship, total: subtotal + ship };
+}
+
+/* ---------- v48: 다음 혜택 구간 · 금액 딱 맞추기 1알 추천 바 ---------- */
+function nextBenefitTier(sub) {
+  if (sub <= 0) return null;
+  if (sub < FREE_SHIP) return { goal: FREE_SHIP, gap: FREE_SHIP - sub, label: '무료배송', icon: '🚚', doneMsg: '🎉 무료배송 달성!' };
+  if (sub < GIFT_MIN) return { goal: GIFT_MIN, gap: GIFT_MIN - sub, label: '1팩 증정', icon: '🎁', doneMsg: '🎉 1팩 증정 달성!' };
+  if (sub < GIFT3_MIN) return { goal: GIFT3_MIN, gap: GIFT3_MIN - sub, label: '3팩 증정', icon: '🎁', doneMsg: '🎉 증정 3팩 달성!' };
+  return null;
+}
+const SINGLE_POOL = ITEMS.filter(it => it.single && !it.soldout);
+function singleShort(it) { return it.name.replace(/\s*\(1[알개]\)\s*$/, ''); }
+function pickLadderSingles(gap, limit) {
+  const pool = SINGLE_POOL.slice();
+  const sorted = (gap <= 2000)
+    ? pool.sort((a, b) => Math.abs(a.price - gap) - Math.abs(b.price - gap) || b.price - a.price || a.id.localeCompare(b.id))
+    : pool.sort((a, b) => b.price - a.price || a.id.localeCompare(b.id));
+  return sorted.slice(0, limit);
+}
+function renderLadder(t) {
+  const tier = nextBenefitTier(t.subtotal);
+  const bar = $('ladderBar'), list = $('ladderList'), msg = $('ladderMsg'), goalEl = $('ladderGoal');
+  if (bar && list && msg) {
+    if (!tier) { bar.hidden = true; list.innerHTML = ''; msg.textContent = ''; if (goalEl) goalEl.textContent = ''; }
+    else {
+      bar.hidden = false;
+      msg.textContent = `💰 ${fmt(tier.gap)} 남았어요 · 1알로 딱 맞추기!`;
+      if (goalEl) goalEl.textContent = `${tier.icon} ${tier.label}까지`;
+      list.innerHTML = pickLadderSingles(tier.gap, 4).map(it => `<button type="button" class="ladder-chip" data-ladder-add="${it.id}" aria-label="${esc(it.name)} 1${esc(it.unit || '알')} 더 담기">
+        <img src="${it.img}" alt="" loading="lazy" decoding="async">
+        <span class="lc-txt"><b>${esc(singleShort(it))}</b><small>+${fmt(it.price)}</small></span>
+        <span class="lc-plus" aria-hidden="true">+</span>
+      </button>`).join('');
+    }
+  }
+  const fbl = $('fbLadder'), fblMsg = $('fbLadderMsg'), fblChips = $('fbLadderChips');
+  if (fbl && fblMsg && fblChips) {
+    if (!tier) { fbl.hidden = true; fblMsg.textContent = ''; fblChips.innerHTML = ''; }
+    else {
+      fbl.hidden = false;
+      fblMsg.textContent = `💰 ${fmt(tier.gap)} 더 담기 → ${tier.icon} ${tier.label}`;
+      fblChips.innerHTML = pickLadderSingles(tier.gap, 3).map(it => `<button type="button" class="fbl-chip" data-ladder-add="${it.id}" aria-label="${esc(it.name)} 1${esc(it.unit || '알')} 더 담기"><img src="${it.img}" alt="" loading="lazy" decoding="async">${esc(singleShort(it))} <b>+${fmt(it.price)}</b></button>`).join('');
+    }
+  }
+}
+
+/* ---------- v48: 2027 복주머니 원클릭 추천 세트 (실제 ITEMS 가격으로 합계 자동 계산) ---------- */
+function benefitTierText(sub) {
+  if (sub >= GIFT3_MIN) return { hot: true, text: '🎉 무료배송 + 3팩 증정' };
+  if (sub >= GIFT_MIN) return { hot: true, text: '🚚 무료배송 + 🎁 1팩 증정' };
+  if (sub >= FREE_SHIP) return { text: '🚚 무료배송 달성' };
+  return { text: `🚚 무료배송까지 ${fmt(FREE_SHIP - sub)}` };
+}
+function fortuneSetItems(set) {
+  return set.ids.map(id => ITEM_MAP[id]).filter(it => it && !it.soldout && !it.blind);
+}
+function renderFortuneSets() {
+  const wrap = $('fortuneSets'); if (!wrap) return;
+  wrap.innerHTML = FORTUNE_SETS.map(set => {
+    const items = fortuneSetItems(set);
+    if (!items.length) return '';
+    const sum = items.reduce((s, it) => s + it.price, 0);
+    const tier = benefitTierText(sum);
+    return `<article class="fortune-card" data-set="${set.id}">
+      <div class="fc-head">
+        <span class="fc-emoji" aria-hidden="true">${set.emoji}</span>
+        <div>
+          <h3 class="fc-title">${esc(set.title)}</h3>
+          <span class="fc-perk${tier.hot ? ' hot' : ''}">${tier.text}</span>
+        </div>
+      </div>
+      <ul class="fc-items">${items.map(it => `<li><span>${esc(it.name)}</span><b>${fmt(it.price)}</b></li>`).join('')}</ul>
+      <div class="fc-foot">
+        <div class="fc-total"><small>${items.length}종 합계 · ${esc(set.sub)}</small><b>${fmt(sum)}</b></div>
+        <button type="button" class="fc-add" data-set-add="${set.id}" aria-label="${esc(set.title)} ${items.length}종 장바구니에 한 번에 담기">한 번에 담기 +</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+function addFortuneSet(setId, ev) {
+  const set = FORTUNE_SETS.find(s => s.id === setId); if (!set) return;
+  const items = fortuneSetItems(set); if (!items.length) return;
+  items.forEach(it => { cart[it.id] = Math.min(99, (cart[it.id] || 0) + 1); try { localStorage.setItem('dorothy_cart_' + it.id, String(cart[it.id])); } catch (e) {} });
+  syncAll();
+  const sum = items.reduce((s, it) => s + it.price, 0);
+  playAddFx(ev, document.querySelector(`[data-set-add="${setId}"]`), `+${items.length}`);
+  showToast(`🧧 ${set.title} ${items.length}종 담았어요! (합계 ${fmt(sum)})`);
+}
+
+/* ---------- v48: 3문항 '나랑 맞는 떡 찾기' 미니 테스트 ---------- */
+const quizState = { step: 0, answers: {} };
+function quizResult() {
+  const key = [quizState.answers.taste, quizState.answers.texture, quizState.answers.mood].join('-');
+  return TASTE_RESULTS[key] || TASTE_RESULTS['sweet-chewy-dessert'];
+}
+function quizResultItems() {
+  return quizResult().ids.map(id => ITEM_MAP[id]).filter(it => it && !it.soldout);
+}
+function renderTasteQuiz() {
+  const body = $('quizBody'); if (!body) return;
+  if (quizState.step < TASTE_QUESTIONS.length) {
+    const q = TASTE_QUESTIONS[quizState.step];
+    body.innerHTML = `<div class="quiz-step-tag">${TASTE_QUESTIONS.map((_, i) => `<i class="${i <= quizState.step ? 'on' : ''}"></i>`).join('')}<span>${quizState.step + 1} / ${TASTE_QUESTIONS.length}</span></div>
+      <h3 class="quiz-q" id="quizTitle">${esc(q.q)}</h3>
+      <div class="quiz-opts">
+        <button type="button" class="quiz-opt" data-quiz-opt="a"><em aria-hidden="true">${q.emojiA}</em>${esc(q.a)}</button>
+        <button type="button" class="quiz-opt" data-quiz-opt="b"><em aria-hidden="true">${q.emojiB}</em>${esc(q.b)}</button>
+      </div>`;
+    return;
+  }
+  const res = quizResult();
+  const items = quizResultItems();
+  const total = items.reduce((s, it) => s + it.price, 0);
+  body.innerHTML = `<div class="quiz-result-head">
+      <span class="qr-emoji" aria-hidden="true">${res.emoji}</span>
+      <h3 id="quizTitle">${esc(res.title)}</h3>
+      <p>3문항 결과 · 내 취향에 딱 맞는 떡 ${items.length}종</p>
+    </div>
+    <div class="quiz-result-list">${items.map(it => `<div class="quiz-res-item">
+      <img src="${it.img}" alt="${esc(it.name)}">
+      <div class="qri-info"><p class="qri-name">${esc(it.name)}</p><p class="qri-desc">${esc(it.desc)}</p></div>
+      <span class="qri-price">${fmt(it.price)}</span>
+    </div>`).join('')}</div>
+    <div class="quiz-actions">
+      <button type="button" class="quiz-add-btn" id="quizAddBtn">🛒 바로 장바구니 담기 · ${fmt(total)}</button>
+      <div class="quiz-row2">
+        <button type="button" class="quiz-copy-btn" id="quizCopyBtn">📋 결과 링크·문구 복사</button>
+        <button type="button" class="quiz-retry-btn" id="quizRetryBtn">↺ 다시 테스트</button>
+      </div>
+    </div>`;
+}
+function openTasteQuiz() {
+  quizState.step = 0; quizState.answers = {};
+  renderTasteQuiz();
+  const m = $('tasteQuizModal'); if (!m) return;
+  m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  pushOverlay('tasteQuizModal');
+  setTimeout(() => { const f = m.querySelector('.quiz-opt'); if (f) f.focus(); }, 40);
+}
+function closeTasteQuiz() {
+  const m = $('tasteQuizModal'); if (!m || !m.classList.contains('open')) return;
+  m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+  popOverlay('tasteQuizModal'); syncBodyLock();
 }
 
 /* ---------- 3단계 혜택: 증정 선택 (39,000↑ 무료배송 · 49,000↑ 1팩 · 99,000↑ 총 3팩 [−/+]) ---------- */
@@ -2417,6 +2751,7 @@ function syncAll() {
     pf.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
 
+  renderLadder(t);
   renderCart();
   syncModalBar();
 }
@@ -3083,7 +3418,7 @@ function runPayappRequest() {
     : `${first.name} 외 ${bought.length - 1}건`;
   goodname = goodname.replace(/https?:\/\//gi, '').slice(0, 70);
 
-  const memoRaw = $('buyerMemo').value.trim().replace(/\s+/g, ' ');
+  const memoRaw = composeOrderMemo().replace(/\s+/g, ' ');
   const giftLine = t.subtotal >= GIFT3_MIN ? ` / 🎁 증정(총 3팩): ${gift3ShortText()}` : (t.subtotal >= GIFT_MIN ? ` / 🎁 증정: ${selectedGift}` : '');
   let memo = `받는분:${name} / 주소:${fullAddress() || addr}${memoRaw ? ' / 요청:' + memoRaw : ''}${giftLine}`;
   memo = memo.replace(/https?:\/\//gi, '').slice(0, 200);
@@ -3128,6 +3463,7 @@ function runPayappRequest() {
       syncAll();
       btn.innerHTML = '<span>✅ 주문 접수 완료!</span><span class="payapp-sub">주문번호 ' + orderNo + ' · 결제링크를 확인해 주세요</span>';
       showToast('🎉 주문이 접수됐어요! 주문번호 ' + orderNo + ' · 결제링크를 확인해 주세요 💳');
+      fireShopOrderAlert(payload);
       clearTimeout(payappCooldown);
       payappCooldown = setTimeout(() => { btn.disabled = false; btn.innerHTML = origHTML; }, 10000);
     }).catch(() => {});
@@ -3196,6 +3532,18 @@ function buildOrderGifts(subtotal) {
   if (subtotal >= GIFT_MIN) return [selectedGift];
   return [];
 }
+/* ---------- v48: 선물용 주문 메모 (명세표 가격 미표기 + 선물 메시지 카드) ---------- */
+function giftOrderTag() {
+  const chk = $('giftOrderChk'), input = $('giftMsgInput');
+  if (!chk || !chk.checked) return '';
+  const msg = input ? input.value.trim().replace(/\s+/g, ' ').slice(0, 80) : '';
+  return '[선물용/가격미표기]' + (msg ? ' 메시지: ' + msg : '');
+}
+function composeOrderMemo() {
+  const base = ($('buyerMemo') && $('buyerMemo').value.trim()) || '';
+  const tag = giftOrderTag();
+  return [base, tag].filter(Boolean).join(' / ');
+}
 function buildOrderText(method) {
   const isLink = (method || payMethod) === 'link';
   const t = totals();
@@ -3209,7 +3557,7 @@ function buildOrderText(method) {
   const name = $('buyerName').value.trim(), tel = formatPhone($('buyerTel').value);
   const addrFull = fullAddress() || $('buyerAddr').value.trim();
   const depositor = $('buyerDepositor').value.trim() || name;
-  const memo = $('buyerMemo').value.trim() || '없음';
+  const memo = composeOrderMemo() || '없음';
   const giftText = t.subtotal >= GIFT3_MIN
     ? `\n🎁 증정(총 3팩): ${gift3ShortText()} (무료)`
     : (t.subtotal >= GIFT_MIN ? `\n🎁 증정 1팩 선택: ${selectedGift} (무료)` : '');
@@ -3234,7 +3582,7 @@ function buildOrderPayload(orderNo, rawText, method) {
     zip_code: $('buyerPostcode') ? $('buyerPostcode').value.trim() : '',
     address: fullAddress() || $('buyerAddr').value.trim(),
     depositor: $('buyerDepositor').value.trim() || name,
-    memo: $('buyerMemo').value.trim(),
+    memo: composeOrderMemo(),
     items: items,
     gifts: buildOrderGifts(t.subtotal),
     item_count: t.totalQty,
@@ -3275,6 +3623,109 @@ async function postOrderToSupabase(payload) {
     clearTimeout(timer);
   }
 }
+/* ---------- 🎉 v48: 주문 완료 → OBS order-alert.html 실시간 자동 발사 (Supabase Realtime Broadcast) ----------
+ * order-alert.html이 수신하는 채널 'dorothy-order-alert-{room}' · event 'alert' · payload { id, displayName, message, ts }
+ * 방송에 나갈 이름은 반드시 마스킹 · DB 테이블/RLS는 건드리지 않고 채널 방송만 사용한다.
+ * 테스트 시 주소에 ?alertroom=testroom 을 붙이면 실제 방송 room을 건드리지 않고 별도 채널로 보낼 수 있다. */
+const ALERT_RT_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+const ALERT_ROOM = (() => {
+  try { const v = new URLSearchParams(location.search).get('alertroom'); return String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) || 'main'; } catch (e) { return 'main'; }
+})();
+const ALERT_RT_CHANNEL = 'dorothy-order-alert-' + ALERT_ROOM;
+const shopAlert = { client: null, channel: null, status: 'init', busy: false, queue: [], retryTimer: 0 };
+function shopMaskName(name) {
+  const n = String(name || '').replace(/\s+/g, '');
+  if (n.length <= 1) return n;
+  if (n.length === 2) return n[0] + '*';
+  return n[0] + '*'.repeat(n.length - 2) + n[n.length - 1];
+}
+function buildShopOrderAlert(payload) {
+  const sub = Number(payload && payload.subtotal) || 0;
+  let tier = 'basic', message = '🛒 주문 감사합니다!', sound = 'bell';
+  if (sub >= GIFT3_MIN) { tier = 'gift3'; message = '🎁 증정 3팩 달성! · 무료배송 🎉'; sound = 'fanfare'; }
+  else if (sub >= GIFT_MIN) { tier = 'gift1'; message = '🎁 증정 1팩 달성! · 무료배송'; sound = 'bell'; }
+  else if (sub >= FREE_SHIP) { tier = 'free'; message = '🚚 무료배송 달성!'; sound = 'chime'; }
+  const rawName = String((payload && payload.customer_name) || '').trim();
+  return {
+    id: 'shop-' + ((payload && payload.order_no) || Date.now()) + '-' + Date.now(),
+    displayName: shopMaskName(rawName) || '손님',
+    message, ts: Date.now(), src: 'shop', tier, sound
+  };
+}
+function loadShopAlertLib() {
+  return new Promise((resolve) => {
+    if (window.supabase && typeof window.supabase.createClient === 'function') return resolve(true);
+    const s = document.createElement('script');
+    s.src = ALERT_RT_LIB; s.async = true;
+    let done = false;
+    const finish = (ok) => { if (done) return; done = true; resolve(!!ok && !!(window.supabase && window.supabase.createClient)); };
+    s.onload = () => finish(true);
+    s.onerror = () => finish(false);
+    document.head.appendChild(s);
+  });
+}
+function flushShopAlertQueue() {
+  if (shopAlert.status !== 'on' || !shopAlert.channel) return;
+  while (shopAlert.queue.length) {
+    const ev = shopAlert.queue.shift();
+    try {
+      const p = shopAlert.channel.send({ type: 'broadcast', event: 'alert', payload: ev });
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {}
+  }
+}
+function setupShopAlert() {
+  if (shopAlert.channel) return;
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') return;
+  try {
+    if (!shopAlert.client) {
+      shopAlert.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+        realtime: { params: { eventsPerSecond: 10 } }
+      });
+    }
+    shopAlert.status = 'connecting';
+    const ch = shopAlert.client.channel(ALERT_RT_CHANNEL, { config: { broadcast: { self: false, ack: false } } });
+    shopAlert.channel = ch;
+    ch.subscribe((status) => {
+      if (shopAlert.channel !== ch) return;
+      if (status === 'SUBSCRIBED') { shopAlert.status = 'on'; flushShopAlertQueue(); }
+      else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+        shopAlert.status = 'off';
+        try { shopAlert.client.removeChannel(ch); } catch (e) {}
+        shopAlert.channel = null;
+        clearTimeout(shopAlert.retryTimer);
+        if (shopAlert.queue.length) shopAlert.retryTimer = setTimeout(() => { if (shopAlert.status !== 'on') setupShopAlert(); }, 3500);
+      }
+    });
+  } catch (e) { shopAlert.status = 'off'; shopAlert.channel = null; }
+}
+function ensureShopAlert() {
+  if (shopAlert.status === 'on' || shopAlert.channel || shopAlert.busy) return;
+  shopAlert.busy = true;
+  loadShopAlertLib().then((ok) => {
+    shopAlert.busy = false;
+    if (!ok) { shopAlert.status = 'off'; return; }
+    setupShopAlert();
+  }).catch(() => { shopAlert.busy = false; });
+}
+function fireShopOrderAlert(payload) {
+  try {
+    const ev = buildShopOrderAlert(payload);
+    shopAlert.queue.push(ev);
+    if (shopAlert.status === 'on') flushShopAlertQueue();
+    else ensureShopAlert();
+    return ev;
+  } catch (e) { console.warn('[shop-alert] 준비 실패', e); return null; }
+}
+window.__dorothyShopAlert = {
+  fire: fireShopOrderAlert,
+  build: buildShopOrderAlert,
+  room: ALERT_ROOM,
+  channel: ALERT_RT_CHANNEL,
+  info: () => ({ status: shopAlert.status, queued: shopAlert.queue.length, room: ALERT_ROOM, channel: ALERT_RT_CHANNEL })
+};
+
 function hideOrderError() { const el = $('orderError'); if (el) el.hidden = true; }
 function showOrderError() { const el = $('orderError'); if (el) el.hidden = false; }
 function hideOrderSuccess() { const el = $('orderSuccess'); if (el) el.hidden = true; }
@@ -3327,6 +3778,7 @@ async function runDirectOrder() {
     syncAll();
     showOrderSuccess(orderNo, payload.total);
     showToast('🎉 주문이 바로 접수됐어요! 주문번호 ' + orderNo);
+    fireShopOrderAlert(payload);
     return;
   }
   btn.disabled = totals().totalQty === 0;
@@ -3357,7 +3809,7 @@ function runCopyOrder() {
 
   const ship = subtotal >= FREE_SHIP ? 0 : BASE_SHIP;
   const depositor = $('buyerDepositor').value.trim();
-  const memo = $('buyerMemo').value.trim() || '없음';
+  const memo = composeOrderMemo() || '없음';
 
   const isLink = payMethod === 'link';
   const giftText = subtotal >= GIFT3_MIN
@@ -3621,7 +4073,64 @@ function registerDorothySW() {
 if (document.readyState === 'complete') registerDorothySW();
 else window.addEventListener('load', registerDorothySW);
 
+/* ---------- v48: 이벤트 바인딩 (복주머니 세트 · 금액 딱 맞추기 · 운명의 떡 테스트 · 선물 메시지) ---------- */
+document.addEventListener('click', (e) => {
+  const setBtn = e.target.closest('[data-set-add]');
+  if (setBtn) { addFortuneSet(setBtn.dataset.setAdd, e); return; }
+  const ladBtn = e.target.closest('[data-ladder-add]');
+  if (ladBtn) {
+    const before = nextBenefitTier(totals().subtotal);
+    if (chg(ladBtn.dataset.ladderAdd, 1)) {
+      playAddFx(e, ladBtn, '+1'); haptic(10);
+      const after = nextBenefitTier(totals().subtotal);
+      if (before && (!after || after.goal !== before.goal)) showToast(before.doneMsg);
+    }
+  }
+});
+if ($('quizOpenBtn')) $('quizOpenBtn').addEventListener('click', openTasteQuiz);
+$('tasteQuizModal').addEventListener('click', (e) => {
+  if (e.target.closest('[data-quiz-close]')) { closeTasteQuiz(); return; }
+  const opt = e.target.closest('[data-quiz-opt]');
+  if (opt) {
+    const q = TASTE_QUESTIONS[quizState.step]; if (!q) return;
+    quizState.answers[q.key] = opt.dataset.quizOpt === 'b' ? q.idB : q.idA;
+    quizState.step += 1;
+    renderTasteQuiz();
+    const first = $('tasteQuizModal').querySelector('.quiz-opt'); if (first) first.focus();
+    return;
+  }
+  if (e.target.closest('#quizAddBtn')) {
+    const items = quizResultItems();
+    if (!items.length) return;
+    items.forEach(it => { cart[it.id] = Math.min(99, (cart[it.id] || 0) + 1); try { localStorage.setItem('dorothy_cart_' + it.id, String(cart[it.id])); } catch (err) {} });
+    syncAll();
+    playAddFx(e, $('quizAddBtn'), `+${items.length}`);
+    showToast(`🔮 추천 ${items.length}종을 장바구니에 담았어요!`);
+    closeTasteQuiz();
+    return;
+  }
+  if (e.target.closest('#quizCopyBtn')) {
+    const res = quizResult(); const items = quizResultItems();
+    const base = (location.origin && location.origin !== 'null') ? location.origin + location.pathname : 'https://dorothyshop.kr/';
+    const text = `🔮 내 운명의 떡 테스트 결과 — ${res.title}\n` + items.map(it => `· ${it.name} ${fmt(it.price)}`).join('\n') + `\n👉 ${base}`;
+    const ok = copyPlainText(text);
+    showToast(ok ? '📋 결과 문구와 링크를 복사했어요!' : '복사에 실패했어요 — 길게 눌러 복사해 주세요');
+    return;
+  }
+  if (e.target.closest('#quizRetryBtn')) { quizState.step = 0; quizState.answers = {}; renderTasteQuiz(); return; }
+});
+(function initGiftOrder() {
+  const chk = $('giftOrderChk'), wrap = $('giftMsgWrap'), input = $('giftMsgInput'), count = $('giftMsgCount');
+  if (!chk || !wrap || !input) return;
+  chk.addEventListener('change', () => {
+    wrap.hidden = !chk.checked;
+    if (chk.checked) setTimeout(() => { try { input.focus(); } catch (e) {} }, 40);
+  });
+  input.addEventListener('input', () => { if (count) count.textContent = `${input.value.length} / 80`; });
+})();
+
 /* ---------- 초기 렌더 ---------- */
+renderFortuneSets();
 renderTabs();
 renderGrid();
 applyPayMethod();

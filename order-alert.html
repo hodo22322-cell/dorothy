@@ -128,6 +128,10 @@
 
   /* 마스킹 체크 */
   #controlRoot .mask-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; }
+  /* v48: 자사몰 자동 연동 토글 · 배지 */
+  #controlRoot .auto-shop-row{ margin-top:7px; padding-top:7px; border-top:1px dashed rgba(75,46,30,.12); }
+  #controlRoot .auto-shop-badge{ flex:none; font-size:10.5px; font-weight:800; padding:3px 8px 4px; border-radius:999px; background:#F2FAEF; color:#3E7A3A; border:1.5px solid rgba(95,164,91,.45); white-space:nowrap; }
+  #controlRoot .auto-shop-badge.off{ background:#FFF6E8; color:#B07A2A; border-color:rgba(224,162,60,.45); }
   #controlRoot .chk{ position:relative; display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; cursor:pointer; user-select:none; }
   #controlRoot .chk input{ position:absolute; left:0; top:50%; transform:translateY(-50%); width:19px; height:19px; margin:0; opacity:0; cursor:pointer; z-index:2; }
   #controlRoot .chk .box{
@@ -521,6 +525,14 @@
         <em>박상민 → 박*민</em>
       </label>
     </div>
+    <div class="mask-row auto-shop-row">
+      <label class="chk" for="autoShopChk">
+        <input type="checkbox" id="autoShopChk" checked>
+        <span class="box"></span>
+        <span>자동 발사 받기</span>
+      </label>
+      <span id="autoShopBadge" class="auto-shop-badge on">자사몰 자동 연동 ON</span>
+    </div>
     <div class="preview-line"><span class="preview-tag">표시</span><span id="previewText">이름을 입력하면 여기에 보여요</span></div>
 
     <label class="lbl" for="msgInput">한 줄 문구 <small>(선택)</small></label>
@@ -659,7 +671,7 @@
     history: 'dorothy.orderAlert.history.v1' + suffix,
     hb: 'dorothy.orderAlert.heartbeat.v1' + suffix
   };
-  var DEFAULTS = { soundOn: true, volume: 0.8, sound: 'bell', position: 'below', duration: 4500, mask: true };
+  var DEFAULTS = { soundOn: true, volume: 0.8, sound: 'bell', position: 'below', duration: 4500, mask: true, autoShop: true };
   var POSITIONS = ['below', 'corner', 'center', 'bottom'];
   var SOUNDS = ['bell', 'fanfare', 'chime'];
   var DURATIONS = [3000, 4500, 6000];
@@ -689,6 +701,7 @@
     s.position = POSITIONS.indexOf(raw.position) >= 0 ? raw.position : DEFAULTS.position;
     s.duration = DURATIONS.indexOf(Number(raw.duration)) >= 0 ? Number(raw.duration) : DEFAULTS.duration;
     s.mask = raw.mask !== false;
+    s.autoShop = raw.autoShop !== false;
     return s;
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -887,6 +900,7 @@
    * ------------------------------------------------------------- */
   var nameInput = $('nameInput'), nameWrap = $('nameWrap'), clearName = $('clearName');
   var maskChk = $('maskChk');
+  var autoShopChk = $('autoShopChk'), autoShopBadge = $('autoShopBadge');
   var previewText = $('previewText');
   var msgInput = $('msgInput'), chips = $('chips');
   var fireBtn = $('fireBtn'), testBtn = $('testBtn'), toastEl = $('toast');
@@ -941,6 +955,12 @@
     if (volVal) volVal.textContent = Math.round(settings.volume * 100) + '%';
     if (sound) sound.setVolume(settings.volume);
     if (maskChk) maskChk.checked = !!settings.mask;
+    if (autoShopChk) autoShopChk.checked = !!settings.autoShop;
+    if (autoShopBadge) {
+      autoShopBadge.textContent = settings.autoShop ? '자사몰 자동 연동 ON' : '자사몰 자동 연동 OFF';
+      autoShopBadge.classList.toggle('on', !!settings.autoShop);
+      autoShopBadge.classList.toggle('off', !settings.autoShop);
+    }
     var pbtns = posSeg.querySelectorAll('button');
     for (var j = 0; j < pbtns.length; j++) pbtns[j].classList.toggle('active', pbtns[j].getAttribute('data-pos') === settings.position);
     var dbtns = durSeg.querySelectorAll('button');
@@ -1246,7 +1266,8 @@
         popup.classList.add('show');
         popup.dataset.showing = '1';
       }
-      if (settings.soundOn && sound) sound.play(settings.sound);
+      var snd = (ev.sound && SOUNDS.indexOf(ev.sound) >= 0) ? ev.sound : settings.sound;
+      if (settings.soundOn && sound) sound.play(snd);
       spawnConfetti();
 
       var visible = DURATIONS.indexOf(Number(settings.duration)) >= 0 ? Number(settings.duration) : DEFAULTS.duration;
@@ -1282,13 +1303,18 @@
     if (!ev || typeof ev !== 'object') return;
     var id = String(ev.id || ev.alertId || '');
     if (!id) return;
+    var src = String(ev.src || '');
+    if (src === 'shop' && settings.autoShop === false) return; // 자사몰 자동 연동 OFF면 자사몰 주문 알림은 건너뜀 (리모컨 수동 발사는 그대로)
     if (!seqAccept('alert', ev.sender, ev.seq)) return;
     if (!markAlertSeen(id)) return;
     enqueue({
       id: id,
       displayName: String(ev.displayName || '').slice(0, 24),
       message: String(ev.message || '').slice(0, 60),
-      ts: ev.ts || Date.now()
+      ts: ev.ts || Date.now(),
+      sound: SOUNDS.indexOf(ev.sound) >= 0 ? ev.sound : '',
+      src: src,
+      tier: String(ev.tier || '')
     });
   }
 
@@ -1360,6 +1386,14 @@
       saveSettings();
       updatePreview();
     });
+    if (autoShopChk) {
+      autoShopChk.addEventListener('change', function () {
+        settings.autoShop = autoShopChk.checked;
+        saveSettings();
+        renderSettings();
+        toast(settings.autoShop ? '자사몰 자동 연동 ON' : '자사몰 자동 연동 OFF');
+      });
+    }
     msgInput.addEventListener('input', updateChipState);
     chips.addEventListener('click', function (e) {
       var btn = e.target.closest('.chip');
