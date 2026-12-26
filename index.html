@@ -1244,6 +1244,87 @@
   .gift-msg-wrap .input-box { padding-right: 54px; font-size: 13px; }
   .gift-msg-count { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
   .gift-msg-hint { margin: 5px 2px 0; font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+
+  /* ============================================================
+     v49 — 알짜 3종: 지난번 주문 다시 담기 · 장바구니 링크 공유 · 해동 타이머
+     (2027 정미년 한지 크림 · 먹남색 · 샴페인 골드 · 주홍 낙관)
+     ============================================================ */
+  /* 1) 지난번 주문 그대로 다시 담기 배너 */
+  .reorder-bar {
+    width: 100%; margin: 0 0 12px; display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 16px; border: 1.5px solid rgba(201,162,75,.8);
+    background: linear-gradient(160deg, #FFFDF8 0%, #FBF1DE 100%); color: #14233C;
+    cursor: pointer; font-family: inherit; text-align: left; box-shadow: 0 4px 14px rgba(20,35,60,.08);
+  }
+  .reorder-bar[hidden] { display: none; }
+  .reorder-bar .rb-orb { width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; font-size: 17px; background: linear-gradient(150deg, #F9EED6 0%, #ECDAB4 100%); border: 1px solid rgba(201,162,75,.6); }
+  .reorder-bar .rb-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .reorder-bar .rb-txt b { font-family: var(--font-jua); font-weight: 400; font-size: 15px; color: #14233C; letter-spacing: -.005em; }
+  .reorder-bar .rb-txt span { font-size: 11px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reorder-bar .rb-go { flex-shrink: 0; font-size: 11.5px; font-weight: 800; color: #FFF8EA; background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%); border-radius: 999px; padding: 6px 10px; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(201,162,75,.45); }
+  .reorder-bar:active { transform: scale(.99); }
+
+  /* 2) 장바구니 링크 복사·공유 */
+  .cart-share-row { display: flex; gap: 6px; margin: 0 0 10px; }
+  .cart-share-row[hidden] { display: none; }
+  .cart-share-btn {
+    flex: 1; min-height: 40px; padding: 0 10px; border-radius: 12px;
+    border: 1.5px solid rgba(201,162,75,.8); background: #FFFDF8; color: #1F3458;
+    font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    box-shadow: 0 2px 8px rgba(20,35,60,.05);
+  }
+  .cart-share-btn:active { transform: scale(.985); border-color: #C84B31; background: #FFF6EC; }
+  .cart-empty .cart-empty-reorder { margin-top: 10px; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid rgba(201,162,75,.8); background: #FFFDF8; color: #1F3458; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+
+  /* 3) 크림떡 해동 타이머 위젯 */
+  .thaw-widget {
+    background: linear-gradient(160deg, #FFFDF8 0%, #FBF3E4 100%);
+    border: 1.5px solid rgba(201,162,75,.75); border-radius: 16px;
+    padding: 11px 12px 10px; margin: 0 0 10px; box-shadow: 0 3px 12px rgba(20,35,60,.06);
+  }
+  .thaw-widget[hidden] { display: none; }
+  .order-success .thaw-widget { margin: 12px 0 0; text-align: left; }
+  .thaw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .thaw-head h4 { margin: 0; font-family: var(--font-jua); font-weight: 400; font-size: 14.5px; color: #14233C; letter-spacing: -.005em; display: flex; align-items: center; gap: 5px; }
+  .thaw-mute { border: 1px solid rgba(201,162,75,.7); background: #FFFEFB; color: var(--muted); border-radius: 999px; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
+  .thaw-mute[aria-pressed="true"] { color: #A63A24; border-color: rgba(200,75,49,.5); background: #FBEBE5; }
+  .thaw-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .thaw-preset { flex: 1 1 0; min-width: 96px; padding: 7px 6px; border-radius: 12px; border: 1.5px solid var(--line); background: #FFFEFB; color: var(--choco-2); font-family: inherit; cursor: pointer; text-align: center; line-height: 1.25; }
+  .thaw-preset b { display: block; font-size: 12px; font-weight: 800; color: #14233C; }
+  .thaw-preset small { display: block; font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+  .thaw-preset.active { border-color: #C84B31; background: #FFF4EA; box-shadow: inset 0 0 0 1px rgba(200,75,49,.3); }
+  .thaw-preset.active b { color: #C84B31; }
+  .thaw-display { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .thaw-time { font-family: var(--font-jua); font-weight: 400; font-size: 30px; line-height: 1.05; color: #14233C; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .thaw-time.done { color: #C84B31; }
+  .thaw-state { font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: right; }
+  .thaw-progress { height: 6px; border-radius: 999px; background: var(--soft2); overflow: hidden; margin: 7px 0 8px; }
+  .thaw-progress i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #C9A24B 0%, #C84B31 100%); transition: width .25s linear; }
+  .thaw-actions { display: flex; gap: 6px; }
+  .thaw-btn { flex: 1; min-height: 40px; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .thaw-btn.primary { border: none; background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%); color: #FFF8EA; box-shadow: inset 0 0 0 1px rgba(201,162,75,.5); }
+  .thaw-btn.ghost { flex: 0 0 92px; border: 1.5px solid rgba(201,162,75,.8); background: #FFFEFB; color: var(--choco-2); }
+  .thaw-btn:active { transform: scale(.97); }
+  .thaw-done { margin: 8px 0 0; padding: 8px 10px; border-radius: 11px; background: #FBEBE5; border: 1px solid rgba(200,75,49,.4); color: #A63A24; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; }
+  .thaw-done[hidden] { display: none; }
+  @media (max-width: 360px) { .thaw-time { font-size: 26px; } .thaw-preset { min-width: 84px; } }
+
+  /* 4) v49: 현금영수증 (계좌이체 전용 · 선택) */
+  .cash-receipt { border: 1.5px solid rgba(31,52,88,.22); background: linear-gradient(160deg, #FFFDF8 0%, #F4F6FB 100%); border-radius: 14px; padding: 9px 10px 10px; }
+  .cash-receipt[hidden] { display: none; }
+  .cr-title { display: flex; align-items: baseline; gap: 5px; font-size: 12.5px; font-weight: 800; color: #14233C; margin: 0 1px 7px; }
+  .cr-title small { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .cr-opts { display: flex; gap: 5px; }
+  .cr-opt { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 4px 4px; border-radius: 10px; border: 1.5px solid var(--line); background: #FFFEFB; color: var(--choco-2); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; line-height: 1.25; word-break: keep-all; }
+  .cr-opt.active { border-color: #C84B31; background: #FFF4EA; color: #A63A24; box-shadow: inset 0 0 0 1px rgba(200,75,49,.25); }
+  .cr-opt:active { transform: scale(.97); }
+  .cr-field { margin-top: 7px; }
+  .cr-field[hidden] { display: none; }
+  .cr-field .input-box { font-size: 13px; }
+  .cr-hint { margin: 5px 2px 0; font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.45; }
+  .cr-warn { margin: 4px 2px 0; font-size: 11.5px; font-weight: 800; color: #C84B31; }
+  .cr-warn[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -1403,6 +1484,12 @@
 
 <!-- 🔮 v48: 2027 정미년 복주머니 추천 세트 + 3문항 운명의 떡 테스트 -->
 <section class="ny-fun" id="newyearFun" aria-label="2027 새해 복주머니 추천 세트와 운명의 떡 테스트">
+  <!-- v49: 지난번 주문 그대로 다시 담기 (같은 기기에서 주문한 손님 · localStorage) -->
+  <button type="button" class="reorder-bar" id="reorderBar" hidden>
+    <span class="rb-orb" aria-hidden="true">🔄</span>
+    <span class="rb-txt"><b>지난번 주문 그대로 다시 담기</b><span id="reorderBarSub"></span></span>
+    <span class="rb-go">다시 담기</span>
+  </button>
   <button type="button" class="quiz-banner" id="quizOpenBtn" aria-haspopup="dialog">
     <span class="qb-orb" aria-hidden="true">🔮</span>
     <span class="qb-txt"><b>3초 만에 찾는 내 운명의 떡</b><span>3문항만 고르면 딱 맞는 떡을 골라드려요</span></span>
@@ -1582,6 +1669,8 @@
           <span class="d-chip">⏰ 평일 3시 이전 당일출고 · 이후·주말·공휴일·명절은 다음 영업일 순차 출고</span>
         </div>
         <div class="d-tip" id="dTip"></div>
+        <!-- v49: 크림떡 해동 타이머 위젯 -->
+        <div class="thaw-widget" id="dThaw" data-thaw-mount hidden></div>
         <div class="d-food" id="dFood"></div>
         <div id="dSoldout"></div>
       </div>
@@ -1612,6 +1701,11 @@
         <span id="cartCount">0팩</span>
       </div>
       <div class="cart-list" id="cartList"></div>
+
+      <!-- v49: 장바구니 링크 복사·공유 -->
+      <div class="cart-share-row" id="cartShareRow" hidden>
+        <button type="button" class="cart-share-btn" id="cartShareBtn">🔗 장바구니 링크 복사 · 공유</button>
+      </div>
 
       <div class="benefit-box" id="benefitBox" hidden>
         <div class="benefit-text" id="benefitText"></div>
@@ -1703,6 +1797,24 @@
         <div class="addr-warn" id="addrWarn" role="alert" hidden>⚠️ 제주·도서산간 지역은 신선도 유지를 위해 배송이 어려워요. 다른 주소를 입력해 주세요.</div>
         <input class="input-box" id="buyerDepositor" placeholder="입금자명 (필수 · 받는 분과 같으면 성함 그대로)">
         <input class="input-box" id="buyerMemo" placeholder="공동현관 비번 / 요청사항 (선택)">
+        <!-- v49: 현금영수증 (계좌이체일 때만 · 선택 · 기본 신청 안 함) -->
+        <div class="cash-receipt" id="cashReceiptBox">
+          <div class="cr-title"><span aria-hidden="true">🧾</span> 현금영수증 <small>선택 · 계좌이체 시 발급</small></div>
+          <div class="cr-opts" role="radiogroup" aria-label="현금영수증 신청 유형">
+            <button type="button" class="cr-opt active" data-cr="none" role="radio" aria-checked="true">신청 안 함</button>
+            <button type="button" class="cr-opt" data-cr="income" role="radio" aria-checked="false">개인 소득공제용</button>
+            <button type="button" class="cr-opt" data-cr="expense" role="radio" aria-checked="false">사업자 지출증빙용</button>
+          </div>
+          <div class="cr-field" id="crFieldIncome" hidden>
+            <input class="input-box" id="crPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="휴대폰 번호 (예: 010-1234-5678)" autocomplete="tel" aria-label="현금영수증 휴대폰 번호">
+            <div class="cr-warn" id="crPhoneWarn" role="alert" hidden>휴대폰 번호 11자리(010-XXXX-XXXX)를 확인해 주세요!</div>
+          </div>
+          <div class="cr-field" id="crFieldExpense" hidden>
+            <input class="input-box" id="crBizNo" type="text" inputmode="numeric" maxlength="12" placeholder="사업자등록번호 10자리 (예: 123-45-67890)" autocomplete="off" aria-label="현금영수증 사업자등록번호">
+            <p class="cr-hint">신규 간이과세자로 세금계산서 대신 지출증빙용 현금영수증으로 발급해 드립니다.</p>
+            <div class="cr-warn" id="crBizWarn" role="alert" hidden>사업자등록번호 10자리를 확인해 주세요.</div>
+          </div>
+        </div>
         <!-- v48: 새해 선물 메시지 카드 + 명세표 가격 미표기 -->
         <div class="gift-order" id="giftOrderBox">
           <label class="gift-order-chk" for="giftOrderChk">
@@ -1736,6 +1848,8 @@
         <p class="os-desc">따로 카톡에 붙여 넣지 않으셔도 사장님께 바로 전달됐어요! 위 계좌로 입금만 해 주시면 됩니다.</p>
         <a class="os-kakao" id="osKakaoBtn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">주문서 카톡으로도 보내기</a>
         <a class="os-track" id="osTrackBtn" href="./track.html">📦 주문/배송 조회하기</a>
+        <!-- v49: 주문 완료 화면 해동 타이머 -->
+        <div class="thaw-widget" id="osThaw" data-thaw-mount hidden></div>
       </div>
       <pre class="order-preview" id="orderPreview"></pre>
       <div class="copy-toast" id="copyToast"></div>
@@ -2656,10 +2770,13 @@ function renderCart() {
     </div>`);
   }
   if (rows.length === 0) {
-    listEl.innerHTML = '<div class="cart-empty"><b>아직 담은 떡이 없어요</b>위 메뉴에서 원하는 떡을 담아 주세요.</div>';
+    const hasRecent = !!pickRecentReorderTarget();
+    listEl.innerHTML = '<div class="cart-empty"><b>아직 담은 떡이 없어요</b>위 메뉴에서 원하는 떡을 담아 주세요.' + (hasRecent ? '<br><button type="button" class="cart-empty-reorder" data-reorder-recent>🔄 지난번 주문 그대로 다시 담기</button>' : '') + '</div>';
   } else {
     listEl.innerHTML = rows.join('');
   }
+  const shareRow = $('cartShareRow');
+  if (shareRow) shareRow.hidden = t.totalQty === 0;
   if (t.totalQty === 0) $('cartCount').textContent = '0팩';
   else if (t.singleQty && t.foodPacks) $('cartCount').textContent = `총 ${t.totalQty}개 (떡 ${t.foodPacks}팩 + 1알 ${t.singleQty}개)`;
   else if (t.singleQty && !t.foodPacks) $('cartCount').textContent = `총 ${t.totalQty}개 (1알 골라담기)`;
@@ -2809,6 +2926,19 @@ function openModal(id) {
   const [tipTitle, lines] = tipsFor(it);
   $('dTip').innerHTML = `<h4>🧊 ${esc(tipTitle)}</h4><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
   $('dFood').innerHTML = foodHtml(it);
+
+  // v49: 해동 타이머 (크림떡 · 전통떡/설기)
+  const thawIds = thawPresetIdsFor(it);
+  const thawMount = $('dThaw');
+  if (thawMount) {
+    if (thawIds.length) {
+      thawRenderWidget(thawMount, thawIds);
+      if (!thawState.running && (thawState.done || !thawIds.includes(thawState.presetId))) thawSetPreset(thawIds[0]);
+      else thawUpdateAll();
+    } else {
+      thawMount.hidden = true; thawMount.innerHTML = ''; delete thawMount.dataset.thawPresets;
+    }
+  }
 
   if (it.soldout) {
     const msg = it.soldoutLabel || '품절 · SOLD OUT';
@@ -3200,6 +3330,23 @@ $('cartDrawer').addEventListener('click', (e) => {
     applyPayMethod();
     return;
   }
+  const crOpt = e.target.closest('.cr-opt');
+  if (crOpt) {
+    cashReceiptType = (crOpt.dataset.cr === 'income' || crOpt.dataset.cr === 'expense') ? crOpt.dataset.cr : 'none';
+    if ($('crPhoneWarn')) $('crPhoneWarn').hidden = true;
+    if ($('crBizWarn')) $('crBizWarn').hidden = true;
+    applyCashReceiptUI();
+    const focusEl = cashReceiptType === 'income' ? $('crPhone') : (cashReceiptType === 'expense' ? $('crBizNo') : null);
+    if (focusEl) setTimeout(() => { try { focusEl.focus(); } catch (err) {} }, 40);
+    return;
+  }
+  const recBtn = e.target.closest('[data-reorder-recent]');
+  if (recBtn) {
+    const target = pickRecentReorderTarget();
+    if (target) applyReorderItems(target.order.items, target.order.no ? `주문 ${target.order.no}` : '지난 주문');
+    else showToast('다시 담을 주문이 없어요');
+    return;
+  }
 });
 
 document.querySelectorAll('.gift-opt').forEach(btn => {
@@ -3217,6 +3364,8 @@ function applyPayMethod() {
   $('payLinkBox').hidden = !isLink;
   $('payappBtn').hidden = !isLink;
   $('payappHint').hidden = !isLink;
+  if (isLink) { cashReceiptType = 'none'; } // 카드·간편결제(페이앱)는 현금영수증 숨김 · 이중발급 방지
+  applyCashReceiptUI();
   applyPayMethodLabel();
 }
 
@@ -3459,6 +3608,8 @@ function runPayappRequest() {
         return;
       }
       lastDirectOrderText = rawText;
+      saveRecentOrder(payload);
+      resetCashReceiptForm();
       ITEMS.forEach(it => { cart[it.id] = 0; try { localStorage.setItem('dorothy_cart_' + it.id, '0'); } catch (e) {} });
       syncAll();
       btn.innerHTML = '<span>✅ 주문 접수 완료!</span><span class="payapp-sub">주문번호 ' + orderNo + ' · 결제링크를 확인해 주세요</span>';
@@ -3542,7 +3693,8 @@ function giftOrderTag() {
 function composeOrderMemo() {
   const base = ($('buyerMemo') && $('buyerMemo').value.trim()) || '';
   const tag = giftOrderTag();
-  return [base, tag].filter(Boolean).join(' / ');
+  const cr = cashReceiptTag();
+  return [base, tag, cr].filter(Boolean).join(' / ');
 }
 function buildOrderText(method) {
   const isLink = (method || payMethod) === 'link';
@@ -3774,9 +3926,12 @@ async function runDirectOrder() {
   if (res.ok) {
     lastDirectOrderText = rawText;
     applyPayMethodLabel();
+    saveRecentOrder(payload);
+    resetCashReceiptForm();
     ITEMS.forEach(it => { cart[it.id] = 0; try { localStorage.setItem('dorothy_cart_' + it.id, '0'); } catch (e) {} });
     syncAll();
     showOrderSuccess(orderNo, payload.total);
+    mountOrderThawWidget(payload.items);
     showToast('🎉 주문이 바로 접수됐어요! 주문번호 ' + orderNo);
     fireShopOrderAlert(payload);
     return;
@@ -3905,6 +4060,18 @@ $('copyBtn').addEventListener('click', () => {
     toast.className = 'copy-toast err';
     toast.textContent = ADDR_WARN_MSG;
     showToast(ADDR_WARN_MSG);
+    return;
+  }
+  // v49: 현금영수증 유효성 검사 (계좌이체 · 개인 소득공제용 / 사업자 지출증빙용 선택 시)
+  const crErrMsg = getCashReceiptError();
+  if (crErrMsg) {
+    pre.style.display = 'none';
+    kakaoBtn.style.display = 'none';
+    toast.className = 'copy-toast err';
+    toast.textContent = crErrMsg;
+    showToast(crErrMsg);
+    const focusEl = cashReceiptType === 'income' ? $('crPhone') : $('crBizNo');
+    if (focusEl) focusEl.focus();
     return;
   }
   openPhoneConfirm(() => (payMethod === 'transfer' ? runDirectOrder() : runCopyOrder()));
@@ -4129,12 +4296,405 @@ $('tasteQuizModal').addEventListener('click', (e) => {
   input.addEventListener('input', () => { if (count) count.textContent = `${input.value.length} / 80`; });
 })();
 
+/* ---------- v49: 알짜 3종 (지난번 주문 다시 담기 · 장바구니 링크 공유 · 해동 타이머) + 현금영수증 ---------- */
+/* 1) 지난번 주문 기억(같은 기기 localStorage) · 다시 담기 */
+const RECENT_ORDERS_KEY = 'dorothy.recentOrders.v1';
+const REORDER_HANDOFF_KEY = 'dorothy.reorder.handoff.v1';
+function loadRecentOrders() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_ORDERS_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return raw.map(o => {
+      if (!o || typeof o !== 'object' || !Array.isArray(o.items)) return null;
+      const items = o.items.map(x => {
+        if (!x || typeof x.id !== 'string') return null;
+        const it = ITEM_MAP[x.id]; if (!it) return null;
+        const q = Math.max(1, Math.min(99, parseInt(x.q, 10) || 0));
+        return q ? { id: it.id, q } : null;
+      }).filter(Boolean);
+      if (!items.length) return null;
+      return { no: String(o.no || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24), ts: Number(o.ts) || 0, total: Number(o.total) || 0, items };
+    }).filter(Boolean).slice(0, 5);
+  } catch (e) { return []; }
+}
+function saveRecentOrder(payload) {
+  if (!payload || !Array.isArray(payload.items)) return;
+  const items = payload.items.map(x => ({ id: String((x && x.id) || ''), q: Math.max(1, Math.min(99, parseInt(x && x.qty, 10) || 0)) }))
+    .filter(x => x.id && x.q && ITEM_MAP[x.id] && !ITEM_MAP[x.id].soldout);
+  if (!items.length) return;
+  const entry = { no: String(payload.order_no || ''), ts: Date.now(), total: Number(payload.total) || 0, items };
+  const prev = loadRecentOrders().filter(o => o.no !== entry.no);
+  try { localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify([entry].concat(prev).slice(0, 5))); } catch (e) {}
+  renderReorderBar();
+}
+function validReorderItems(items) {
+  const valid = [];
+  let excluded = 0;
+  (Array.isArray(items) ? items : []).forEach(x => {
+    if (!x || typeof x.id !== 'string') { excluded++; return; }
+    const it = ITEM_MAP[x.id];
+    const q = Math.max(1, Math.min(99, parseInt(x.q != null ? x.q : x.qty, 10) || 0));
+    if (!it || it.soldout || !q) { excluded++; return; }
+    valid.push({ id: it.id, q });
+  });
+  return { valid, excluded };
+}
+function applyReorderItems(items, label) {
+  const { valid, excluded } = validReorderItems(items);
+  if (!valid.length) { showToast('지금 판매 중인 품목이 없어서 다시 담지 못했어요'); return false; }
+  let qtySum = 0;
+  valid.forEach(v => {
+    cart[v.id] = Math.min(99, (cart[v.id] || 0) + v.q);
+    qtySum += v.q;
+    try { localStorage.setItem('dorothy_cart_' + v.id, String(cart[v.id])); } catch (e) {}
+  });
+  syncAll();
+  if (excluded) showToast(`🔄 ${valid.length}종 다시 담았어요 · 품절·종료 ${excluded}종은 빼고 담았어요`);
+  else showToast(`🔄 ${label} ${valid.length}종 (${qtySum}개)을 그대로 다시 담았어요!`);
+  openCart();
+  return true;
+}
+function pickRecentReorderTarget() {
+  const recent = loadRecentOrders();
+  for (const o of recent) {
+    const { valid } = validReorderItems(o.items);
+    if (valid.length) return { order: o, valid };
+  }
+  return null;
+}
+function renderReorderBar() {
+  const bar = $('reorderBar'), sub = $('reorderBarSub');
+  if (!bar) return;
+  const target = pickRecentReorderTarget();
+  if (!target) { bar.hidden = true; if (sub) sub.textContent = ''; return; }
+  const qty = target.valid.reduce((s, v) => s + v.q, 0);
+  const sum = target.valid.reduce((s, v) => s + ITEM_MAP[v.id].price * v.q, 0);
+  bar.hidden = false;
+  if (sub) sub.textContent = `${target.order.no ? target.order.no + ' · ' : ''}${target.valid.length}종 ${qty}개 · ${fmt(sum)}`;
+}
+
+/* 2) 장바구니 링크 공유 (?cart=id:qty,id:qty) */
+function encodeCartShare() {
+  return ITEMS.filter(it => (cart[it.id] || 0) > 0 && !it.soldout)
+    .map(it => `${it.id}:${Math.min(99, cart[it.id])}`).join(',');
+}
+function buildCartShareUrl() {
+  const pairs = encodeCartShare();
+  if (!pairs) return '';
+  const base = (location.origin && location.origin !== 'null') ? location.origin + location.pathname : 'https://dorothyshop.kr/';
+  return base + '?cart=' + pairs;
+}
+function restoreSharedCart() {
+  let params;
+  try { params = new URLSearchParams(location.search); } catch (e) { return false; }
+  const raw = params.get('cart');
+  if (raw == null) return false;
+  const tokens = String(raw).slice(0, 1200).split(',');
+  const applied = [];
+  let skipped = 0;
+  tokens.forEach(tok => {
+    const m = /^([a-z0-9_]{1,32}):([0-9]{1,2})$/.exec(tok.trim());
+    if (!m) { skipped++; return; }
+    const it = ITEM_MAP[m[1]];
+    const q = parseInt(m[2], 10);
+    if (!it || it.soldout || q < 1 || q > 99) { skipped++; return; }
+    applied.push([it.id, q]);
+  });
+  params.delete('cart');
+  const rest = params.toString();
+  try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+  if (!applied.length) { showToast('공유받은 장바구니에 지금 판매 중인 품목이 없어요'); return false; }
+  let qtySum = 0;
+  applied.forEach(([id, q]) => {
+    cart[id] = Math.min(99, (cart[id] || 0) + q);
+    qtySum += q;
+    try { localStorage.setItem('dorothy_cart_' + id, String(cart[id])); } catch (e) {}
+  });
+  syncAll();
+  showToast(skipped ? `🛒 공유받은 장바구니를 담았어요! (품절·종료 ${skipped}종 제외)` : `🛒 공유받은 장바구니를 담았어요! (${applied.length}종 ${qtySum}개)`);
+  openCart();
+  return true;
+}
+function processReorderHandoff() {
+  let params;
+  try { params = new URLSearchParams(location.search); } catch (e) { return false; }
+  if (params.get('reorder') !== 'handoff') return false;
+  let payload = null;
+  try { payload = JSON.parse(localStorage.getItem(REORDER_HANDOFF_KEY) || 'null'); } catch (e) {}
+  try { localStorage.removeItem(REORDER_HANDOFF_KEY); } catch (e) {}
+  params.delete('reorder');
+  const rest = params.toString();
+  try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+  if (!payload || !Array.isArray(payload.items)) { showToast('다시 담을 주문 정보를 찾지 못했어요'); return false; }
+  const no = String(payload.no || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
+  return applyReorderItems(payload.items.map(x => ({ id: String((x && x.id) || ''), q: x && (x.q != null ? x.q : x.qty) })), no ? `주문 ${no}` : '지난 주문');
+}
+
+/* 3) 해동 타이머 (Date.now() 기준 목표 시각 · 백그라운드 탭에서도 오차 없음) */
+const THAW_PRESETS = {
+  cream10: { id: 'cream10', name: '아이스처럼', sub: '실온 10분', ms: 10 * 60 * 1000 },
+  cream20: { id: 'cream20', name: '쫀득 말랑', sub: '실온 20분', ms: 20 * 60 * 1000 },
+  trad30: { id: 'trad30', name: '상온 해동', sub: '실온 30분', ms: 30 * 60 * 1000 }
+};
+const THAW_CREAM_IDS = new Set(['pistachio', 'dubai', 'greekyogurt', 'chocostrawberry', 'cheese', 'crunchpig', 'mangogreek', 'banana_peel', 'single_pistachio', 'single_crunchpig', 'single_choco', 'single_strawberry', 'single_cheese', 'single_banana_peel', 'single_greekyogurt', 'single_mangogreek', 'single_dubai']);
+const THAW_TRAD_IDS = new Set(['oldmochi', 'ssukbean', 'injeolmi_kong', 'pumpkin_inj', 'pumpkin_mochi', 'baram', 'jeolpyeon', 'angum_garae', 'bangul', 'susu', 'ssukbeomuri', 'anheung_jjinppang', 'honey_seolgi', 'milk_seolgi', 'rainbow_seolgi', 'gift4', 'gift12', 'gift20', 'single_oldmochi', 'single_ssukbean', 'single_ssukbeomuri', 'single_honey_seolgi', 'single_milk_seolgi', 'single_rainbow_seolgi']);
+function thawPresetIdsFor(it) {
+  if (!it) return [];
+  if (THAW_CREAM_IDS.has(it.id)) return ['cream10', 'cream20'];
+  if (THAW_TRAD_IDS.has(it.id)) return ['trad30'];
+  return [];
+}
+const thawState = { presetId: 'cream10', remain: THAW_PRESETS.cream10.ms, endsAt: 0, running: false, done: false, muted: false, timer: 0, endTimer: 0, audio: null };
+function thawNowRemain() {
+  if (!thawState.running) return Math.max(0, thawState.remain);
+  return Math.max(0, thawState.endsAt - Date.now());
+}
+function thawFmt(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(total / 60), s = total % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+function thawClearTimers() {
+  if (thawState.timer) { clearInterval(thawState.timer); thawState.timer = 0; }
+  if (thawState.endTimer) { clearTimeout(thawState.endTimer); thawState.endTimer = 0; }
+}
+function thawRenderWidget(mount, presetIds) {
+  if (!mount) return;
+  mount.dataset.thawPresets = presetIds.join(',');
+  mount.innerHTML = `<div class="thaw-head"><h4><span aria-hidden="true">⏱️</span> 해동 타이머</h4><button type="button" class="thaw-mute" data-thaw-act="mute" aria-pressed="false">🔔 소리 켬</button></div>
+    <div class="thaw-presets" role="group" aria-label="해동 시간 선택">${presetIds.map(pid => { const p = THAW_PRESETS[pid]; return `<button type="button" class="thaw-preset" data-thaw-act="preset" data-thaw-preset="${esc(p.id)}" aria-pressed="false"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></button>`; }).join('')}</div>
+    <div class="thaw-display"><span class="thaw-time" role="timer" aria-live="off" data-thaw-time>00:00</span><span class="thaw-state" data-thaw-state></span></div>
+    <div class="thaw-progress"><i data-thaw-fill></i></div>
+    <div class="thaw-actions"><button type="button" class="thaw-btn primary" data-thaw-act="toggle">▶ 시작</button><button type="button" class="thaw-btn ghost" data-thaw-act="reset">↺ 초기화</button></div>
+    <div class="thaw-done" data-thaw-done hidden>✅ 해동 완료! 이제 맛있게 드세요</div>`;
+  mount.hidden = false;
+}
+function thawUpdateAll() {
+  const remain = thawNowRemain();
+  const p = THAW_PRESETS[thawState.presetId] || THAW_PRESETS.cream10;
+  const timeStr = thawFmt(remain);
+  const isRunning = thawState.running;
+  const isDone = thawState.done && !isRunning;
+  const pct = p.ms > 0 ? Math.max(0, Math.min(100, (1 - remain / p.ms) * 100)) : 0;
+  document.querySelectorAll('[data-thaw-mount]').forEach(m => {
+    if (m.hidden) return;
+    m.querySelectorAll('.thaw-preset').forEach(b => {
+      const on = b.dataset.thawPreset === thawState.presetId;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const t = m.querySelector('[data-thaw-time]');
+    if (t) { t.textContent = timeStr; t.classList.toggle('done', isDone); }
+    const stEl = m.querySelector('[data-thaw-state]');
+    if (stEl) stEl.textContent = isDone ? '해동 완료!' : (isRunning ? '해동 중…' : (remain < p.ms ? '일시정지' : `${p.name} · ${p.sub}`));
+    const fill = m.querySelector('[data-thaw-fill]');
+    if (fill) fill.style.width = pct.toFixed(1) + '%';
+    const tg = m.querySelector('[data-thaw-act="toggle"]');
+    if (tg) tg.textContent = isDone ? '↺ 다시 하기' : (isRunning ? '⏸ 일시정지' : '▶ 시작');
+    const mute = m.querySelector('[data-thaw-act="mute"]');
+    if (mute) { mute.setAttribute('aria-pressed', thawState.muted ? 'true' : 'false'); mute.textContent = thawState.muted ? '🔇 소리 끔' : '🔔 소리 켬'; }
+    const doneEl = m.querySelector('[data-thaw-done]');
+    if (doneEl) doneEl.hidden = !isDone;
+  });
+}
+function thawSetPreset(pid) {
+  const p = THAW_PRESETS[pid];
+  if (!p) return;
+  thawClearTimers();
+  thawState.presetId = pid; thawState.remain = p.ms; thawState.endsAt = 0; thawState.running = false; thawState.done = false;
+  thawUpdateAll();
+}
+function thawInitAudio() {
+  if (thawState.audio) { try { if (thawState.audio.state === 'suspended') thawState.audio.resume(); } catch (e) {} return; }
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) thawState.audio = new AC();
+  } catch (e) { thawState.audio = null; }
+}
+function thawChime() {
+  const ctx = thawState.audio;
+  if (!ctx) return;
+  try {
+    if (ctx.state === 'suspended') ctx.resume();
+    const t0 = ctx.currentTime;
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      const t = t0 + i * 0.18;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.18, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.6);
+    });
+  } catch (e) {}
+}
+function thawComplete() {
+  if (thawState.done) return;
+  thawClearTimers();
+  thawState.running = false; thawState.done = true; thawState.remain = 0; thawState.endsAt = 0;
+  thawUpdateAll();
+  try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (e) {}
+  if (!thawState.muted) thawChime();
+  showToast('⏱️ 해동 완료! 이제 맛있게 드세요');
+}
+function thawStart() {
+  const p = THAW_PRESETS[thawState.presetId] || THAW_PRESETS.cream10;
+  if (thawState.done || thawState.remain <= 0) { thawState.done = false; thawState.remain = p.ms; }
+  thawInitAudio();
+  thawState.endsAt = Date.now() + thawState.remain;
+  thawState.running = true;
+  thawClearTimers();
+  thawState.timer = setInterval(() => { if (thawNowRemain() <= 0) thawComplete(); else thawUpdateAll(); }, 250);
+  thawState.endTimer = setTimeout(thawComplete, thawState.remain + 30);
+  thawUpdateAll();
+}
+function thawPause() {
+  if (!thawState.running) return;
+  thawState.remain = thawNowRemain();
+  thawState.running = false; thawState.endsAt = 0;
+  thawClearTimers(); thawUpdateAll();
+}
+function thawReset() {
+  thawClearTimers();
+  const p = THAW_PRESETS[thawState.presetId] || THAW_PRESETS.cream10;
+  thawState.running = false; thawState.done = false; thawState.endsAt = 0; thawState.remain = p.ms;
+  thawUpdateAll();
+}
+function mountOrderThawWidget(items) {
+  const mount = $('osThaw');
+  if (!mount) return;
+  const ids = new Set();
+  (Array.isArray(items) ? items : []).forEach(x => { thawPresetIdsFor(ITEM_MAP[x && x.id]).forEach(p => ids.add(p)); });
+  const list = ['cream10', 'cream20', 'trad30'].filter(p => ids.has(p));
+  if (!list.length) { mount.hidden = true; mount.innerHTML = ''; delete mount.dataset.thawPresets; return; }
+  thawRenderWidget(mount, list);
+  if (!thawState.running && (thawState.done || !list.includes(thawState.presetId))) thawSetPreset(list[0]);
+  else thawUpdateAll();
+}
+
+/* 4) 현금영수증 (계좌이체 전용 · 선택 · 기본 신청 안 함) — DB 스키마 변경 없이 memo/raw_text에만 추가 */
+let cashReceiptType = 'none'; // none | income | expense
+function formatBizNo(raw) {
+  const d = String(raw || '').replace(/\D/g, '').slice(0, 10);
+  if (d.length <= 3) return d;
+  if (d.length <= 5) return d.slice(0, 3) + '-' + d.slice(3);
+  return d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5);
+}
+function applyCashReceiptUI() {
+  const isTransfer = payMethod === 'transfer';
+  const box = $('cashReceiptBox');
+  if (box) box.hidden = !isTransfer;
+  document.querySelectorAll('.cr-opt').forEach(b => {
+    const on = b.dataset.cr === cashReceiptType;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  const inc = $('crFieldIncome'), exp = $('crFieldExpense');
+  if (inc) inc.hidden = !(isTransfer && cashReceiptType === 'income');
+  if (exp) exp.hidden = !(isTransfer && cashReceiptType === 'expense');
+}
+function cashReceiptTag() {
+  if (payMethod !== 'transfer') return '';
+  if (cashReceiptType === 'income') {
+    const phone = formatPhone($('crPhone') ? $('crPhone').value : '');
+    return isValidPhone(phone) ? `[현금영수증: 소득공제] ${phone}` : '';
+  }
+  if (cashReceiptType === 'expense') {
+    const biz = formatBizNo($('crBizNo') ? $('crBizNo').value : '');
+    return /^\d{3}-\d{2}-\d{5}$/.test(biz) ? `[현금영수증: 지출증빙] ${biz}` : '';
+  }
+  return '';
+}
+function getCashReceiptError() {
+  if (payMethod !== 'transfer' || cashReceiptType === 'none') return '';
+  if (cashReceiptType === 'income') {
+    const el = $('crPhone'), w = $('crPhoneWarn');
+    if (!el) return '';
+    el.value = formatPhone(el.value);
+    const ok = isValidPhone(el.value);
+    el.classList.toggle('err', !ok);
+    if (w) w.hidden = ok;
+    return ok ? '' : '현금영수증용 휴대폰 번호를 정확히 입력해 주세요! (010-XXXX-XXXX)';
+  }
+  if (cashReceiptType === 'expense') {
+    const el = $('crBizNo'), w = $('crBizWarn');
+    if (!el) return '';
+    el.value = formatBizNo(el.value);
+    const ok = /^\d{3}-\d{2}-\d{5}$/.test(el.value);
+    el.classList.toggle('err', !ok);
+    if (w) w.hidden = ok;
+    return ok ? '' : '현금영수증용 사업자등록번호 10자리를 정확히 입력해 주세요!';
+  }
+  return '';
+}
+function resetCashReceiptForm() {
+  cashReceiptType = 'none';
+  const ph = $('crPhone'), biz = $('crBizNo');
+  if (ph) { ph.value = ''; ph.classList.remove('err'); }
+  if (biz) { biz.value = ''; biz.classList.remove('err'); }
+  if ($('crPhoneWarn')) $('crPhoneWarn').hidden = true;
+  if ($('crBizWarn')) $('crBizWarn').hidden = true;
+  applyCashReceiptUI();
+}
+
+/* ---------- v49 이벤트 바인딩 ---------- */
+$('reorderBar').addEventListener('click', (e) => {
+  const target = pickRecentReorderTarget();
+  if (!target) { renderReorderBar(); showToast('다시 담을 주문이 없어요'); return; }
+  applyReorderItems(target.order.items, target.order.no ? `주문 ${target.order.no}` : '지난 주문');
+  playAddFx(e, $('reorderBar'), '🔄');
+});
+$('cartShareBtn').addEventListener('click', () => {
+  const url = buildCartShareUrl();
+  if (!url) { showToast('장바구니에 담긴 상품이 없어요'); return; }
+  const copied = copyPlainText(url);
+  showToast(copied ? '🔗 장바구니 링크를 복사했어요! 카톡에 붙여넣어 공유해 보세요' : '링크 복사에 실패했어요 — 한 번 더 눌러 주세요');
+  let coarse = false;
+  try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) {}
+  if (coarse && typeof navigator.share === 'function') {
+    try { navigator.share({ title: '도로시떡집 장바구니', text: '이 장바구니 그대로 담아보세요 🍡', url }).catch(() => {}); } catch (e) {}
+  }
+});
+document.addEventListener('click', (e) => {
+  const act = e.target.closest('[data-thaw-act]');
+  if (!act) return;
+  const kind = act.dataset.thawAct;
+  if (kind === 'preset') { thawSetPreset(act.dataset.thawPreset); return; }
+  if (kind === 'toggle') { if (thawState.running) thawPause(); else thawStart(); return; }
+  if (kind === 'reset') { thawReset(); return; }
+  if (kind === 'mute') { thawState.muted = !thawState.muted; if (!thawState.muted) thawInitAudio(); thawUpdateAll(); }
+});
+(function initCashReceiptInputs() {
+  const ph = $('crPhone'), biz = $('crBizNo');
+  if (ph) {
+    ph.addEventListener('input', () => {
+      const f = formatPhone(ph.value);
+      if (ph.value !== f) ph.value = f;
+      if (isValidPhone(f)) { ph.classList.remove('err'); if ($('crPhoneWarn')) $('crPhoneWarn').hidden = true; }
+    });
+    ph.addEventListener('blur', () => { ph.value = formatPhone(ph.value); });
+  }
+  if (biz) {
+    biz.addEventListener('input', () => {
+      const f = formatBizNo(biz.value);
+      if (biz.value !== f) biz.value = f;
+      if (/^\d{3}-\d{2}-\d{5}$/.test(f)) { biz.classList.remove('err'); if ($('crBizWarn')) $('crBizWarn').hidden = true; }
+    });
+    biz.addEventListener('blur', () => { biz.value = formatBizNo(biz.value); });
+  }
+})();
+
 /* ---------- 초기 렌더 ---------- */
 renderFortuneSets();
 renderTabs();
 renderGrid();
 applyPayMethod();
 syncAll();
+/* v49 초기: 지난번 주문 배너 · 공유 장바구니 복원 · 주문조회 다시담기 인계 */
+renderReorderBar();
+restoreSharedCart();
+processReorderHandoff();
 })();
 </script>
 </body>
