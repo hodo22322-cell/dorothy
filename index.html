@@ -1796,6 +1796,7 @@ function filteredItems() {
   }
   if (sortMode === 'priceAsc') list.sort((a, b) => a.price - b.price);
   else if (sortMode === 'priceDesc') list.sort((a, b) => b.price - a.price);
+  else if (!q && currentCat === 'single') list.sort((a, b) => a.price - b.price); // 🍡 1알 골라담기 추천순 기본 표시 = 낮은 가격순(오름차순)
   // 판매 가능 상품 먼저, 품절 상품은 항상 맨 뒤로 (각 그룹의 기존 순서 안정 유지)
   let avail = list.filter(it => !it.soldout);
   const sold = list.filter(it => it.soldout);
