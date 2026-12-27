@@ -1246,7 +1246,7 @@
   .gift-msg-hint { margin: 5px 2px 0; font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.4; }
 
   /* ============================================================
-     v49 — 알짜 3종: 지난번 주문 다시 담기 · 장바구니 링크 공유 · 해동 타이머
+     v49 — 알짜 3종: 지난번 주문 다시 담기 · 장바구니 링크 공유 · 계좌이체 현금영수증
      (2027 정미년 한지 크림 · 먹남색 · 샴페인 골드 · 주홍 낙관)
      ============================================================ */
   /* 1) 지난번 주문 그대로 다시 담기 배너 */
@@ -1276,39 +1276,6 @@
   }
   .cart-share-btn:active { transform: scale(.985); border-color: #C84B31; background: #FFF6EC; }
   .cart-empty .cart-empty-reorder { margin-top: 10px; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid rgba(201,162,75,.8); background: #FFFDF8; color: #1F3458; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-
-  /* 3) 크림떡 해동 타이머 위젯 */
-  .thaw-widget {
-    background: linear-gradient(160deg, #FFFDF8 0%, #FBF3E4 100%);
-    border: 1.5px solid rgba(201,162,75,.75); border-radius: 16px;
-    padding: 11px 12px 10px; margin: 0 0 10px; box-shadow: 0 3px 12px rgba(20,35,60,.06);
-  }
-  .thaw-widget[hidden] { display: none; }
-  .order-success .thaw-widget { margin: 12px 0 0; text-align: left; }
-  .thaw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
-  .thaw-head h4 { margin: 0; font-family: var(--font-jua); font-weight: 400; font-size: 14.5px; color: #14233C; letter-spacing: -.005em; display: flex; align-items: center; gap: 5px; }
-  .thaw-mute { border: 1px solid rgba(201,162,75,.7); background: #FFFEFB; color: var(--muted); border-radius: 999px; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
-  .thaw-mute[aria-pressed="true"] { color: #A63A24; border-color: rgba(200,75,49,.5); background: #FBEBE5; }
-  .thaw-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-  .thaw-preset { flex: 1 1 0; min-width: 96px; padding: 7px 6px; border-radius: 12px; border: 1.5px solid var(--line); background: #FFFEFB; color: var(--choco-2); font-family: inherit; cursor: pointer; text-align: center; line-height: 1.25; }
-  .thaw-preset b { display: block; font-size: 12px; font-weight: 800; color: #14233C; }
-  .thaw-preset small { display: block; font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 1px; }
-  .thaw-preset.active { border-color: #C84B31; background: #FFF4EA; box-shadow: inset 0 0 0 1px rgba(200,75,49,.3); }
-  .thaw-preset.active b { color: #C84B31; }
-  .thaw-display { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .thaw-time { font-family: var(--font-jua); font-weight: 400; font-size: 30px; line-height: 1.05; color: #14233C; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
-  .thaw-time.done { color: #C84B31; }
-  .thaw-state { font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: right; }
-  .thaw-progress { height: 6px; border-radius: 999px; background: var(--soft2); overflow: hidden; margin: 7px 0 8px; }
-  .thaw-progress i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #C9A24B 0%, #C84B31 100%); transition: width .25s linear; }
-  .thaw-actions { display: flex; gap: 6px; }
-  .thaw-btn { flex: 1; min-height: 40px; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .thaw-btn.primary { border: none; background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%); color: #FFF8EA; box-shadow: inset 0 0 0 1px rgba(201,162,75,.5); }
-  .thaw-btn.ghost { flex: 0 0 92px; border: 1.5px solid rgba(201,162,75,.8); background: #FFFEFB; color: var(--choco-2); }
-  .thaw-btn:active { transform: scale(.97); }
-  .thaw-done { margin: 8px 0 0; padding: 8px 10px; border-radius: 11px; background: #FBEBE5; border: 1px solid rgba(200,75,49,.4); color: #A63A24; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; }
-  .thaw-done[hidden] { display: none; }
-  @media (max-width: 360px) { .thaw-time { font-size: 26px; } .thaw-preset { min-width: 84px; } }
 
   /* 4) v49: 현금영수증 (계좌이체 전용 · 선택) */
   .cash-receipt { border: 1.5px solid rgba(31,52,88,.22); background: linear-gradient(160deg, #FFFDF8 0%, #F4F6FB 100%); border-radius: 14px; padding: 9px 10px 10px; }
@@ -1669,8 +1636,6 @@
           <span class="d-chip">⏰ 평일 3시 이전 당일출고 · 이후·주말·공휴일·명절은 다음 영업일 순차 출고</span>
         </div>
         <div class="d-tip" id="dTip"></div>
-        <!-- v49: 크림떡 해동 타이머 위젯 -->
-        <div class="thaw-widget" id="dThaw" data-thaw-mount hidden></div>
         <div class="d-food" id="dFood"></div>
         <div id="dSoldout"></div>
       </div>
@@ -1848,8 +1813,6 @@
         <p class="os-desc">따로 카톡에 붙여 넣지 않으셔도 사장님께 바로 전달됐어요! 위 계좌로 입금만 해 주시면 됩니다.</p>
         <a class="os-kakao" id="osKakaoBtn" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener">주문서 카톡으로도 보내기</a>
         <a class="os-track" id="osTrackBtn" href="./track.html">📦 주문/배송 조회하기</a>
-        <!-- v49: 주문 완료 화면 해동 타이머 -->
-        <div class="thaw-widget" id="osThaw" data-thaw-mount hidden></div>
       </div>
       <pre class="order-preview" id="orderPreview"></pre>
       <div class="copy-toast" id="copyToast"></div>
@@ -2927,19 +2890,6 @@ function openModal(id) {
   $('dTip').innerHTML = `<h4>🧊 ${esc(tipTitle)}</h4><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
   $('dFood').innerHTML = foodHtml(it);
 
-  // v49: 해동 타이머 (크림떡 · 전통떡/설기)
-  const thawIds = thawPresetIdsFor(it);
-  const thawMount = $('dThaw');
-  if (thawMount) {
-    if (thawIds.length) {
-      thawRenderWidget(thawMount, thawIds);
-      if (!thawState.running && (thawState.done || !thawIds.includes(thawState.presetId))) thawSetPreset(thawIds[0]);
-      else thawUpdateAll();
-    } else {
-      thawMount.hidden = true; thawMount.innerHTML = ''; delete thawMount.dataset.thawPresets;
-    }
-  }
-
   if (it.soldout) {
     const msg = it.soldoutLabel || '품절 · SOLD OUT';
     $('dSoldout').innerHTML = `<div class="d-soldout">
@@ -3931,7 +3881,6 @@ async function runDirectOrder() {
     ITEMS.forEach(it => { cart[it.id] = 0; try { localStorage.setItem('dorothy_cart_' + it.id, '0'); } catch (e) {} });
     syncAll();
     showOrderSuccess(orderNo, payload.total);
-    mountOrderThawWidget(payload.items);
     showToast('🎉 주문이 바로 접수됐어요! 주문번호 ' + orderNo);
     fireShopOrderAlert(payload);
     return;
@@ -4296,7 +4245,7 @@ $('tasteQuizModal').addEventListener('click', (e) => {
   input.addEventListener('input', () => { if (count) count.textContent = `${input.value.length} / 80`; });
 })();
 
-/* ---------- v49: 알짜 3종 (지난번 주문 다시 담기 · 장바구니 링크 공유 · 해동 타이머) + 현금영수증 ---------- */
+/* ---------- v49: 알짜 2종 (지난번 주문 다시 담기 · 장바구니 링크 공유) + 현금영수증 ---------- */
 /* 1) 지난번 주문 기억(같은 기기 localStorage) · 다시 담기 */
 const RECENT_ORDERS_KEY = 'dorothy.recentOrders.v1';
 const REORDER_HANDOFF_KEY = 'dorothy.reorder.handoff.v1';
@@ -4430,149 +4379,6 @@ function processReorderHandoff() {
   return applyReorderItems(payload.items.map(x => ({ id: String((x && x.id) || ''), q: x && (x.q != null ? x.q : x.qty) })), no ? `주문 ${no}` : '지난 주문');
 }
 
-/* 3) 해동 타이머 (Date.now() 기준 목표 시각 · 백그라운드 탭에서도 오차 없음) */
-const THAW_PRESETS = {
-  cream10: { id: 'cream10', name: '아이스처럼', sub: '실온 10분', ms: 10 * 60 * 1000 },
-  cream20: { id: 'cream20', name: '쫀득 말랑', sub: '실온 20분', ms: 20 * 60 * 1000 },
-  trad30: { id: 'trad30', name: '상온 해동', sub: '실온 30분', ms: 30 * 60 * 1000 }
-};
-const THAW_CREAM_IDS = new Set(['pistachio', 'dubai', 'greekyogurt', 'chocostrawberry', 'cheese', 'crunchpig', 'mangogreek', 'banana_peel', 'single_pistachio', 'single_crunchpig', 'single_choco', 'single_strawberry', 'single_cheese', 'single_banana_peel', 'single_greekyogurt', 'single_mangogreek', 'single_dubai']);
-const THAW_TRAD_IDS = new Set(['oldmochi', 'ssukbean', 'injeolmi_kong', 'pumpkin_inj', 'pumpkin_mochi', 'baram', 'jeolpyeon', 'angum_garae', 'bangul', 'susu', 'ssukbeomuri', 'anheung_jjinppang', 'honey_seolgi', 'milk_seolgi', 'rainbow_seolgi', 'gift4', 'gift12', 'gift20', 'single_oldmochi', 'single_ssukbean', 'single_ssukbeomuri', 'single_honey_seolgi', 'single_milk_seolgi', 'single_rainbow_seolgi']);
-function thawPresetIdsFor(it) {
-  if (!it) return [];
-  if (THAW_CREAM_IDS.has(it.id)) return ['cream10', 'cream20'];
-  if (THAW_TRAD_IDS.has(it.id)) return ['trad30'];
-  return [];
-}
-const thawState = { presetId: 'cream10', remain: THAW_PRESETS.cream10.ms, endsAt: 0, running: false, done: false, muted: false, timer: 0, endTimer: 0, audio: null };
-function thawNowRemain() {
-  if (!thawState.running) return Math.max(0, thawState.remain);
-  return Math.max(0, thawState.endsAt - Date.now());
-}
-function thawFmt(ms) {
-  const total = Math.max(0, Math.ceil(ms / 1000));
-  const m = Math.floor(total / 60), s = total % 60;
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-}
-function thawClearTimers() {
-  if (thawState.timer) { clearInterval(thawState.timer); thawState.timer = 0; }
-  if (thawState.endTimer) { clearTimeout(thawState.endTimer); thawState.endTimer = 0; }
-}
-function thawRenderWidget(mount, presetIds) {
-  if (!mount) return;
-  mount.dataset.thawPresets = presetIds.join(',');
-  mount.innerHTML = `<div class="thaw-head"><h4><span aria-hidden="true">⏱️</span> 해동 타이머</h4><button type="button" class="thaw-mute" data-thaw-act="mute" aria-pressed="false">🔔 소리 켬</button></div>
-    <div class="thaw-presets" role="group" aria-label="해동 시간 선택">${presetIds.map(pid => { const p = THAW_PRESETS[pid]; return `<button type="button" class="thaw-preset" data-thaw-act="preset" data-thaw-preset="${esc(p.id)}" aria-pressed="false"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></button>`; }).join('')}</div>
-    <div class="thaw-display"><span class="thaw-time" role="timer" aria-live="off" data-thaw-time>00:00</span><span class="thaw-state" data-thaw-state></span></div>
-    <div class="thaw-progress"><i data-thaw-fill></i></div>
-    <div class="thaw-actions"><button type="button" class="thaw-btn primary" data-thaw-act="toggle">▶ 시작</button><button type="button" class="thaw-btn ghost" data-thaw-act="reset">↺ 초기화</button></div>
-    <div class="thaw-done" data-thaw-done hidden>✅ 해동 완료! 이제 맛있게 드세요</div>`;
-  mount.hidden = false;
-}
-function thawUpdateAll() {
-  const remain = thawNowRemain();
-  const p = THAW_PRESETS[thawState.presetId] || THAW_PRESETS.cream10;
-  const timeStr = thawFmt(remain);
-  const isRunning = thawState.running;
-  const isDone = thawState.done && !isRunning;
-  const pct = p.ms > 0 ? Math.max(0, Math.min(100, (1 - remain / p.ms) * 100)) : 0;
-  document.querySelectorAll('[data-thaw-mount]').forEach(m => {
-    if (m.hidden) return;
-    m.querySelectorAll('.thaw-preset').forEach(b => {
-      const on = b.dataset.thawPreset === thawState.presetId;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    const t = m.querySelector('[data-thaw-time]');
-    if (t) { t.textContent = timeStr; t.classList.toggle('done', isDone); }
-    const stEl = m.querySelector('[data-thaw-state]');
-    if (stEl) stEl.textContent = isDone ? '해동 완료!' : (isRunning ? '해동 중…' : (remain < p.ms ? '일시정지' : `${p.name} · ${p.sub}`));
-    const fill = m.querySelector('[data-thaw-fill]');
-    if (fill) fill.style.width = pct.toFixed(1) + '%';
-    const tg = m.querySelector('[data-thaw-act="toggle"]');
-    if (tg) tg.textContent = isDone ? '↺ 다시 하기' : (isRunning ? '⏸ 일시정지' : '▶ 시작');
-    const mute = m.querySelector('[data-thaw-act="mute"]');
-    if (mute) { mute.setAttribute('aria-pressed', thawState.muted ? 'true' : 'false'); mute.textContent = thawState.muted ? '🔇 소리 끔' : '🔔 소리 켬'; }
-    const doneEl = m.querySelector('[data-thaw-done]');
-    if (doneEl) doneEl.hidden = !isDone;
-  });
-}
-function thawSetPreset(pid) {
-  const p = THAW_PRESETS[pid];
-  if (!p) return;
-  thawClearTimers();
-  thawState.presetId = pid; thawState.remain = p.ms; thawState.endsAt = 0; thawState.running = false; thawState.done = false;
-  thawUpdateAll();
-}
-function thawInitAudio() {
-  if (thawState.audio) { try { if (thawState.audio.state === 'suspended') thawState.audio.resume(); } catch (e) {} return; }
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) thawState.audio = new AC();
-  } catch (e) { thawState.audio = null; }
-}
-function thawChime() {
-  const ctx = thawState.audio;
-  if (!ctx) return;
-  try {
-    if (ctx.state === 'suspended') ctx.resume();
-    const t0 = ctx.currentTime;
-    [523.25, 659.25, 783.99].forEach((freq, i) => {
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = 'sine'; osc.frequency.value = freq;
-      const t = t0 + i * 0.18;
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.18, t + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(t); osc.stop(t + 0.6);
-    });
-  } catch (e) {}
-}
-function thawComplete() {
-  if (thawState.done) return;
-  thawClearTimers();
-  thawState.running = false; thawState.done = true; thawState.remain = 0; thawState.endsAt = 0;
-  thawUpdateAll();
-  try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (e) {}
-  if (!thawState.muted) thawChime();
-  showToast('⏱️ 해동 완료! 이제 맛있게 드세요');
-}
-function thawStart() {
-  const p = THAW_PRESETS[thawState.presetId] || THAW_PRESETS.cream10;
-  if (thawState.done || thawState.remain <= 0) { thawState.done = false; thawState.remain = p.ms; }
-  thawInitAudio();
-  thawState.endsAt = Date.now() + thawState.remain;
-  thawState.running = true;
-  thawClearTimers();
-  thawState.timer = setInterval(() => { if (thawNowRemain() <= 0) thawComplete(); else thawUpdateAll(); }, 250);
-  thawState.endTimer = setTimeout(thawComplete, thawState.remain + 30);
-  thawUpdateAll();
-}
-function thawPause() {
-  if (!thawState.running) return;
-  thawState.remain = thawNowRemain();
-  thawState.running = false; thawState.endsAt = 0;
-  thawClearTimers(); thawUpdateAll();
-}
-function thawReset() {
-  thawClearTimers();
-  const p = THAW_PRESETS[thawState.presetId] || THAW_PRESETS.cream10;
-  thawState.running = false; thawState.done = false; thawState.endsAt = 0; thawState.remain = p.ms;
-  thawUpdateAll();
-}
-function mountOrderThawWidget(items) {
-  const mount = $('osThaw');
-  if (!mount) return;
-  const ids = new Set();
-  (Array.isArray(items) ? items : []).forEach(x => { thawPresetIdsFor(ITEM_MAP[x && x.id]).forEach(p => ids.add(p)); });
-  const list = ['cream10', 'cream20', 'trad30'].filter(p => ids.has(p));
-  if (!list.length) { mount.hidden = true; mount.innerHTML = ''; delete mount.dataset.thawPresets; return; }
-  thawRenderWidget(mount, list);
-  if (!thawState.running && (thawState.done || !list.includes(thawState.presetId))) thawSetPreset(list[0]);
-  else thawUpdateAll();
-}
-
 /* 4) 현금영수증 (계좌이체 전용 · 선택 · 기본 신청 안 함) — DB 스키마 변경 없이 memo/raw_text에만 추가 */
 let cashReceiptType = 'none'; // none | income | expense
 function formatBizNo(raw) {
@@ -4655,15 +4461,6 @@ $('cartShareBtn').addEventListener('click', () => {
   if (coarse && typeof navigator.share === 'function') {
     try { navigator.share({ title: '도로시떡집 장바구니', text: '이 장바구니 그대로 담아보세요 🍡', url }).catch(() => {}); } catch (e) {}
   }
-});
-document.addEventListener('click', (e) => {
-  const act = e.target.closest('[data-thaw-act]');
-  if (!act) return;
-  const kind = act.dataset.thawAct;
-  if (kind === 'preset') { thawSetPreset(act.dataset.thawPreset); return; }
-  if (kind === 'toggle') { if (thawState.running) thawPause(); else thawStart(); return; }
-  if (kind === 'reset') { thawReset(); return; }
-  if (kind === 'mute') { thawState.muted = !thawState.muted; if (!thawState.muted) thawInitAudio(); thawUpdateAll(); }
 });
 (function initCashReceiptInputs() {
   const ph = $('crPhone'), biz = $('crBizNo');
