@@ -1379,6 +1379,10 @@
   .cs-fab svg { width: 21px; height: 21px; display: block; flex-shrink: 0; }
   .cs-fab:active { transform: scale(.95); background: #F4DA00; }
   .cs-fab.is-hidden { opacity: 0; pointer-events: none; transform: translateY(10px) scale(.9); }
+  @media (max-width: 430px) {
+    .cs-sub-actions { grid-template-columns: 1fr; }
+    .cs-btn-sub { font-size: 13px; }
+  }
   @media (max-width: 420px) {
     .cs-fab { right: 12px; min-height: 46px; padding: 0 12px 0 10px; font-size: 12px; gap: 5px; }
     .cs-fab svg { width: 19px; height: 19px; }
