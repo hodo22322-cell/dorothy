@@ -329,14 +329,6 @@
     100% { transform: translate3d(calc(var(--dx, 14px) * -0.6), -114vh, 0) scale(.85); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .ny-dust { display: none; } }
-
-  /* v49: 이 주문 그대로 다시 담기 */
-  .reorder-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px;
-    margin-top: 10px; padding: 0 12px; border-radius: 12px; border: 1.5px solid #C9A24B;
-    background: #FFFDF8; color: #14233C; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
-  }
-  .reorder-btn:active { background: #F6EEDC; transform: scale(.99); }
 </style>
 </head>
 <body>
@@ -512,7 +504,6 @@ function fmtDateTime(iso) {
 
 /* ---------- 상태 ---------- */
 const STATUS_SET = ['입금대기', '결제링크발송', '입금확인', '발송완료', '취소'];
-let lastOrders = []; // v49: 조회 결과 보관 (다시 담기 버튼이 인덱스로만 참조)
 function statusClass(s) {
   if (s === '입금대기') return 'wait';
   if (s === '결제링크발송') return 'link';
@@ -589,13 +580,12 @@ function shipHtml(o, status) {
     </div>`;
 }
 
-function orderCardHtml(o, idx) {
+function orderCardHtml(o) {
   const status = STATUS_SET.includes(o.status) ? o.status : '입금대기';
   const canceled = status === '취소';
   const payRaw = String(o.payment_method || '계좌이체');
   const isCard = /카드|간편|페이앱/.test(payRaw);
   const itemCount = Number(o.item_count || 0);
-  const hasItems = Array.isArray(o.items) && o.items.length > 0;
   return `
   <article class="order-card${canceled ? ' canceled' : ''}">
     <div class="oc-top">
@@ -617,7 +607,6 @@ function orderCardHtml(o, idx) {
       <b>${esc(won(o.total))}</b>
     </div>
     ${canceled ? '' : shipHtml(o, status)}
-    ${(!canceled && hasItems) ? `<button type="button" class="reorder-btn" data-reorder-idx="${idx}">🔄 이 주문 그대로 다시 담기</button>` : ''}
   </article>`;
 }
 
@@ -653,8 +642,7 @@ function renderOrders(orders, name) {
       </div>`;
     return;
   }
-  const cards = list.map((o, i) => orderCardHtml(o, i)).join('');
-  lastOrders = list;
+  const cards = list.map((o) => orderCardHtml(o)).join('');
   $('resultArea').innerHTML = `
     <div class="res-head">
       <span class="who">${esc(name)} 님의 주문 내역</span>
@@ -799,20 +787,6 @@ $('resultArea').addEventListener('click', (e) => {
     const ok = copyText(digitsOnly(copyBtn.dataset.copyTracking || ''));
     showToast(ok ? '송장번호를 복사했어요' : '복사가 안 됐어요. 길게 눌러 복사해 주세요');
     return;
-  }
-  // v49: 이 주문 그대로 다시 담기 → 안전하게 id/qty만 localStorage 인계 후 공식몰로 이동
-  const reBtn = e.target.closest('[data-reorder-idx]');
-  if (reBtn) {
-    const o = lastOrders[parseInt(reBtn.dataset.reorderIdx, 10)];
-    if (!o) return;
-    const items = (Array.isArray(o.items) ? o.items : []).map(it => ({
-      id: String((it && it.id) || ''),
-      q: Math.max(1, Math.min(99, parseInt(it && it.qty, 10) || 0))
-    })).filter(x => /^[a-z0-9_]{1,32}$/.test(x.id) && x.q > 0);
-    if (!items.length) { showToast('이 주문에는 다시 담을 수 있는 품목이 없어요'); return; }
-    const payload = { no: String(o.order_no || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24), ts: Date.now(), items };
-    try { localStorage.setItem('dorothy.reorder.handoff.v1', JSON.stringify(payload)); } catch (err) {}
-    location.href = './?reorder=handoff';
   }
 });
 

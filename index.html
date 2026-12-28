@@ -1125,80 +1125,17 @@
   @media (prefers-reduced-motion: reduce) { .ny-dust { display: none; } }
 
   /* ============================================================
-     v48 — 복주머니 추천 세트 · 운명의 떡 테스트 · 금액 딱 맞추기 · 선물 메시지 카드
+     v48 — 장바구니 금액 딱 맞추기 · 선물 메시지 카드
      (2027 정미년 한지 · 먹남색 · 샴페인골드 · 주홍낙관)
      ============================================================ */
+  /* v52: 단골 스탬프 배너 래퍼 */
   .ny-fun { max-width: 1180px; margin: 18px auto 0; padding: 0 14px; position: relative; z-index: 1; }
-  .ny-fun-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 9px; }
-  .ny-fun-title { font-family: var(--font-jua); font-weight: 400; font-size: 20px; color: #14233C; letter-spacing: -.01em; display: flex; align-items: center; gap: 7px; line-height: 1.2; margin: 0; }
-  .ny-fun-title .seal { display: inline-grid; place-items: center; height: 20px; padding: 0 6px; border-radius: 5px; background: #C84B31; color: #FFF3D9; font-size: 11px; letter-spacing: .03em; box-shadow: inset 0 0 0 1.5px rgba(255,240,210,.5); transform: rotate(-3deg); }
-  .ny-fun-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
-  @media (max-width: 480px) { .ny-fun-sub { display: none; } .ny-fun-title { font-size: 18px; } }
 
-  /* 복주머니 원클릭 세트 */
-  .fortune-scroll { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; margin: 0 -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .fortune-scroll::-webkit-scrollbar { display: none; }
-  .fortune-card { flex: 0 0 min(78vw, 300px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(165deg, #FFFDF8 0%, #FBF3E4 100%); border: 1.5px solid rgba(201,162,75,.78); border-radius: 18px; padding: 12px 13px 11px; box-shadow: 0 5px 16px rgba(20,35,60,.08); position: relative; overflow: hidden; }
-  .fortune-card::before { content: ''; position: absolute; top: -26px; right: -22px; width: 86px; height: 86px; border-radius: 50%; background: radial-gradient(circle, rgba(200,75,49,.14) 0%, rgba(200,75,49,0) 70%); pointer-events: none; }
-  @media (min-width: 880px) { .fortune-scroll { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); overflow: visible; } .fortune-card { flex: none; } }
-  .fc-head { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
-  .fc-emoji { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; font-size: 19px; flex-shrink: 0; background: linear-gradient(150deg, #F9EED6 0%, #ECDAB4 100%); border: 1px solid rgba(201,162,75,.6); }
-  .fc-title { font-family: var(--font-jua); font-weight: 400; font-size: 15.5px; color: #14233C; margin: 0; line-height: 1.22; letter-spacing: -.01em; }
-  .fc-perk { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; color: #1F3458; background: #EEF1F6; border: 1px solid rgba(31,52,88,.22); border-radius: 999px; padding: 2px 7px; margin-top: 3px; white-space: nowrap; }
-  .fc-perk.hot { color: #A63A24; background: #FBEBE5; border-color: rgba(200,75,49,.32); }
-  .fc-items { list-style: none; margin: 0; padding: 7px 9px; display: flex; flex-direction: column; gap: 3px; background: rgba(255,255,255,.7); border: 1px dashed rgba(201,162,75,.55); border-radius: 11px; position: relative; z-index: 1; }
-  .fc-items li { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; line-height: 1.38; color: var(--choco-2); font-weight: 600; }
-  .fc-items li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fc-items li b { flex-shrink: 0; font-weight: 800; color: var(--choco); font-variant-numeric: tabular-nums; }
-  .fc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 1; margin-top: auto; padding-top: 2px; }
-  .fc-total { display: flex; flex-direction: column; line-height: 1.18; min-width: 0; }
-  .fc-total small { font-size: 10px; font-weight: 700; color: var(--muted); }
-  .fc-total b { font-family: var(--font-jua); font-weight: 400; font-size: 19px; color: #C84B31; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-  .fc-add { flex: 0 0 auto; min-height: 40px; padding: 0 12px; border: none; border-radius: 12px; background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%); color: #FFF8EA; font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(20,35,60,.22), inset 0 0 0 1px rgba(201,162,75,.5); }
-  .fc-add:active { transform: scale(.97); background: #14233C; }
-
-  /* 운명의 떡 테스트 콤팩트 배너 */
-  .quiz-banner { width: 100%; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; border: 1.5px solid rgba(200,75,49,.42); background: linear-gradient(100deg, #14233C 0%, #1F3458 55%, #2A4670 100%); color: #FFF3D9; cursor: pointer; font-family: inherit; text-align: left; box-shadow: 0 5px 16px rgba(20,35,60,.18); position: relative; overflow: hidden; }
-  .quiz-banner::after { content: '福'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%) rotate(-6deg); font-family: var(--font-jua); font-size: 44px; color: rgba(232,207,160,.16); pointer-events: none; line-height: 1; }
-  .quiz-banner .qb-orb { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 20px; background: radial-gradient(circle at 35% 30%, #FBF0D8 0%, #D9B87A 58%, #9E7A3B 100%); box-shadow: inset 0 0 0 2px rgba(255,248,230,.5), 0 3px 8px rgba(0,0,0,.25); }
-  .quiz-banner .qb-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; position: relative; z-index: 1; }
-  .quiz-banner .qb-txt b { font-family: var(--font-jua); font-weight: 400; font-size: 15.5px; color: #FFF6E2; letter-spacing: -.005em; }
-  .quiz-banner .qb-txt span { font-size: 11.5px; color: #E8CFA0; font-weight: 600; }
-  .quiz-banner .qb-go { flex-shrink: 0; font-size: 12px; font-weight: 800; color: #14233C; background: #E8CFA0; border-radius: 999px; padding: 6px 10px; white-space: nowrap; position: relative; z-index: 1; }
-  .quiz-banner:active { transform: scale(.99); }
-
-  /* 테스트 모달 */
+  /* 공통 바텀시트 모달 (v52 단골 스탬프 모달에서 사용) */
   .modal.quiz-modal { z-index: 240; }
   .quiz-panel { position: absolute; left: 50%; bottom: calc(14px + var(--safe-b)); transform: translateX(-50%); width: min(430px, calc(100vw - 20px)); max-height: 88dvh; overflow-y: auto; background: linear-gradient(170deg, #FFFDF8 0%, #FBF3E4 100%); border: 1.5px solid rgba(201,162,75,.8); border-radius: 22px; padding: 18px 16px 16px; box-shadow: 0 -12px 40px rgba(0,0,0,.28); animation: slideUp .24s cubic-bezier(.22,.61,.36,1); }
   @media (min-width: 760px) { .quiz-panel { top: 50%; bottom: auto; transform: translate(-50%, -50%); animation: fadeIn .2s ease; } }
   .quiz-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(20,35,60,.08); color: var(--choco); font-size: 14px; cursor: pointer; display: grid; place-items: center; }
-  .quiz-step-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #C84B31; letter-spacing: .02em; }
-  .quiz-step-tag i { display: inline-block; width: 16px; height: 3px; border-radius: 999px; background: rgba(200,75,49,.25); }
-  .quiz-step-tag i.on { background: #C84B31; }
-  .quiz-step-tag span { margin-left: 3px; }
-  .quiz-q { font-family: var(--font-jua); font-weight: 400; font-size: 20px; color: #14233C; margin: 8px 0 12px; line-height: 1.28; letter-spacing: -.01em; }
-  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
-  .quiz-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 13px; border-radius: 14px; border: 1.5px solid rgba(201,162,75,.6); background: #FFFEFB; color: var(--choco); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; text-align: left; box-shadow: 0 2px 8px rgba(20,35,60,.05); }
-  .quiz-opt em { font-style: normal; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; background: var(--gold-soft); border: 1px solid rgba(201,162,75,.5); }
-  .quiz-opt:active { transform: scale(.985); border-color: #C84B31; background: #FFF6EC; }
-  .quiz-result-head { text-align: center; margin: 2px 0 10px; }
-  .quiz-result-head .qr-emoji { font-size: 30px; line-height: 1; display: block; margin-bottom: 5px; }
-  .quiz-result-head h3 { font-family: var(--font-jua); font-weight: 400; font-size: 21px; color: #14233C; margin: 0 0 3px; line-height: 1.25; }
-  .quiz-result-head p { margin: 0; font-size: 12px; color: var(--muted); font-weight: 600; }
-  .quiz-result-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-  .quiz-res-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; border-radius: 14px; background: #FFFEFB; border: 1px solid rgba(201,162,75,.55); }
-  .quiz-res-item img { width: 58px; height: 58px; border-radius: 11px; object-fit: cover; flex-shrink: 0; background: var(--soft); }
-  .quiz-res-item .qri-info { min-width: 0; flex: 1; }
-  .quiz-res-item .qri-name { font-size: 13.5px; font-weight: 800; line-height: 1.3; margin: 0 0 2px; }
-  .quiz-res-item .qri-desc { font-size: 11.5px; color: var(--muted); line-height: 1.38; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .quiz-res-item .qri-price { font-size: 14px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--berry); }
-  .quiz-actions { display: flex; flex-direction: column; gap: 7px; }
-  .quiz-add-btn { width: 100%; min-height: 50px; border: none; border-radius: 14px; background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%); color: #FFF8EA; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(20,35,60,.25), inset 0 0 0 1px rgba(201,162,75,.5); }
-  .quiz-add-btn:active { transform: scale(.985); }
-  .quiz-row2 { display: flex; gap: 7px; }
-  .quiz-row2 button { flex: 1; min-height: 42px; border-radius: 12px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-  .quiz-copy-btn { border: 1.5px solid rgba(201,162,75,.8); background: #FFFDF8; color: var(--choco-2); }
-  .quiz-retry-btn { border: 1.5px solid rgba(31,52,88,.28); background: var(--berry-soft); color: #1F3458; }
 
   /* 장바구니 금액 딱 맞추기 (1알 추천 바) */
   .ladder-bar { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(201,162,75,.7); }
@@ -1246,25 +1183,10 @@
   .gift-msg-hint { margin: 5px 2px 0; font-size: 10.5px; color: var(--muted); font-weight: 600; line-height: 1.4; }
 
   /* ============================================================
-     v49 — 알짜 3종: 지난번 주문 다시 담기 · 장바구니 링크 공유 · 계좌이체 현금영수증
+     v49 — 알짜 2종: 장바구니 링크 공유 · 계좌이체 현금영수증
      (2027 정미년 한지 크림 · 먹남색 · 샴페인 골드 · 주홍 낙관)
      ============================================================ */
-  /* 1) 지난번 주문 그대로 다시 담기 배너 */
-  .reorder-bar {
-    width: 100%; margin: 0 0 12px; display: flex; align-items: center; gap: 10px;
-    padding: 9px 12px; border-radius: 16px; border: 1.5px solid rgba(201,162,75,.8);
-    background: linear-gradient(160deg, #FFFDF8 0%, #FBF1DE 100%); color: #14233C;
-    cursor: pointer; font-family: inherit; text-align: left; box-shadow: 0 4px 14px rgba(20,35,60,.08);
-  }
-  .reorder-bar[hidden] { display: none; }
-  .reorder-bar .rb-orb { width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; font-size: 17px; background: linear-gradient(150deg, #F9EED6 0%, #ECDAB4 100%); border: 1px solid rgba(201,162,75,.6); }
-  .reorder-bar .rb-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
-  .reorder-bar .rb-txt b { font-family: var(--font-jua); font-weight: 400; font-size: 15px; color: #14233C; letter-spacing: -.005em; }
-  .reorder-bar .rb-txt span { font-size: 11px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .reorder-bar .rb-go { flex-shrink: 0; font-size: 11.5px; font-weight: 800; color: #FFF8EA; background: linear-gradient(135deg, #2A4670 0%, #1F3458 55%, #14233C 100%); border-radius: 999px; padding: 6px 10px; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(201,162,75,.45); }
-  .reorder-bar:active { transform: scale(.99); }
-
-  /* 2) 장바구니 링크 복사·공유 */
+  /* 1) 장바구니 링크 복사·공유 */
   .cart-share-row { display: flex; gap: 6px; margin: 0 0 10px; }
   .cart-share-row[hidden] { display: none; }
   .cart-share-btn {
@@ -1275,9 +1197,8 @@
     box-shadow: 0 2px 8px rgba(20,35,60,.05);
   }
   .cart-share-btn:active { transform: scale(.985); border-color: #C84B31; background: #FFF6EC; }
-  .cart-empty .cart-empty-reorder { margin-top: 10px; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid rgba(201,162,75,.8); background: #FFFDF8; color: #1F3458; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
 
-  /* 4) v49: 현금영수증 (계좌이체 전용 · 선택) */
+  /* 2) v49: 현금영수증 (계좌이체 전용 · 선택) */
   .cash-receipt { border: 1.5px solid rgba(31,52,88,.22); background: linear-gradient(160deg, #FFFDF8 0%, #F4F6FB 100%); border-radius: 14px; padding: 9px 10px 10px; }
   .cash-receipt[hidden] { display: none; }
   .cr-title { display: flex; align-items: baseline; gap: 5px; font-size: 12.5px; font-weight: 800; color: #14233C; margin: 0 1px 7px; }
@@ -1683,30 +1604,13 @@
 </svg>
 </div>
 
-<!-- 🔮 v48: 2027 정미년 복주머니 추천 세트 + 3문항 운명의 떡 테스트 -->
-<section class="ny-fun" id="newyearFun" aria-label="2027 새해 복주머니 추천 세트와 운명의 떡 테스트">
-  <!-- v49: 지난번 주문 그대로 다시 담기 (같은 기기에서 주문한 손님 · localStorage) -->
-  <button type="button" class="reorder-bar" id="reorderBar" hidden>
-    <span class="rb-orb" aria-hidden="true">🔄</span>
-    <span class="rb-txt"><b>지난번 주문 그대로 다시 담기</b><span id="reorderBarSub"></span></span>
-    <span class="rb-go">다시 담기</span>
-  </button>
-  <button type="button" class="quiz-banner" id="quizOpenBtn" aria-haspopup="dialog">
-    <span class="qb-orb" aria-hidden="true">🔮</span>
-    <span class="qb-txt"><b>3초 만에 찾는 내 운명의 떡</b><span>3문항만 고르면 딱 맞는 떡을 골라드려요</span></span>
-    <span class="qb-go">테스트 시작 →</span>
-  </button>
-  <!-- v52: 단골 스탬프 -->
+<!-- 🎟️ v52: 단골 스탬프 -->
+<section class="ny-fun" id="stampWrap" aria-label="도로시떡집 단골 스탬프">
   <button type="button" class="stamp-bar" id="stampOpenBtn" aria-haspopup="dialog">
     <span class="sb-orb" aria-hidden="true">🎟️</span>
     <span class="sb-txt"><b>도로시떡집 단골 스탬프</b><span>3회·5회 모으면 다음 주문 시 서비스 1팩!</span></span>
     <span class="sb-go">내 스탬프 보기</span>
   </button>
-  <div class="ny-fun-head">
-    <h2 class="ny-fun-title">🧧 2027 복주머니 추천 세트<span class="seal">福</span></h2>
-    <span class="ny-fun-sub">버튼 한 번으로 세트가 장바구니에 쏙!</span>
-  </div>
-  <div class="fortune-scroll" id="fortuneSets"></div>
 </section>
 
 <main class="menu" id="menu">
@@ -2236,15 +2140,6 @@
   </div>
 </div>
 
-<!-- 🔮 v48: 3문항 '나랑 맞는 떡 찾기' 미니 테스트 모달 -->
-<div class="modal quiz-modal" id="tasteQuizModal" aria-hidden="true">
-  <div class="modal-backdrop" data-quiz-close></div>
-  <div class="quiz-panel" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
-    <button type="button" class="quiz-x" data-quiz-close aria-label="운명의 떡 테스트 닫기">✕</button>
-    <div id="quizBody"></div>
-  </div>
-</div>
-
 <!-- 🎟️ v52: 단골 스탬프 모달 -->
 <div class="modal quiz-modal" id="stampModal" aria-hidden="true">
   <div class="modal-backdrop" data-stamp-close></div>
@@ -2297,29 +2192,6 @@ const PAYAPP_MIN_PRICE = 1000;
 
 const ITEM_MAP = {};
 ITEMS.forEach(it => { ITEM_MAP[it.id] = it; });
-
-/* ---------- v48: 2027 복주머니 추천 세트 (ids → 실제 ITEMS 가격으로 합계 자동 계산) ---------- */
-const FORTUNE_SETS = [
-  { id: 'fortune-free', emoji: '🎁', title: '복주머니 무배 맞춤 세트', sub: '무료배송 최소 금액 딱 맞춤', ids: ['pistachio', 'dubai', 'chocostrawberry', 'ssukbean'] },
-  { id: 'cream-allstar', emoji: '✨', title: '크림떡 인기 올스타', sub: '무배 + 1팩 증정 한 번에', ids: ['pistachio', 'dubai', 'greekyogurt', 'chocostrawberry', 'cheese'] },
-  { id: 'newyear-gift', emoji: '🧧', title: '2027 새해 떡선물 세트', sub: '설기 3종 + 전통떡 무료배송', ids: ['honey_seolgi', 'milk_seolgi', 'rainbow_seolgi', 'injeolmi_kong', 'ssukbeomuri', 'yakgwa'] }
-];
-/* ---------- v48: 3문항 '나랑 맞는 떡 찾기' 미니 테스트 ---------- */
-const TASTE_QUESTIONS = [
-  { key: 'taste', q: '① 입맛은 어느 쪽이 좋아?', a: '달콤한 크림·앙금', b: '담백·고소한 맛', emojiA: '🍯', emojiB: '🌾', idA: 'sweet', idB: 'savory' },
-  { key: 'texture', q: '② 좋아하는 식감은?', a: '쫀득·부드러움', b: '바삭·톡톡', emojiA: '🍡', emojiB: '🍪', idA: 'chewy', idB: 'crispy' },
-  { key: 'mood', q: '③ 언제 먹을까?', a: '카페 디저트·간식', b: '든든 한 끼·선물', emojiA: '☕', emojiB: '🎁', idA: 'dessert', idB: 'meal' }
-];
-const TASTE_RESULTS = {
-  'sweet-chewy-dessert': { emoji: '🍡', title: '크림 입문은 두바이 & 피스타치오!', ids: ['dubai', 'pistachio'] },
-  'sweet-chewy-meal': { emoji: '🎁', title: '달콤 쫀득 설기 선물 세트!', ids: ['honey_seolgi', 'rainbow_seolgi'] },
-  'sweet-crispy-dessert': { emoji: '🍪', title: '바삭달콤 간식 최강자!', ids: ['ricepie_chocostrawberry', 'yakgwa'] },
-  'sweet-crispy-meal': { emoji: '🥟', title: '달콤 바삭 든든 조합!', ids: ['anheung_jjinppang', 'yakgwa'] },
-  'savory-chewy-dessert': { emoji: '🥛', title: '꾸덕·고소한 웰빙 디저트!', ids: ['greekyogurt', 'cheese'] },
-  'savory-chewy-meal': { emoji: '🍲', title: '든든 한 상 떡만둣국 세트!', ids: ['tteokguk_set', 'mandu_ibuk'] },
-  'savory-crispy-dessert': { emoji: '🫧', title: '포슬포슬 고소한 전통 간식!', ids: ['ssukbeomuri', 'injeolmi_kong'] },
-  'savory-crispy-meal': { emoji: '🌶️', title: '매콤달콤 든든 한 그릇!', ids: ['tteokbokki', 'tteokguk_rice'] }
-};
 
 /* ---------- 상태 ---------- */
 let currentCat = sessionStorage.getItem('dorothy_cat') || 'all';
@@ -2392,7 +2264,6 @@ function closeTopOverlayById(id) {
   else if (id === 'phoneConfirm') closePhoneConfirm(false);
   else if (id === 'clearConfirm') closeClearConfirm();
   else if (id === 'upsellModal') closeUpsell();
-  else if (id === 'tasteQuizModal') closeTasteQuiz();
   else if (id === 'stampModal') closeStampModal();
   else if (id === 'cartDrawer') closeCart();
   else if (id === 'itemModal') closeModal();
@@ -2564,106 +2435,6 @@ function renderLadder(t) {
       fblChips.innerHTML = pickLadderSingles(tier.gap, 3).map(it => `<button type="button" class="fbl-chip" data-ladder-add="${it.id}" aria-label="${esc(it.name)} 1${esc(it.unit || '알')} 더 담기"><img src="${it.img}" alt="" loading="lazy" decoding="async">${esc(singleShort(it))} <b>+${fmt(it.price)}</b></button>`).join('');
     }
   }
-}
-
-/* ---------- v48: 2027 복주머니 원클릭 추천 세트 (실제 ITEMS 가격으로 합계 자동 계산) ---------- */
-function benefitTierText(sub) {
-  if (sub >= GIFT3_MIN) return { hot: true, text: '🎉 무료배송 + 3팩 증정' };
-  if (sub >= GIFT_MIN) return { hot: true, text: '🚚 무료배송 + 🎁 1팩 증정' };
-  if (sub >= FREE_SHIP) return { text: '🚚 무료배송 달성' };
-  return { text: `🚚 무료배송까지 ${fmt(FREE_SHIP - sub)}` };
-}
-function fortuneSetItems(set) {
-  return set.ids.map(id => ITEM_MAP[id]).filter(it => it && !it.soldout && !it.blind);
-}
-function renderFortuneSets() {
-  const wrap = $('fortuneSets'); if (!wrap) return;
-  wrap.innerHTML = FORTUNE_SETS.map(set => {
-    const items = fortuneSetItems(set);
-    if (!items.length) return '';
-    const sum = items.reduce((s, it) => s + it.price, 0);
-    const tier = benefitTierText(sum);
-    return `<article class="fortune-card" data-set="${set.id}">
-      <div class="fc-head">
-        <span class="fc-emoji" aria-hidden="true">${set.emoji}</span>
-        <div>
-          <h3 class="fc-title">${esc(set.title)}</h3>
-          <span class="fc-perk${tier.hot ? ' hot' : ''}">${tier.text}</span>
-        </div>
-      </div>
-      <ul class="fc-items">${items.map(it => `<li><span>${esc(it.name)}</span><b>${fmt(it.price)}</b></li>`).join('')}</ul>
-      <div class="fc-foot">
-        <div class="fc-total"><small>${items.length}종 합계 · ${esc(set.sub)}</small><b>${fmt(sum)}</b></div>
-        <button type="button" class="fc-add" data-set-add="${set.id}" aria-label="${esc(set.title)} ${items.length}종 장바구니에 한 번에 담기">한 번에 담기 +</button>
-      </div>
-    </article>`;
-  }).join('');
-}
-function addFortuneSet(setId, ev) {
-  const set = FORTUNE_SETS.find(s => s.id === setId); if (!set) return;
-  const items = fortuneSetItems(set); if (!items.length) return;
-  items.forEach(it => { cart[it.id] = Math.min(99, (cart[it.id] || 0) + 1); try { localStorage.setItem('dorothy_cart_' + it.id, String(cart[it.id])); } catch (e) {} });
-  syncAll();
-  const sum = items.reduce((s, it) => s + it.price, 0);
-  playAddFx(ev, document.querySelector(`[data-set-add="${setId}"]`), `+${items.length}`);
-  showToast(`🧧 ${set.title} ${items.length}종 담았어요! (합계 ${fmt(sum)})`);
-}
-
-/* ---------- v48: 3문항 '나랑 맞는 떡 찾기' 미니 테스트 ---------- */
-const quizState = { step: 0, answers: {} };
-function quizResult() {
-  const key = [quizState.answers.taste, quizState.answers.texture, quizState.answers.mood].join('-');
-  return TASTE_RESULTS[key] || TASTE_RESULTS['sweet-chewy-dessert'];
-}
-function quizResultItems() {
-  return quizResult().ids.map(id => ITEM_MAP[id]).filter(it => it && !it.soldout);
-}
-function renderTasteQuiz() {
-  const body = $('quizBody'); if (!body) return;
-  if (quizState.step < TASTE_QUESTIONS.length) {
-    const q = TASTE_QUESTIONS[quizState.step];
-    body.innerHTML = `<div class="quiz-step-tag">${TASTE_QUESTIONS.map((_, i) => `<i class="${i <= quizState.step ? 'on' : ''}"></i>`).join('')}<span>${quizState.step + 1} / ${TASTE_QUESTIONS.length}</span></div>
-      <h3 class="quiz-q" id="quizTitle">${esc(q.q)}</h3>
-      <div class="quiz-opts">
-        <button type="button" class="quiz-opt" data-quiz-opt="a"><em aria-hidden="true">${q.emojiA}</em>${esc(q.a)}</button>
-        <button type="button" class="quiz-opt" data-quiz-opt="b"><em aria-hidden="true">${q.emojiB}</em>${esc(q.b)}</button>
-      </div>`;
-    return;
-  }
-  const res = quizResult();
-  const items = quizResultItems();
-  const total = items.reduce((s, it) => s + it.price, 0);
-  body.innerHTML = `<div class="quiz-result-head">
-      <span class="qr-emoji" aria-hidden="true">${res.emoji}</span>
-      <h3 id="quizTitle">${esc(res.title)}</h3>
-      <p>3문항 결과 · 내 취향에 딱 맞는 떡 ${items.length}종</p>
-    </div>
-    <div class="quiz-result-list">${items.map(it => `<div class="quiz-res-item">
-      <img src="${it.img}" alt="${esc(it.name)}">
-      <div class="qri-info"><p class="qri-name">${esc(it.name)}</p><p class="qri-desc">${esc(it.desc)}</p></div>
-      <span class="qri-price">${fmt(it.price)}</span>
-    </div>`).join('')}</div>
-    <div class="quiz-actions">
-      <button type="button" class="quiz-add-btn" id="quizAddBtn">🛒 바로 장바구니 담기 · ${fmt(total)}</button>
-      <div class="quiz-row2">
-        <button type="button" class="quiz-copy-btn" id="quizCopyBtn">📋 결과 링크·문구 복사</button>
-        <button type="button" class="quiz-retry-btn" id="quizRetryBtn">↺ 다시 테스트</button>
-      </div>
-    </div>`;
-}
-function openTasteQuiz() {
-  quizState.step = 0; quizState.answers = {};
-  renderTasteQuiz();
-  const m = $('tasteQuizModal'); if (!m) return;
-  m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('locked');
-  pushOverlay('tasteQuizModal');
-  setTimeout(() => { const f = m.querySelector('.quiz-opt'); if (f) f.focus(); }, 40);
-}
-function closeTasteQuiz() {
-  const m = $('tasteQuizModal'); if (!m || !m.classList.contains('open')) return;
-  m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
-  popOverlay('tasteQuizModal'); syncBodyLock();
 }
 
 /* ---------- 3단계 혜택: 증정 선택 (39,000↑ 무료배송 · 49,000↑ 1팩 · 99,000↑ 총 3팩 [−/+]) ---------- */
@@ -3047,8 +2818,7 @@ function renderCart() {
     </div>`);
   }
   if (rows.length === 0) {
-    const hasRecent = !!pickRecentReorderTarget();
-    listEl.innerHTML = '<div class="cart-empty"><b>아직 담은 떡이 없어요</b>위 메뉴에서 원하는 떡을 담아 주세요.' + (hasRecent ? '<br><button type="button" class="cart-empty-reorder" data-reorder-recent>🔄 지난번 주문 그대로 다시 담기</button>' : '') + '</div>';
+    listEl.innerHTML = '<div class="cart-empty"><b>아직 담은 떡이 없어요</b>위 메뉴에서 원하는 떡을 담아 주세요.</div>';
   } else {
     listEl.innerHTML = rows.join('');
   }
@@ -3604,13 +3374,6 @@ $('cartDrawer').addEventListener('click', (e) => {
     if (focusEl) setTimeout(() => { try { focusEl.focus(); } catch (err) {} }, 40);
     return;
   }
-  const recBtn = e.target.closest('[data-reorder-recent]');
-  if (recBtn) {
-    const target = pickRecentReorderTarget();
-    if (target) applyReorderItems(target.order.items, target.order.no ? `주문 ${target.order.no}` : '지난 주문');
-    else showToast('다시 담을 주문이 없어요');
-    return;
-  }
 });
 
 document.querySelectorAll('.gift-opt').forEach(btn => {
@@ -3872,7 +3635,6 @@ function runPayappRequest() {
         return;
       }
       lastDirectOrderText = rawText;
-      saveRecentOrder(payload);
       resetCashReceiptForm();
       ITEMS.forEach(it => { cart[it.id] = 0; try { localStorage.setItem('dorothy_cart_' + it.id, '0'); } catch (e) {} });
       syncAll();
@@ -4190,7 +3952,6 @@ async function runDirectOrder() {
   if (res.ok) {
     lastDirectOrderText = rawText;
     applyPayMethodLabel();
-    saveRecentOrder(payload);
     resetCashReceiptForm();
     ITEMS.forEach(it => { cart[it.id] = 0; try { localStorage.setItem('dorothy_cart_' + it.id, '0'); } catch (e) {} });
     syncAll();
@@ -4503,10 +4264,8 @@ function registerDorothySW() {
 if (document.readyState === 'complete') registerDorothySW();
 else window.addEventListener('load', registerDorothySW);
 
-/* ---------- v48: 이벤트 바인딩 (복주머니 세트 · 금액 딱 맞추기 · 운명의 떡 테스트 · 선물 메시지) ---------- */
+/* ---------- v48: 이벤트 바인딩 (금액 딱 맞추기 · 선물 메시지 카드) ---------- */
 document.addEventListener('click', (e) => {
-  const setBtn = e.target.closest('[data-set-add]');
-  if (setBtn) { addFortuneSet(setBtn.dataset.setAdd, e); return; }
   const ladBtn = e.target.closest('[data-ladder-add]');
   if (ladBtn) {
     const before = nextBenefitTier(totals().subtotal);
@@ -4516,38 +4275,6 @@ document.addEventListener('click', (e) => {
       if (before && (!after || after.goal !== before.goal)) showToast(before.doneMsg);
     }
   }
-});
-if ($('quizOpenBtn')) $('quizOpenBtn').addEventListener('click', openTasteQuiz);
-$('tasteQuizModal').addEventListener('click', (e) => {
-  if (e.target.closest('[data-quiz-close]')) { closeTasteQuiz(); return; }
-  const opt = e.target.closest('[data-quiz-opt]');
-  if (opt) {
-    const q = TASTE_QUESTIONS[quizState.step]; if (!q) return;
-    quizState.answers[q.key] = opt.dataset.quizOpt === 'b' ? q.idB : q.idA;
-    quizState.step += 1;
-    renderTasteQuiz();
-    const first = $('tasteQuizModal').querySelector('.quiz-opt'); if (first) first.focus();
-    return;
-  }
-  if (e.target.closest('#quizAddBtn')) {
-    const items = quizResultItems();
-    if (!items.length) return;
-    items.forEach(it => { cart[it.id] = Math.min(99, (cart[it.id] || 0) + 1); try { localStorage.setItem('dorothy_cart_' + it.id, String(cart[it.id])); } catch (err) {} });
-    syncAll();
-    playAddFx(e, $('quizAddBtn'), `+${items.length}`);
-    showToast(`🔮 추천 ${items.length}종을 장바구니에 담았어요!`);
-    closeTasteQuiz();
-    return;
-  }
-  if (e.target.closest('#quizCopyBtn')) {
-    const res = quizResult(); const items = quizResultItems();
-    const base = (location.origin && location.origin !== 'null') ? location.origin + location.pathname : 'https://dorothyshop.kr/';
-    const text = `🔮 내 운명의 떡 테스트 결과 — ${res.title}\n` + items.map(it => `· ${it.name} ${fmt(it.price)}`).join('\n') + `\n👉 ${base}`;
-    const ok = copyPlainText(text);
-    showToast(ok ? '📋 결과 문구와 링크를 복사했어요!' : '복사에 실패했어요 — 길게 눌러 복사해 주세요');
-    return;
-  }
-  if (e.target.closest('#quizRetryBtn')) { quizState.step = 0; quizState.answers = {}; renderTasteQuiz(); return; }
 });
 (function initGiftOrder() {
   const chk = $('giftOrderChk'), wrap = $('giftMsgWrap'), input = $('giftMsgInput'), count = $('giftMsgCount');
@@ -4559,84 +4286,8 @@ $('tasteQuizModal').addEventListener('click', (e) => {
   input.addEventListener('input', () => { if (count) count.textContent = `${input.value.length} / 80`; });
 })();
 
-/* ---------- v49: 알짜 2종 (지난번 주문 다시 담기 · 장바구니 링크 공유) + 현금영수증 ---------- */
-/* 1) 지난번 주문 기억(같은 기기 localStorage) · 다시 담기 */
-const RECENT_ORDERS_KEY = 'dorothy.recentOrders.v1';
-const REORDER_HANDOFF_KEY = 'dorothy.reorder.handoff.v1';
-function loadRecentOrders() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(RECENT_ORDERS_KEY) || '[]');
-    if (!Array.isArray(raw)) return [];
-    return raw.map(o => {
-      if (!o || typeof o !== 'object' || !Array.isArray(o.items)) return null;
-      const items = o.items.map(x => {
-        if (!x || typeof x.id !== 'string') return null;
-        const it = ITEM_MAP[x.id]; if (!it) return null;
-        const q = Math.max(1, Math.min(99, parseInt(x.q, 10) || 0));
-        return q ? { id: it.id, q } : null;
-      }).filter(Boolean);
-      if (!items.length) return null;
-      return { no: String(o.no || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24), ts: Number(o.ts) || 0, total: Number(o.total) || 0, items };
-    }).filter(Boolean).slice(0, 5);
-  } catch (e) { return []; }
-}
-function saveRecentOrder(payload) {
-  if (!payload || !Array.isArray(payload.items)) return;
-  const items = payload.items.map(x => ({ id: String((x && x.id) || ''), q: Math.max(1, Math.min(99, parseInt(x && x.qty, 10) || 0)) }))
-    .filter(x => x.id && x.q && ITEM_MAP[x.id] && !ITEM_MAP[x.id].soldout);
-  if (!items.length) return;
-  const entry = { no: String(payload.order_no || ''), ts: Date.now(), total: Number(payload.total) || 0, items };
-  const prev = loadRecentOrders().filter(o => o.no !== entry.no);
-  try { localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify([entry].concat(prev).slice(0, 5))); } catch (e) {}
-  renderReorderBar();
-}
-function validReorderItems(items) {
-  const valid = [];
-  let excluded = 0;
-  (Array.isArray(items) ? items : []).forEach(x => {
-    if (!x || typeof x.id !== 'string') { excluded++; return; }
-    const it = ITEM_MAP[x.id];
-    const q = Math.max(1, Math.min(99, parseInt(x.q != null ? x.q : x.qty, 10) || 0));
-    if (!it || it.soldout || !q) { excluded++; return; }
-    valid.push({ id: it.id, q });
-  });
-  return { valid, excluded };
-}
-function applyReorderItems(items, label) {
-  const { valid, excluded } = validReorderItems(items);
-  if (!valid.length) { showToast('지금 판매 중인 품목이 없어서 다시 담지 못했어요'); return false; }
-  let qtySum = 0;
-  valid.forEach(v => {
-    cart[v.id] = Math.min(99, (cart[v.id] || 0) + v.q);
-    qtySum += v.q;
-    try { localStorage.setItem('dorothy_cart_' + v.id, String(cart[v.id])); } catch (e) {}
-  });
-  syncAll();
-  if (excluded) showToast(`🔄 ${valid.length}종 다시 담았어요 · 품절·종료 ${excluded}종은 빼고 담았어요`);
-  else showToast(`🔄 ${label} ${valid.length}종 (${qtySum}개)을 그대로 다시 담았어요!`);
-  openCart();
-  return true;
-}
-function pickRecentReorderTarget() {
-  const recent = loadRecentOrders();
-  for (const o of recent) {
-    const { valid } = validReorderItems(o.items);
-    if (valid.length) return { order: o, valid };
-  }
-  return null;
-}
-function renderReorderBar() {
-  const bar = $('reorderBar'), sub = $('reorderBarSub');
-  if (!bar) return;
-  const target = pickRecentReorderTarget();
-  if (!target) { bar.hidden = true; if (sub) sub.textContent = ''; return; }
-  const qty = target.valid.reduce((s, v) => s + v.q, 0);
-  const sum = target.valid.reduce((s, v) => s + ITEM_MAP[v.id].price * v.q, 0);
-  bar.hidden = false;
-  if (sub) sub.textContent = `${target.order.no ? target.order.no + ' · ' : ''}${target.valid.length}종 ${qty}개 · ${fmt(sum)}`;
-}
-
-/* 2) 장바구니 링크 공유 (?cart=id:qty,id:qty) */
+/* ---------- v49: 장바구니 링크 공유 + 현금영수증 ---------- */
+/* 1) 장바구니 링크 공유 (?cart=id:qty,id:qty) */
 function encodeCartShare() {
   return ITEMS.filter(it => (cart[it.id] || 0) > 0 && !it.soldout)
     .map(it => `${it.id}:${Math.min(99, cart[it.id])}`).join(',');
@@ -4678,22 +4329,7 @@ function restoreSharedCart() {
   openCart();
   return true;
 }
-function processReorderHandoff() {
-  let params;
-  try { params = new URLSearchParams(location.search); } catch (e) { return false; }
-  if (params.get('reorder') !== 'handoff') return false;
-  let payload = null;
-  try { payload = JSON.parse(localStorage.getItem(REORDER_HANDOFF_KEY) || 'null'); } catch (e) {}
-  try { localStorage.removeItem(REORDER_HANDOFF_KEY); } catch (e) {}
-  params.delete('reorder');
-  const rest = params.toString();
-  try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
-  if (!payload || !Array.isArray(payload.items)) { showToast('다시 담을 주문 정보를 찾지 못했어요'); return false; }
-  const no = String(payload.no || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
-  return applyReorderItems(payload.items.map(x => ({ id: String((x && x.id) || ''), q: x && (x.q != null ? x.q : x.qty) })), no ? `주문 ${no}` : '지난 주문');
-}
-
-/* 4) 현금영수증 (계좌이체 전용 · 선택 · 기본 신청 안 함) — DB 스키마 변경 없이 memo/raw_text에만 추가 */
+/* 2) 현금영수증 (계좌이체 전용 · 선택 · 기본 신청 안 함) — DB 스키마 변경 없이 memo/raw_text에만 추가 */
 let cashReceiptType = 'none'; // none | income | expense
 function formatBizNo(raw) {
   const d = String(raw || '').replace(/\D/g, '').slice(0, 10);
@@ -4759,12 +4395,6 @@ function resetCashReceiptForm() {
 }
 
 /* ---------- v49 이벤트 바인딩 ---------- */
-$('reorderBar').addEventListener('click', (e) => {
-  const target = pickRecentReorderTarget();
-  if (!target) { renderReorderBar(); showToast('다시 담을 주문이 없어요'); return; }
-  applyReorderItems(target.order.items, target.order.no ? `주문 ${target.order.no}` : '지난 주문');
-  playAddFx(e, $('reorderBar'), '🔄');
-});
 $('cartShareBtn').addEventListener('click', () => {
   const url = buildCartShareUrl();
   if (!url) { showToast('장바구니에 담긴 상품이 없어요'); return; }
@@ -5197,16 +4827,13 @@ function initV52() {
 }
 
 /* ---------- 초기 렌더 ---------- */
-renderFortuneSets();
 renderTabs();
 renderGrid();
 applyPayMethod();
 syncAll();
 initV52();
-/* v49 초기: 지난번 주문 배너 · 공유 장바구니 복원 · 주문조회 다시담기 인계 */
-renderReorderBar();
+/* v49 초기: 공유 장바구니 복원 */
 restoreSharedCart();
-processReorderHandoff();
 })();
 </script>
 </body>
