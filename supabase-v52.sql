@@ -123,7 +123,7 @@ as $$
     ), jsonb_build_object('on_air', false, 'url', '', 'notice', '', 'updated_at', null)),
 
     'recent', coalesce((
-      select jsonb_agg(x)
+      select jsonb_agg(x order by created_at desc)
       from (
         select jsonb_build_object(
           'masked_region', public.v52_mask_region(o.address),
@@ -136,7 +136,8 @@ as $$
             limit 1
           ), '떡'),
           'created_at', o.created_at
-        ) as x
+        ) as x,
+        o.created_at as created_at
         from public.orders o
         where coalesce(o.status, '') <> '취소'
           and not public.v52_is_test_order(o.order_no, o.memo)
@@ -146,7 +147,7 @@ as $$
     ), '[]'::jsonb),
 
     'top', coalesce((
-      select jsonb_agg(y)
+      select jsonb_agg(y order by qty desc, order_count desc, product_id asc)
       from (
         select jsonb_build_object(
           'product_id', a.product_id,
@@ -158,7 +159,8 @@ as $$
             where o2.status in ('입금확인', '발송완료')
               and not public.v52_is_test_order(o2.order_no, o2.memo)
           )
-        ) as y
+        ) as y,
+        a.qty, a.order_count, a.product_id
         from (
           select l.product_id,
                  sum(l.qty)::bigint as qty,
