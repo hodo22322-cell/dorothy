@@ -388,6 +388,22 @@
   .stepper button[data-inc] { background: var(--berry); color: #fff; }
   .stepper button:active { transform: scale(.92); }
   .stepper .q { min-width: 22px; text-align: center; font-weight: 800; font-size: 13px; font-variant-numeric: tabular-nums; }
+  /* 📦 v58: 발주 수량 연동 실시간 재고 표시 · 최대 구매수량 제한 */
+  .card-stock { margin: 1px 0 0; min-height: 21px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .card-stock:empty { display: none; }
+  .stk {
+    display: inline-flex; align-items: center; gap: 3px; max-width: 100%; padding: 3px 7px; border-radius: 999px;
+    background: var(--berry-soft); color: var(--berry); border: 1px solid rgba(31,52,88,.18);
+    font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; white-space: nowrap;
+  }
+  .stk-low { background: #FFF1E6; color: #C84B31; border-color: rgba(200,75,49,.42); }
+  .stk-out { background: #EFECE5; color: #8A8577; border-color: #D8D2C4; }
+  .stepper button.at-max, .cart-qty button.at-max, .d-qty button.at-max { opacity: .42; }
+  .d-stock { margin: 2px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .d-stock:empty { display: none; }
+  .d-stock .stk { font-size: 12px; padding: 4px 9px; }
+  .d-stock-note { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .cart-stock-note { font-size: 11px; color: var(--berry); font-weight: 800; }
   .empty-state {
     grid-column: 1 / -1; background: var(--card); border: 1.5px dashed var(--gold); border-radius: 18px;
     padding: 34px 18px; text-align: center; color: var(--muted); font-size: 14px;
@@ -574,7 +590,11 @@
   .d-qty button { width: 36px; height: 36px; border: none; border-radius: 9px; background: var(--card); font-size: 18px; font-weight: 800; cursor: pointer; color: var(--choco); display: grid; place-items: center; line-height: 1; }
   .d-qty button:active { transform: scale(.92); }
   .d-qty button:disabled { opacity: .4; cursor: not-allowed; }
-  .d-qty span { min-width: 28px; text-align: center; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .d-qty span, .d-qty input { min-width: 28px; width: 42px; text-align: center; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .d-qty input { border: none; background: transparent; color: var(--choco); font-family: inherit; padding: 0; height: 36px; -moz-appearance: textfield; }
+  .d-qty input::-webkit-outer-spin-button, .d-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .d-qty input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-radius: 8px; }
+  .d-qty input:disabled { opacity: .45; }
   .d-add {
     flex: 1; min-height: 50px; border: none; border-radius: 14px; background: var(--berry); color: #fff;
     font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; letter-spacing: -.01em; padding: 0 8px;
@@ -1898,6 +1918,7 @@
         <h2 class="d-name" id="dName"></h2>
         <p class="d-desc" id="dDesc"></p>
         <div class="d-price-row"><span class="d-price" id="dPrice"></span><span class="d-unit" id="dUnit"></span></div>
+        <div class="d-stock" id="dStock"></div>
         <div class="d-chips">
           <span class="d-chip">🚚 39,000원↑ 무료배송</span>
           <span class="d-chip berry">🎁 49,000원↑ 1팩 · 99,000원↑ 3팩 증정</span>
@@ -1912,7 +1933,7 @@
     <div class="d-bar">
       <div class="d-qty">
         <button type="button" id="dMinus" aria-label="수량 빼기">−</button>
-        <span id="dQty">1</span>
+        <input id="dQty" type="text" inputmode="numeric" value="1" maxlength="2" autocomplete="off" aria-label="수량 직접 입력">
         <button type="button" id="dPlus" aria-label="수량 더하기">+</button>
       </div>
       <button type="button" class="d-add" id="dAdd">장바구니 담기</button>
@@ -2227,6 +2248,192 @@ const ITEMS = ITEMS_ALL.slice(); // 화면 노출(목록·검색·탭·상세) =
 const ORDERABLE = ITEMS.filter(it => !it.blind && !it.soldout); // 실제 주문 가능(장바구니·합계·자동 추천) = 판매중 품목만
 try { BLIND_ITEMS.forEach(it => { if (localStorage.getItem('dorothy_cart_' + it.id) !== null) localStorage.setItem('dorothy_cart_' + it.id, '0'); }); } catch (e) {}
 if (!ORDERABLE.some(it => it.cat === 'honey')) { const gh = document.getElementById('guideHoney'); if (gh) gh.style.display = 'none'; } // 🙈 허니케이크 판매중 상품이 없으면 보관 꿀팁 카드 자동 숨김
+
+/* ============================================================
+   📦 v58: 발주 수량 연동 실시간 재고 · 최대 구매수량 제한
+   ─ 2026-12-29 제떼 1차 확정 발주 11종 153팩 (12/30 도착 예정)
+   ─ BASE_STOCK 한 곳만 고치면 재고 표시·최대수량·품절이 자동 반영된다.
+   ─ soldCounts 는 Supabase public.get_sold_counts(p_since) 집계 RPC(취소·테스트 제외)로
+     STOCK_SINCE 이후 주문 수량만 받아온다. (이름·전화·주소 등 PII는 절대 받지 않음)
+     RPC가 아직 DB에 없으면(404 등) soldCounts = {} 로 두고 BASE_STOCK 기준으로 동작한다.
+   ─ 1알(single_*) 9종은 같은 맛 팩과 박스 재고를 공유한다:
+     · 팩 잔여 = BASE_STOCK − 팩 판매 − ceil(연결 1알 판매 합계 / SINGLE_PER_PACK(8))
+     · 1알 남은 수량 = max(0, 연결 팩 잔여 × SINGLE_PACK_SHARE(4) − 해당 1알 판매)
+       (한 팩(8알)당 1알 낱개는 최대 4알까지만 판매 → 팩 판매분 보호)
+     · 팩 잔여가 0이면 연결된 1알도 자동 품절
+     · 전체 최대 수량은 기존 장바구니 상한 MAX_QTY(99)에서 한 번 더 막아둠
+   ============================================================ */
+const STOCK_SINCE = '2026-12-29T00:00:00+09:00'; // 이 시각 이후 주문만 차감 (12/24~27 테스트 주문 4건은 제외)
+const BASE_STOCK = {
+  tteokbokki: 10,      // 떡담 1965 떡볶이 600g — 10팩
+  pumpkin_inj: 5,      // 얇은피 호박인절미 150g — 5팩
+  ssukbean: 12,        // 쑥콩떡 40g×10알 — 12팩 (1박스)
+  dubai: 12,           // 두바이 찹쌀떡 — 12팩 (1박스)
+  banana_peel: 12,     // 벗겨바나나 — 12팩 (1박스)
+  crunchpig: 14,       // 크런치돼지 크림떡 — 14팩 (1박스)
+  greekyogurt: 14,     // 그릭요거떡 — 14팩 (1박스)
+  chocostrawberry: 12, // 초코+딸기 크림떡 — 12팩 (1박스)
+  pistachio: 36,       // 피스타치오 크림떡 — 36팩 (3박스)
+  cheese: 12,          // 치즈 크림떡 — 12팩 (1박스)
+  mangogreek: 14       // 망고그릭찹쌀떡 — 14팩 (1박스)   → 합계 153팩
+};
+const SINGLE_LINK = { // 1알 → 같은 박스에서 나오는 팩 id (8알/팩)
+  single_pistachio: 'pistachio',
+  single_crunchpig: 'crunchpig',
+  single_choco: 'chocostrawberry',
+  single_strawberry: 'chocostrawberry',
+  single_cheese: 'cheese',
+  single_banana_peel: 'banana_peel',
+  single_greekyogurt: 'greekyogurt',
+  single_mangogreek: 'mangogreek',
+  single_dubai: 'dubai'
+};
+const SINGLE_PER_PACK = 8;    // 1팩당 알 수
+const SINGLE_PACK_SHARE = 4;  // 1팩당 1알 판매 상한(알) = 반 박스(안전 여유)
+const STOCK_LOW = 5;          // 이 수량 이하면 '마감임박' 강조
+const MAX_QTY = 99;           // 장바구니 품목당 최대 수량
+let soldCounts = {};          // Supabase get_sold_counts 결과 { item_id: qty }
+let v58StockReady = false;    // RPC 사용 가능 여부
+let v58LocalSold = {};        // RPC 미적용 시 이 브라우저에서 접수한 주문 수량(임시 차감)
+try { const o = JSON.parse(sessionStorage.getItem('dorothy.v58.localSold') || '{}'); if (o && typeof o === 'object') v58LocalSold = o; } catch (e) {}
+const STOCK_TRACKED = {}; // { id: { kind: 'pack' | 'single', pack } }
+Object.keys(BASE_STOCK).forEach(id => { STOCK_TRACKED[id] = { kind: 'pack', pack: id }; });
+Object.keys(SINGLE_LINK).forEach(id => { STOCK_TRACKED[id] = { kind: 'single', pack: SINGLE_LINK[id] }; });
+function isStockTracked(it) { return !!(it && STOCK_TRACKED[it.id]); }
+function soldOf(id) {
+  const s = Number(soldCounts[id] || 0);
+  const l = v58StockReady ? 0 : Number(v58LocalSold[id] || 0);
+  return Math.max(0, s + l);
+}
+function packAvail(packId) {
+  const base = Number(BASE_STOCK[packId]);
+  if (!isFinite(base)) return MAX_QTY;
+  let linkedSingleSold = 0;
+  Object.keys(SINGLE_LINK).forEach(sid => { if (SINGLE_LINK[sid] === packId) linkedSingleSold += soldOf(sid); });
+  const packsUsedBySingles = Math.ceil(linkedSingleSold / SINGLE_PER_PACK);
+  return Math.max(0, base - soldOf(packId) - packsUsedBySingles);
+}
+function availQty(it) {
+  if (!it) return 0;
+  if (it.blind || it.soldout) return 0;
+  const t = STOCK_TRACKED[it.id];
+  if (!t) return MAX_QTY; // 보냉쇼핑백 등 재고 미추적 품목
+  if (t.kind === 'pack') return Math.max(0, Math.min(MAX_QTY, packAvail(it.id)));
+  const pAvail = packAvail(t.pack);
+  return Math.max(0, Math.min(MAX_QTY, pAvail * SINGLE_PACK_SHARE - soldOf(it.id)));
+}
+function isOut(it) { // 품절(또는 순차적 입고) — 지금 주문 불가
+  if (!it) return true;
+  return !!it.soldout || !!it.blind || (STOCK_TRACKED[it.id] ? availQty(it) <= 0 : false);
+}
+function stockTrackedSoldOut(it) { return !!(it && !it.blind && !it.soldout && STOCK_TRACKED[it.id] && availQty(it) <= 0); }
+function stockLabelHTML(it) {
+  if (!isStockTracked(it) || it.blind || it.soldout) return '';
+  const avail = availQty(it);
+  const unit = unitOf(it);
+  if (avail <= 0) return `<span class="stk stk-out">품절</span>`;
+  if (avail <= STOCK_LOW) return `<span class="stk stk-low">🔥 마감임박 · ${avail}${unit} 남음</span>`;
+  return `<span class="stk">📦 남은 수량 ${avail}${unit}</span>`;
+}
+function stockNoteText(it) {
+  if (!isStockTracked(it) || it.blind) return '';
+  const avail = availQty(it);
+  const unit = unitOf(it);
+  if (avail <= 0) return '지금 품절이에요';
+  if (SINGLE_LINK[it.id]) return `1알은 같은 맛 팩 재고를 함께 써요 · 최대 ${avail}${unit}까지 담을 수 있어요`;
+  return `최대 ${avail}${unit}까지 담을 수 있어요`;
+}
+function loadStockCounts() {
+  return sbPost('get_sold_counts', { p_since: STOCK_SINCE }).then(data => {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('EMPTY_STOCK');
+    const next = {};
+    Object.keys(data).forEach(k => { const n = Number(data[k]); if (isFinite(n) && n > 0) next[k] = n; });
+    soldCounts = next;
+    v58StockReady = true;
+    try { sessionStorage.removeItem(V58_STOCK_FLAG); } catch (e) {}
+    return true;
+  }).catch(err => {
+    v58StockReady = false;
+    soldCounts = {}; // RPC 미적용 → 정적 BASE_STOCK 기준 폴백
+    // 함수 미생성(404 등)일 때만 10분간 재시도 생략 (일시적 네트워크 오류는 다음에 다시 시도)
+    if (err && (err.status === 404 || err.status === 400 || err.status === 406)) {
+      try { sessionStorage.setItem(V58_STOCK_FLAG, String(Date.now())); } catch (e) {}
+    }
+    return false;
+  });
+}
+const V58_STOCK_FLAG = 'dorothy.v58.rpcMissingAt';
+function v58StockRecentlyMissing() {
+  try { const t = Number(sessionStorage.getItem(V58_STOCK_FLAG) || 0); return !!t && (Date.now() - t) < 10 * 60 * 1000; } catch (e) { return false; }
+}
+function clampCartToStock(silent) {
+  let msg = '';
+  ITEMS.forEach(it => {
+    const q = cart[it.id] || 0;
+    if (q <= 0) return;
+    if (it.blind || it.soldout) { cart[it.id] = 0; try { localStorage.setItem('dorothy_cart_' + it.id, '0'); } catch (e) {} return; }
+    if (!STOCK_TRACKED[it.id]) return;
+    const m = availQty(it);
+    if (q > m) {
+      cart[it.id] = Math.max(0, Math.min(MAX_QTY, m));
+      try { localStorage.setItem('dorothy_cart_' + it.id, String(cart[it.id])); } catch (e) {}
+      if (!msg) msg = m <= 0 ? `${it.name} 재고가 없어 장바구니에서 뺐어요` : `${it.name} 재고가 ${m}${unitOf(it)} 남아 최대 ${m}${unitOf(it)}으로 조정했어요`;
+    }
+  });
+  if (msg && !silent) showToast(msg);
+  return !!msg;
+}
+function validateCartStock() {
+  let over = null;
+  ITEMS.forEach(it => {
+    const q = cart[it.id] || 0;
+    if (q <= 0) return;
+    if (isOut(it)) over = over || { it, max: 0 };
+    else if (STOCK_TRACKED[it.id] && q > availQty(it)) over = over || { it, max: availQty(it) };
+  });
+  if (!over) return true;
+  const { it, max } = over;
+  showToast(max <= 0 ? `${it.name}은(는) 품절됐어요 · 장바구니에서 빼주세요` : `${it.name} 재고가 ${max}${unitOf(it)} 남았어요 · 최대 ${max}${unitOf(it)}까지만 주문할 수 있어요`);
+  clampCartToStock(true);
+  syncAll();
+  return false;
+}
+function recordLocalSold(payload) {
+  if (v58StockReady) return; // RPC 집계가 있으면 서버 수량을 그대로 쓴다
+  try {
+    (Array.isArray(payload && payload.items) ? payload.items : []).forEach(x => {
+      const n = Number(x && x.qty) || 0;
+      if (x && x.id && n > 0) v58LocalSold[x.id] = (Number(v58LocalSold[x.id]) || 0) + n;
+    });
+    const giftMap = { '피스타치오 크림떡': 'pistachio', '1965 떡볶이': 'tteokbokki', '한입방울떡': 'bangul' };
+    const giftKeys = Object.keys(giftMap);
+    (Array.isArray(payload && payload.gifts) ? payload.gifts : []).forEach(g => {
+      const m = /^(.+?)\s+(\d+)팩$/.exec(String(g || '').trim());
+      if (!m) return;
+      const gk = giftKeys.find(k => m[1].startsWith(k));
+      const id = gk ? giftMap[gk] : ''; const n = parseInt(m[2], 10) || 0;
+      if (id && n > 0) v58LocalSold[id] = (Number(v58LocalSold[id]) || 0) + n;
+    });
+    sessionStorage.setItem('dorothy.v58.localSold', JSON.stringify(v58LocalSold));
+  } catch (e) {}
+  v58StockSig = '';
+  syncStockUI();
+}
+let v58StockSig = '';
+function syncStockUI() {
+  const sig = JSON.stringify({ ready: v58StockReady, s: soldCounts, l: v58LocalSold });
+  if (sig === v58StockSig) return;
+  v58StockSig = sig;
+  clampCartToStock(false);
+  if (typeof buildQuickPresets === 'function') { quickPresets = buildQuickPresets(); quickIdx = 0; renderQuickPick(); }
+  renderTop3();
+  renderGrid();
+  syncAll();
+}
+function refreshStock() {
+  if (v58StockRecentlyMissing()) { v58StockReady = false; soldCounts = {}; syncStockUI(); return Promise.resolve(false); }
+  return loadStockCounts().then(ok => { syncStockUI(); return ok; });
+}
 const DETAIL = {"pistachio": ["detail/pistachio/01.webp", "detail/pistachio/02.webp", "detail/pistachio/03.webp", "detail/pistachio/04.webp", "detail/pistachio/05.webp", "detail/pistachio/06.webp", "detail/pistachio/07.webp", "detail/pistachio/08.webp", "detail/pistachio/09.webp", "detail/pistachio/10.webp", "detail/pistachio/11.webp"], "dubai": ["detail/dubai/01.webp", "detail/dubai/02.webp", "detail/dubai/03.webp", "detail/dubai/04.webp", "detail/dubai/05.webp", "detail/dubai/06.webp", "detail/dubai/07.webp", "detail/dubai/08.webp", "detail/dubai/09.webp", "detail/dubai/10.webp", "detail/dubai/11.webp"], "greekyogurt": ["detail/greekyogurt/01.webp", "detail/greekyogurt/02.webp", "detail/greekyogurt/03.webp", "detail/greekyogurt/04.webp", "detail/greekyogurt/05.webp", "detail/greekyogurt/06.webp", "detail/greekyogurt/07.webp", "detail/greekyogurt/08.webp", "detail/greekyogurt/09.webp", "detail/greekyogurt/10.webp", "detail/greekyogurt/11.webp"], "chocostrawberry": ["detail/chocostrawberry/01.webp", "detail/chocostrawberry/02.webp", "detail/chocostrawberry/03.webp", "detail/chocostrawberry/04.webp", "detail/chocostrawberry/05.webp", "detail/chocostrawberry/06.webp", "detail/chocostrawberry/07.webp", "detail/chocostrawberry/08.webp", "detail/chocostrawberry/09.webp", "detail/chocostrawberry/10.webp", "detail/chocostrawberry/11.webp"], "cheese": ["detail/cheese/01.webp", "detail/cheese/02.webp", "detail/cheese/03.webp", "detail/cheese/04.webp", "detail/cheese/05.webp", "detail/cheese/06.webp", "detail/cheese/07.webp", "detail/cheese/08.webp", "detail/cheese/09.webp", "detail/cheese/10.webp", "detail/cheese/11.webp"], "crunchpig": ["detail/crunchpig/01.webp", "detail/crunchpig/02.webp", "detail/crunchpig/03.webp", "detail/crunchpig/04.webp", "detail/crunchpig/05.webp", "detail/crunchpig/06.webp", "detail/crunchpig/07.webp", "detail/crunchpig/08.webp", "detail/crunchpig/09.webp", "detail/crunchpig/10.webp", "detail/crunchpig/11.webp"], "mangogreek": ["detail/mangogreek/01.webp", "detail/mangogreek/02.webp", "detail/mangogreek/03.webp", "detail/mangogreek/04.webp", "detail/mangogreek/05.webp", "detail/mangogreek/06.webp", "detail/mangogreek/07.webp", "detail/mangogreek/08.webp", "detail/mangogreek/09.webp", "detail/mangogreek/10.webp", "detail/mangogreek/11.webp"], "banana_peel": ["detail/banana_peel/01.webp", "detail/banana_peel/02.webp", "detail/banana_peel/03.webp", "detail/banana_peel/04.webp", "detail/banana_peel/05.webp", "detail/banana_peel/06.webp", "detail/banana_peel/07.webp", "detail/banana_peel/08.webp", "detail/banana_peel/09.webp", "detail/banana_peel/10.webp", "detail/banana_peel/11.webp"], "tteokguk_set": ["detail/tteokguk_set/01.webp", "detail/tteokguk_set/02.webp", "detail/tteokguk_set/03.webp", "detail/tteokguk_set/04.webp", "detail/tteokguk_set/05.webp", "detail/tteokguk_set/06.webp", "detail/tteokguk_set/07.webp", "detail/tteokguk_set/08.webp", "detail/tteokguk_set/09.webp", "detail/tteokguk_set/10.webp", "detail/tteokguk_set/11.webp"], "mandu_ibuk": ["detail/mandu_ibuk/01.webp", "detail/mandu_ibuk/02.webp", "detail/mandu_ibuk/03.webp", "detail/mandu_ibuk/04.webp", "detail/mandu_ibuk/05.webp", "detail/mandu_ibuk/06.webp", "detail/mandu_ibuk/07.webp", "detail/mandu_ibuk/08.webp", "detail/mandu_ibuk/09.webp", "detail/mandu_ibuk/10.webp", "detail/mandu_ibuk/11.webp"], "tteokguk_rice": ["detail/tteokguk_rice/01.webp", "detail/tteokguk_rice/02.webp", "detail/tteokguk_rice/03.webp", "detail/tteokguk_rice/04.webp", "detail/tteokguk_rice/05.webp", "detail/tteokguk_rice/06.webp", "detail/tteokguk_rice/07.webp", "detail/tteokguk_rice/08.webp", "detail/tteokguk_rice/09.webp", "detail/tteokguk_rice/10.webp", "detail/tteokguk_rice/11.webp"], "gomtang_1965": ["detail/gomtang_1965/01.webp", "detail/gomtang_1965/02.webp", "detail/gomtang_1965/03.webp", "detail/gomtang_1965/04.webp", "detail/gomtang_1965/05.webp", "detail/gomtang_1965/06.webp", "detail/gomtang_1965/07.webp", "detail/gomtang_1965/08.webp", "detail/gomtang_1965/09.webp", "detail/gomtang_1965/10.webp", "detail/gomtang_1965/11.webp"], "nurungji_sweet": ["detail/nurungji_sweet/01.webp", "detail/nurungji_sweet/02.webp", "detail/nurungji_sweet/03.webp", "detail/nurungji_sweet/04.webp", "detail/nurungji_sweet/05.webp", "detail/nurungji_sweet/06.webp", "detail/nurungji_sweet/07.webp", "detail/nurungji_sweet/08.webp", "detail/nurungji_sweet/09.webp", "detail/nurungji_sweet/10.webp", "detail/nurungji_sweet/11.webp"], "nurungji_nosugar": ["detail/nurungji_nosugar/01.webp", "detail/nurungji_nosugar/02.webp", "detail/nurungji_nosugar/03.webp", "detail/nurungji_nosugar/04.webp", "detail/nurungji_nosugar/05.webp", "detail/nurungji_nosugar/06.webp", "detail/nurungji_nosugar/07.webp", "detail/nurungji_nosugar/08.webp", "detail/nurungji_nosugar/09.webp", "detail/nurungji_nosugar/10.webp", "detail/nurungji_nosugar/11.webp"], "nurungji_churros": ["detail/nurungji_churros/01.webp", "detail/nurungji_churros/02.webp", "detail/nurungji_churros/03.webp", "detail/nurungji_churros/04.webp", "detail/nurungji_churros/05.webp", "detail/nurungji_churros/06.webp", "detail/nurungji_churros/07.webp", "detail/nurungji_churros/08.webp", "detail/nurungji_churros/09.webp", "detail/nurungji_churros/10.webp", "detail/nurungji_churros/11.webp"], "nurungji_soy": ["detail/nurungji_soy/01.webp", "detail/nurungji_soy/02.webp", "detail/nurungji_soy/03.webp", "detail/nurungji_soy/04.webp", "detail/nurungji_soy/05.webp", "detail/nurungji_soy/06.webp", "detail/nurungji_soy/07.webp", "detail/nurungji_soy/08.webp", "detail/nurungji_soy/09.webp", "detail/nurungji_soy/10.webp", "detail/nurungji_soy/11.webp"], "tteokbokki": ["detail/tteokbokki/01.webp", "detail/tteokbokki/02.webp", "detail/tteokbokki/03.webp", "detail/tteokbokki/04.webp", "detail/tteokbokki/05.webp", "detail/tteokbokki/06.webp", "detail/tteokbokki/07.webp", "detail/tteokbokki/08.webp", "detail/tteokbokki/09.webp", "detail/tteokbokki/10.webp", "detail/tteokbokki/11.webp"], "gift4": ["detail/gift4/01.webp", "detail/gift4/02.webp", "detail/gift4/03.webp", "detail/gift4/04.webp", "detail/gift4/05.webp", "detail/gift4/06.webp", "detail/gift4/07.webp", "detail/gift4/08.webp", "detail/gift4/09.webp", "detail/gift4/10.webp", "detail/gift4/11.webp"], "gift12": ["detail/gift12/01.webp", "detail/gift12/02.webp", "detail/gift12/03.webp", "detail/gift12/04.webp", "detail/gift12/05.webp", "detail/gift12/06.webp", "detail/gift12/07.webp", "detail/gift12/08.webp", "detail/gift12/09.webp", "detail/gift12/10.webp", "detail/gift12/11.webp"], "gift20": ["detail/gift20/01.webp", "detail/gift20/02.webp", "detail/gift20/03.webp", "detail/gift20/04.webp", "detail/gift20/05.webp", "detail/gift20/06.webp", "detail/gift20/07.webp", "detail/gift20/08.webp", "detail/gift20/09.webp", "detail/gift20/10.webp", "detail/gift20/11.webp"], "bag_m": ["detail/bag_m/01.webp", "detail/bag_m/02.webp", "detail/bag_m/03.webp", "detail/bag_m/04.webp", "detail/bag_m/05.webp", "detail/bag_m/06.webp"], "bag_l": ["detail/bag_l/01.webp", "detail/bag_l/02.webp", "detail/bag_l/03.webp", "detail/bag_l/04.webp", "detail/bag_l/05.webp", "detail/bag_l/06.webp"], "oldmochi": ["detail/oldmochi/01.webp", "detail/oldmochi/02.webp", "detail/oldmochi/03.webp", "detail/oldmochi/04.webp", "detail/oldmochi/05.webp", "detail/oldmochi/06.webp", "detail/oldmochi/07.webp", "detail/oldmochi/08.webp", "detail/oldmochi/09.webp", "detail/oldmochi/10.webp", "detail/oldmochi/11.webp"], "ssukbean": ["detail/ssukbean/01.webp", "detail/ssukbean/02.webp", "detail/ssukbean/03.webp", "detail/ssukbean/04.webp", "detail/ssukbean/05.webp", "detail/ssukbean/06.webp", "detail/ssukbean/07.webp", "detail/ssukbean/08.webp", "detail/ssukbean/09.webp", "detail/ssukbean/10.webp", "detail/ssukbean/11.webp"], "injeolmi_kong": ["detail/injeolmi_kong/01.webp", "detail/injeolmi_kong/02.webp", "detail/injeolmi_kong/03.webp", "detail/injeolmi_kong/04.webp", "detail/injeolmi_kong/05.webp", "detail/injeolmi_kong/06.webp", "detail/injeolmi_kong/07.webp", "detail/injeolmi_kong/08.webp", "detail/injeolmi_kong/09.webp", "detail/injeolmi_kong/10.webp", "detail/injeolmi_kong/11.webp"], "pumpkin_inj": ["detail/pumpkin_inj/01.webp", "detail/pumpkin_inj/02.webp", "detail/pumpkin_inj/03.webp", "detail/pumpkin_inj/04.webp", "detail/pumpkin_inj/05.webp", "detail/pumpkin_inj/06.webp", "detail/pumpkin_inj/07.webp", "detail/pumpkin_inj/08.webp", "detail/pumpkin_inj/09.webp", "detail/pumpkin_inj/10.webp", "detail/pumpkin_inj/11.webp"], "pumpkin_mochi": ["detail/pumpkin_mochi/01.webp", "detail/pumpkin_mochi/02.webp", "detail/pumpkin_mochi/03.webp", "detail/pumpkin_mochi/04.webp", "detail/pumpkin_mochi/05.webp", "detail/pumpkin_mochi/06.webp", "detail/pumpkin_mochi/07.webp", "detail/pumpkin_mochi/08.webp", "detail/pumpkin_mochi/09.webp", "detail/pumpkin_mochi/10.webp", "detail/pumpkin_mochi/11.webp"], "baram": ["detail/baram/01.webp", "detail/baram/02.webp", "detail/baram/03.webp", "detail/baram/04.webp", "detail/baram/05.webp", "detail/baram/06.webp", "detail/baram/07.webp", "detail/baram/08.webp", "detail/baram/09.webp", "detail/baram/10.webp", "detail/baram/11.webp"], "jeolpyeon": ["detail/jeolpyeon/01.webp", "detail/jeolpyeon/02.webp", "detail/jeolpyeon/03.webp", "detail/jeolpyeon/04.webp", "detail/jeolpyeon/05.webp", "detail/jeolpyeon/06.webp", "detail/jeolpyeon/07.webp", "detail/jeolpyeon/08.webp", "detail/jeolpyeon/09.webp", "detail/jeolpyeon/10.webp", "detail/jeolpyeon/11.webp"], "angum_garae": ["detail/angum_garae/01.webp", "detail/angum_garae/02.webp", "detail/angum_garae/03.webp", "detail/angum_garae/04.webp", "detail/angum_garae/05.webp", "detail/angum_garae/06.webp", "detail/angum_garae/07.webp", "detail/angum_garae/08.webp", "detail/angum_garae/09.webp", "detail/angum_garae/10.webp", "detail/angum_garae/11.webp"], "bangul": ["detail/bangul/01.webp", "detail/bangul/02.webp", "detail/bangul/03.webp", "detail/bangul/04.webp", "detail/bangul/05.webp", "detail/bangul/06.webp", "detail/bangul/07.webp", "detail/bangul/08.webp", "detail/bangul/09.webp", "detail/bangul/10.webp", "detail/bangul/11.webp"], "susu": ["detail/susu/01.webp", "detail/susu/02.webp", "detail/susu/03.webp", "detail/susu/04.webp", "detail/susu/05.webp", "detail/susu/06.webp", "detail/susu/07.webp", "detail/susu/08.webp", "detail/susu/09.webp", "detail/susu/10.webp", "detail/susu/11.webp"], "ssukbeomuri": ["detail/ssukbeomuri/01.webp", "detail/ssukbeomuri/02.webp", "detail/ssukbeomuri/03.webp", "detail/ssukbeomuri/04.webp", "detail/ssukbeomuri/05.webp", "detail/ssukbeomuri/06.webp", "detail/ssukbeomuri/07.webp", "detail/ssukbeomuri/08.webp", "detail/ssukbeomuri/09.webp", "detail/ssukbeomuri/10.webp", "detail/ssukbeomuri/11.webp"], "sikhye_pumpkin": ["detail/sikhye_pumpkin/01.webp", "detail/sikhye_pumpkin/02.webp", "detail/sikhye_pumpkin/03.webp", "detail/sikhye_pumpkin/04.webp", "detail/sikhye_pumpkin/05.webp", "detail/sikhye_pumpkin/06.webp", "detail/sikhye_pumpkin/07.webp", "detail/sikhye_pumpkin/08.webp", "detail/sikhye_pumpkin/09.webp", "detail/sikhye_pumpkin/10.webp", "detail/sikhye_pumpkin/11.webp"], "marlenka_walnut": ["detail/marlenka_walnut/01.webp", "detail/marlenka_walnut/02.webp", "detail/marlenka_walnut/03.webp", "detail/marlenka_walnut/04.webp", "detail/marlenka_walnut/05.webp", "detail/marlenka_walnut/06.webp", "detail/marlenka_walnut/07.webp", "detail/marlenka_walnut/08.webp", "detail/marlenka_walnut/09.webp", "detail/marlenka_walnut/10.webp", "detail/marlenka_walnut/11.webp"], "marlenka_cocoa": ["detail/marlenka_cocoa/01.webp", "detail/marlenka_cocoa/02.webp", "detail/marlenka_cocoa/03.webp", "detail/marlenka_cocoa/04.webp", "detail/marlenka_cocoa/05.webp", "detail/marlenka_cocoa/06.webp", "detail/marlenka_cocoa/07.webp", "detail/marlenka_cocoa/08.webp", "detail/marlenka_cocoa/09.webp", "detail/marlenka_cocoa/10.webp", "detail/marlenka_cocoa/11.webp"], "anheung_jjinppang": ["detail/anheung_jjinppang/01.webp", "detail/anheung_jjinppang/02.webp", "detail/anheung_jjinppang/03.webp", "detail/anheung_jjinppang/04.webp", "detail/anheung_jjinppang/05.webp", "detail/anheung_jjinppang/06.webp", "detail/anheung_jjinppang/07.webp", "detail/anheung_jjinppang/08.webp", "detail/anheung_jjinppang/09.webp", "detail/anheung_jjinppang/10.webp", "detail/anheung_jjinppang/11.webp"], "yakgwa": ["detail/yakgwa/01.webp", "detail/yakgwa/02.webp", "detail/yakgwa/03.webp", "detail/yakgwa/04.webp", "detail/yakgwa/05.webp", "detail/yakgwa/06.webp", "detail/yakgwa/07.webp", "detail/yakgwa/08.webp", "detail/yakgwa/09.webp", "detail/yakgwa/10.webp", "detail/yakgwa/11.webp"], "ricepie_chocostrawberry": ["detail/ricepie_chocostrawberry/01.webp", "detail/ricepie_chocostrawberry/02.webp", "detail/ricepie_chocostrawberry/03.webp", "detail/ricepie_chocostrawberry/04.webp", "detail/ricepie_chocostrawberry/05.webp", "detail/ricepie_chocostrawberry/06.webp", "detail/ricepie_chocostrawberry/07.webp", "detail/ricepie_chocostrawberry/08.webp", "detail/ricepie_chocostrawberry/09.webp", "detail/ricepie_chocostrawberry/10.webp", "detail/ricepie_chocostrawberry/11.webp"], "honey_seolgi": ["detail/honey_seolgi/01.webp", "detail/honey_seolgi/02.webp", "detail/honey_seolgi/03.webp", "detail/honey_seolgi/04.webp", "detail/honey_seolgi/05.webp", "detail/honey_seolgi/06.webp", "detail/honey_seolgi/07.webp", "detail/honey_seolgi/08.webp", "detail/honey_seolgi/09.webp", "detail/honey_seolgi/10.webp", "detail/honey_seolgi/11.webp"], "milk_seolgi": ["detail/milk_seolgi/01.webp", "detail/milk_seolgi/02.webp", "detail/milk_seolgi/03.webp", "detail/milk_seolgi/04.webp", "detail/milk_seolgi/05.webp", "detail/milk_seolgi/06.webp", "detail/milk_seolgi/07.webp", "detail/milk_seolgi/08.webp", "detail/milk_seolgi/09.webp", "detail/milk_seolgi/10.webp", "detail/milk_seolgi/11.webp"], "rainbow_seolgi": ["detail/rainbow_seolgi/01.webp", "detail/rainbow_seolgi/02.webp", "detail/rainbow_seolgi/03.webp", "detail/rainbow_seolgi/04.webp", "detail/rainbow_seolgi/05.webp", "detail/rainbow_seolgi/06.webp", "detail/rainbow_seolgi/07.webp", "detail/rainbow_seolgi/08.webp", "detail/rainbow_seolgi/09.webp", "detail/rainbow_seolgi/10.webp", "detail/rainbow_seolgi/11.webp"]};
 const CATS = [
   { id: 'all',       emoji: '✨', label: '전체' },
@@ -2289,6 +2496,7 @@ ITEMS.forEach(it => {
   const saved = localStorage.getItem('dorothy_cart_' + it.id);
   cart[it.id] = saved ? parseInt(saved, 10) || 0 : 0;
 });
+clampCartToStock(true); // 📦 v58: 저장된 장바구니(localStorage)도 남은 재고 안으로 줄임
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2447,7 +2655,7 @@ function totals() {
   let foodPacks = 0, singleQty = 0, totalQty = 0, subtotal = 0;
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0 && !it.soldout && !it.blind) {
+    if (q > 0 && !isOut(it)) {
       totalQty += q;
       if (!it.isAddon) { if (it.single) singleQty += q; else foodPacks += q; }
       subtotal += q * it.price;
@@ -2465,10 +2673,10 @@ function nextBenefitTier(sub) {
   if (sub < GIFT3_MIN) return { goal: GIFT3_MIN, gap: GIFT3_MIN - sub, label: '3팩 증정', icon: '🎁', doneMsg: '🎉 증정 3팩 달성!' };
   return null;
 }
-const SINGLE_POOL = ORDERABLE.filter(it => it.single);
+function singlePoolNow() { return ORDERABLE.filter(it => it.single && !isOut(it)); }
 function singleShort(it) { return it.name.replace(/\s*\(1[알개]\)\s*$/, ''); }
 function pickLadderSingles(gap, limit) {
-  const pool = SINGLE_POOL.slice();
+  const pool = singlePoolNow();
   const sorted = (gap <= 2000)
     ? pool.sort((a, b) => Math.abs(a.price - gap) - Math.abs(b.price - gap) || b.price - a.price || a.id.localeCompare(b.id))
     : pool.sort((a, b) => b.price - a.price || a.id.localeCompare(b.id));
@@ -2604,8 +2812,9 @@ function filteredItems() {
   else if (sortMode === 'priceDesc') list.sort((a, b) => b.price - a.price);
   else if (!q && currentCat === 'single') list.sort((a, b) => a.price - b.price); // 🍡 1알 골라담기 추천순 기본 표시 = 낮은 가격순(오름차순)
   // v57: 판매 가능(주문 가능) 상품을 항상 위로 → 순차적 입고(블라인드)·품절 상품은 맨 뒤로 (각 그룹의 기존 순서 안정 유지)
-  let avail = list.filter(it => !it.soldout && !it.blind);
-  const sold = list.filter(it => it.soldout || it.blind);
+  // v58: 실시간 재고 0인 품목도 품절 취급해 맨 뒤로 보낸다
+  let avail = list.filter(it => !isOut(it));
+  const sold = list.filter(it => isOut(it));
   // '전체' 탭 추천순에서는 판매 중 9,900원 상품을 맨 상단으로
   if (!q && currentCat === 'all' && sortMode === 'reco') {
     avail = avail.filter(it => it.price === 9900).concat(avail.filter(it => it.price !== 9900));
@@ -2622,12 +2831,16 @@ function cardCtrlHTML(it) {
     const short = it.soldoutLabel ? label : '품절';
     return `<button type="button" class="add-btn is-soldout" disabled title="${esc(label)} · 카톡 문의">${esc(short)}</button>`;
   }
+  if (stockTrackedSoldOut(it)) {
+    return `<button type="button" class="add-btn is-soldout" disabled title="품절 · 카톡 문의">품절</button>`;
+  }
   const q = cart[it.id] || 0;
   if (q > 0) {
+    const atMax = q >= availQty(it);
     return `<div class="stepper">
       <button type="button" data-dec="${it.id}" aria-label="${esc(it.name)} 수량 빼기">−</button>
       <span class="q">${q}</span>
-      <button type="button" data-inc="${it.id}" aria-label="${esc(it.name)} 수량 더하기">+</button>
+      <button type="button" data-inc="${it.id}"${atMax ? ' class="at-max"' : ''} aria-label="${esc(it.name)} 수량 더하기">+</button>
     </div>`;
   }
   return `<button type="button" class="add-btn" data-add="${it.id}">+ 담기</button>`;
@@ -2635,17 +2848,19 @@ function cardCtrlHTML(it) {
 
 function cardHTML(it) {
   const label = it.soldoutLabel || DEFAULT_SOLDOUT_LABEL;
-  const soldCls = it.soldout ? ' soldout' : '';
+  const dynOut = stockTrackedSoldOut(it);
+  const soldCls = (it.soldout || dynOut) ? ' soldout' : '';
   const blindCls = it.blind ? ' blind' : '';
   return `<article class="card${soldCls}${blindCls}${it.single ? ' single' : ''}" data-id="${it.id}" tabindex="0" role="button" aria-label="${esc(it.name)}${it.blind ? ' 순차적 입고' : ''} 상세 보기">
     <div class="card-img">
       <img src="${it.img}" alt="${esc(it.name)}" loading="lazy" decoding="async">
       <span class="chip-badge${it.hot ? ' hot' : ''}${it.single ? ' single' : ''}">${esc(it.badge)}</span>
-      ${it.blind ? `<div class="blind-overlay"><span class="blind-label">순차적 입고</span></div>` : (it.soldout ? `<div class="soldout-overlay"><span class="soldout-label">${it.soldoutLabel ? esc(label) : '품절 · SOLD OUT'}</span></div>` : '')}
+      ${it.blind ? `<div class="blind-overlay"><span class="blind-label">순차적 입고</span></div>` : ((it.soldout || dynOut) ? `<div class="soldout-overlay"><span class="soldout-label">${dynOut ? '품절 · SOLD OUT' : (it.soldoutLabel ? esc(label) : '품절 · SOLD OUT')}</span></div>` : '')}
     </div>
     <div class="card-body">
       <h3 class="card-name">${esc(it.name)}</h3>
       <p class="card-desc">${esc(it.desc)}</p>
+      <div class="card-stock" data-stock="${it.id}">${stockLabelHTML(it)}</div>
       <div class="card-foot">
         <span class="price">${fmt(it.price)}</span>
         <span data-ctrl="${it.id}">${cardCtrlHTML(it)}</span>
@@ -2679,10 +2894,31 @@ function renderGrid() {
 function chg(id, delta) {
   const it = ITEM_MAP[id];
   if (!it || it.soldout || it.blind) return false;
-  cart[id] = Math.max(0, (cart[id] || 0) + delta);
+  const cur = cart[id] || 0;
+  if (delta > 0) {
+    const max = availQty(it);
+    if (max <= 0) { showToast(`${it.name}은(는) 지금 품절이에요`); return false; }
+    if (cur + delta > max) { showToast(`최대 ${max}${unitOf(it)}까지만 담을 수 있어요`); return false; }
+  }
+  cart[id] = Math.max(0, Math.min(MAX_QTY, cur + delta));
   localStorage.setItem('dorothy_cart_' + id, String(cart[id]));
   syncAll();
   return true;
+}
+// 📦 v58: 수량 직접 지정(공유 링크·복원 등)도 남은 재고 안으로 막아둔다
+function setCartQty(id, qty, silent) {
+  const it = ITEM_MAP[id];
+  if (!it || it.soldout || it.blind) return 0;
+  let n = Math.max(0, Math.min(MAX_QTY, parseInt(qty, 10) || 0));
+  const max = availQty(it);
+  if (n > max) {
+    n = max;
+    if (!silent) showToast(max <= 0 ? `${it.name}은(는) 지금 품절이에요` : `최대 ${max}${unitOf(it)}까지만 담을 수 있어요`);
+  }
+  cart[id] = n;
+  try { localStorage.setItem('dorothy_cart_' + id, String(n)); } catch (e) {}
+  syncAll();
+  return n;
 }
 function removeItem(id) {
   cart[id] = 0;
@@ -2850,17 +3086,20 @@ function renderCart() {
   const t = totals();
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0 && !it.soldout && !it.blind) {
+    if (q > 0 && !isOut(it)) {
+      const maxNow = availQty(it);
+      const atMax = STOCK_TRACKED[it.id] && q >= maxNow;
+      const stkNote = STOCK_TRACKED[it.id] ? ` <span class="cart-stock-note">· ${atMax ? '최대 ' + maxNow : '남은 ' + maxNow}${unitOf(it)}</span>` : '';
       rows.push(`<div class="cart-item">
         <div class="cart-info">
           <div class="cart-name">${esc(it.name)}</div>
-          <div class="cart-calc">${fmt(it.price)} × ${q} = <b>${fmt(q * it.price)}</b></div>
+          <div class="cart-calc">${fmt(it.price)} × ${q} = <b>${fmt(q * it.price)}</b>${stkNote}</div>
         </div>
         <div class="cart-actions">
           <div class="cart-qty">
             <button type="button" data-dec="${it.id}" aria-label="${esc(it.name)} 수량 빼기">−</button>
             <span class="q">${q}</span>
-            <button type="button" data-inc="${it.id}" aria-label="${esc(it.name)} 수량 더하기">+</button>
+            <button type="button" data-inc="${it.id}"${atMax ? ' class="at-max"' : ''} aria-label="${esc(it.name)} 수량 더하기">+</button>
           </div>
           <button type="button" class="cart-del" data-del="${it.id}" aria-label="${esc(it.name)} 삭제">✕</button>
         </div>
@@ -2908,6 +3147,11 @@ function syncAll() {
   document.querySelectorAll('[data-ctrl]').forEach(el => {
     const it = ITEM_MAP[el.dataset.ctrl];
     if (it) el.innerHTML = cardCtrlHTML(it);
+  });
+  // 📦 v58: 카드 재고 배지 실시간 갱신
+  document.querySelectorAll('[data-stock]').forEach(el => {
+    const it = ITEM_MAP[el.dataset.stock];
+    if (it) el.innerHTML = stockLabelHTML(it);
   });
 
   // 상단 배지
@@ -3029,10 +3273,11 @@ function openModal(id) {
   if (!it) return;
   modalId = id; modalQty = 1;
   const soldLabel = it.soldoutLabel || DEFAULT_SOLDOUT_LABEL;
+  const dynOut0 = stockTrackedSoldOut(it);
 
   $('dHero').innerHTML = `<img src="${it.img}" alt="${esc(it.name)}">
     <span class="chip-badge${it.hot ? ' hot' : ''}${it.single ? ' single' : ''}">${esc(it.badge)}</span>
-    ${it.blind ? `<div class="blind-overlay"><span class="blind-label">순차적 입고</span></div>` : (it.soldout ? `<div class="soldout-overlay"><span class="soldout-label">${it.soldoutLabel ? esc(soldLabel) : '품절 · SOLD OUT'}</span></div>` : '')}`;
+    ${it.blind ? `<div class="blind-overlay"><span class="blind-label">순차적 입고</span></div>` : ((it.soldout || dynOut0) ? `<div class="soldout-overlay"><span class="soldout-label">${dynOut0 ? '품절 · SOLD OUT' : (it.soldoutLabel ? esc(soldLabel) : '품절 · SOLD OUT')}</span></div>` : '')}`;
   $('dName').textContent = it.name;
   $('dDesc').textContent = it.desc;
   $('dPrice').textContent = fmt(it.price);
@@ -3042,20 +3287,7 @@ function openModal(id) {
   $('dTip').innerHTML = `<h4>🧊 ${esc(tipTitle)}</h4><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
   $('dFood').innerHTML = foodHtml(it);
 
-  if (it.blind) {
-    $('dSoldout').innerHTML = `<div class="d-soldout">
-      <strong>순차적 입고</strong>
-      <a href="${KAKAO_URL}" target="_blank" rel="noopener">💬 카톡으로 입고 문의하기</a>
-    </div>`;
-  } else if (it.soldout) {
-    const msg = it.soldoutLabel || '품절 · SOLD OUT';
-    $('dSoldout').innerHTML = `<div class="d-soldout">
-      <strong>${esc(msg)}</strong>
-      <a href="${KAKAO_URL}" target="_blank" rel="noopener">💬 카톡으로 예약 문의하기</a>
-    </div>`;
-  } else {
-    $('dSoldout').innerHTML = '';
-  }
+  $('dSoldout').innerHTML = soldoutBlockHTML(it);
 
   // 상세 이미지
   const pages = DETAIL[it.id] || [];
@@ -3085,14 +3317,56 @@ function closeModal() {
   modalId = null;
 }
 
+function soldoutBlockHTML(it) {
+  if (it.blind) {
+    return `<div class="d-soldout">
+      <strong>순차적 입고</strong>
+      <a href="${KAKAO_URL}" target="_blank" rel="noopener">💬 카톡으로 입고 문의하기</a>
+    </div>`;
+  }
+  if (it.soldout) {
+    const msg = it.soldoutLabel || '품절 · SOLD OUT';
+    return `<div class="d-soldout">
+      <strong>${esc(msg)}</strong>
+      <a href="${KAKAO_URL}" target="_blank" rel="noopener">💬 카톡으로 예약 문의하기</a>
+    </div>`;
+  }
+  if (stockTrackedSoldOut(it)) {
+    return `<div class="d-soldout">
+      <strong>품절 · SOLD OUT</strong>
+      <a href="${KAKAO_URL}" target="_blank" rel="noopener">💬 카톡으로 재입고 문의하기</a>
+    </div>`;
+  }
+  return '';
+}
+
 function syncModalBar() {
   if (!modalId) return;
   const it = ITEM_MAP[modalId];
-  $('dQty').textContent = modalQty;
+  const dynOut = stockTrackedSoldOut(it);
   const sold = !!it.soldout;
   const blind = !!it.blind;
-  $('dMinus').disabled = sold || blind || modalQty <= 1;
-  $('dPlus').disabled = sold || blind || modalQty >= 99;
+  const maxAvail = availQty(it);
+  const maxSel = Math.min(MAX_QTY, Math.max(1, maxAvail));
+  if (!sold && !blind && !dynOut && modalQty > maxSel) modalQty = maxSel;
+  const dq = $('dQty');
+  if (dq) {
+    if (dq.tagName === 'INPUT') {
+      if (document.activeElement !== dq) dq.value = String(modalQty);
+      dq.disabled = sold || blind || dynOut;
+    } else dq.textContent = modalQty;
+  }
+  $('dMinus').disabled = sold || blind || dynOut || modalQty <= 1;
+  $('dPlus').disabled = sold || blind || dynOut;
+  $('dPlus').classList.toggle('at-max', !sold && !blind && !dynOut && modalQty >= maxAvail);
+  const dStock = $('dStock');
+  if (dStock) {
+    dStock.innerHTML = (isStockTracked(it) && !it.blind && !it.soldout)
+      ? `${stockLabelHTML(it)}<span class="d-stock-note">${esc(stockNoteText(it))}</span>`
+      : '';
+  }
+  const ds = $('dSoldout');
+  if (ds) ds.innerHTML = soldoutBlockHTML(it);
   const btn = $('dAdd');
   if (blind) {
     btn.disabled = true;
@@ -3100,6 +3374,9 @@ function syncModalBar() {
   } else if (sold) {
     btn.disabled = true;
     btn.textContent = it.soldoutLabel ? `${it.soldoutLabel} · 카톡 문의` : '품절 · SOLD OUT';
+  } else if (dynOut) {
+    btn.disabled = true;
+    btn.textContent = '품절 · SOLD OUT';
   } else {
     btn.disabled = false;
     btn.textContent = `장바구니 담기 · ${fmt(it.price * modalQty)}`;
@@ -3321,8 +3598,10 @@ $('grid').addEventListener('click', (e) => {
   if (inc) {
     e.stopPropagation();
     const id = inc.dataset.inc, ctrl = inc.closest('[data-ctrl]');
-    playAddFx(e, inc);
-    if (chg(id, 1)) tapPop(ctrl && ctrl.querySelector('[data-inc="' + id + '"]'));
+    if (chg(id, 1)) {
+      playAddFx(e, inc);
+      tapPop(ctrl && ctrl.querySelector('[data-inc="' + id + '"]'));
+    }
     return;
   }
   const dec = e.target.closest('[data-dec]');
@@ -3366,17 +3645,53 @@ $('dMinus').addEventListener('click', (e) => {
   }
 });
 $('dPlus').addEventListener('click', (e) => {
-  if (modalId && modalQty < 99) {
-    modalQty++; syncModalBar();
-    playAddFx(e, $('dPlus')); tapPop($('dPlus'));
-  }
+  if (!modalId) return;
+  const it = ITEM_MAP[modalId];
+  if (!it || it.soldout || it.blind) return;
+  const max = availQty(it); // 📦 v58: 실시간 남은 수량 상한
+  if (max <= 0) { showToast(`${it.name}은(는) 지금 품절이에요`); syncModalBar(); return; }
+  if (modalQty >= Math.min(MAX_QTY, max)) { showToast(`최대 ${max}${unitOf(it)}까지만 담을 수 있어요`); return; }
+  modalQty++; syncModalBar();
+  playAddFx(e, $('dPlus')); tapPop($('dPlus'));
 });
+/* 📦 v58: 상세 모달 수량 직접 입력 — 남은 수량(availQty) 초과는 막고 토스트 안내 */
+(function initModalQtyInput() {
+  const dq = $('dQty');
+  if (!dq || dq.tagName !== 'INPUT') return;
+  dq.addEventListener('input', () => {
+    const digits = dq.value.replace(/\D/g, '').slice(0, 2);
+    if (dq.value !== digits) dq.value = digits;
+  });
+  const commit = () => {
+    if (!modalId) return;
+    const it = ITEM_MAP[modalId];
+    if (!it || it.soldout || it.blind) return;
+    const max = Math.min(MAX_QTY, availQty(it));
+    if (max <= 0) { modalQty = 1; syncModalBar(); showToast(`${it.name}은(는) 지금 품절이에요`); return; }
+    let n = parseInt(dq.value, 10);
+    if (!isFinite(n) || n < 1) n = 1;
+    if (n > max) { n = max; showToast(`최대 ${max}${unitOf(it)}까지만 담을 수 있어요`); }
+    modalQty = n;
+    dq.value = String(modalQty);
+    syncModalBar();
+  };
+  dq.addEventListener('change', commit);
+  dq.addEventListener('blur', commit);
+  dq.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
+})();
 $('dAdd').addEventListener('click', (e) => {
   if (!modalId) return;
   const it = ITEM_MAP[modalId];
   if (!it || it.soldout || it.blind) return;
+  const max = availQty(it);
+  const cur = cart[modalId] || 0;
+  if (max <= 0) { showToast(`${it.name}은(는) 지금 품절이에요`); syncModalBar(); return; }
+  if (cur + modalQty > max) {
+    showToast(`최대 ${max}${unitOf(it)}까지만 담을 수 있어요${cur > 0 ? ` (지금 ${cur}${unitOf(it)} 담김)` : ''}`);
+    return;
+  }
   const addQty = modalQty;
-  cart[modalId] = Math.min(99, (cart[modalId] || 0) + modalQty);
+  cart[modalId] = cur + addQty;
   localStorage.setItem('dorothy_cart_' + modalId, String(cart[modalId]));
   syncAll();
   const badge = $('topBadge');
@@ -3654,6 +3969,7 @@ document.querySelectorAll('.policy-modal').forEach(m => {
 let payappCooldown = null;
 function runPayappRequest() {
   const btn = $('payappBtn');
+  if (!validateCartStock()) return; // 📦 v58: 결제 전화 확인 사이에 재고가 바뀌었을 수 있어 재검증
   const t = totals();
   const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
   const name = nameEl.value.trim(), addr = addrEl.value.trim();
@@ -3662,7 +3978,7 @@ function runPayappRequest() {
   const bought = [];
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0 && !it.soldout && !it.blind) bought.push({ it, q });
+    if (q > 0 && !isOut(it)) bought.push({ it, q });
   });
   if (!bought.length) return;
   const first = bought[0].it;
@@ -3718,6 +4034,8 @@ function runPayappRequest() {
       btn.innerHTML = '<span>✅ 주문 접수 완료!</span><span class="payapp-sub">주문번호 ' + orderNo + ' · 결제링크를 확인해 주세요</span>';
       showToast('🎉 주문이 접수됐어요! 주문번호 ' + orderNo + ' · 결제링크를 확인해 주세요 💳');
       fireShopOrderAlert(payload);
+      recordLocalSold(payload);
+      setTimeout(refreshStock, 1200);
       clearTimeout(payappCooldown);
       payappCooldown = setTimeout(() => { btn.disabled = false; btn.innerHTML = origHTML; }, 10000);
     }).catch(() => {});
@@ -3739,6 +4057,7 @@ $('payappBtn').addEventListener('click', () => {
     return;
   }
   if (gift3MissingPrompt()) return;
+  if (!validateCartStock()) return; // 📦 v58: 주문 제출 전 재고 재검증
 
   const nameEl = $('buyerName'), telEl = $('buyerTel'), addrEl = $('buyerAddr');
   const name = nameEl.value.trim(), addr = addrEl.value.trim();
@@ -3805,7 +4124,7 @@ function buildOrderText(method) {
   const lines = [];
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0 && !it.soldout && !it.blind) {
+    if (q > 0 && !isOut(it)) {
       lines.push(`- ${it.name} ${q}${unitOf(it)} (${fmt(q * it.price)})`);
     }
   });
@@ -3828,7 +4147,7 @@ function buildOrderPayload(orderNo, rawText, method) {
   const items = [];
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0 && !it.soldout && !it.blind) items.push({ id: it.id, name: it.name, qty: q, price: it.price });
+    if (q > 0 && !isOut(it)) items.push({ id: it.id, name: it.name, qty: q, price: it.price });
   });
   return {
     order_no: orderNo,
@@ -4015,6 +4334,7 @@ function applyPayMethodLabel() {
 }
 async function runDirectOrder() {
   if (orderSending) return;
+  if (!validateCartStock()) return; // 📦 v58: 주문 직전 재고 재검증
   const btn = $('copyBtn');
   orderSending = true;
   hideOrderError();
@@ -4035,6 +4355,8 @@ async function runDirectOrder() {
     showOrderSuccess(orderNo, payload.total);
     showToast('🎉 주문이 바로 접수됐어요! 주문번호 ' + orderNo);
     fireShopOrderAlert(payload);
+    recordLocalSold(payload);
+    setTimeout(refreshStock, 1200);
     return;
   }
   btn.disabled = totals().totalQty === 0;
@@ -4049,7 +4371,7 @@ function runCopyOrder() {
   const lines = [];
   ITEMS.forEach(it => {
     const q = cart[it.id] || 0;
-    if (q > 0 && !it.soldout && !it.blind) {
+    if (q > 0 && !isOut(it)) {
       totalQty += q;
       if (!it.isAddon) { if (it.single) singleQty += q; else foodPacks += q; }
       subtotal += q * it.price;
@@ -4105,9 +4427,10 @@ ${lines.join('\n')}${giftText}
 }
 $('copyBtn').addEventListener('click', () => {
   let totalQty = 0;
-  ITEMS.forEach(it => { const q = cart[it.id] || 0; if (q > 0 && !it.soldout && !it.blind) totalQty += q; });
+  ITEMS.forEach(it => { const q = cart[it.id] || 0; if (q > 0 && !isOut(it)) totalQty += q; });
   if (totalQty === 0) return;
   if (gift3MissingPrompt()) return;
+  if (!validateCartStock()) return; // 📦 v58: 최종 주문 제출 전 재고 재검증
   hideOrderError();
   hideOrderSuccess();
   if (payMethod === 'transfer') {
@@ -4366,8 +4689,8 @@ document.addEventListener('click', (e) => {
 /* ---------- v49: 장바구니 링크 공유 + 현금영수증 ---------- */
 /* 1) 장바구니 링크 공유 (?cart=id:qty,id:qty) */
 function encodeCartShare() {
-  return ORDERABLE.filter(it => (cart[it.id] || 0) > 0)
-    .map(it => `${it.id}:${Math.min(99, cart[it.id])}`).join(',');
+  return ORDERABLE.filter(it => (cart[it.id] || 0) > 0 && !isOut(it))
+    .map(it => `${it.id}:${Math.min(availQty(it), cart[it.id])}`).join(',');
 }
 function buildCartShareUrl() {
   const pairs = encodeCartShare();
@@ -4382,27 +4705,34 @@ function restoreSharedCart() {
   if (raw == null) return false;
   const tokens = String(raw).slice(0, 1200).split(',');
   const applied = [];
-  let skipped = 0;
+  let skipped = 0, trimmed = 0;
   tokens.forEach(tok => {
     const m = /^([a-z0-9_]{1,32}):([0-9]{1,2})$/.exec(tok.trim());
     if (!m) { skipped++; return; }
     const it = ITEM_MAP[m[1]];
     const q = parseInt(m[2], 10);
-    if (!it || it.soldout || it.blind || q < 1 || q > 99) { skipped++; return; }
-    applied.push([it.id, q]);
+    if (!it || isOut(it) || q < 1 || q > 99) { skipped++; return; }
+    // 📦 v58: 공유받은 수량도 남은 재고 안으로 막는다
+    const maxNow = availQty(it);
+    const room = Math.max(0, Math.min(MAX_QTY, maxNow) - (cart[it.id] || 0));
+    const add = Math.min(q, room);
+    if (add <= 0) { skipped++; return; }
+    if (add < q) trimmed++;
+    applied.push([it.id, add]);
   });
   params.delete('cart');
   const rest = params.toString();
   try { history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
-  if (!applied.length) { showToast('공유받은 장바구니에 지금 판매 중인 품목이 없어요'); return false; }
+  if (!applied.length) { showToast('공유받은 장바구니에 지금 담을 수 있는 품목이 없어요'); return false; }
   let qtySum = 0;
   applied.forEach(([id, q]) => {
-    cart[id] = Math.min(99, (cart[id] || 0) + q);
+    cart[id] = (cart[id] || 0) + q;
     qtySum += q;
     try { localStorage.setItem('dorothy_cart_' + id, String(cart[id])); } catch (e) {}
   });
   syncAll();
-  showToast(skipped ? `🛒 공유받은 장바구니를 담았어요! (품절·종료 ${skipped}종 제외)` : `🛒 공유받은 장바구니를 담았어요! (${applied.length}종 ${qtySum}개)`);
+  const tail = trimmed ? ` · 재고만큼만 담았어요` : '';
+  showToast(skipped ? `🛒 공유받은 장바구니를 담았어요! (품절·종료 ${skipped}종 제외)${tail}` : `🛒 공유받은 장바구니를 담았어요! (${applied.length}종 ${qtySum}개)${tail}`);
   openCart();
   return true;
 }
@@ -4750,7 +5080,7 @@ const QUICK_THEMES = [
 let quickPresets = [];
 let quickIdx = 0;
 function quickPool(cats) {
-  const list = ORDERABLE.filter(it => !it.single && !it.isAddon && it.cat !== 'bag' && (!cats || cats.indexOf(it.cat) >= 0));
+  const list = ORDERABLE.filter(it => !it.single && !it.isAddon && it.cat !== 'bag' && !isOut(it) && (!cats || cats.indexOf(it.cat) >= 0));
   list.sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || b.price - a.price || a.id.localeCompare(b.id));
   return list.slice(0, 10);
 }
@@ -4758,7 +5088,8 @@ function solveQuickCombo(pool) {
   const MAX = 42000, MIN = FREE_SHIP;
   let dp = new Map(); dp.set(0, { picks: [], hot: 0 });
   pool.forEach(it => {
-    const maxQ = it.price <= 6900 ? 2 : 1;
+    const maxQ = Math.min(it.price <= 6900 ? 2 : 1, availQty(it)); // 📦 v58: 남은 재고 안에서만 추천
+    if (maxQ <= 0) return;
     const next = new Map(dp);
     dp.forEach((st, sum) => {
       for (let q = 1; q <= maxQ; q++) {
@@ -4817,18 +5148,24 @@ function renderQuickPick() {
 function addQuickPickToCart(ev) {
   if (!quickPresets.length) return;
   const p = quickPresets[quickIdx % quickPresets.length];
-  let packs = 0;
+  let packs = 0, limited = '';
   p.picks.forEach(pair => {
-    const it = ITEM_MAP[pair[0]]; if (!it || it.soldout || it.blind) return;
-    cart[it.id] = Math.min(99, (cart[it.id] || 0) + pair[1]);
-    packs += pair[1];
+    const it = ITEM_MAP[pair[0]]; if (!it || isOut(it)) return;
+    const cur = cart[it.id] || 0;
+    const maxNow = availQty(it); // 📦 v58: 재고 초과분은 차단하고 남은 만큼만 담는다
+    const add = Math.max(0, Math.min(pair[1], maxNow - cur, MAX_QTY - cur));
+    if (add < pair[1]) limited = `${it.name} 최대 ${maxNow}${unitOf(it)}`;
+    if (add <= 0) return;
+    cart[it.id] = cur + add;
+    packs += add;
     try { localStorage.setItem('dorothy_cart_' + it.id, String(cart[it.id])); } catch (e) {}
   });
-  if (!packs) return;
+  if (!packs) { showToast(limited ? `재고가 부족해 조합을 담을 수 없어요 (${limited})` : '담을 수 있는 상품이 없어요'); return; }
   syncAll();
   playAddFx(ev, $('qpAddBtn'), `+${packs}`);
   const t = totals();
-  showToast(`🍡 인기 조합 ${packs}팩 담았어요 · ${t.subtotal >= FREE_SHIP ? '무료배송 달성!' : '무료배송까지 ' + fmt(FREE_SHIP - t.subtotal)}`);
+  if (limited) showToast(`🍡 재고가 남은 만큼만 ${packs}팩 담았어요 (${limited})`);
+  else showToast(`🍡 인기 조합 ${packs}팩 담았어요 · ${t.subtotal >= FREE_SHIP ? '무료배송 달성!' : '무료배송까지 ' + fmt(FREE_SHIP - t.subtotal)}`);
 }
 
 /* ---------- v52-5: 실시간 판매 TOP 3 (실제 집계 RPC 있을 때만 · 없으면 사장님 추천 픽) ---------- */
@@ -4856,15 +5193,15 @@ function renderTop3() {
   const real = [];
   rows.forEach(r => {
     const it = ITEM_MAP[r.product_id];
-    if (it && !it.soldout && !it.blind && real.length < 3) real.push({ it: it, qty: Number(r.qty || 0), orders: Number(r.order_count || 0) });
+    if (it && !isOut(it) && real.length < 3) real.push({ it: it, qty: Number(r.qty || 0), orders: Number(r.order_count || 0) });
   });
   if (paidOrders >= 3 && real.length >= 3) {
     wrap.innerHTML = `<div class="top3-head"><h3 class="top3-title">👑 지금 잘 팔리는 TOP 3</h3><span class="top3-sub">실제 입금확인·발송완료 주문 기준 · 실시간 집계</span></div>` + top3CardsHtml(real, true);
     return;
   }
-  let picks = TOP3_PICK_IDS.map(id => ITEM_MAP[id]).filter(it => it && !it.soldout && !it.blind).slice(0, 3);
-  if (picks.length < 3) { // v57: 추천 픽이 '순차적 입고'로 빠지면 판매중 인기 품목으로 채움
-    const extra = ORDERABLE.filter(it => !it.single && !it.isAddon && it.cat !== 'bag' && picks.indexOf(it) < 0)
+  let picks = TOP3_PICK_IDS.map(id => ITEM_MAP[id]).filter(it => it && !isOut(it)).slice(0, 3);
+  if (picks.length < 3) { // v57: 추천 픽이 '순차적 입고'·품절로 빠지면 판매중 인기 품목으로 채움
+    const extra = ORDERABLE.filter(it => !it.single && !it.isAddon && it.cat !== 'bag' && !isOut(it) && picks.indexOf(it) < 0)
       .sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || b.price - a.price || a.id.localeCompare(b.id));
     picks = picks.concat(extra).slice(0, 3);
   }
@@ -4902,9 +5239,11 @@ function initV52() {
   setInterval(() => {
     if (document.hidden) return;
     if (v52SqlReady || !v52SqlRecentlyMissing()) refreshV52();
+    refreshStock(); // 📦 v58: 실시간 판매 수량 갱신
   }, 60000);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && (v52SqlReady || !v52SqlRecentlyMissing())) refreshV52();
+    if (!document.hidden) refreshStock();
   });
 }
 
@@ -4916,6 +5255,8 @@ syncAll();
 initV52();
 /* v49 초기: 공유 장바구니 복원 */
 restoreSharedCart();
+/* 📦 v58 초기: Supabase 판매 수량(없으면 BASE_STOCK 정적 폴백) 불러와 재고 표시 갱신 */
+refreshStock();
 })();
 </script>
 </body>
