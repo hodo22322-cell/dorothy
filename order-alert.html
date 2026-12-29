@@ -270,7 +270,7 @@
 
   #controlRoot .seg{ display:grid; gap:6px; }
   #controlRoot .seg.pos{ grid-template-columns:1fr 1fr; }
-  #controlRoot .seg.dur{ grid-template-columns:repeat(3, 1fr); }
+  #controlRoot .seg.dur{ grid-template-columns:repeat(5, 1fr); }
   #controlRoot .seg button{
     padding:9px 6px 10px;
     border-radius:13px;
@@ -588,6 +588,8 @@
       <button type="button" data-dur="3000">3초</button>
       <button type="button" data-dur="4500">4.5초</button>
       <button type="button" data-dur="6000">6초</button>
+      <button type="button" data-dur="9000">9초</button>
+      <button type="button" data-dur="12000">12초</button>
     </div>
   </section>
 
@@ -674,7 +676,7 @@
   var DEFAULTS = { soundOn: true, volume: 0.8, sound: 'bell', position: 'below', duration: 4500, mask: true, autoShop: true };
   var POSITIONS = ['below', 'corner', 'center', 'bottom'];
   var SOUNDS = ['bell', 'fanfare', 'chime'];
-  var DURATIONS = [3000, 4500, 6000];
+  var DURATIONS = [3000, 4500, 6000, 9000, 12000];
 
   var store = {
     get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
