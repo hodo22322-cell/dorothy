@@ -1997,9 +1997,66 @@
   .benefit-box { background: linear-gradient(135deg, #FFFFFF 0%, #F5EFFF 100%); border-color: #E3D2F5; }
   .upsell-panel { background: linear-gradient(160deg, #FFFFFF 0%, #F5EFFF 100%); border-color: #E3D2F5; }
   .clear-cancel, .upsell-skip { border-color: #E5D6F3; }
+
+  /* ============================================================
+     ❄️ v62 — 은은하게 떨어지는 눈송이 심볼 레이어 (2026-12-31)
+     - position:fixed; inset:0; z-index:40; pointer-events:none — 클릭·스크롤 방해 없음, 헤더(80)·탭(60)·하단바·모달(100+) 아래의 은은한 오버레이
+     - 연보라 rgba(139,108,200,.28~.42) · 샴페인 골드 rgba(197,160,89,.25~.38) · 화이트(rgba(255,255,255,.8~) + soft shadow)
+     - 26개 눈결정/별/반짝이/점 — 서로 다른 속도·크기·좌우 흔들림 · prefers-reduced-motion 존중
+     ============================================================ */
+  .v62-snow { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+  .v62-snow .sf {
+    position: absolute; top: 0; left: var(--x); display: block; width: var(--s); height: var(--s); opacity: 0;
+    animation: sfFall var(--d) linear var(--dl) infinite; will-change: transform, opacity;
+  }
+  .v62-snow .sf > svg { display: block; width: 100%; height: 100%; animation: sfSway var(--sd, 4.6s) ease-in-out infinite alternate; }
+  .v62-snow .c-lav { color: rgba(139,108,200, var(--a, .36)); }
+  .v62-snow .c-gold { color: rgba(197,160,89, var(--a, .34)); }
+  .v62-snow .c-white { color: #fff; filter: drop-shadow(0 0 1px rgba(139,108,200,.5)) drop-shadow(0 1px 2px rgba(103,68,155,.2)); }
+  @keyframes sfFall {
+    0% { transform: translate3d(0, -12vh, 0); opacity: 0; }
+    7% { opacity: var(--o, .85); }
+    90% { opacity: var(--o, .85); }
+    100% { transform: translate3d(0, 112vh, 0); opacity: 0; }
+  }
+  @keyframes sfSway {
+    0% { transform: translateX(calc(var(--sw, 22px) * -1)) rotate(-12deg); }
+    100% { transform: translateX(var(--sw, 22px)) rotate(12deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .v62-snow { display: none; } }
 </style>
 </head>
 <body>
+
+<!-- ❄️ v62 은은하게 떨어지는 눈송이 심볼 레이어 (pointer-events:none · 카드/글씨 뒤) -->
+<div class="v62-snow" id="v62Snow" aria-hidden="true">
+  <span class="sf c-lav" style="--x:96.5%;--s:22.1px;--d:15.2s;--dl:-5.1s;--sw:27px;--sd:5.6s;--o:0.83;--a:0.32"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/><path d="M12 5.4l-1.9 1.9M12 5.4l1.9 1.9M12 18.6l-1.9-1.9M12 18.6l1.9-1.9M5.7 9.3l2.8.75M5.7 9.3l.75-2.8M18.3 14.7l-2.8-.75M18.3 14.7l-.75 2.8M18.3 9.3l-2.8.75M18.3 9.3l-.75-2.8M5.7 14.7l2.8-.75M5.7 14.7l.75 2.8"/></svg></span>
+  <span class="sf c-white" style="--x:4.2%;--s:20.0px;--d:27.4s;--dl:-2.5s;--sw:34px;--sd:4.0s;--o:0.84;--a:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/><path d="M12 5.4l-1.9 1.9M12 5.4l1.9 1.9M12 18.6l-1.9-1.9M12 18.6l1.9-1.9M5.7 9.3l2.8.75M5.7 9.3l.75-2.8M18.3 14.7l-2.8-.75M18.3 14.7l-.75 2.8M18.3 9.3l-2.8.75M18.3 9.3l-.75-2.8M5.7 14.7l2.8-.75M5.7 14.7l.75 2.8"/></svg></span>
+  <span class="sf c-gold" style="--x:8.6%;--s:18.5px;--d:30.4s;--dl:-13.0s;--sw:22px;--sd:5.1s;--o:0.86;--a:0.31"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+  <span class="sf c-lav" style="--x:10.5%;--s:17.5px;--d:18.0s;--dl:-14.0s;--sw:26px;--sd:5.1s;--o:0.94;--a:0.34"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 6.8l16.4 10.4M20.2 6.8L3.8 17.2"/></svg></span>
+  <span class="sf c-lav" style="--x:16.4%;--s:18.1px;--d:30.5s;--dl:-2.3s;--sw:29px;--sd:4.6s;--o:0.97;--a:0.33"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+  <span class="sf c-gold" style="--x:18.9%;--s:6.7px;--d:28.7s;--dl:-8.1s;--sw:18px;--sd:5.3s;--o:0.93;--a:0.34"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/></svg></span>
+  <span class="sf c-gold" style="--x:23.1%;--s:17.8px;--d:19.1s;--dl:-1.1s;--sw:24px;--sd:4.8s;--o:0.82;--a:0.33"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/><path d="M12 5.4l-1.9 1.9M12 5.4l1.9 1.9M12 18.6l-1.9-1.9M12 18.6l1.9-1.9M5.7 9.3l2.8.75M5.7 9.3l.75-2.8M18.3 14.7l-2.8-.75M18.3 14.7l-.75 2.8M18.3 9.3l-2.8.75M18.3 9.3l-.75-2.8M5.7 14.7l2.8-.75M5.7 14.7l.75 2.8"/></svg></span>
+  <span class="sf c-white" style="--x:25.2%;--s:16.0px;--d:26.0s;--dl:-8.9s;--sw:16px;--sd:3.3s;--o:0.9;--a:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+  <span class="sf c-gold" style="--x:31.3%;--s:18.1px;--d:24.0s;--dl:-19.4s;--sw:29px;--sd:5.3s;--o:0.83;--a:0.31"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 6.8l16.4 10.4M20.2 6.8L3.8 17.2"/></svg></span>
+  <span class="sf c-lav" style="--x:34.5%;--s:19.6px;--d:15.5s;--dl:-10.7s;--sw:23px;--sd:4.9s;--o:0.83;--a:0.37"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/><path d="M12 5.4l-1.9 1.9M12 5.4l1.9 1.9M12 18.6l-1.9-1.9M12 18.6l1.9-1.9M5.7 9.3l2.8.75M5.7 9.3l.75-2.8M18.3 14.7l-2.8-.75M18.3 14.7l-.75 2.8M18.3 9.3l-2.8.75M18.3 9.3l-.75-2.8M5.7 14.7l2.8-.75M5.7 14.7l.75 2.8"/></svg></span>
+  <span class="sf c-lav" style="--x:38.0%;--s:16.3px;--d:19.2s;--dl:-14.8s;--sw:25px;--sd:4.3s;--o:0.88;--a:0.38"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+  <span class="sf c-lav" style="--x:44.0%;--s:8.0px;--d:27.8s;--dl:-12.0s;--sw:43px;--sd:3.8s;--o:0.87;--a:0.37"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/></svg></span>
+  <span class="sf c-white" style="--x:46.7%;--s:26.5px;--d:28.4s;--dl:-13.2s;--sw:34px;--sd:5.4s;--o:0.94;--a:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/><path d="M12 5.4l-1.9 1.9M12 5.4l1.9 1.9M12 18.6l-1.9-1.9M12 18.6l1.9-1.9M5.7 9.3l2.8.75M5.7 9.3l.75-2.8M18.3 14.7l-2.8-.75M18.3 14.7l-.75 2.8M18.3 9.3l-2.8.75M18.3 9.3l-.75-2.8M5.7 14.7l2.8-.75M5.7 14.7l.75 2.8"/></svg></span>
+  <span class="sf c-white" style="--x:48.7%;--s:18.9px;--d:18.7s;--dl:-6.8s;--sw:32px;--sd:4.8s;--o:0.84;--a:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 6.8l16.4 10.4M20.2 6.8L3.8 17.2"/></svg></span>
+  <span class="sf c-gold" style="--x:53.1%;--s:13.2px;--d:30.1s;--dl:-3.5s;--sw:23px;--sd:3.4s;--o:0.93;--a:0.32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+  <span class="sf c-lav" style="--x:56.4%;--s:21.4px;--d:25.5s;--dl:-8.1s;--sw:40px;--sd:4.6s;--o:0.81;--a:0.31"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/><path d="M12 5.4l-1.9 1.9M12 5.4l1.9 1.9M12 18.6l-1.9-1.9M12 18.6l1.9-1.9M5.7 9.3l2.8.75M5.7 9.3l.75-2.8M18.3 14.7l-2.8-.75M18.3 14.7l-.75 2.8M18.3 9.3l-2.8.75M18.3 9.3l-.75-2.8M5.7 14.7l2.8-.75M5.7 14.7l.75 2.8"/></svg></span>
+  <span class="sf c-white" style="--x:63.2%;--s:13.0px;--d:16.2s;--dl:-3.5s;--sw:27px;--sd:4.7s;--o:0.9;--a:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+  <span class="sf c-white" style="--x:64.1%;--s:6.8px;--d:26.8s;--dl:-25.6s;--sw:40px;--sd:4.2s;--o:0.94;--a:1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/></svg></span>
+  <span class="sf c-lav" style="--x:70.0%;--s:14.8px;--d:25.3s;--dl:-23.1s;--sw:30px;--sd:3.7s;--o:0.82;--a:0.39"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 6.8l16.4 10.4M20.2 6.8L3.8 17.2"/></svg></span>
+  <span class="sf c-lav" style="--x:73.0%;--s:24.7px;--d:16.3s;--dl:-3.4s;--sw:21px;--sd:4.7s;--o:0.89;--a:0.39"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/><path d="M12 5.4l-1.9 1.9M12 5.4l1.9 1.9M12 18.6l-1.9-1.9M12 18.6l1.9-1.9M5.7 9.3l2.8.75M5.7 9.3l.75-2.8M18.3 14.7l-2.8-.75M18.3 14.7l-.75 2.8M18.3 9.3l-2.8.75M18.3 9.3l-.75-2.8M5.7 14.7l2.8-.75M5.7 14.7l.75 2.8"/></svg></span>
+  <span class="sf c-gold" style="--x:76.9%;--s:14.1px;--d:31.8s;--dl:-16.0s;--sw:31px;--sd:3.4s;--o:0.96;--a:0.36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+  <span class="sf c-lav" style="--x:79.6%;--s:14.9px;--d:26.7s;--dl:-2.9s;--sw:36px;--sd:4.7s;--o:0.89;--a:0.34"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+  <span class="sf c-gold" style="--x:83.1%;--s:7.9px;--d:25.2s;--dl:-11.7s;--sw:16px;--sd:3.6s;--o:0.9;--a:0.35"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/></svg></span>
+  <span class="sf c-white" style="--x:88.3%;--s:27.0px;--d:15.9s;--dl:-3.4s;--sw:27px;--sd:3.6s;--o:0.89;--a:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2.2v19.6M3.5 7.1l17 9.8M20.5 7.1l-17 9.8"/><path d="M12 5.4l-1.9 1.9M12 5.4l1.9 1.9M12 18.6l-1.9-1.9M12 18.6l1.9-1.9M5.7 9.3l2.8.75M5.7 9.3l.75-2.8M18.3 14.7l-2.8-.75M18.3 14.7l-.75 2.8M18.3 9.3l-2.8.75M18.3 9.3l-.75-2.8M5.7 14.7l2.8-.75M5.7 14.7l.75 2.8"/></svg></span>
+  <span class="sf c-gold" style="--x:91.5%;--s:15.6px;--d:22.8s;--dl:-19.2s;--sw:33px;--sd:3.9s;--o:0.85;--a:0.34"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 6.8l16.4 10.4M20.2 6.8L3.8 17.2"/></svg></span>
+  <span class="sf c-white" style="--x:94.9%;--s:18.1px;--d:26.4s;--dl:-23.3s;--sw:18px;--sd:5.6s;--o:0.83;--a:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.2 6.9 6.9 2.2-6.9 2.2L12 20.6l-2.2-6.9-6.9-2.2 6.9-2.2z" fill="currentColor"/></svg></span>
+</div>
 
 <!-- 🔴 v52: ON AIR 라이브 배너 (admin.html에서 ON일 때만 표시 · 기본 숨김) -->
 <a class="onair-banner" id="onAirBanner" href="https://www.youtube.com/@dorothy_ricecake/live" target="_blank" rel="noopener" hidden aria-label="지금 라이브 중 — 방송 보러 가기">
