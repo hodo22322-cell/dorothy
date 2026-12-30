@@ -6,7 +6,7 @@
 <title>도로시떡집</title>
 <meta name="naver-site-verification" content="66906319367ee9a5f8ea0d232fa7f7f90f73831f" />
 <meta name="description" content="도로시떡집 공식몰 — 두바이 찹쌀떡, 크림떡, 전통떡, 떡국세트, 답례떡까지. 39,000원 이상 무료배송 · 49,000원 이상 1팩 증정 · 99,000원 이상 3팩 증정 · 평일 오후 3시 이전 주문 당일출고(오후 3시 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고)">
-<meta name="theme-color" content="#EDE4FD">
+<meta name="theme-color" content="#FFFDF9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1593,31 +1593,413 @@
   .cart-item.gift { border-color: #BFDCD0; background: #EAF4F0; }
   .cart-item.gift .cart-name, .cart-item.gift .cart-calc { color: #34695A; }
   .cart-empty { border-color: #CDB8F0; }
+
+  /* ============================================================
+     🌅 v61 — 룩북형 새해 리디자인 (2026-12-31)
+     - 아이보리 화이트 #FFFDF9 / #FAF7F2 베이스
+     - 연보라 브랜드 포인트 #67449B / #F3ECFF
+     - 2027 샴페인 골드 #C5A059 / #FDF6E7 · 골드 헤어라인
+     - v59 배경/클로버 워터마크 제거 · 룩북 에디토리얼 레이아웃
+     ============================================================ */
+  :root {
+    --ivory: #FFFDF9;
+    --card: #FFFFFF;
+    --soft: #FAF7F2;
+    --soft2: #F3ECFF;
+    --choco: #2A2433;
+    --choco-2: #4A4258;
+    --muted: #7A7288;
+    --line: #F0E7D8;
+    --gold: #C5A059;
+    --gold-hi: #E7D6B2;
+    --gold-soft: #FDF6E7;
+    --berry: #67449B;
+    --berry-dark: #553485;
+    --berry-light: #8E6AC8;
+    --berry-soft: #F3ECFF;
+    --shadow: 0 12px 30px rgba(103,68,155,.10);
+    --shadow-sm: 0 4px 14px rgba(103,68,155,.06);
+  }
+  html {
+    background-color: #FFFDF9;
+    background-image: linear-gradient(180deg, #FFFDF9 0%, #FBF7F0 42%, #FFFDF9 100%);
+    background-attachment: fixed;
+  }
+  body {
+    background: transparent; color: #2A2433;
+    padding-bottom: calc(68px + var(--safe-b));
+  }
+  .v59-bg, .v59-intro, .v59-wm, .v59-divider { display: none !important; }
+
+  /* ---------- 2027 새해 슬림 공지 띠 ---------- */
+  .ny-note {
+    display: block; padding: 6px 12px; text-align: center; line-height: 1.5; white-space: normal;
+    background: linear-gradient(90deg, #FDF6E7 0%, #F8EFDC 50%, #FDF6E7 100%);
+    color: #6E5A38; font-size: clamp(10px, 2.8vw, 12px); font-weight: 700; letter-spacing: -.02em;
+    border-bottom: 1px solid #EBDDBE;
+  }
+  .ny-in { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 5px; max-width: 1180px; }
+  .ny-note b { color: #553485; font-weight: 800; letter-spacing: -.01em; }
+  .ny-spark { width: 11px; height: 11px; color: #C5A059; flex-shrink: 0; }
+  .ny-dot { color: #C5A059; font-weight: 900; }
+  @media (max-width: 480px) {
+    .ny-note { padding: 5px 10px; font-size: clamp(9.5px, 2.6vw, 11px); line-height: 1.45; }
+    .ny-note .ny-open { display: none; }
+    .ny-in { gap: 1px 4px; }
+  }
+
+  /* ---------- 미니멀 흰색 헤더 ---------- */
+  .topbar {
+    background: rgba(255,253,249,.96);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid #F0E7D8; box-shadow: 0 2px 14px rgba(103,68,155,.05);
+    overflow: visible;
+  }
+  .topbar::before, .topbar::after { content: none; display: none; }
+  .brand img { border: 1.5px solid #EADFCB; box-shadow: 0 2px 8px rgba(197,160,89,.18); }
+  .brand-name { color: #2A2433; }
+  .brand-sub { color: #A6823E; font-weight: 700; }
+  .track-pill { border: 1px solid #EADFC9; background: #FFFFFF; color: #553485; box-shadow: 0 1px 4px rgba(103,68,155,.05); }
+  .track-pill:active { background: #F3ECFF; }
+  .icon-btn { color: #3D3550; }
+  .icon-btn:active { background: #F3ECFF; }
+  .cart-badge { background: #67449B; border-color: #FFFDF9; }
+  .search-row { border: 1px solid #E3D2B0; }
+
+  /* ---------- 에디토리얼 히어로 슬라이드 카드 ---------- */
+  .hero { padding: 12px 14px 0; }
+  .slider {
+    border: none; border-radius: 22px; background: #F7F1E6;
+    box-shadow: 0 14px 34px rgba(103,68,155,.10), 0 0 0 1px #F0E6D3 inset;
+  }
+  .slides { align-items: stretch; }
+  .slide.h-ed {
+    position: relative; display: block; height: 302px; overflow: hidden;
+    background: #F7F1E6; border: none; padding: 0; margin: 0; text-align: left; line-height: 1.35; cursor: pointer;
+  }
+  .slide.h-ed .hed-media { position: absolute; inset: 0; display: block; overflow: hidden; }
+  .slide.h-ed .hed-media img {
+    width: 100%; height: 100%; aspect-ratio: auto; display: block;
+    object-fit: cover; object-position: 50% 78%; transform: scale(1.16); transform-origin: 62% 66%;
+  }
+  .slide.h-ed::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,253,249,.98) 0%, rgba(255,253,249,.95) 30%, rgba(255,253,249,.62) 52%, rgba(255,253,249,0) 76%);
+  }
+  .hed-copy {
+    position: relative; z-index: 2; height: 100%; width: 74%;
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding: 20px 14px 18px 18px; gap: 5px;
+  }
+  .hed-badge {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,253,249,.94); border: 1px solid #E3CFA3; color: #8C6A2A;
+    font-size: 9.5px; font-weight: 800; letter-spacing: .09em; line-height: 1; white-space: nowrap;
+  }
+  .hed-badge svg { width: 10px; height: 10px; color: #C5A059; }
+  .hed-title { margin-top: 6px; font-size: 22px; font-weight: 800; letter-spacing: -.035em; line-height: 1.28; color: #2A2433; }
+  .hed-name { font-size: 12.5px; font-weight: 700; color: #6A6078; letter-spacing: -.015em; }
+  .hed-foot { margin-top: auto; display: flex; align-items: center; gap: 8px; }
+  .hed-price { font-size: 17px; font-weight: 900; color: #67449B; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .hed-go { font-size: 11px; font-weight: 700; color: #8C6A2A; }
+  .slider .dots { left: auto; right: 14px; bottom: 12px; justify-content: flex-end; gap: 5px; }
+  .slider .dot { width: 6px; height: 6px; background: rgba(255,253,249,.9); box-shadow: 0 0 0 1px rgba(103,68,155,.22); }
+  .slider .dot.active { width: 18px; background: #67449B; box-shadow: 0 0 0 1px rgba(103,68,155,.22); }
+  .slider-arrow { background: rgba(255,253,249,.94); color: #553485; border: 1px solid #EADFC9; box-shadow: 0 4px 14px rgba(103,68,155,.16); }
+  @media (min-width: 760px) {
+    .slide.h-ed { height: 404px; }
+    .slide.h-ed .hed-media { left: auto; right: 0; width: 54%; }
+    .slide.h-ed .hed-media img { object-position: 50% 76%; transform: scale(1.12); transform-origin: 60% 64%; }
+    .slide.h-ed::after {
+      background: linear-gradient(90deg, #FFFDF9 0%, #FFFDF9 45%, rgba(255,253,249,.62) 58%, rgba(255,253,249,0) 78%);
+    }
+    .hed-copy { width: 54%; padding: 46px 30px 40px 58px; gap: 7px; }
+    .hed-badge { font-size: 11px; padding: 6px 13px; letter-spacing: .12em; }
+    .hed-badge svg { width: 12px; height: 12px; }
+    .hed-title { font-size: 34px; margin-top: 8px; }
+    .hed-name { font-size: 15px; }
+    .hed-price { font-size: 23px; }
+    .hed-go { font-size: 12.5px; }
+    .slider .dots { right: 24px; bottom: 20px; }
+  }
+
+  /* ---------- ✦ 오늘의 BEST 가로 스와이프 큐레이션 ---------- */
+  .best-sec { max-width: 1180px; margin: 4px auto 0; padding: 0 14px; }
+  .best-sec .sec-head { margin: 18px 2px 2px; }
+  .best-track {
+    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 8px 14px 12px; margin: 0 -14px; scroll-padding: 0 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .best-track::-webkit-scrollbar { display: none; }
+  .best-card {
+    flex: 0 0 calc((100% - 20px) / 3); min-width: 0; scroll-snap-align: start;
+    display: flex; flex-direction: column; gap: 2px; padding: 0; margin: 0;
+    background: transparent; border: none; cursor: pointer; text-align: left; font-family: inherit;
+  }
+  @media (min-width: 640px) { .best-card { flex: 0 0 calc((100% - 30px) / 4); } }
+  @media (min-width: 980px) { .best-card { flex: 0 0 calc((100% - 50px) / 6); } }
+  .best-img { position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: #F7F2E9; box-shadow: 0 4px 14px rgba(103,68,155,.06); }
+  .best-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  @media (hover: hover) { .best-card:hover .best-img img { transform: scale(1.045); } }
+  .best-card:active .best-img { transform: scale(.985); }
+  .best-stock {
+    position: absolute; left: 6px; bottom: 6px; max-width: calc(100% - 12px);
+    display: inline-block; padding: 3px 6px; border-radius: 999px; overflow: hidden; text-overflow: ellipsis;
+    background: rgba(255,253,249,.93); border: 1px solid #E9DCC2; color: #6A5330;
+    font-size: 9px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
+  .best-stock.stk-low { background: #FFF1E6; color: #B4502C; border-color: #F0C6AE; }
+  .best-stock.stk-out { background: #F1ECE4; color: #8A8272; border-color: #DDD4C2; }
+  .best-stock-slot { display: contents; }
+  .best-name {
+    margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.32; color: #2A2433; letter-spacing: -.02em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.64em;
+  }
+  .best-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: auto; }
+  .best-price { font-size: 13px; font-weight: 900; letter-spacing: -.02em; color: #2A2433; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .best-add {
+    width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #D9C8E8; background: #FFFDF9; color: #67449B;
+    display: grid; place-items: center; cursor: pointer; flex-shrink: 0; padding: 0;
+  }
+  .best-add svg { width: 15px; height: 15px; }
+  .best-add:active { transform: scale(.92); background: #F3ECFF; }
+  .best-add.is-out { color: #B5AC9B; border-color: #E2D8C4; cursor: not-allowed; }
+  .best-step { display: inline-flex; align-items: center; height: 30px; border: 1.5px solid #D9C8E8; border-radius: 999px; background: #FFFDF9; overflow: hidden; }
+  .best-step button { width: 25px; height: 27px; border: none; background: transparent; color: #67449B; font-size: 15px; font-weight: 800; cursor: pointer; display: grid; place-items: center; padding: 0; line-height: 1; }
+  .best-step b { min-width: 15px; text-align: center; font-size: 12px; font-weight: 800; color: #2A2433; font-variant-numeric: tabular-nums; }
+
+  /* ---------- ✦ 39,000원 무배 입문 세트 배너 ---------- */
+  .set-sec { max-width: 1180px; margin: 12px auto 0; padding: 0 14px; }
+  .quick-pick.qp-v61 {
+    position: relative; overflow: hidden;
+    background: linear-gradient(132deg, #F7F1FF 0%, #F1E8FF 44%, #FDF7E9 100%);
+    border: 1.5px solid #E3D2F5; border-radius: 22px; padding: 13px 14px 11px;
+    box-shadow: 0 8px 24px rgba(103,68,155,.08);
+  }
+  .quick-pick.qp-v61::before {
+    content: ''; position: absolute; right: -32px; top: -36px; width: 156px; height: 156px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(197,160,89,.22) 0%, rgba(197,160,89,0) 70%);
+  }
+  .qp-v61 .qp-main {
+    position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto;
+    column-gap: 10px; row-gap: 9px; align-items: center;
+    width: 100%; padding: 3px 2px; border: none; border-radius: 0; background: transparent; box-shadow: none;
+    color: inherit; text-align: left; cursor: pointer; overflow: visible;
+  }
+  .qp-v61 .qp-main::after { display: none; }
+  .qp-v61 .qp-main:active { transform: scale(.995); }
+  .qp-v61 .qp-copy { grid-column: 1; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .qp-v61 .qp-kicker { font-size: 9px; font-weight: 800; letter-spacing: .14em; color: #A6823E; line-height: 1.2; }
+  .qp-v61 .qp-title { font-family: var(--font-body); font-size: 17.5px; font-weight: 800; color: #553485; letter-spacing: -.04em; line-height: 1.25; white-space: nowrap; }
+  .qp-v61 .qp-sub { font-size: 11.5px; font-weight: 700; color: #6A6078; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.015em; }
+  .qp-v61 .qp-thumbs { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; }
+  .qp-v61 .qp-thumbs img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #FFFDF9; box-shadow: 0 2px 8px rgba(103,68,155,.16); margin-left: -12px; background: #F5EFE4; }
+  .qp-v61 .qp-thumbs img:first-child { margin-left: 0; }
+  .qp-v61 .qp-more { margin-left: -10px; width: 42px; height: 42px; border-radius: 50%; background: #67449B; color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; border: 2px solid #FFFDF9; }
+  .qp-v61 .qp-go {
+    grid-column: 2; grid-row: 2; justify-self: end; align-self: center;
+    padding: 8px 13px; border-radius: 999px; background: #67449B; color: #fff;
+    font-size: 12px; font-weight: 800; white-space: nowrap; letter-spacing: -.01em;
+    box-shadow: 0 4px 12px rgba(103,68,155,.26);
+  }
+  .qp-v61 .qp-preview { margin: 9px 2px 0; gap: 5px; }
+  .qp-v61 .qp-chip { background: rgba(255,253,249,.9); border: 1px solid #E5D6F3; font-size: 10px; color: #4A4258; }
+  .qp-v61 .qp-chip b { color: #553485; }
+  .qp-v61 .qp-foot { margin: 8px 2px 0; }
+  .qp-v61 .qp-total { font-size: 11px; color: #6A6078; }
+  .qp-v61 .qp-total b { color: #67449B; font-family: var(--font-body); font-weight: 900; font-size: 13px; }
+  .qp-v61 .qp-cycle { min-height: 30px; padding: 0 10px; border: 1px solid #DCC9F0; background: #FFFDF9; color: #553485; font-size: 10.5px; box-shadow: none; }
+  @media (min-width: 760px) {
+    .quick-pick.qp-v61 { padding: 20px 24px 16px; }
+    .qp-v61 .qp-title { font-size: 26px; }
+    .qp-v61 .qp-kicker { font-size: 10.5px; }
+    .qp-v61 .qp-sub { font-size: 13px; }
+    .qp-v61 .qp-thumbs img, .qp-v61 .qp-more { width: 62px; height: 62px; }
+    .qp-v61 .qp-go { padding: 11px 20px; font-size: 14px; }
+    .qp-v61 .qp-total { font-size: 12px; }
+    .qp-v61 .qp-total b { font-size: 15px; }
+  }
+
+  @media (max-width: 350px) {
+    .qp-v61 .qp-title { font-size: 15.5px; }
+    .qp-v61 .qp-thumbs img, .qp-v61 .qp-more { width: 36px; height: 36px; }
+  }
+
+  /* ---------- ✦ 컴팩트 혜택 · 배송 안내 스트립 ---------- */
+  .v61-strip { max-width: 1180px; margin: 12px auto 0; padding: 0 14px; }
+  .v61s-in {
+    background: #FFFDF9; border: 1px solid #EADFC9; border-radius: 14px;
+    padding: 9px 12px; display: flex; flex-direction: column; gap: 3px; align-items: center; text-align: center;
+  }
+  .v61s-tier { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1px 7px; font-size: 11.5px; font-weight: 700; color: #4A4258; line-height: 1.45; letter-spacing: -.02em; }
+  .v61s-tier b { color: #67449B; font-weight: 800; }
+  .v61s-info { font-size: 10.5px; font-weight: 600; color: #7A7288; line-height: 1.5; letter-spacing: -.01em; }
+  .v61s-info b { color: #6A5330; font-weight: 800; }
+  .v61s-sep { color: #D8C7A6; margin: 0 1px; }
+  .v61s-item small { font-weight: 600; color: #8A8298; margin-left: 3px; font-size: 10px; }
+  @media (max-width: 600px) { .v61s-item small { display: none; } }
+
+  /* ---------- 섹션 헤드 (매거진 타이포) ---------- */
+  .menu, .guide { position: relative; }
+  .sec-head h2 {
+    font-family: var(--font-body); font-weight: 800; font-size: 23px; letter-spacing: -.035em;
+    color: #2A2433; display: flex; align-items: center; gap: 7px; line-height: 1.2;
+  }
+  .sec-head > span { color: #8A8298; font-weight: 600; }
+  .sec-orn { width: 20px; height: 20px; }
+  .sec-orn svg { width: 20px; height: 20px; display: block; }
+  .sec-seal {
+    display: inline-grid; place-items: center; height: 19px; padding: 0 8px; margin-left: 2px;
+    border-radius: 999px; background: #FDF6E7; border: 1px solid #E7D6B2; color: #A6823E;
+    font-family: var(--font-body); font-size: 9px; font-weight: 800; letter-spacing: .14em; line-height: 1; box-shadow: none;
+  }
+  .menu { margin-top: 4px; scroll-margin-top: 56px; }
+  .menu .sec-head { margin: 20px 2px 6px; }
+
+  /* ---------- 카테고리 탭 · 정렬 ---------- */
+  .tabs-wrap {
+    background: rgba(255,253,249,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid #F0E7D8; box-shadow: 0 2px 10px rgba(103,68,155,.04);
+  }
+  .tab {
+    border: 1px solid #EFE4CF; background: #FFFDF9; color: #4A4258; box-shadow: 0 1px 3px rgba(103,68,155,.04);
+  }
+  .tab.active {
+    background: #67449B; border-color: #67449B; color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(103,68,155,.26);
+  }
+  .sort-select { border-color: #EADFC9; background: #FFFFFF; color: #4A4258; }
+  .result-count { color: #8A8298; }
+  .result-count b { color: #67449B; }
+
+  /* ---------- 상품 카드 (룩북 그리드) ---------- */
+  .card {
+    border: 1px solid #F0E6D6; border-radius: 18px; background: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(103,68,155,.05);
+  }
+  @media (hover: hover) {
+    .card:hover { border-color: #DFCCA5; box-shadow: 0 14px 30px rgba(103,68,155,.11); }
+    .card:hover .card-img img { transform: scale(1.045); }
+  }
+  .card-img { background: #F7F2E9; }
+  .chip-badge { background: rgba(42,36,51,.82); }
+  .chip-badge.hot { background: linear-gradient(135deg, #7E58B8 0%, #67449B 100%); }
+  .chip-badge.single { background: linear-gradient(135deg, #5C9A86 0%, #3E7A67 100%); }
+  .card.soldout .card-img img { filter: grayscale(1) brightness(.62); }
+  .soldout-overlay { background: rgba(42,36,51,.28); }
+  .soldout-label { background: rgba(42,36,51,.93); color: #FFFFFF; border: 2px solid #FFFFFF; }
+  .card.soldout .card-name, .card.soldout .price { color: #9A92A8; }
+  .card.blind .card-img img { filter: saturate(.55) brightness(.9) contrast(.96); }
+  .blind-overlay { background: linear-gradient(180deg, rgba(42,36,51,.14) 0%, rgba(42,36,51,.52) 100%); }
+  .blind-label { background: rgba(42,36,51,.9); color: #F3ECFF; border: 2px solid #DCC9F0; box-shadow: 0 6px 18px rgba(42,36,51,.3); }
+  .card.blind .card-name { color: #6E6285; }
+  .card.blind .card-desc { color: #9A92A8; }
+  .card.blind .price { color: #8A7FA0; }
+  .add-btn.is-blind { background: #EDE6F7; color: #553E7E; box-shadow: none; }
+  .add-btn.is-soldout { background: #D6CDE6; color: #FFFFFF; box-shadow: none; }
+  .card-name { color: #2A2433; }
+  .card-desc { color: #7A7288; }
+  .price { color: #2A2433; }
+  .add-btn {
+    background: #67449B; border-radius: 999px; padding: 0 13px; font-weight: 800;
+    box-shadow: 0 2px 8px rgba(103,68,155,.22);
+  }
+  .add-btn:active { background: #553485; }
+  .add-btn.is-blind, .add-btn.is-soldout { border-radius: 10px; box-shadow: none; }
+  .stk { background: #F3ECFF; color: #553485; border: 1px solid #E3D5F7; }
+  .stk-low { background: #FFF1E6; color: #B4502C; border-color: #F0C6AE; }
+  .stk-out { background: #F1ECE4; color: #7A7288; border-color: #DDD4C2; }
+  .cat-note { background: #F3ECFF; border: 1px solid #DDCCF5; color: #553485; }
+  .empty-state { border-color: #E3D2B0; background: #FFFDF9; }
+  .empty-state button { background: #67449B; }
+  .stepper { border-color: #E3D5F7; background: #F8F4FF; }
+  .stepper button[data-inc] { background: #67449B; color: #FFFFFF; }
+
+  /* ---------- 안내 · 고객센터 ---------- */
+  .guide { margin-top: 26px; }
+  .g-card { border-color: #F0E6D6; background: #FFFFFF; box-shadow: 0 4px 14px rgba(103,68,155,.05); }
+  .g-card h3 { color: #2A2433; }
+  .cs-card { background: linear-gradient(160deg, #FFFFFF 0%, #FAF5FF 58%, #FDF7E9 100%); border-color: #EADFC9; box-shadow: 0 6px 18px rgba(103,68,155,.07); }
+  .cs-card::before { display: none; }
+  .cs-faq-item { border-color: #F0E6D6; background: rgba(255,253,249,.9); }
+  .cs-faq-item summary { color: #2A2433; }
+  .cs-faq-item summary::after { background: #FDF6E7; border-color: #E7D6B2; color: #A6823E; }
+  .cs-faq-item[open] summary::after { background: #67449B; border-color: #67449B; color: #FFFFFF; }
+  .cs-btn-sub { border-color: #EADFC9; color: #553485; }
+  .cs-mail a { color: #553485; }
+
+  /* ---------- 푸터 (웜 아이보리) ---------- */
+  footer {
+    position: relative; overflow: hidden; margin-top: 32px;
+    background: #FAF6EE; border-top: 1px solid #EADFC9; color: #6A6078;
+    padding: 26px 14px calc(94px + var(--safe-b));
+  }
+  footer::before { display: none; }
+  .foot-brand span { color: #2A2433; }
+  .foot-brand img { border-color: #E7D6B2; }
+  .foot-newyear { color: #A6823E; }
+  .foot-link { background: #FFFFFF; border-color: #EADFC9; color: #4A4258; }
+  .foot-link:active { background: #F3ECFF; }
+  .foot-link.kakao { background: #FEE500; border-color: #FEE500; color: #191919; }
+  .foot-info { color: #8A8298; }
+  .foot-info b { color: #4A4258; }
+  .foot-info a { color: #4A4258 !important; }
+  .foot-legal-btn { background: #FFFFFF; border-color: #EADFC9; color: #4A4258; }
+  .foot-legal-btn:active { background: #F3ECFF; }
+
+  /* ---------- 하단 플로팅 장바구니 바 ---------- */
+  .float-bar {
+    z-index: 78; background: rgba(255,253,249,.97);
+    border-top: 1px solid #E3D2B0; box-shadow: 0 -6px 24px rgba(103,68,155,.12);
+  }
+  .fb-info .fb-line b { color: #67449B; }
+  .fb-clear { border-color: #DCC9F0; background: #F3ECFF; color: #4A4258; }
+  .toast { background: rgba(42,36,51,.96); color: #F3ECFF; bottom: calc(124px + var(--safe-b)); }
+
+  /* ---------- ✦ v61 하단 내비게이션 ---------- */
+  .v61-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 76;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    background: rgba(255,253,249,.97);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid #EADFC9; box-shadow: 0 -6px 22px rgba(103,68,155,.08);
+    padding: 6px 6px calc(6px + var(--safe-b));
+    transition: transform .24s ease, opacity .24s ease;
+  }
+  .v61-nav.is-hidden { transform: translateY(115%); opacity: 0; pointer-events: none; }
+  @media (min-width: 760px) {
+    .v61-nav { grid-template-columns: repeat(4, 122px); justify-content: center; padding-left: 14px; padding-right: 14px; }
+  }
+  .vn-item {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 46px; padding: 4px 0; border: none; background: transparent; border-radius: 12px;
+    color: #7A7288; text-decoration: none; font-family: inherit;
+    font-size: 10.5px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; line-height: 1;
+  }
+  .vn-item svg { width: 22px; height: 22px; display: block; }
+  .vn-item:active { background: #F3ECFF; }
+  .vn-item.vn-kakao { color: #67449B; }
+  .vn-item.vn-kakao svg { width: 21px; height: 21px; }
+  .vn-item.vn-kakao svg path:first-child { fill: currentColor; }
+  .vn-item.vn-kakao svg path:last-child { stroke: #FFFDF9; }
+  .vn-badge {
+    position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: #67449B; color: #fff; font-size: 10px; font-weight: 800;
+    display: grid; place-items: center; border: 2px solid #FFFDF9; line-height: 1; letter-spacing: 0;
+  }
+  .vn-badge[hidden] { display: none; }
+
+  /* ---------- 모달/드로어 룩북 톤 소폭 보정 ---------- */
+  .modal-backdrop, .drawer-backdrop { background: rgba(30,22,48,.56); }
+  .d-chip.berry { color: #553485; border-color: #E3D2F5; background: #F3ECFF; }
+  .acct-box, .pay-info-box { background: #F6F1FF; border-color: #E3D2F5; }
+  .benefit-box { background: linear-gradient(135deg, #FFFFFF 0%, #F5EFFF 100%); border-color: #E3D2F5; }
+  .upsell-panel { background: linear-gradient(160deg, #FFFFFF 0%, #F5EFFF 100%); border-color: #E3D2F5; }
+  .clear-cancel, .upsell-skip { border-color: #E5D6F3; }
 </style>
 </head>
 <body>
-
-<!-- 💜 v59 배경 심볼 레이어 (연보라 톤 · 클로버 문양 + 도로시 로고 엠블럼 · pointer-events:none) -->
-<div class="v59-bg" aria-hidden="true">
-  <div class="v59-bg-glow"></div>
-  <div class="v59-bg-pattern"></div>
-  <img class="v59-bg-logo v59-bg-logo-a" src="icons/icon-512.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-  <img class="v59-bg-logo v59-bg-logo-b" src="icons/icon-512.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-  <svg class="v59-bg-sym v59-bg-sym-a" viewBox="0 0 240 240" fill="none" stroke="#8E6AC8" stroke-width="4" aria-hidden="true">
-    <circle cx="120" cy="120" r="112" stroke-opacity=".4" stroke-width="2" stroke-dasharray="4 10"/>
-    <g transform="translate(120 120)">
-      <circle cx="0" cy="-52" r="34"/><circle cx="49.5" cy="-16" r="34"/><circle cx="30.6" cy="42" r="34"/><circle cx="-30.6" cy="42" r="34"/><circle cx="-49.5" cy="-16" r="34"/>
-      <circle cx="0" cy="0" r="16" fill="#C4B0EE" fill-opacity=".3" stroke="none"/>
-    </g>
-  </svg>
-  <svg class="v59-bg-sym v59-bg-sym-b" viewBox="0 0 240 240" fill="none" stroke="#8E6AC8" stroke-width="4" aria-hidden="true">
-    <circle cx="120" cy="120" r="112" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
-    <g transform="translate(120 120)">
-      <circle cx="0" cy="-52" r="34"/><circle cx="49.5" cy="-16" r="34"/><circle cx="30.6" cy="42" r="34"/><circle cx="-30.6" cy="42" r="34"/><circle cx="-49.5" cy="-16" r="34"/>
-      <circle cx="0" cy="0" r="16" fill="#C4B0EE" fill-opacity=".3" stroke="none"/>
-    </g>
-  </svg>
-</div>
 
 <!-- 🔴 v52: ON AIR 라이브 배너 (admin.html에서 ON일 때만 표시 · 기본 숨김) -->
 <a class="onair-banner" id="onAirBanner" href="https://www.youtube.com/@dorothy_ricecake/live" target="_blank" rel="noopener" hidden aria-label="지금 라이브 중 — 방송 보러 가기">
@@ -1626,8 +2008,19 @@
   <span class="onair-go">방송 보러가기 →</span>
 </a>
 
-<!-- 🌅 2027 새해 공지바 -->
-<div class="ny-note" role="note" aria-label="도로시떡집 혜택 안내"><span><span class="ny-star" aria-hidden="true">✦</span> <b>도로시떡집 혜택</b> · 39,000원↑ 무료배송 · 49,000원↑ 1팩 증정 · 99,000원↑ 3팩 증정 <span class="ny-star" aria-hidden="true">✦</span></span></div>
+<!-- 🌅 2027 새해 슬림 공지 띠 -->
+<div class="ny-note" role="note" aria-label="2027 새해 인사 및 혜택 요약">
+  <span class="ny-in">
+    <svg class="ny-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>
+    <b>2027 새해 복 많이 받으세요</b>
+    <span class="ny-dot" aria-hidden="true">·</span>
+    <span class="ny-open">1/3(일) 그랜드 오픈</span>
+    <span class="ny-dot ny-open" aria-hidden="true">·</span>
+    <span>39,000원↑ 무배</span>
+    <span class="ny-dot" aria-hidden="true">·</span>
+    <span>49,000원↑ 1팩 증정</span>
+  </span>
+</div>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -1661,24 +2054,45 @@
   </div>
 </header>
 
-<!-- 💜 v59 브랜드 인트로 띠 (기존 새해 인사 띠 대체) -->
-<div class="v59-intro" role="note" aria-label="도로시떡집 공식몰 안내">
-  <div class="v59-intro-in">
-    <span class="v59-intro-sym" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(16 16)" fill="#8E6AC8"><circle cx="0" cy="-7.8" r="5.2"/><circle cx="7.42" cy="-2.41" r="5.2"/><circle cx="4.58" cy="6.31" r="5.2"/><circle cx="-4.58" cy="6.31" r="5.2"/><circle cx="-7.42" cy="-2.41" r="5.2"/><circle cx="0" cy="0" r="2.6" fill="#FAF7FF"/></g></svg></span>
-    <span class="v59-intro-txt"><b>도로시떡집</b> · 매일 정성껏 빚는 크림떡 · 전통떡 · 1알 골라담기</span>
-  </div>
-</div>
-
 <section class="hero" aria-label="도로시떡집 추천 배너">
   <div class="slider" id="slider">
     <div class="slides" id="slides">
-      <button type="button" class="slide" data-link-type="cat" data-link-id="cream" aria-label="BEST 두바이 찹쌀떡 — 바삭한 카다이프 속 진한 피스타치오 크림"><picture><source media="(min-width:760px)" srcset="banners/pc_01.webp"><img src="banners/mobile_01.webp" alt="BEST 두바이 찹쌀떡 — 바삭한 카다이프 속 진한 피스타치오 크림" width="750" height="600"></picture></button>
-      <button type="button" class="slide" data-link-type="cat" data-link-id="single" aria-label="PICK &amp; MIX 1알 골라담기 — 원하는 맛만 쏙쏙! 15종 낱개 맛보기 · 600원부터"><picture><source media="(min-width:760px)" srcset="banners/pc_07.webp"><img src="banners/mobile_07.webp" alt="PICK &amp; MIX 1알 골라담기 — 원하는 맛만 쏙쏙! 15종 낱개 맛보기 · 600원부터" width="750" height="600"></picture></button>
-      <button type="button" class="slide" data-link-type="cat" data-link-id="cream" aria-label="LINEUP 크림찹쌀빙고 7종 — 두바이·피스타치오·그릭요거떡·망고그릭찹쌀떡·초코+딸기·치즈·크런치돼지"><picture><source media="(min-width:760px)" srcset="banners/pc_02.webp"><img src="banners/mobile_02.webp" alt="LINEUP 크림찹쌀빙고 6종 — 두바이·피스타치오·그릭요거떡·초코+딸기·치즈·크런치돼지" width="750" height="600"></picture></button>
-      <button type="button" class="slide" data-link-type="cat" data-link-id="trad" aria-label="CLASSIC 우리 전통떡 — 쫀득하고 든든한 전통떡 모음"><picture><source media="(min-width:760px)" srcset="banners/pc_03.webp"><img src="banners/mobile_03.webp" alt="CLASSIC 우리 전통떡 — 쫀득하고 든든한 전통떡 모음" width="750" height="600"></picture></button>
-      <!-- 🙈 블라인드 상품 배너 삭제 — 재오픈 시 banners/pc_04.webp·mobile_04.webp 슬라이드로 복원 -->
-      <button type="button" class="slide" data-link-type="cat" data-link-id="tteokguk" aria-label="SET 떡국세트 — 한 그릇 뚝딱 든든한 떡국세트"><picture><source media="(min-width:760px)" srcset="banners/pc_05.webp"><img src="banners/mobile_05.webp" alt="SET 떡국세트 — 한 그릇 뚝딱 든든한 떡국세트" width="750" height="600"></picture></button>
-      <button type="button" class="slide" data-link-type="cat" data-link-id="tteokbokki" aria-label="HOT 1965 떡볶이 — 매콤달콤 추운 날엔"><picture><source media="(min-width:760px)" srcset="banners/pc_06.webp"><img src="banners/mobile_06.webp" alt="HOT 1965 떡볶이 — 매콤달콤 추운 날엔" width="750" height="600"></picture></button>
+      <button type="button" class="slide h-ed" data-link-type="item" data-link-id="dubai" aria-label="2027 NEW YEAR SIGNATURE — 두바이 찹쌀떡 (8알) 13,900원 자세히 보기">
+        <span class="hed-media"><img src="img/dubai.jpg" alt="두바이 찹쌀떡" width="640" height="640" decoding="async" fetchpriority="high"></span>
+        <span class="hed-copy">
+          <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · SIGNATURE</span>
+          <span class="hed-title">바삭한 카다이프 속<br>진한 피스타치오 크림</span>
+          <span class="hed-name">두바이 찹쌀떡 (8알)</span>
+          <span class="hed-foot"><span class="hed-price">13,900원</span><span class="hed-go">자세히 보기 →</span></span>
+        </span>
+      </button>
+      <button type="button" class="slide h-ed" data-link-type="item" data-link-id="pistachio" aria-label="2027 NEW YEAR BEST — 피스타치오 크림떡 (8알) 9,900원 자세히 보기">
+        <span class="hed-media"><img src="img/pistachio.jpg" alt="피스타치오 크림떡" width="640" height="640" decoding="async"></span>
+        <span class="hed-copy">
+          <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · BEST</span>
+          <span class="hed-title">쫀득한 찹쌀떡 속<br>고소한 피스타치오 크림</span>
+          <span class="hed-name">피스타치오 크림떡 (8알)</span>
+          <span class="hed-foot"><span class="hed-price">9,900원</span><span class="hed-go">자세히 보기 →</span></span>
+        </span>
+      </button>
+      <button type="button" class="slide h-ed" data-link-type="item" data-link-id="mangogreek" aria-label="2027 NEW YEAR NEW — 망고그릭찹쌀떡 (8알) 12,900원 자세히 보기">
+        <span class="hed-media"><img src="img/mangogreek.jpg" alt="망고그릭찹쌀떡" width="640" height="640" decoding="async" loading="lazy"></span>
+        <span class="hed-copy">
+          <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · NEW</span>
+          <span class="hed-title">달콤한 망고와<br>꾸덕한 그릭요거트 크림</span>
+          <span class="hed-name">망고그릭찹쌀떡 (8알)</span>
+          <span class="hed-foot"><span class="hed-price">12,900원</span><span class="hed-go">자세히 보기 →</span></span>
+        </span>
+      </button>
+      <button type="button" class="slide h-ed" data-link-type="item" data-link-id="banana_peel" aria-label="2027 NEW YEAR NEW — 벗겨바나나 (8개입) 10,900원 자세히 보기">
+        <span class="hed-media"><img src="img/banana_peel.jpg" alt="벗겨바나나" width="640" height="640" decoding="async" loading="lazy"></span>
+        <span class="hed-copy">
+          <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · NEW</span>
+          <span class="hed-title">귀여운 바나나 모양 속<br>달콤한 바나나 앙금</span>
+          <span class="hed-name">벗겨바나나 (8개입)</span>
+          <span class="hed-foot"><span class="hed-price">10,900원</span><span class="hed-go">자세히 보기 →</span></span>
+        </span>
+      </button>
     </div>
     <button type="button" class="slider-arrow prev" id="slidePrev" aria-label="이전 배너">‹</button>
     <button type="button" class="slider-arrow next" id="slideNext" aria-label="다음 배너">›</button>
@@ -1686,61 +2100,57 @@
   </div>
 </section>
 
-<section class="perks" id="perks" aria-label="핵심 혜택 안내">
-  <div class="perks-tier">
-    <div class="perk tier"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h11v9.5H3z"/><path d="M14 9.5h3.6l3.4 3.4V16h-7z"/><circle cx="7.2" cy="17.6" r="1.8"/><circle cx="17.2" cy="17.6" r="1.8"/></svg></span><span class="txt"><b>39,000원↑</b><span class="pk-name">무료배송</span><span class="pk-sub">기본 배송비 4,000원</span></span></div>
-    <div class="perk tier accent"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.2" rx="1"/><path d="M5.2 12.2V20h13.6v-7.8"/><path d="M12 8v12"/><path d="M12 8c-1.4-3.2-5-3.2-5-1.2S10.6 8 12 8zm0 0c1.4-3.2 5-3.2 5-1.2S13.4 8 12 8z"/></svg></span><span class="txt"><b>49,000원↑</b><span class="pk-name">1팩 증정</span><span class="pk-sub">3종 중 택1</span></span></div>
-    <div class="perk tier accent"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4.2" rx="1"/><path d="M5.2 12.2V20h13.6v-7.8"/><path d="M12 8v12"/><path d="M12 8c-1.4-3.2-5-3.2-5-1.2S10.6 8 12 8zm0 0c1.4-3.2 5-3.2 5-1.2S13.4 8 12 8z"/></svg><b class="n">3</b></span><span class="txt"><b>99,000원↑</b><span class="pk-name">3팩 증정</span><span class="pk-sub">3종 중 택3 · 중복 가능</span></span></div>
+<section class="best-sec" id="bestSec" aria-label="오늘의 BEST">
+  <div class="sec-head best-head">
+    <h2><span class="sec-orn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="#C5A059"/></svg></span>오늘의 BEST</h2>
+    <span>당일 빚은 신선한 크림떡</span>
   </div>
-  <div class="perks-info">
-    <div class="perk info"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12.8" r="8.1"/><path d="M12 8.4v4.6l3 2"/><path d="M9.6 3h4.8"/></svg></span><span class="txt"><b>평일 오후 3시 이전 당일출고</b><span>오후 3시 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고</span></span></div>
-    <div class="perk info"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s5.8-5.2 5.8-10a5.8 5.8 0 1 0-11.6 0c0 4.8 5.8 10 5.8 10z"/><circle cx="12" cy="11" r="2.2"/><path d="M4 4l16 16.5"/></svg></span><span class="txt"><b>제주·도서산간 불가</b><span>신선도 유지 배송 안내</span></span></div>
+  <div class="best-track" id="bestTrack" aria-live="polite"></div>
+</section>
+
+<!-- ✦ 39,000원 무배 입문 세트 배너 -->
+<section class="set-sec" id="quickZone" aria-label="39,000원 무료배송 입문 세트">
+  <div class="quick-pick qp-v61" id="quickPick">
+    <button type="button" class="qp-main" id="qpAddBtn" aria-label="39,000원 무배 입문 세트를 장바구니에 한 번에 담기">
+      <span class="qp-copy">
+        <span class="qp-kicker">FREE SHIPPING SET</span>
+        <span class="qp-title">39,000원 무배 입문 세트</span>
+        <span class="qp-sub" id="qpSub">인기 조합 계산 중...</span>
+      </span>
+      <span class="qp-thumbs" id="qpThumbs" aria-hidden="true"></span>
+      <span class="qp-go">세트 담기 →</span>
+    </button>
+    <div class="qp-preview" id="qpPreview"></div>
+    <div class="qp-foot">
+      <span class="qp-total" id="qpFootTotal"></span>
+      <button type="button" class="qp-cycle" id="qpCycleBtn">↻ 다른 조합 보기</button>
+    </div>
   </div>
 </section>
 
-<div class="v59-divider" aria-hidden="true">
-<svg viewBox="0 0 360 28" xmlns="http://www.w3.org/2000/svg">
-  <line x1="20" y1="14" x2="146" y2="14" stroke="#C4B0EE" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 7"/>
-  <line x1="214" y1="14" x2="340" y2="14" stroke="#C4B0EE" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 7"/>
-  <g transform="translate(180 14)" fill="#8E6AC8">
-    <circle cx="0" cy="-7.4" r="4.6"/><circle cx="7.04" cy="-2.29" r="4.6"/><circle cx="4.35" cy="5.99" r="4.6"/><circle cx="-4.35" cy="5.99" r="4.6"/><circle cx="-7.04" cy="-2.29" r="4.6"/>
-    <circle cx="0" cy="0" r="2.4" fill="#FAF7FF"/>
-  </g>
-  <circle cx="156" cy="14" r="2.2" fill="#C4B0EE"/>
-  <circle cx="204" cy="14" r="2.2" fill="#C4B0EE"/>
-</svg>
-</div>
-
+<!-- ✦ 컴팩트 혜택 · 배송 안내 스트립 -->
+<section class="v61-strip" id="perks" aria-label="핵심 혜택 및 배송 안내">
+  <div class="v61s-in">
+    <div class="v61s-tier">
+      <span class="v61s-item"><b>39,000원↑</b> 무료배송<small>기본 배송비 4,000원</small></span>
+      <span class="v61s-sep" aria-hidden="true">·</span>
+      <span class="v61s-item"><b>49,000원↑</b> 1팩 증정<small>3종 중 택1</small></span>
+      <span class="v61s-sep" aria-hidden="true">·</span>
+      <span class="v61s-item"><b>99,000원↑</b> 3팩 증정<small>3종 중 택3 · 중복 가능</small></span>
+    </div>
+    <div class="v61s-info">
+      <span><b>평일 오후 3시 이전 당일출고</b> · 이후·주말·공휴일·명절 주문은 다음 영업일 순차 출고</span>
+      <span class="v61s-sep" aria-hidden="true">·</span>
+      <span><b>제주·도서산간 불가</b></span>
+    </div>
+  </div>
+</section>
 
 <main class="menu" id="menu">
-  <svg class="v59-wm v59-wm-menu" viewBox="0 0 240 240" fill="none" stroke="#8E6AC8" stroke-width="4" aria-hidden="true">
-    <circle cx="120" cy="120" r="112" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
-    <g transform="translate(120 120)">
-      <circle cx="0" cy="-52" r="34"/><circle cx="49.5" cy="-16" r="34"/><circle cx="30.6" cy="42" r="34"/><circle cx="-30.6" cy="42" r="34"/><circle cx="-49.5" cy="-16" r="34"/>
-      <circle cx="0" cy="0" r="16" fill="#C4B0EE" fill-opacity=".32" stroke="none"/>
-    </g>
-  </svg>
   <div class="sec-head">
-    <h2><span class="sec-orn" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(16 16)" fill="#8E6AC8"><circle cx="0" cy="-7.8" r="5.2"/><circle cx="7.42" cy="-2.41" r="5.2"/><circle cx="4.58" cy="6.31" r="5.2"/><circle cx="-4.58" cy="6.31" r="5.2"/><circle cx="-7.42" cy="-2.41" r="5.2"/><circle cx="0" cy="0" r="2.6" fill="#FAF7FF"/></g></svg></span>도로시떡집 메뉴<span class="sec-seal" aria-hidden="true">DOROTHY</span></h2>
+    <h2><span class="sec-orn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="#C5A059"/></svg></span>도로시떡집 메뉴<span class="sec-seal" aria-hidden="true">DOROTHY</span></h2>
     <span>마음에 드는 떡을 골라 담아보세요</span>
   </div>
-
-  <!-- ⚡ v52: 39,000원 무배 딱 맞춰 담기 + 지금 잘 팔리는 TOP 3 -->
-  <section class="quick-zone" id="quickZone" aria-label="39,000원 무료배송 딱 맞춰 담기와 실시간 판매 TOP 3">
-    <div class="quick-pick" id="quickPick">
-      <button type="button" class="qp-main" id="qpAddBtn" aria-label="인기 조합을 장바구니에 한 번에 담기">
-        <span class="qp-orb" aria-hidden="true">🍡</span>
-        <span class="qp-txt"><b>39,000원 무배 딱 맞춰 담기</b><span id="qpSub">인기 조합 계산 중...</span></span>
-        <span class="qp-go">담기 +</span>
-      </button>
-      <div class="qp-preview" id="qpPreview"></div>
-      <div class="qp-foot">
-        <span class="qp-total" id="qpFootTotal"></span>
-        <button type="button" class="qp-cycle" id="qpCycleBtn">↻ 다른 조합 보기</button>
-      </div>
-    </div>
-    <div class="top3" id="top3" aria-live="polite"></div>
-  </section>
 
   <div class="tabs-wrap">
     <div class="tabs" id="catTabs" role="tablist" aria-label="카테고리"></div>
@@ -1761,15 +2171,8 @@
 </main>
 
 <section class="guide" id="guide">
-  <svg class="v59-wm v59-wm-guide" viewBox="0 0 240 240" fill="none" stroke="#8E6AC8" stroke-width="5" aria-hidden="true">
-    <circle cx="120" cy="120" r="112" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
-    <g transform="translate(120 120)">
-      <circle cx="0" cy="-52" r="34"/><circle cx="49.5" cy="-16" r="34"/><circle cx="30.6" cy="42" r="34"/><circle cx="-30.6" cy="42" r="34"/><circle cx="-49.5" cy="-16" r="34"/>
-      <circle cx="0" cy="0" r="16" fill="#C4B0EE" fill-opacity=".32" stroke="none"/>
-    </g>
-  </svg>
-  <div class="sec-head">
-    <h2><span class="sec-orn" aria-hidden="true"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(16 16)" fill="#8E6AC8"><circle cx="0" cy="-7.8" r="5.2"/><circle cx="7.42" cy="-2.41" r="5.2"/><circle cx="4.58" cy="6.31" r="5.2"/><circle cx="-4.58" cy="6.31" r="5.2"/><circle cx="-7.42" cy="-2.41" r="5.2"/><circle cx="0" cy="0" r="2.6" fill="#FAF7FF"/></g></svg></span>맛있게 먹는 법 &amp; 배송 안내</h2>
+    <div class="sec-head">
+    <h2><span class="sec-orn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="#C5A059"/></svg></span>맛있게 먹는 법 &amp; 배송 안내</h2>
     <span>꼭 읽어주세요</span>
   </div>
   <div class="guide-grid">
@@ -1842,18 +2245,7 @@
   </div>
 </section>
 
-<div class="v59-divider foot" aria-hidden="true">
-<svg viewBox="0 0 360 28" xmlns="http://www.w3.org/2000/svg">
-  <line x1="20" y1="14" x2="146" y2="14" stroke="#C4B0EE" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 7"/>
-  <line x1="214" y1="14" x2="340" y2="14" stroke="#C4B0EE" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 7"/>
-  <g transform="translate(180 14)" fill="#8E6AC8">
-    <circle cx="0" cy="-7.4" r="4.6"/><circle cx="7.04" cy="-2.29" r="4.6"/><circle cx="4.35" cy="5.99" r="4.6"/><circle cx="-4.35" cy="5.99" r="4.6"/><circle cx="-7.04" cy="-2.29" r="4.6"/>
-    <circle cx="0" cy="0" r="2.4" fill="#FAF7FF"/>
-  </g>
-  <circle cx="156" cy="14" r="2.2" fill="#C4B0EE"/>
-  <circle cx="204" cy="14" r="2.2" fill="#C4B0EE"/>
-</svg>
-</div>
+
 
 <footer>
   <div class="foot-in">
@@ -1896,11 +2288,26 @@
   </div>
 </div>
 
-<!-- 💬 v51: 우하단 플로팅 카톡 상담 버튼 -->
-<a class="cs-fab" id="csFab" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 상담 열기">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.86 5.26 4.66 6.72-.2.72-.73 2.64-.84 3.05-.13.5.19.49.4.36.16-.11 2.6-1.77 3.65-2.48.68.1 1.38.15 2.13.15 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="#191919"/><path d="M7.4 10.6h9.2M7.4 13.4h5.8" stroke="#FEE500" stroke-width="1.5" stroke-linecap="round"/></svg>
-  <span>카톡 상담</span>
-</a>
+<!-- ✦ v61 하단 내비게이션 (카톡 상담 포함 · 상품 카드를 가리지 않음) -->
+<nav class="v61-nav" id="v61Nav" aria-label="빠른 메뉴">
+  <a class="vn-item" id="navHome" href="#top" aria-label="홈으로">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+    <span>홈</span>
+  </a>
+  <a class="vn-item" id="navMenu" href="#menu" aria-label="메뉴 보기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <span>메뉴</span>
+  </a>
+  <a class="vn-item vn-kakao" id="csFab" href="https://pf.kakao.com/_XSgxmX/chat" target="_blank" rel="noopener" aria-label="카카오톡 1:1 상담 열기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.86 5.26 4.66 6.72-.2.72-.73 2.64-.84 3.05-.13.5.19.49.4.36.16-.11 2.6-1.77 3.65-2.48.68.1 1.38.15 2.13.15 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/><path d="M7.4 10.6h9.2M7.4 13.4h5.8" stroke="#FEE500" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>카톡 상담</span>
+  </a>
+  <button type="button" class="vn-item" id="navCart" aria-label="장바구니 열기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.2 13.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+    <span>장바구니</span>
+    <span class="vn-badge" id="navCartBadge" hidden>0</span>
+  </button>
+</nav>
 
 <!-- 상품 상세 모달 -->
 <div class="modal" id="itemModal" aria-hidden="true">
@@ -3137,11 +3544,26 @@ function syncAll() {
     const it = ITEM_MAP[el.dataset.stock];
     if (it) el.innerHTML = stockLabelHTML(it);
   });
+  // ✦ v61: 오늘의 BEST 컨트롤·재고 배지 실시간 갱신
+  document.querySelectorAll('[data-best-ctrl]').forEach(el => {
+    const it = ITEM_MAP[el.dataset.bestCtrl];
+    if (it) el.innerHTML = bestCtrlHTML(it);
+  });
+  document.querySelectorAll('[data-best-stock]').forEach(el => {
+    const it = ITEM_MAP[el.dataset.bestStock];
+    if (it) el.innerHTML = bestStockHTML(it);
+  });
 
   // 상단 배지
   const badge = $('topBadge');
   if (t.totalQty > 0) { badge.hidden = false; badge.textContent = t.totalQty > 99 ? '99+' : t.totalQty; }
   else { badge.hidden = true; badge.textContent = '0'; }
+  // ✦ v61: 하단 내비 장바구니 배지
+  const navBadge = $('navCartBadge');
+  if (navBadge) {
+    if (t.totalQty > 0) { navBadge.hidden = false; navBadge.textContent = t.totalQty > 99 ? '99+' : t.totalQty; }
+    else { navBadge.hidden = true; navBadge.textContent = '0'; }
+  }
 
   // 플로팅 바
   $('floatBar').classList.toggle('is-empty', t.totalQty === 0);
@@ -3688,6 +4110,8 @@ $('dAdd').addEventListener('click', (e) => {
 // 장바구니 드로어
 $('cartOpenTop').addEventListener('click', requestOpenCart);
 $('fbOpen').addEventListener('click', requestOpenCart);
+if ($('navCart')) $('navCart').addEventListener('click', requestOpenCart);
+if ($('navHome')) $('navHome').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
 // 업셀 팝업 버튼
 $('upsellJustCart').addEventListener('click', () => {
@@ -4818,15 +5242,13 @@ $('cartShareBtn').addEventListener('click', () => {
 
 /* ---------- v51: 고객센터 — 플로팅 카톡 버튼 위치 동기화·환불 안내 연결 ---------- */
 (function initCsFab() {
-  const fab = $('csFab'), bar = $('floatBar');
-  if (!fab || !bar) return;
+  const nav = $('v61Nav'), bar = $('floatBar');
+  if (!nav || !bar) return;
   const sync = () => {
     const body = document.body;
     const overlayOpen = body.classList.contains('modal-open') || body.classList.contains('cart-open') || body.classList.contains('install-open');
-    const barHidden = overlayOpen || bar.classList.contains('is-empty');
-    const h = barHidden ? 0 : Math.ceil(bar.getBoundingClientRect().height);
-    document.documentElement.style.setProperty('--cs-fab-bottom', (h > 0 ? h + 12 : 14) + 'px');
-    fab.classList.toggle('is-hidden', overlayOpen);
+    const cartShown = !bar.classList.contains('is-empty');
+    nav.classList.toggle('is-hidden', overlayOpen || cartShown);
   };
   if (window.MutationObserver) {
     const mo = new MutationObserver(sync);
@@ -5030,9 +5452,18 @@ function renderQuickPick() {
   const items = p.picks.map(pair => ({ it: ITEM_MAP[pair[0]], q: pair[1] })).filter(x => x.it);
   const total = items.reduce((s, x) => s + x.it.price * x.q, 0);
   const packs = items.reduce((s, x) => s + x.q, 0);
-  const sub = $('qpSub'); if (sub) sub.textContent = `${p.title} · ${packs}팩 · ${fmt(total)}`;
+  const sub = $('qpSub'); if (sub) sub.textContent = `${p.title} · ${packs}팩`;
   const prev = $('qpPreview');
   if (prev) prev.innerHTML = items.map(x => `<span class="qp-chip"><img src="${x.it.img}" alt="" loading="lazy" decoding="async">${esc(x.it.name)} <b>×${x.q}</b></span>`).join('');
+  const thumbs = $('qpThumbs');
+  if (thumbs) {
+    const uniq = [];
+    items.forEach(x => { if (x.it && !uniq.some(u => u.it.id === x.it.id)) uniq.push(x); });
+    const show = uniq.slice(0, 2);
+    const more = uniq.length - show.length;
+    thumbs.innerHTML = show.map(x => `<img src="${x.it.img}" alt="${esc(x.it.name)}" loading="lazy" decoding="async">`).join('')
+      + (more > 0 ? `<span class="qp-more">+${more}</span>` : '');
+  }
   const foot = $('qpFootTotal');
   if (foot) foot.innerHTML = `${esc(p.title)} 합계 <b>${fmt(total)}</b> · 🚚 무료배송 달성!`;
   const cyc = $('qpCycleBtn');
@@ -5105,6 +5536,58 @@ function renderTop3() {
   wrap.innerHTML = `<div class="top3-head"><h3 class="top3-title">👑 오픈 준비 중 · 사장님 추천 픽</h3><span class="top3-sub">실제 판매 순위는 주문이 쌓이면 자동으로 집계돼요</span></div>` + top3CardsHtml(picks.map(it => ({ it: it })), false);
 }
 
+/* ---------- ✦ v61: 오늘의 BEST 가로 스와이프 큐레이션 (실제 판매중 인기 상품 · 실시간 재고 반영) ---------- */
+function bestStockHTML(it) {
+  if (!it || it.blind || it.soldout || !isStockTracked(it)) return '';
+  const avail = availQty(it), unit = unitOf(it);
+  if (avail <= 0) return `<span class="best-stock stk-out">품절</span>`;
+  if (avail <= STOCK_LOW) return `<span class="best-stock stk-low">🔥 마감임박 ${avail}${unit}</span>`;
+  return `<span class="best-stock">📦 ${avail}${unit} 남음</span>`;
+}
+function bestCtrlHTML(it) {
+  if (!it || isOut(it)) return '';
+  const q = cart[it.id] || 0;
+  if (q > 0) {
+    return `<span class="best-step">
+      <button type="button" data-best-dec="${it.id}" aria-label="${esc(it.name)} 수량 빼기">−</button>
+      <b>${q}</b>
+      <button type="button" data-best-inc="${it.id}" aria-label="${esc(it.name)} 수량 더하기">+</button>
+    </span>`;
+  }
+  return `<button type="button" class="best-add" data-best-add="${it.id}" aria-label="${esc(it.name)} 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+}
+function bestCardHTML(it) {
+  return `<article class="best-card" data-best-id="${it.id}" tabindex="0" role="button" aria-label="${esc(it.name)} 상세 보기">
+    <div class="best-img">
+      <img src="${it.img}" alt="${esc(it.name)}" loading="lazy" decoding="async">
+      <span class="best-stock-slot" data-best-stock="${it.id}">${bestStockHTML(it)}</span>
+    </div>
+    <h3 class="best-name">${esc(it.name)}</h3>
+    <div class="best-foot">
+      <span class="best-price">${fmt(it.price)}</span>
+      <span class="best-ctrl" data-best-ctrl="${it.id}">${bestCtrlHTML(it)}</span>
+    </div>
+  </article>`;
+}
+function bestItems() {
+  const pool = ORDERABLE.filter(it => !isOut(it) && !it.single && !it.isAddon && it.cat !== 'bag');
+  let picks = pool.filter(it => it.hot);
+  if (picks.length < 4) picks = picks.concat(pool.filter(it => !it.hot && it.cat === 'cream'));
+  // 실시간 판매 순위(v52Top)가 있으면 우선 정렬, 없으면 기존 인기 순서 유지
+  const rows = (typeof v52Top !== 'undefined' && Array.isArray(v52Top)) ? v52Top : [];
+  const rank = {};
+  rows.forEach((r, i) => { if (r && r.product_id && !(r.product_id in rank)) rank[r.product_id] = i; });
+  picks.sort((a, b) => {
+    const ra = a.id in rank ? rank[a.id] : 999, rb = b.id in rank ? rank[b.id] : 999;
+    return ra - rb;
+  });
+  return picks.slice(0, 8);
+}
+function renderBest() {
+  const track = $('bestTrack'); if (!track) return;
+  track.innerHTML = bestItems().map(bestCardHTML).join('');
+}
+
 /* ---------- v52 초기화 · 이벤트 ---------- */
 function initV52() {
   quickPresets = buildQuickPresets();
@@ -5112,7 +5595,42 @@ function initV52() {
   renderQuickPick();
   syncLiveBanner();
   renderTop3();
+  renderBest();
   refreshV52();
+
+  const bestTrack = $('bestTrack');
+  if (bestTrack) {
+    bestTrack.addEventListener('click', (e) => {
+      const add = e.target.closest('[data-best-add]');
+      if (add) {
+        e.stopPropagation();
+        const id = add.dataset.bestAdd;
+        if (chg(id, 1)) { playAddFx(e, add, '+1'); showToast(`${ITEM_MAP[id].name} 담았어요 🛒`); }
+        return;
+      }
+      const inc = e.target.closest('[data-best-inc]');
+      if (inc) {
+        e.stopPropagation();
+        const id = inc.dataset.bestInc;
+        if (chg(id, 1)) { playAddFx(e, inc, '+1'); tapPop(inc); }
+        return;
+      }
+      const dec = e.target.closest('[data-best-dec]');
+      if (dec) {
+        e.stopPropagation();
+        const id = dec.dataset.bestDec;
+        if (chg(id, -1)) { playMinusFx(e, dec); tapPop(dec); }
+        return;
+      }
+      const card = e.target.closest('.best-card');
+      if (card) openModal(card.dataset.bestId);
+    });
+    bestTrack.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.best-card');
+      if (card && e.target === card) { e.preventDefault(); openModal(card.dataset.bestId); }
+    });
+  }
 
   if ($('qpAddBtn')) $('qpAddBtn').addEventListener('click', addQuickPickToCart);
   if ($('qpCycleBtn')) $('qpCycleBtn').addEventListener('click', () => {
