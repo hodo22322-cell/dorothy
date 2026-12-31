@@ -1,10 +1,20 @@
 /* ============================================================
-   도로시떡집 주문 알림 — 효과음 엔진 (Web Audio API 100% 내장)
-   외부 MP3 없이 브라우저가 직접 소리를 합성합니다.
+   도로시떡집 주문 알림 — 효과음 엔진
+   1순위: 도로시 차임벨 MP3 (audio/dorothy-alert.mp3 — "띠링~ 도로시~!")
+   2순위(폴백): 자동재생 차단·로드 실패 시 Web Audio API 합성음
    presets: bell(띠링~) · fanfare(팡파레) · chime(반짝)
    ============================================================ */
 (function (global) {
   'use strict';
+
+  /* sound.js 옆의 audio/dorothy-alert.mp3 (도로시 차임벨) */
+  const SAMPLE_URL = (function () {
+    try {
+      const s = global.document && global.document.currentScript;
+      if (s && s.src) return s.src.replace(/[^\/]*$/, '') + 'audio/dorothy-alert.mp3';
+    } catch (e) {}
+    return 'audio/dorothy-alert.mp3';
+  })();
 
   const NOTE = {
     C5: 523.25, E5: 659.25, G5: 783.99,
@@ -68,10 +78,14 @@
       supported: !!(global.AudioContext || global.webkitAudioContext),
       ctxState: 'none',
       lastPreset: null,
+      lastMode: null,
       playCount: 0,
       volume: clampVol(typeof getVolume === 'function' ? getVolume() : 0.8),
       log: []
     };
+    let sampleEl = null;      // 도로시 차임벨 MP3 (<audio>)
+    let sampleUrl = null;
+    let fallbackTimer = 0;
 
     function ensure() {
       const AC = global.AudioContext || global.webkitAudioContext;
@@ -159,16 +173,84 @@
       }
     }
 
+    function logMode(id, mode, why) {
+      state.lastMode = mode;
+      const entry = { id: id, at: Date.now(), mode: mode };
+      if (why) entry.why = why;
+      state.log.push(entry);
+      if (state.log.length > 30) state.log.shift();
+    }
+
+    function getSampleEl(url) {
+      if (!global.Audio) return null;
+      if (sampleEl && sampleUrl === url) return sampleEl;
+      sampleUrl = url;
+      sampleEl = new global.Audio();
+      sampleEl.preload = 'auto';
+      sampleEl.src = url;
+      try { if (typeof sampleEl.load === 'function') sampleEl.load(); } catch (e) {}
+      return sampleEl;
+    }
+
+    function playSynth(preset) {
+      const c = ensure();
+      if (!c) return false;
+      const when = c.currentTime + 0.025;
+      for (let i = 0; i < preset.notes.length; i++) playNote(c, preset.notes[i], when);
+      return true;
+    }
+
+    /* 도로시 차임벨 MP3를 먼저 재생한다. 실패하면(자동재생 정책·네트워크·디코딩 오류)
+       호출한 프리셋의 기존 Web Audio 합성음으로 안전하게 폴백한다. */
+    function playSample(preset) {
+      if (!global.Audio) return false;
+      const el = getSampleEl(preset.src || SAMPLE_URL);
+      if (!el) return false;
+      let settled = false;
+      clearTimeout(fallbackTimer);
+      const fallback = function (why) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(fallbackTimer);
+        logMode(preset.id, 'synth', why);
+        playSynth(preset);
+      };
+      const success = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(fallbackTimer);
+        logMode(preset.id, 'mp3');
+      };
+      el.onended = null;
+      el.onerror = function () { fallback('error'); };
+      try { el.pause(); } catch (e) {}
+      try { el.currentTime = 0; } catch (e) {}
+      try { el.volume = state.volume; } catch (e) {}
+      let p = null;
+      try { p = el.play(); } catch (e) { fallback('throw'); return true; }
+      if (p && typeof p.then === 'function') {
+        p.then(success, function (err) { fallback(err && err.name ? err.name : 'reject'); });
+      }
+      /* 응답이 없거나 구형 브라우저(play()가 undefined)일 때를 위한 안전장치 */
+      fallbackTimer = setTimeout(function () {
+        if (settled) return;
+        if (el.error) { fallback('error'); return; }
+        if (!el.paused && el.currentTime > 0) { success(); return; }
+        try { el.pause(); } catch (e) {}
+        fallback('timeout');
+      }, 1500);
+      return true;
+    }
+
     function play(id) {
       const preset = PRESETS[id] || PRESETS.bell;
       state.lastPreset = preset.id;
       state.playCount += 1;
-      state.log.push({ id: preset.id, at: Date.now() });
-      if (state.log.length > 30) state.log.shift();
-      const c = ensure();
-      if (!c) return preset.id;
-      const when = c.currentTime + 0.025;
-      for (let i = 0; i < preset.notes.length; i++) playNote(c, preset.notes[i], when);
+      /* 1순위: 도로시 차임벨 MP3 (모든 주문 알림 공통) */
+      if (playSample(preset)) return preset.id;
+      /* 2순위: 기존 Web Audio 합성음 */
+      logMode(preset.id, 'synth');
+      playSynth(preset);
       return preset.id;
     }
 
@@ -182,6 +264,7 @@
 
     function setVolume(v) {
       state.volume = clampVol(v);
+      if (sampleEl) { try { sampleEl.volume = state.volume; } catch (e) {} }
       if (master && ctx) {
         try { master.gain.setTargetAtTime(state.volume, ctx.currentTime, 0.02); }
         catch (e) { master.gain.value = state.volume; }
@@ -196,14 +279,19 @@
         supported: state.supported,
         ctxState: ctx ? ctx.state : 'none',
         lastPreset: state.lastPreset,
+        lastMode: state.lastMode,
         playCount: state.playCount,
         volume: state.volume,
+        sampleUrl: sampleUrl || SAMPLE_URL,
         log: state.log.slice(-10)
       };
     }
 
+    /* 첫 주문 알림이 바로 울리도록 차임벨 MP3를 미리 받아 둔다 */
+    try { getSampleEl(SAMPLE_URL); } catch (e) {}
+
     return { play: play, unlock: unlock, setVolume: setVolume, getState: getState, ensure: ensure };
   }
 
-  global.DorothySound = { Engine: Engine, PRESETS: PRESETS, ORDER: ORDER, NOTE: NOTE };
+  global.DorothySound = { Engine: Engine, PRESETS: PRESETS, ORDER: ORDER, NOTE: NOTE, SAMPLE_URL: SAMPLE_URL };
 })(typeof window !== 'undefined' ? window : this);

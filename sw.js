@@ -1,10 +1,10 @@
 /* 도로시떡집 공식몰 PWA 서비스 워커
  * - HTML 문서는 network-first: 항상 최신 가격·품절·결제 로직을 즉시 반영하고, 오프라인일 때만 캐시 사용
  * - 외부 도메인(payapp.kr, lite.payapp.kr 등 결제 관련)은 절대 가로채거나 캐시하지 않음
- * - 아이콘·매니페스트는 stale-while-revalidate (cache-first + 백그라운드 갱신)
- * - 상품 이미지·배너·상세페이지도 stale-while-revalidate로 오프라인 대비
+ * - 아이콘·매니페스트·효과음은 stale-while-revalidate (cache-first + 백그라운드 갱신)
+ * - 상품 이미지·배너·상세페이지·알림음도 stale-while-revalidate로 오프라인 대비
  */
-const VERSION = 'v67';
+const VERSION = 'v68';
 const CACHE = 'dorothy-pwa-' + VERSION;
 const BASE = new URL('./', self.location).pathname; // 커스텀 도메인에선 '/', github.io/dorothy/에선 '/dorothy/'
 
@@ -124,8 +124,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 상품 이미지·배너·상세페이지: stale-while-revalidate
-  if (path.startsWith('img/') || path.startsWith('banners/') || path.startsWith('detail/')) {
+  // 상품 이미지·배너·상세페이지·알림음(도로시 차임벨): stale-while-revalidate
+  if (path.startsWith('img/') || path.startsWith('banners/') || path.startsWith('detail/') || path.startsWith('audio/')) {
     staleWhileRevalidate(event, request);
     return;
   }
