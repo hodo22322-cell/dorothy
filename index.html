@@ -162,9 +162,9 @@
   .icon-btn:active { background: var(--soft); }
   .icon-btn svg { width: 23px; height: 23px; }
   .cart-badge {
-    position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px;
-    border-radius: 999px; background: var(--berry); color: #fff; font-size: 11px; font-weight: 800;
-    display: grid; place-items: center; border: 2px solid var(--ivory); line-height: 1;
+    position: absolute; top: -2px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 999px; background: var(--berry); color: #fff; font-size: 10px; font-weight: 800;
+    display: grid; place-items: center; border: 2px solid var(--ivory); line-height: 1; box-sizing: border-box;
   }
   .cart-badge.bump { animation: pop .3s ease; }
   .cart-badge[hidden] { display: none; }
@@ -1666,61 +1666,79 @@
   .cart-badge { background: #67449B; border-color: #FFFDF9; }
   .search-row { border: 1px solid #E3D2B0; }
 
-  /* ---------- 에디토리얼 히어로 슬라이드 카드 ---------- */
+  /* ---------- v64 클린 룩북 히어로 — 사진 100% 무가림 · 캡션 분리 ---------- */
   .hero { padding: 12px 14px 0; }
   .slider {
-    border: none; border-radius: 22px; background: #F7F1E6;
+    border: none; border-radius: 22px; background: #FFFDF9;
     box-shadow: 0 14px 34px rgba(103,68,155,.10), 0 0 0 1px #F0E6D3 inset;
   }
   .slides { align-items: stretch; }
   .slide.h-ed {
-    position: relative; display: block; height: 302px; overflow: hidden;
-    background: #F7F1E6; border: none; padding: 0; margin: 0; text-align: left; line-height: 1.35; cursor: pointer;
+    position: relative; display: flex; flex-direction: column; height: auto; overflow: hidden;
+    background: #FFFDF9; border: none; padding: 0; margin: 0; text-align: left; line-height: 1.35; cursor: pointer;
   }
-  .slide.h-ed .hed-media { position: absolute; inset: 0; display: block; overflow: hidden; }
-  .slide.h-ed .hed-media img {
-    width: 100%; height: 100%; aspect-ratio: auto; display: block;
-    object-fit: cover; object-position: 50% 78%; transform: scale(1.16); transform-origin: 62% 66%;
+  .slide.h-ed .hed-photo { display: block; width: 100%; overflow: hidden; background: #F7F1E6; line-height: 0; }
+  .slide.h-ed .hed-photo img {
+    width: 100%; height: auto; aspect-ratio: 1000 / 652; display: block;
+    object-fit: cover; object-position: 50% 50%; transform: none;
   }
-  .slide.h-ed::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgba(255,253,249,.98) 0%, rgba(255,253,249,.95) 30%, rgba(255,253,249,.62) 52%, rgba(255,253,249,0) 76%);
+  .hed-bar {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 9px 14px 22px; background: #FFFDF9; border-top: 1px solid #F3EADB;
   }
-  .hed-copy {
-    position: relative; z-index: 2; height: 100%; width: 74%;
-    display: flex; flex-direction: column; align-items: flex-start;
-    padding: 20px 14px 18px 18px; gap: 5px;
-  }
+  .hed-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .hed-badge {
-    display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
-    background: rgba(255,253,249,.94); border: 1px solid #E3CFA3; color: #8C6A2A;
-    font-size: 9.5px; font-weight: 800; letter-spacing: .09em; line-height: 1; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px 6px; border-radius: 999px;
+    background: #F6F0FF; border: 1px solid #DCCDF6; color: #6B4AA0;
+    font-size: 8px; font-weight: 800; letter-spacing: .04em; line-height: 1.1; white-space: nowrap; flex-shrink: 0;
   }
-  .hed-badge svg { width: 10px; height: 10px; color: #C5A059; }
-  .hed-title { margin-top: 6px; font-size: 22px; font-weight: 800; letter-spacing: -.035em; line-height: 1.28; color: #2A2433; }
-  .hed-name { font-size: 12.5px; font-weight: 700; color: #6A6078; letter-spacing: -.015em; }
-  .hed-foot { margin-top: auto; display: flex; align-items: center; gap: 8px; }
-  .hed-price { font-size: 17px; font-weight: 900; color: #67449B; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .hed-go { font-size: 11px; font-weight: 700; color: #8C6A2A; }
-  .slider .dots { left: auto; right: 14px; bottom: 12px; justify-content: flex-end; gap: 5px; }
-  .slider .dot { width: 6px; height: 6px; background: rgba(255,253,249,.9); box-shadow: 0 0 0 1px rgba(103,68,155,.22); }
-  .slider .dot.active { width: 18px; background: #67449B; box-shadow: 0 0 0 1px rgba(103,68,155,.22); }
+  .hed-badge svg { width: 7px; height: 7px; color: #C5A059; flex-shrink: 0; }
+  .hed-name { flex: 1; min-width: 0; font-size: 11px; font-weight: 700; color: #6A6078; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hed-price { margin-left: auto; flex-shrink: 0; font-size: 16px; font-weight: 900; color: #67449B; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.15; }
+  .hed-low { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .hed-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; color: #2A2433; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hed-go { flex-shrink: 0; font-size: 10.5px; font-weight: 700; color: #8C6A2A; white-space: nowrap; }
+  .slider .dots { left: 0; right: 0; bottom: 8px; justify-content: center; gap: 5px; }
+  .slider .dot { width: 6px; height: 6px; background: #E1D6F2; box-shadow: none; }
+  .slider .dot.active { width: 18px; background: #67449B; box-shadow: none; }
   .slider-arrow { background: rgba(255,253,249,.94); color: #553485; border: 1px solid #EADFC9; box-shadow: 0 4px 14px rgba(103,68,155,.16); }
-  @media (min-width: 760px) {
-    .slide.h-ed { height: 404px; }
-    .slide.h-ed .hed-media { left: auto; right: 0; width: 54%; }
-    .slide.h-ed .hed-media img { object-position: 50% 76%; transform: scale(1.12); transform-origin: 60% 64%; }
-    .slide.h-ed::after {
-      background: linear-gradient(90deg, #FFFDF9 0%, #FFFDF9 45%, rgba(255,253,249,.62) 58%, rgba(255,253,249,0) 78%);
-    }
-    .hed-copy { width: 54%; padding: 46px 30px 40px 58px; gap: 7px; }
-    .hed-badge { font-size: 11px; padding: 6px 13px; letter-spacing: .12em; }
-    .hed-badge svg { width: 12px; height: 12px; }
-    .hed-title { font-size: 34px; margin-top: 8px; }
-    .hed-name { font-size: 15px; }
-    .hed-price { font-size: 23px; }
-    .hed-go { font-size: 12.5px; }
-    .slider .dots { right: 24px; bottom: 20px; }
+  @media (max-width: 389px) {
+    .hed-badge { font-size: 7.2px; padding: 2px 5px; letter-spacing: .01em; gap: 1px; }
+    .hed-badge svg { width: 6px; height: 6px; }
+    .hed-top { gap: 5px; }
+    .hed-name { font-size: 10.3px; }
+    .hed-price { font-size: 14.5px; }
+    .hed-title { font-size: 14px; }
+    .hed-go { font-size: 10px; }
+  }
+  @media (max-width: 339px) {
+    .hed-badge { font-size: 6.6px; padding: 2px 4px; }
+    .hed-name { font-size: 9.6px; }
+    .hed-price { font-size: 13.5px; }
+  }
+  @media (min-width: 760px) and (max-width: 1149px) {
+    .hero { max-width: 640px; }
+    .slider-arrow { display: none; }
+  }
+  @media (min-width: 1150px) {
+    .slide.h-ed { flex-direction: row; height: 392px; }
+    .slide.h-ed .hed-photo { order: 2; flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 1000 / 652; }
+    .slide.h-ed .hed-photo img { width: 100%; height: 100%; aspect-ratio: auto; object-position: 50% 50%; }
+    .hed-bar { order: 1; flex: 1; min-width: 0; justify-content: center; gap: 14px; padding: 40px 26px 64px 52px; border-top: none; }
+    .hed-top { gap: 9px; }
+    .hed-badge { font-size: 10px; padding: 5px 10px; letter-spacing: .08em; gap: 4px; }
+    .hed-badge svg { width: 11px; height: 11px; }
+    .hed-name { flex: 0 1 auto; font-size: 14px; }
+    .hed-price { font-size: 22px; }
+    .hed-low { align-items: flex-end; gap: 10px; }
+    .hed-title { flex: 1; font-size: 28px; line-height: 1.3; white-space: normal; word-break: keep-all; }
+    .hed-go { font-size: 13px; padding-bottom: 3px; }
+    .slider .dots { left: 52px; right: auto; bottom: 33px; justify-content: flex-start; gap: 6px; }
+    .slider .dot { width: 7px; height: 7px; }
+    .slider .dot.active { width: 22px; }
+    .slider-arrow { top: auto; bottom: 19px; transform: none; width: 34px; height: 34px; font-size: 20px; }
+    .slider-arrow.prev { left: 128px; }
+    .slider-arrow.next { left: 168px; right: auto; }
   }
 
   /* ---------- ✦ 오늘의 BEST 가로 스와이프 큐레이션 ---------- */
@@ -2124,39 +2142,59 @@
   <div class="slider" id="slider">
     <div class="slides" id="slides">
       <button type="button" class="slide h-ed" data-link-type="item" data-link-id="dubai" aria-label="2027 NEW YEAR SIGNATURE — 두바이 찹쌀떡 (8알) 13,900원 자세히 보기">
-        <span class="hed-media"><img src="img/dubai.jpg" alt="두바이 찹쌀떡" width="640" height="640" decoding="async" fetchpriority="high"></span>
-        <span class="hed-copy">
-          <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · SIGNATURE</span>
-          <span class="hed-title">바삭한 카다이프 속<br>진한 피스타치오 크림</span>
-          <span class="hed-name">두바이 찹쌀떡 (8알)</span>
-          <span class="hed-foot"><span class="hed-price">13,900원</span><span class="hed-go">자세히 보기 →</span></span>
+        <span class="hed-photo"><img src="img/hero-dubai.jpg" alt="두바이 찹쌀떡" width="1000" height="652" decoding="async" fetchpriority="high"></span>
+        <span class="hed-bar">
+          <span class="hed-top">
+            <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · SIGNATURE</span>
+            <span class="hed-name">두바이 찹쌀떡 (8알)</span>
+            <span class="hed-price">13,900원</span>
+          </span>
+          <span class="hed-low">
+            <span class="hed-title">바삭한 카다이프 속 진한 피스타치오</span>
+            <span class="hed-go">자세히 보기 →</span>
+          </span>
         </span>
       </button>
       <button type="button" class="slide h-ed" data-link-type="item" data-link-id="pistachio" aria-label="2027 NEW YEAR BEST — 피스타치오 크림떡 (8알) 9,900원 자세히 보기">
-        <span class="hed-media"><img src="img/pistachio.jpg" alt="피스타치오 크림떡" width="640" height="640" decoding="async"></span>
-        <span class="hed-copy">
-          <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · BEST</span>
-          <span class="hed-title">쫀득한 찹쌀떡 속<br>고소한 피스타치오 크림</span>
-          <span class="hed-name">피스타치오 크림떡 (8알)</span>
-          <span class="hed-foot"><span class="hed-price">9,900원</span><span class="hed-go">자세히 보기 →</span></span>
+        <span class="hed-photo"><img src="img/hero-pistachio.jpg" alt="피스타치오 크림떡" width="1024" height="668" decoding="async"></span>
+        <span class="hed-bar">
+          <span class="hed-top">
+            <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · BEST</span>
+            <span class="hed-name">피스타치오 크림떡 (8알)</span>
+            <span class="hed-price">9,900원</span>
+          </span>
+          <span class="hed-low">
+            <span class="hed-title">쫀득한 찹쌀떡 속 고소한 피스타치오</span>
+            <span class="hed-go">자세히 보기 →</span>
+          </span>
         </span>
       </button>
       <button type="button" class="slide h-ed" data-link-type="item" data-link-id="mangogreek" aria-label="2027 NEW YEAR NEW — 망고그릭찹쌀떡 (8알) 12,900원 자세히 보기">
-        <span class="hed-media"><img src="img/mangogreek.jpg" alt="망고그릭찹쌀떡" width="640" height="640" decoding="async" loading="lazy"></span>
-        <span class="hed-copy">
-          <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · NEW</span>
-          <span class="hed-title">달콤한 망고와<br>꾸덕한 그릭요거트 크림</span>
-          <span class="hed-name">망고그릭찹쌀떡 (8알)</span>
-          <span class="hed-foot"><span class="hed-price">12,900원</span><span class="hed-go">자세히 보기 →</span></span>
+        <span class="hed-photo"><img src="img/hero-mangogreek.jpg" alt="망고그릭찹쌀떡" width="1000" height="652" decoding="async" loading="lazy"></span>
+        <span class="hed-bar">
+          <span class="hed-top">
+            <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · NEW</span>
+            <span class="hed-name">망고그릭찹쌀떡 (8알)</span>
+            <span class="hed-price">12,900원</span>
+          </span>
+          <span class="hed-low">
+            <span class="hed-title">달콤한 망고와 꾸덕한 그릭요거트</span>
+            <span class="hed-go">자세히 보기 →</span>
+          </span>
         </span>
       </button>
       <button type="button" class="slide h-ed" data-link-type="item" data-link-id="banana_peel" aria-label="2027 NEW YEAR NEW — 벗겨바나나 (8개입) 10,900원 자세히 보기">
-        <span class="hed-media"><img src="img/banana_peel.jpg" alt="벗겨바나나" width="640" height="640" decoding="async" loading="lazy"></span>
-        <span class="hed-copy">
-          <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · NEW</span>
-          <span class="hed-title">귀여운 바나나 모양 속<br>달콤한 바나나 앙금</span>
-          <span class="hed-name">벗겨바나나 (8개입)</span>
-          <span class="hed-foot"><span class="hed-price">10,900원</span><span class="hed-go">자세히 보기 →</span></span>
+        <span class="hed-photo"><img src="img/hero-banana.jpg" alt="벗겨바나나" width="1400" height="913" decoding="async" loading="lazy"></span>
+        <span class="hed-bar">
+          <span class="hed-top">
+            <span class="hed-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5L12 21.8l-2.5-7.3L2.2 12l7.3-2.5z" fill="currentColor"/></svg>2027 NEW YEAR · NEW</span>
+            <span class="hed-name">벗겨바나나 (8개입)</span>
+            <span class="hed-price">10,900원</span>
+          </span>
+          <span class="hed-low">
+            <span class="hed-title">귀여운 바나나 모양 속 달콤한 앙금</span>
+            <span class="hed-go">자세히 보기 →</span>
+          </span>
         </span>
       </button>
     </div>
@@ -2669,7 +2707,7 @@
 <script>
 (function () {
 const MODE = "web";
-const ITEMS_ALL = [{"id": "pistachio", "cat": "cream", "name": "피스타치오 크림떡 (8알)", "price": 9900, "img": "img/pistachio.jpg", "badge": "BEST", "hot": true, "desc": "고소한 피스타치오 크림이 듬뿍! 49,000원 이상 피스타치오 크림떡 1팩 · 99,000원 이상 피스타치오 크림떡 + 떡볶이 증정"}, {"id": "dubai", "cat": "cream", "name": "두바이 찹쌀떡 (8알)", "price": 13900, "img": "img/dubai.jpg", "badge": "인기폭발", "hot": true, "desc": "바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합"}, {"id": "greekyogurt", "cat": "cream", "name": "그릭요거떡 (8알)", "price": 10900, "img": "img/greekyogurt.jpg", "badge": "상큼", "hot": false, "desc": "꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트"}, {"id": "chocostrawberry", "cat": "cream", "name": "초코+딸기 크림떡 (8알)", "price": 9900, "img": "img/chocostrawberry.jpg", "badge": "4알+4알", "hot": false, "desc": "진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합"}, {"id": "ricepie_chocostrawberry", "cat": "snack", "name": "초코+딸기 라이스파이 (8개입)", "price": 11900, "img": "img/ricepie_chocostrawberry.jpg", "badge": "신메뉴", "hot": true, "desc": "진한 초코와 상콤한 딸기 — 한 팩에 담긴 35g × 8개입(280g) 라이스파이 · 냉동 배송", "blind": true}, {"id": "cheese", "cat": "cream", "name": "치즈 크림떡 (8알)", "price": 9900, "img": "img/cheese.jpg", "badge": "단짠고소", "hot": false, "desc": "진하고 부드러운 크림치즈 풍미가 입안 가득"}, {"id": "crunchpig", "cat": "cream", "name": "크런치돼지 크림떡 (8알)", "price": 9900, "img": "img/crunchpig.jpg", "badge": "바삭달콤", "hot": false, "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛"}, {"id": "mangogreek", "cat": "cream", "name": "망고그릭찹쌀떡 (8알)", "price": 12900, "img": "img/mangogreek.jpg", "badge": "신메뉴", "hot": true, "desc": "도로시떡집은 달콤한 망고와 꾸덕한 그릭요거트 크림을 쫀득한 찹쌀떡에 가득 담았습니다"}, {"id": "banana_peel", "cat": "cream", "name": "벗겨바나나 (8개입)", "price": 10900, "img": "img/banana_peel.jpg", "badge": "신메뉴", "hot": true, "desc": "귀여운 바나나 모양 찹쌀떡 속에 달콤한 바나나 앙금이 가득 — 40g × 8개입(320g) · 냉동 배송"}, {"id": "tteokguk_set", "cat": "tteokguk", "name": "도로시 한우곰탕 떡만둣국 세트", "price": 19900, "img": "img/tteokguk_set.jpg", "badge": "세트할인", "hot": true, "desc": "이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분", "blind": true}, {"id": "mandu_ibuk", "cat": "tteokguk", "name": "이북식만두 (650g)", "price": 10900, "img": "img/mandu_ibuk.jpg", "badge": "속이꽉찬", "hot": true, "desc": "큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)", "blind": true}, {"id": "tteokguk_rice", "cat": "tteokguk", "name": "일반미 쌀떡국떡 (700g)", "price": 3900, "img": "img/tteokguk_rice.jpg", "badge": "국내산쌀", "hot": false, "desc": "쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g", "blind": true}, {"id": "gomtang_1965", "cat": "tteokguk", "name": "1965 한우곰탕 (400g)", "price": 3900, "img": "img/gomtang_1965.jpg", "badge": "무첨가·진한국물", "hot": false, "desc": "기름제거 99% · 소금·첨가물 0% 깔끔하고 진한 한우 사골 곰탕 1팩 (400g)", "blind": true}, {"id": "nurungji_sweet", "cat": "nurungji", "name": "스위트 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_sweet.jpg", "badge": "인기", "hot": true, "desc": "달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러", "blind": true}, {"id": "nurungji_nosugar", "cat": "nurungji", "name": "무가당 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_nosugar.jpg", "badge": "담백", "hot": false, "desc": "설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛", "blind": true}, {"id": "nurungji_churros", "cat": "nurungji", "name": "츄러스 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_churros.jpg", "badge": "시나몬", "hot": false, "desc": "은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식", "blind": true}, {"id": "nurungji_soy", "cat": "nurungji", "name": "달콤간장 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_soy.jpg", "badge": "단짠", "hot": false, "desc": "감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고", "blind": true}, {"id": "tteokbokki", "cat": "tteokbokki", "name": "떡담 1965 떡볶이 (600g)", "price": 4900, "img": "img/tteokbokki.jpg", "badge": "즉석조리", "hot": true, "desc": "쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이 · 49,000원 이상 피스타치오 크림떡 1팩 · 99,000원 이상 피스타치오 크림떡 + 떡볶이 증정"}, {"id": "gift4", "cat": "gift", "name": "고급 답례떡 4구 (40g×4알)", "price": 5500, "img": "img/gift4.jpg", "badge": "답례인기", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!", "blind": true}, {"id": "gift12", "cat": "gift", "name": "12구 찹쌀떡 선물세트", "price": 14900, "img": "img/gift12.jpg", "badge": "베스트선물", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스", "blind": true}, {"id": "gift20", "cat": "gift", "name": "고급 답례떡 20구 (40g×20알)", "price": 26900, "img": "img/gift20.jpg", "badge": "프리미엄", "hot": false, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "격식 있는 자리에 어울리는 품격 있는 20구 선물세트", "blind": true}, {"id": "oldmochi", "cat": "trad", "name": "옛날찹쌀떡 (40g×10알)", "price": 4900, "img": "img/oldmochi.jpg", "badge": "가성비", "hot": true, "desc": "달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡", "blind": true}, {"id": "ssukbean", "cat": "trad", "name": "쑥콩떡 (40g×10알)", "price": 5500, "img": "img/ssukbean.jpg", "badge": "향긋", "hot": false, "desc": "진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡"}, {"id": "injeolmi_kong", "cat": "trad", "name": "콩고물 인절미 (200g)", "price": 5500, "img": "img/injeolmi.jpg", "badge": "고소", "hot": false, "desc": "볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미", "blind": true}, {"id": "pumpkin_inj", "cat": "trad", "name": "얇은피 호박인절미 (150g)", "price": 5900, "img": "img/pumpkin_inj.jpg", "badge": "인기", "hot": true, "desc": "달콤한 카스테라 고물과 단호박 풍미가 어우러진 얇은피 인절미"}, {"id": "pumpkin_mochi", "cat": "trad", "name": "호박 찹쌀떡 (50g×8알)", "price": 8900, "img": "img/pumpkin_mochi.jpg", "badge": "은은한달콤", "hot": false, "desc": "달콤하고 은은한 호박 풍미의 쫀득한 찹쌀떡", "blind": true}, {"id": "baram", "cat": "trad", "name": "바람떡 (500g)", "price": 4900, "img": "img/baram.jpg", "badge": "간식추천", "hot": false, "desc": "반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡", "blind": true}, {"id": "jeolpyeon", "cat": "trad", "name": "절편 (500g)", "price": 4900, "img": "img/jeolpyeon.jpg", "badge": "구워먹어도", "hot": false, "desc": "참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편", "blind": true}, {"id": "angum_garae", "cat": "trad", "name": "앙금가래떡 (500g)", "price": 4900, "img": "img/angum_garae.jpg", "badge": "달콤쫄깃", "hot": false, "desc": "가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡", "blind": true}, {"id": "bangul", "cat": "trad", "name": "한입방울떡 (500g)", "price": 4900, "img": "img/bangul.jpg", "badge": "아이간식", "hot": false, "desc": "한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡 · 49,000원 이상 피스타치오 크림떡 1팩 · 99,000원 이상 피스타치오 크림떡 + 떡볶이 증정", "blind": true}, {"id": "susu", "cat": "trad", "name": "수수팥떡 (20g×24알)", "price": 8900, "img": "img/susu.jpg", "badge": "아이생일", "hot": false, "desc": "고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡", "blind": true}, {"id": "ssukbeomuri", "cat": "trad", "name": "쑥버무리 (400g/8개입)", "price": 6900, "img": "img/ssukbeomuri.jpg", "badge": "포슬포슬", "hot": false, "desc": "향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리", "blind": true}, {"id": "anheung_jjinppang", "cat": "trad", "name": "심할머니 안흥찐빵 (1.05kg)", "price": 11900, "img": "img/anheung_jjinppang.jpg", "badge": "가성비갑", "hot": false, "desc": "강원도 횡성 50년 전통의 안흥찐빵 · 꽉 찬 팥 앙금 · 1.05kg 18개입 (냉동 배송 · 밀, 대두, 계란 함유)", "blind": true}, {"id": "yakgwa", "cat": "trad", "name": "찹쌀꿀약과 (10개입)", "price": 4900, "img": "img/yakgwa.jpg", "badge": "바삭달콤", "hot": true, "desc": "도로시떡집은 국내산 찹쌀과 꿀을 넣어 바삭하고 달콤하게 만든 찹쌀꿀약과 · 상온 보관 · 40g × 10개입", "blind": true}, {"id": "honey_seolgi", "cat": "trad", "name": "꿀설기 (8개입)", "price": 6900, "img": "img/honey_seolgi.jpg", "badge": "아카시아꿀", "hot": true, "desc": "아카시아벌꿀을 품은 폭신한 쌀 설기 — 45g × 8개입(360g) · 냉동 배송", "blind": true}, {"id": "milk_seolgi", "cat": "trad", "name": "우유백설기 (8개입)", "price": 6900, "img": "img/milk_seolgi.jpg", "badge": "고소담백", "hot": true, "desc": "국산 멥쌀 76% · 원유 10%로 만든 부드러운 백설기 — 45g × 8개입(360g) · 냉동 배송", "blind": true}, {"id": "rainbow_seolgi", "cat": "trad", "name": "무지개설기 (8개입)", "price": 7900, "img": "img/rainbow_seolgi.jpg", "badge": "알록달록", "hot": true, "desc": "알록달록 초록·노랑·회색·흰색 설기가 층층이 — 50g × 8개입(400g) · 냉동 배송", "blind": true}, {"id": "sikhye_pumpkin", "cat": "drink", "name": "단호박식혜 (500ml)", "price": 3900, "img": "img/sikhye_pumpkin.jpg", "badge": "찰떡궁합", "hot": true, "desc": "달콤하고 시원하게 즐기는 진한 단호박식혜! 떡과 찰떡궁합 500ml (냉동 배송)", "blind": true}, {"id": "single_pistachio", "cat": "single", "name": "피스타치오 크림떡 (1알)", "price": 1300, "img": "img/single_pistachio.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "고소한 피스타치오 크림 가득 · 1알 낱개로 맛보기!"}, {"id": "single_crunchpig", "cat": "single", "name": "크런치돼지 크림떡 (1알)", "price": 1300, "img": "img/single_crunchpig.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림 한 입!"}, {"id": "single_choco", "cat": "single", "name": "초코 크림떡 (1알)", "price": 1300, "img": "img/single_choco.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "진한 초코 크림이 꽉 찬 쫀득한 한 알"}, {"id": "single_strawberry", "cat": "single", "name": "딸기 크림떡 (1알)", "price": 1300, "img": "img/single_strawberry.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "상콤달콤 딸기 크림이 꽉 찬 쫀득한 한 알"}, {"id": "single_cheese", "cat": "single", "name": "치즈 크림떡 (1알)", "price": 1300, "img": "img/single_cheese.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "진하고 부드러운 크림치즈 풍미를 한 알에"}, {"id": "single_banana_peel", "cat": "single", "name": "벗겨바나나 (1알)", "price": 1500, "img": "img/single_banana_peel.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "귀여운 바나나 모양 속 달콤한 바나나 앙금 한 알"}, {"id": "single_greekyogurt", "cat": "single", "name": "그릭요거떡 (1알)", "price": 1500, "img": "img/single_greekyogurt.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "꾸덕하고 상큼한 그릭요거트 크림 한 알"}, {"id": "single_mangogreek", "cat": "single", "name": "망고그릭찹쌀떡 (1알)", "price": 1700, "img": "img/single_mangogreek.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "달콤한 망고 + 꾸덕한 그릭요거트 크림 한 알"}, {"id": "single_dubai", "cat": "single", "name": "두바이 찹쌀떡 (1알)", "price": 1800, "img": "img/single_dubai.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "바삭한 카다이프 + 진한 피스타치오 스프레드 한 알"}, {"id": "single_ricepie_choco", "cat": "single", "name": "초코 라이스파이 (1개)", "price": 1500, "img": "img/single_ricepie_choco.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "개", "desc": "진한 초코 라이스파이 1개 낱개 · 35g", "blind": true}, {"id": "single_ricepie_strawberry", "cat": "single", "name": "딸기 라이스파이 (1개)", "price": 1500, "img": "img/single_ricepie_strawberry.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "개", "desc": "상콤한 딸기 라이스파이 1개 낱개 · 35g", "blind": true}, {"id": "single_yakgwa", "cat": "single", "name": "찹쌀꿀약과 (1개)", "price": 600, "img": "img/single_yakgwa.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "개", "desc": "국내산 찹쌀과 꿀, 바삭달콤 한 개 (상온 보관)", "blind": true}, {"id": "single_oldmochi", "cat": "single", "name": "옛날찹쌀떡 (1알)", "price": 600, "img": "img/single_oldmochi.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "달콤한 팥앙금이 꽉 찬 추억의 한 알", "blind": true}, {"id": "single_ssukbean", "cat": "single", "name": "쑥콩떡 (1알)", "price": 700, "img": "img/single_ssukbean.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "진한 쑥향과 고소한 콩, 든든한 한 알", "blind": true}, {"id": "single_ssukbeomuri", "cat": "single", "name": "쑥버무리 (1개)", "price": 1000, "img": "img/single_ssukbeomuri.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "개", "desc": "향긋한 쑥과 멥쌀가루, 포슬포슬 한 개", "blind": true}, {"id": "single_honey_seolgi", "cat": "single", "name": "꿀설기 (1알)", "price": 600, "img": "img/single_honey_seolgi.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "아카시아벌꿀을 품은 폭신한 꿀설기 한 알", "blind": true}, {"id": "single_milk_seolgi", "cat": "single", "name": "우유백설기 (1알)", "price": 600, "img": "img/single_milk_seolgi.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "멥쌀과 원유로 만든 부드러운 우유백설기 한 알", "blind": true}, {"id": "single_rainbow_seolgi", "cat": "single", "name": "무지개설기 (1알)", "price": 700, "img": "img/single_rainbow_seolgi.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "알록달록 층층이 쌓인 무지개설기 한 알", "blind": true}, {"id": "bag_m", "cat": "bag", "name": "보냉쇼핑백 (중)", "price": 700, "img": "img/bag_m.jpg", "badge": "26×13×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 중형"}, {"id": "bag_l", "cat": "bag", "name": "보냉쇼핑백 (대)", "price": 1000, "img": "img/bag_l.jpg", "badge": "27×18×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 대형"}];
+const ITEMS_ALL = [{"id": "pistachio", "cat": "cream", "name": "피스타치오 크림떡 (8알)", "price": 9900, "img": "img/pistachio.jpg", "badge": "BEST", "hot": true, "desc": "고소한 피스타치오 크림이 듬뿍! 49,000원 이상 피스타치오 크림떡 1팩 · 99,000원 이상 피스타치오 크림떡 + 떡볶이 증정"}, {"id": "dubai", "cat": "cream", "name": "두바이 찹쌀떡 (8알)", "price": 13900, "img": "img/dubai.jpg", "badge": "인기폭발", "hot": true, "desc": "바삭한 카다이프와 진한 피스타치오 스프레드의 미친 조합"}, {"id": "greekyogurt", "cat": "cream", "name": "그릭요거떡 (8알)", "price": 10900, "img": "img/greekyogurt.jpg", "badge": "상큼", "hot": false, "desc": "꾸덕하고 상큼한 그릭요거트 크림이 꽉 찬 웰빙 디저트"}, {"id": "chocostrawberry", "cat": "cream", "name": "초코+딸기 크림떡 (8알)", "price": 9900, "img": "img/chocostrawberry.jpg", "badge": "4알+4알", "hot": false, "desc": "진한 초코 4알 + 상콤달콤 딸기 4알 아이들 최애 조합"}, {"id": "ricepie_chocostrawberry", "cat": "snack", "name": "초코+딸기 라이스파이 (8개입)", "price": 11900, "img": "img/ricepie_chocostrawberry.jpg", "badge": "신메뉴", "hot": true, "desc": "진한 초코와 상콤한 딸기 — 한 팩에 담긴 35g × 8개입(280g) 라이스파이 · 냉동 배송", "blind": true}, {"id": "cheese", "cat": "cream", "name": "치즈 크림떡 (8알)", "price": 9900, "img": "img/cheese.jpg", "badge": "단짠고소", "hot": false, "desc": "진하고 부드러운 크림치즈 풍미가 입안 가득"}, {"id": "crunchpig", "cat": "cream", "name": "크런치돼지 크림떡 (8알)", "price": 9900, "img": "img/crunchpig.jpg", "badge": "바삭달콤", "hot": false, "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림의 추억의 맛"}, {"id": "mangogreek", "cat": "cream", "name": "망고그릭찹쌀떡 (8알)", "price": 12900, "img": "img/mangogreek.jpg", "badge": "신메뉴", "hot": true, "desc": "도로시떡집은 달콤한 망고와 꾸덕한 그릭요거트 크림을 쫀득한 찹쌀떡에 가득 담았습니다"}, {"id": "banana_peel", "cat": "cream", "name": "벗겨바나나 (8개입)", "price": 10900, "img": "img/banana_peel.jpg", "badge": "신메뉴", "hot": true, "desc": "귀여운 바나나 모양 찹쌀떡 속에 달콤한 바나나 앙금이 가득 — 40g × 8개입(320g) · 냉동 배송"}, {"id": "tteokguk_set", "cat": "tteokguk", "name": "도로시 한우곰탕 떡만둣국 세트", "price": 19900, "img": "img/tteokguk_set.jpg", "badge": "세트할인", "hot": true, "desc": "이북식만두(650g) + 쌀떡국떡(700g) + 1965 한우곰탕 2팩(800g) 푸짐한 2~3인분", "blind": true}, {"id": "mandu_ibuk", "cat": "tteokguk", "name": "이북식만두 (650g)", "price": 10900, "img": "img/mandu_ibuk.jpg", "badge": "속이꽉찬", "hot": true, "desc": "큼직하고 담백한 이북식 왕만두 (650g 대용량 1팩)", "blind": true}, {"id": "tteokguk_rice", "cat": "tteokguk", "name": "일반미 쌀떡국떡 (700g)", "price": 3900, "img": "img/tteokguk_rice.jpg", "badge": "국내산쌀", "hot": false, "desc": "쫄깃하고 퍼지지 않는 넉넉한 쌀떡국떡 700g", "blind": true}, {"id": "gomtang_1965", "cat": "tteokguk", "name": "1965 한우곰탕 (400g)", "price": 3900, "img": "img/gomtang_1965.jpg", "badge": "무첨가·진한국물", "hot": false, "desc": "기름제거 99% · 소금·첨가물 0% 깔끔하고 진한 한우 사골 곰탕 1팩 (400g)", "blind": true}, {"id": "nurungji_sweet", "cat": "nurungji", "name": "스위트 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_sweet.jpg", "badge": "인기", "hot": true, "desc": "달콤바삭! 아이도 어른도 자꾸 손이 가는 스테디셀러", "blind": true}, {"id": "nurungji_nosugar", "cat": "nurungji", "name": "무가당 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_nosugar.jpg", "badge": "담백", "hot": false, "desc": "설탕 없이 100% 구수한 찹쌀 본연의 담백한 맛", "blind": true}, {"id": "nurungji_churros", "cat": "nurungji", "name": "츄러스 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_churros.jpg", "badge": "시나몬", "hot": false, "desc": "은은한 시나몬 슈가가 솔솔 뿌려진 달달한 간식", "blind": true}, {"id": "nurungji_soy", "cat": "nurungji", "name": "달콤간장 찹쌀누룽지 (300g/12입)", "price": 3900, "img": "img/nurungji_soy.jpg", "badge": "단짠", "hot": false, "desc": "감칠맛 도는 단짠 간장 시즈닝으로 맥주 안주에도 최고", "blind": true}, {"id": "tteokbokki", "cat": "tteokbokki", "name": "떡담 1965 떡볶이 (600g · 3인분)", "price": 4900, "img": "img/tteokbokki.jpg", "badge": "즉석조리", "hot": true, "desc": "쫄깃한 쌀떡과 매콤달콤 특제 소스가 어우러진 1965 떡볶이 · 49,000원 이상 피스타치오 크림떡 1팩 · 99,000원 이상 피스타치오 크림떡 + 떡볶이 증정"}, {"id": "gift4", "cat": "gift", "name": "고급 답례떡 4구 (40g×4알)", "price": 5500, "img": "img/gift4.jpg", "badge": "답례인기", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "정성 가득한 4구 구성, 소규모 감사·행사 답례에 딱!", "blind": true}, {"id": "gift12", "cat": "gift", "name": "12구 찹쌀떡 선물세트", "price": 14900, "img": "img/gift12.jpg", "badge": "베스트선물", "hot": true, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "다양한 인기 찹쌀떡 12구가 담긴 깔끔한 선물박스", "blind": true}, {"id": "gift20", "cat": "gift", "name": "고급 답례떡 20구 (40g×20알)", "price": 26900, "img": "img/gift20.jpg", "badge": "프리미엄", "hot": false, "soldout": true, "soldoutLabel": "한정수량 예약 · 5일 뒤 출고", "desc": "격식 있는 자리에 어울리는 품격 있는 20구 선물세트", "blind": true}, {"id": "oldmochi", "cat": "trad", "name": "옛날찹쌀떡 (40g×10알)", "price": 4900, "img": "img/oldmochi.jpg", "badge": "가성비", "hot": true, "desc": "달콤한 팥앙금이 꽉 찬 추억의 쫄깃한 옛날찹쌀떡", "blind": true}, {"id": "ssukbean", "cat": "trad", "name": "쑥콩떡 (40g×10알)", "price": 5500, "img": "img/ssukbean.jpg", "badge": "향긋", "hot": false, "desc": "진한 쑥향과 고소한 콩이 어우러진 든든한 식사대용 떡"}, {"id": "injeolmi_kong", "cat": "trad", "name": "콩고물 인절미 (200g)", "price": 5500, "img": "img/injeolmi.jpg", "badge": "고소", "hot": false, "desc": "볶은 콩고물이 듬뿍 묻어 있는 부드러운 전통 인절미", "blind": true}, {"id": "pumpkin_inj", "cat": "trad", "name": "얇은피 호박인절미 (150g)", "price": 5900, "img": "img/pumpkin_inj.jpg", "badge": "인기", "hot": true, "desc": "달콤한 카스테라 고물과 단호박 풍미가 어우러진 얇은피 인절미"}, {"id": "pumpkin_mochi", "cat": "trad", "name": "호박 찹쌀떡 (50g×8알)", "price": 8900, "img": "img/pumpkin_mochi.jpg", "badge": "은은한달콤", "hot": false, "desc": "달콤하고 은은한 호박 풍미의 쫀득한 찹쌀떡", "blind": true}, {"id": "baram", "cat": "trad", "name": "바람떡 (500g)", "price": 4900, "img": "img/baram.jpg", "badge": "간식추천", "hot": false, "desc": "반달 모양 속에 달콤한 팥소가 들어간 쫄깃한 바람떡", "blind": true}, {"id": "jeolpyeon", "cat": "trad", "name": "절편 (500g)", "price": 4900, "img": "img/jeolpyeon.jpg", "badge": "구워먹어도", "hot": false, "desc": "참기름 발라 구워 먹거나 조청에 찍어 먹기 좋은 정통 절편", "blind": true}, {"id": "angum_garae", "cat": "trad", "name": "앙금가래떡 (500g)", "price": 4900, "img": "img/angum_garae.jpg", "badge": "달콤쫄깃", "hot": false, "desc": "가래떡 속에 달콤한 팥앙금이 쏙 들어간 별미 떡", "blind": true}, {"id": "bangul", "cat": "trad", "name": "한입방울떡 (500g)", "price": 4900, "img": "img/bangul.jpg", "badge": "아이간식", "hot": false, "desc": "한 입에 쏙 들어가는 알록달록 쫄깃한 방울떡 · 49,000원 이상 피스타치오 크림떡 1팩 · 99,000원 이상 피스타치오 크림떡 + 떡볶이 증정", "blind": true}, {"id": "susu", "cat": "trad", "name": "수수팥떡 (20g×24알)", "price": 8900, "img": "img/susu.jpg", "badge": "아이생일", "hot": false, "desc": "고소한 수수 반죽에 팥고물을 듬뿍 묻힌 한입 수수팥떡", "blind": true}, {"id": "ssukbeomuri", "cat": "trad", "name": "쑥버무리 (400g/8개입)", "price": 6900, "img": "img/ssukbeomuri.jpg", "badge": "포슬포슬", "hot": false, "desc": "향긋한 쑥과 멥쌀가루를 쪄낸 포슬포슬 건강한 쑥버무리", "blind": true}, {"id": "anheung_jjinppang", "cat": "trad", "name": "심할머니 안흥찐빵 (1.05kg)", "price": 11900, "img": "img/anheung_jjinppang.jpg", "badge": "가성비갑", "hot": false, "desc": "강원도 횡성 50년 전통의 안흥찐빵 · 꽉 찬 팥 앙금 · 1.05kg 18개입 (냉동 배송 · 밀, 대두, 계란 함유)", "blind": true}, {"id": "yakgwa", "cat": "trad", "name": "찹쌀꿀약과 (10개입)", "price": 4900, "img": "img/yakgwa.jpg", "badge": "바삭달콤", "hot": true, "desc": "도로시떡집은 국내산 찹쌀과 꿀을 넣어 바삭하고 달콤하게 만든 찹쌀꿀약과 · 상온 보관 · 40g × 10개입", "blind": true}, {"id": "honey_seolgi", "cat": "trad", "name": "꿀설기 (8개입)", "price": 6900, "img": "img/honey_seolgi.jpg", "badge": "아카시아꿀", "hot": true, "desc": "아카시아벌꿀을 품은 폭신한 쌀 설기 — 45g × 8개입(360g) · 냉동 배송", "blind": true}, {"id": "milk_seolgi", "cat": "trad", "name": "우유백설기 (8개입)", "price": 6900, "img": "img/milk_seolgi.jpg", "badge": "고소담백", "hot": true, "desc": "국산 멥쌀 76% · 원유 10%로 만든 부드러운 백설기 — 45g × 8개입(360g) · 냉동 배송", "blind": true}, {"id": "rainbow_seolgi", "cat": "trad", "name": "무지개설기 (8개입)", "price": 7900, "img": "img/rainbow_seolgi.jpg", "badge": "알록달록", "hot": true, "desc": "알록달록 초록·노랑·회색·흰색 설기가 층층이 — 50g × 8개입(400g) · 냉동 배송", "blind": true}, {"id": "sikhye_pumpkin", "cat": "drink", "name": "단호박식혜 (500ml)", "price": 3900, "img": "img/sikhye_pumpkin.jpg", "badge": "찰떡궁합", "hot": true, "desc": "달콤하고 시원하게 즐기는 진한 단호박식혜! 떡과 찰떡궁합 500ml (냉동 배송)", "blind": true}, {"id": "single_pistachio", "cat": "single", "name": "피스타치오 크림떡 (1알)", "price": 1300, "img": "img/single_pistachio.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "고소한 피스타치오 크림 가득 · 1알 낱개로 맛보기!"}, {"id": "single_crunchpig", "cat": "single", "name": "크런치돼지 크림떡 (1알)", "price": 1300, "img": "img/single_crunchpig.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "초코 크런치 토핑 + 딸기잼 & 우유크림 한 입!"}, {"id": "single_choco", "cat": "single", "name": "초코 크림떡 (1알)", "price": 1300, "img": "img/single_choco.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "진한 초코 크림이 꽉 찬 쫀득한 한 알"}, {"id": "single_strawberry", "cat": "single", "name": "딸기 크림떡 (1알)", "price": 1300, "img": "img/single_strawberry.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "상콤달콤 딸기 크림이 꽉 찬 쫀득한 한 알"}, {"id": "single_cheese", "cat": "single", "name": "치즈 크림떡 (1알)", "price": 1300, "img": "img/single_cheese.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "진하고 부드러운 크림치즈 풍미를 한 알에"}, {"id": "single_banana_peel", "cat": "single", "name": "벗겨바나나 (1알)", "price": 1500, "img": "img/single_banana_peel.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "귀여운 바나나 모양 속 달콤한 바나나 앙금 한 알"}, {"id": "single_greekyogurt", "cat": "single", "name": "그릭요거떡 (1알)", "price": 1500, "img": "img/single_greekyogurt.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "꾸덕하고 상큼한 그릭요거트 크림 한 알"}, {"id": "single_mangogreek", "cat": "single", "name": "망고그릭찹쌀떡 (1알)", "price": 1700, "img": "img/single_mangogreek.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "달콤한 망고 + 꾸덕한 그릭요거트 크림 한 알"}, {"id": "single_dubai", "cat": "single", "name": "두바이 찹쌀떡 (1알)", "price": 1800, "img": "img/single_dubai.jpg", "badge": "1알 낱개", "hot": false, "single": true, "unit": "알", "desc": "바삭한 카다이프 + 진한 피스타치오 스프레드 한 알"}, {"id": "single_ricepie_choco", "cat": "single", "name": "초코 라이스파이 (1개)", "price": 1500, "img": "img/single_ricepie_choco.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "개", "desc": "진한 초코 라이스파이 1개 낱개 · 35g", "blind": true}, {"id": "single_ricepie_strawberry", "cat": "single", "name": "딸기 라이스파이 (1개)", "price": 1500, "img": "img/single_ricepie_strawberry.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "개", "desc": "상콤한 딸기 라이스파이 1개 낱개 · 35g", "blind": true}, {"id": "single_yakgwa", "cat": "single", "name": "찹쌀꿀약과 (1개)", "price": 600, "img": "img/single_yakgwa.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "개", "desc": "국내산 찹쌀과 꿀, 바삭달콤 한 개 (상온 보관)", "blind": true}, {"id": "single_oldmochi", "cat": "single", "name": "옛날찹쌀떡 (1알)", "price": 600, "img": "img/single_oldmochi.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "달콤한 팥앙금이 꽉 찬 추억의 한 알", "blind": true}, {"id": "single_ssukbean", "cat": "single", "name": "쑥콩떡 (1알)", "price": 700, "img": "img/single_ssukbean.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "진한 쑥향과 고소한 콩, 든든한 한 알", "blind": true}, {"id": "single_ssukbeomuri", "cat": "single", "name": "쑥버무리 (1개)", "price": 1000, "img": "img/single_ssukbeomuri.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "개", "desc": "향긋한 쑥과 멥쌀가루, 포슬포슬 한 개", "blind": true}, {"id": "single_honey_seolgi", "cat": "single", "name": "꿀설기 (1알)", "price": 600, "img": "img/single_honey_seolgi.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "아카시아벌꿀을 품은 폭신한 꿀설기 한 알", "blind": true}, {"id": "single_milk_seolgi", "cat": "single", "name": "우유백설기 (1알)", "price": 600, "img": "img/single_milk_seolgi.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "멥쌀과 원유로 만든 부드러운 우유백설기 한 알", "blind": true}, {"id": "single_rainbow_seolgi", "cat": "single", "name": "무지개설기 (1알)", "price": 700, "img": "img/single_rainbow_seolgi.jpg", "badge": "맛보기", "hot": false, "single": true, "unit": "알", "desc": "알록달록 층층이 쌓인 무지개설기 한 알", "blind": true}, {"id": "bag_m", "cat": "bag", "name": "보냉쇼핑백 (중)", "price": 700, "img": "img/bag_m.jpg", "badge": "26×13×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 중형"}, {"id": "bag_l", "cat": "bag", "name": "보냉쇼핑백 (대)", "price": 1000, "img": "img/bag_l.jpg", "badge": "27×18×28", "hot": false, "isAddon": true, "desc": "부직포 보냉백(안감 보냉) · 대형"}];
 /* 🕒 v57: '순차적 입고'(블라인드) 상품 — blind:true 항목은 목록·검색·카테고리·상세에 카드로 그대로 보여주되, 딤 오버레이 + '순차적 입고' 배지 + 비활성 담기 버튼으로 장바구니·주문을 막는다 (재입고 시 blind 플래그만 제거하면 원복) */
 const BLIND_ITEMS = ITEMS_ALL.filter(it => it.blind);
 const ITEMS = ITEMS_ALL.slice(); // 화면 노출(목록·검색·탭·상세) = 전체 품목 (순차적 입고 포함)
@@ -2692,7 +2730,7 @@ try { BLIND_ITEMS.forEach(it => { if (localStorage.getItem('dorothy_cart_' + it.
    ============================================================ */
 const STOCK_SINCE = '2026-12-29T00:00:00+09:00'; // 이 시각 이후 주문만 차감 (12/24~27 테스트 주문 4건은 제외)
 const BASE_STOCK = {
-  tteokbokki: 10,      // 떡담 1965 떡볶이 600g — 10팩
+  tteokbokki: 10,      // 떡담 1965 떡볶이 600g·3인분 — 10팩
   pumpkin_inj: 5,      // 얇은피 호박인절미 150g — 5팩
   ssukbean: 12,        // 쑥콩떡 40g×10알 — 12팩 (1박스)
   dubai: 12,           // 두바이 찹쌀떡 — 12팩 (1박스)
