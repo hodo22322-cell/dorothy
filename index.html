@@ -1538,7 +1538,8 @@
 
   /* ---------- 실시간 최근 주문 알림 띠 ---------- */
   .order-ticker {
-    position: fixed; left: 12px; top: 66px; z-index: 64;
+    /* v73: ON AIR(40) + 새해 띠(32.5) + 헤더(57) = 최대 129.5px 아래에 고정 — 헤더(80) 위, 모달·드로어(100+) 아래 */
+    position: fixed; left: 12px; top: 140px; z-index: 85;
     display: inline-flex; align-items: center; gap: 6px;
     max-width: min(86vw, 330px); padding: 8px 12px 8px 10px;
     border-radius: 999px; background: rgba(39,30,54,.94); color: #F3ECFF;
@@ -2803,6 +2804,8 @@ try { BLIND_ITEMS.forEach(it => { if (localStorage.getItem('dorothy_cart_' + it.
    ─ 2026-12-29 제떼 1차 확정 발주 11종 153팩 (12/30 도착)
    ─ 2026-12-31 제떼 2차 확정 발주 10종 각 1박스 (은박쇼핑백 200매 + 떡 9종 152팩) — v65 추가
    ─ 2026-12-31 제떼 2차 추가 2종 각 1박스 (꿀설기·우유백설기 각 14팩) — v66 오픈
+   ─ v73 (2027-01-02): 디피용·낱개용 샘플로 떡/식품 팩 22종 각 1팩씩 차감 (333 → 311팩)
+     · tasting_set_15(10세트)·bag_m(200매)은 샘플 대상 아님 — 그대로 유지
    ─ BASE_STOCK 한 곳만 고치면 재고 표시·최대수량·품절이 자동 반영된다.
    ─ soldCounts 는 Supabase public.get_sold_counts(p_since) 집계 RPC(취소·테스트 제외)로
      STOCK_SINCE 이후 주문 수량만 받아온다. (이름·전화·주소 등 PII는 절대 받지 않음)
@@ -2818,33 +2821,33 @@ const STOCK_SINCE = '2026-12-29T00:00:00+09:00'; // 이 시각 이후 주문만 
 const BASE_STOCK = {
   // ── v69 맛보기 세트 (개별포장 15종) — 10세트 한정 (구성 15종 팩 잔여 최소 12팩 기준 안전 수량, 별도 재고로 추적)
   tasting_set_15: 10,
-  // ── 제떼 1차 확정 발주 11종 (2026-12-29 · 153팩)
-  tteokbokki: 10,      // 떡담 1965 떡볶이 600g·3인분 — 10팩
-  pumpkin_inj: 5,      // 얇은피 호박인절미 150g — 5팩
-  ssukbean: 12,        // 쑥콩떡 40g×10알 — 12팩 (1박스)
-  dubai: 12,           // 두바이 찹쌀떡 — 12팩 (1박스)
-  banana_peel: 12,     // 벗겨바나나 — 12팩 (1박스)
-  crunchpig: 14,       // 크런치돼지 크림떡 — 14팩 (1박스)
-  greekyogurt: 14,     // 그릭요거떡 — 14팩 (1박스)
-  chocostrawberry: 12, // 초코+딸기 크림떡 — 12팩 (1박스)
-  pistachio: 36,       // 피스타치오 크림떡 — 36팩 (3박스)
-  cheese: 12,          // 치즈 크림떡 — 12팩 (1박스)
-  mangogreek: 14,      // 망고그릭찹쌀떡 — 14팩 (1박스)
+  // ── 제떼 1차 확정 발주 11종 (2026-12-29 · 153팩 → v73 샘플 차감 후 142팩)
+  tteokbokki: 9,       // 떡담 1965 떡볶이 600g·3인분 — 10팩 → 9팩 (v73 샘플 -1)
+  pumpkin_inj: 4,      // 얇은피 호박인절미 150g — 5팩 → 4팩 (v73 샘플 -1)
+  ssukbean: 11,        // 쑥콩떡 40g×10알 — 12팩 (1박스) → 11팩 (v73 샘플 -1)
+  dubai: 11,           // 두바이 찹쌀떡 — 12팩 (1박스) → 11팩 (v73 샘플 -1)
+  banana_peel: 11,     // 벗겨바나나 — 12팩 (1박스) → 11팩 (v73 샘플 -1)
+  crunchpig: 13,       // 크런치돼지 크림떡 — 14팩 (1박스) → 13팩 (v73 샘플 -1)
+  greekyogurt: 13,     // 그릭요거떡 — 14팩 (1박스) → 13팩 (v73 샘플 -1)
+  chocostrawberry: 11, // 초코+딸기 크림떡 — 12팩 (1박스) → 11팩 (v73 샘플 -1)
+  pistachio: 35,       // 피스타치오 크림떡 — 36팩 (3박스) → 35팩 (v73 샘플 -1)
+  cheese: 11,          // 치즈 크림떡 — 12팩 (1박스) → 11팩 (v73 샘플 -1)
+  mangogreek: 13,      // 망고그릭찹쌀떡 — 14팩 (1박스) → 13팩 (v73 샘플 -1)
   // ── 제떼 2차 확정 발주 10종 (2026-12-31 · 각 1박스)
-  bag_m: 200,          // 은박쇼핑백 26×13×28 — 200매 (1박스)
-  yakgwa: 20,          // 찹쌀꿀약과 40g×10개입 — 20세트 (40g×200ea 1박스)
-  injeolmi_kong: 14,   // 콩고물 인절미 200g — 14팩 (1박스)
-  ssukbeomuri: 14,     // 쑥버무리 400g/8개입 — 14팩 (1박스)
-  oldmochi: 12,        // 옛날찹쌀떡 40g×10알 — 12팩 (1박스)
-  pumpkin_mochi: 12,   // 호박 찹쌀떡 50g×8알 — 12팩 (1박스)
-  bangul: 20,          // 한입방울떡 500g — 20팩 (1박스)
-  jeolpyeon: 20,       // 절편 500g — 20팩 (1박스)
-  angum_garae: 20,     // 앙금가래떡 500g — 20팩 (1박스)
-  baram: 20,           // 바람떡 500g — 20팩 (1박스)
+  bag_m: 200,          // 은박쇼핑백 26×13×28 — 200매 (1박스, 샘플 아님 유지)
+  yakgwa: 19,          // 찹쌀꿀약과 40g×10개입 — 20세트 (40g×200ea 1박스) → 19세트 (v73 샘플 -1)
+  injeolmi_kong: 13,   // 콩고물 인절미 200g — 14팩 (1박스) → 13팩 (v73 샘플 -1)
+  ssukbeomuri: 13,     // 쑥버무리 400g/8개입 — 14팩 (1박스) → 13팩 (v73 샘플 -1)
+  oldmochi: 11,        // 옛날찹쌀떡 40g×10알 — 12팩 (1박스) → 11팩 (v73 샘플 -1)
+  pumpkin_mochi: 11,   // 호박 찹쌀떡 50g×8알 — 12팩 (1박스) → 11팩 (v73 샘플 -1)
+  bangul: 19,          // 한입방울떡 500g — 20팩 (1박스) → 19팩 (v73 샘플 -1)
+  jeolpyeon: 19,       // 절편 500g — 20팩 (1박스) → 19팩 (v73 샘플 -1)
+  angum_garae: 19,     // 앙금가래떡 500g — 20팩 (1박스) → 19팩 (v73 샘플 -1)
+  baram: 19,           // 바람떡 500g — 20팩 (1박스) → 19팩 (v73 샘플 -1)
   // ── 제떼 2차 추가 발주 2종 (2026-12-31 · 각 1박스) — v66 오픈
-  honey_seolgi: 14,    // 꿀설기 45g×8ea×14ea — 14팩 (1박스, VAT 포함 46,200원)
-  milk_seolgi: 14      // 우유백설기 45g×8ea×14pk — 14팩 (1박스, VAT 포함 46,200원)
-  //   → 1차 153팩 + 2차 떡 152팩 + 2차 추가 28팩 + 은박쇼핑백 200매
+  honey_seolgi: 13,    // 꿀설기 45g×8ea×14ea — 14팩 (1박스, VAT 포함 46,200원) → 13팩 (v73 샘플 -1)
+  milk_seolgi: 13      // 우유백설기 45g×8ea×14pk — 14팩 (1박스, VAT 포함 46,200원) → 13팩 (v73 샘플 -1)
+  //   → 1차 142팩 + 2차 떡 143팩 + 2차 추가 26팩 = 311팩 (v73 샘플 22팩 차감 후) + 은박쇼핑백 200매
 };
 const SINGLE_LINK = { // 1알 → 같은 박스에서 나오는 팩 id (8알/팩)
   single_pistachio: 'pistachio',
@@ -5471,10 +5474,10 @@ function showOrderTickerOnce() {
   const locked = document.body.classList.contains('locked') || !!document.querySelector('.modal.open, .drawer.open');
   if (!document.hidden && !locked) {
     const r = v52Recent[v52TickerIdx % v52Recent.length]; v52TickerIdx++;
-    const region = String(r && r.masked_region || '').trim();
     const nm = String(r && r.masked_name || '고객').trim();
     const item = v52ShortItem(r && r.item_summary);
-    el.innerHTML = `<span class="ot-ico" aria-hidden="true">🔥</span><span class="ot-txt">${esc(region ? region + ' ' : '')}${esc(nm)}님이 ${esc(item)} 주문했어요!</span>`;
+    // v73: 지역명(masked_region)은 표시하지 않음
+    el.innerHTML = `<span class="ot-ico" aria-hidden="true">🔥</span><span class="ot-txt">${esc(nm)}님이 ${esc(item)} 주문했어요!</span>`;
     el.classList.add('show');
     setTimeout(() => el.classList.remove('show'), 5200);
   }
