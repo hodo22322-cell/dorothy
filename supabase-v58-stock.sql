@@ -7,8 +7,8 @@
 --      → 주문자 이름·전화·주소 등 개인정보(PII)는 절대 반환하지 않음
 --      → 취소(status='취소')·테스트 주문·기준 시각(p_since) 이전 주문은 제외
 --      → 주문 상품(items) + 증정(gifts, 예: "피스타치오 크림떡 1팩") 합산
---         ※ 증정 3종 매핑: 피스타치오 크림떡→pistachio, 1965 떡볶이→tteokbokki, 한입방울떡→bangul
---         ※ 한입방울떡(bangul)은 1차 발주 11종(재고 추적) 밖이라 사이트 재고 표시에는 쓰이지 않음
+--         ※ v76 증정 2종 매핑: 피스타치오 크림떡→pistachio, 두바이 찹쌀떡→dubai
+--         ※ 두바이 찹쌀떡은 재고 추적 11종에 포함되므로 증정분도 판매 수량에 합산됨
 --
 -- ※ 이 SQL을 실행하지 않아도 공식몰은 깨지지 않고,
 --    BASE_STOCK(2026-12-29 1차 발주 11종 153팩) 정적 수량 기준으로 동작합니다.
@@ -62,8 +62,7 @@ as $$
   gift_rows as (
     select case
              when g.name like '피스타치오 크림떡%' then 'pistachio'
-             when g.name like '1965 떡볶이%' then 'tteokbokki'
-             when g.name like '한입방울떡%' then 'bangul'
+             when g.name like '두바이 찹쌀떡%' then 'dubai'
              else '' end as product_id,
            g.qty
     from (
